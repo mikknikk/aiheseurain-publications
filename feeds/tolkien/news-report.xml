@@ -4,5 +4,36 @@
     <title>Aiheseurain: Tolkien-uutiset</title>
     <description>Aiheseuraimen Tolkien-uutisraporttien RSS-syöte</description>
     <language>fi</language>
-  </channel>
+  
+<item xmlns:content="http://purl.org/rss/1.0/modules/content/"><title>Tolkien-uutiset 1.–9.12.2026</title>
+<description>Joulukuun alun keskeisiä Tolkien-aiheisia uutisia: Tolkien 2027 -juhlatapahtuma, uusi julkaisu BBC:n radiokuunnelmasta, Keski-Maan pienoismallipelin uudet hahmot sekä Rohanin ja Gollumin elokuva- ja televisiotuotantojen kuulumiset.</description>
+<content:encoded>
+&lt;h2&gt;Tolkien-uutiset 1.–9.12.2026&lt;/h2&gt;
+
+&lt;h3&gt;Tolkien Society julkisti Tolkien 2027 -juhlatapahtuman Birminghamissa&lt;/h3&gt;
+&lt;p&gt;Tolkien Society ilmoitti 5. joulukuuta järjestävänsä 50 vuotta &lt;em&gt;Silmarillionin&lt;/em&gt; julkaisemisen jälkeen juhlakokoontumisen Birminghamissa 18.–22. elokuuta 2027. Tapahtuma on suunniteltu tavanomaista Oxonmoot-kokoontumista suuremmaksi. Ohjelmaa, vieraita, hintoja ja ilmoittautumisen alkua ei vielä julkistettu. Kyse on merkittävästä kansainvälisestä Tolkien-yhteisön tapahtumasta.&lt;/p&gt;
+&lt;p&gt;Lähde: &lt;a href="https://www.el-hobbit.com/en/menu/top/noticias"&gt;Elfenomeno / El Hobbit, 5.12.2026&lt;/a&gt;.&lt;/p&gt;
+
+&lt;h3&gt;BBC:n vuoden 1981 Taru sormusten herrasta -radiokuunnelma julkaistiin boksina&lt;/h3&gt;
+&lt;p&gt;Demon Records julkaisi 4. joulukuuta uuden fyysisen boksijulkaisun BBC:n vuonna 1981 tuottamasta 26-osaisesta &lt;em&gt;Taru sormusten herrasta&lt;/em&gt; -radiokuunnelmasta. Julkaisu tuo alkuperäisen dramatisoinnin saataville uudelleen CD- ja LP-formaateissa; kyse ei ole uudesta äänityksestä. Ian Holm kuullaan Frodo Reppulina.&lt;/p&gt;
+&lt;p&gt;Lähteet: &lt;a href="https://tolkienology.net/middle-earth-in-december-a-new-rings-of-power-season-gollum-and-the-return-of-the-bbc-radio-epic/"&gt;Tolkienology, 8.12.2026&lt;/a&gt;; &lt;a href="https://www.demonmusicgroup.co.uk/"&gt;Demon Music Group&lt;/a&gt;.&lt;/p&gt;
+
+&lt;h3&gt;Games Workshop esitteli uusia Minas Tirithin sotureita&lt;/h3&gt;
+&lt;p&gt;Games Workshop esitteli 7. joulukuuta uusia Warriors of Minas Tirith -miniatyyrejä Middle-earth Strategy Battle Game -peliinsä. Sarjaan kuuluu 24 hahmoa, joille voi rakentaa erilaisia asevarustuksia. Esittelyssä ei vielä ilmoitettu tuotteiden myyntiin tulopäivää.&lt;/p&gt;
+&lt;p&gt;Lähde: &lt;a href="https://www.theonering.com/news-articles/"&gt;The One Ring, 7.12.2026&lt;/a&gt;.&lt;/p&gt;
+
+&lt;h3&gt;The Rings of Powerin kolmannen kauden jälkipuinti jatkui&lt;/h3&gt;
+&lt;p&gt;The One Ring julkaisi 3. joulukuuta haastatteluihin perustuvia juttuja sarjan tekijöiden kommenteista. Showrunnerit J. D. Payne ja Patrick McKay käsittelivät muun muassa sitä, miten sarjan jäljellä olevat miesten Yhdeksän Sormusta tullaan ottamaan huomioon myöhemmissä tapahtumissa. Samana päivänä näyttelijä Simon Pegg kommentoi sarjan suhdetta Peter Jacksonin elokuvatrilogian kaanoniin. Kommentit ovat tekijöiden ja näyttelijän näkemyksiä, eivät Tolkienin alkuperäisteksteihin perustuvaa uutta kanonista määrittelyä.&lt;/p&gt;
+&lt;p&gt;Lähde: &lt;a href="https://www.theonering.com/news-articles/"&gt;The One Ring, 3.12.2026&lt;/a&gt;.&lt;/p&gt;
+
+&lt;h3&gt;Elijah Wood kuvaili The Hunt for Gollumia Gollumin mielen syvemmäksi tarkasteluksi&lt;/h3&gt;
+&lt;p&gt;Elijah Wood kertoi 6. joulukuuta, että tuleva &lt;em&gt;The Hunt for Gollum&lt;/em&gt; syventyy Gollumin psyykeen ja siihen, miksi eri osapuolet haluavat tavoittaa hänet hänen hallussaan olevan Bilboa ja Kontua koskevan tiedon vuoksi. Wood palaa Frodo Reppulin rooliin. Elokuva on suunniteltu julkaistavaksi joulukuussa 2027.&lt;/p&gt;
+&lt;p&gt;Lähde: &lt;a href="https://www.theonering.com/news-articles/"&gt;The One Ring, 6.12.2026&lt;/a&gt;.&lt;/p&gt;
+
+&lt;h3&gt;Silmarillion-elokuviin liittyvä viraalihuhu osoittautui vääräksi&lt;/h3&gt;
+&lt;p&gt;8. joulukuuta levisi sosiaalisessa mediassa väite, jonka mukaan Peter Jackson olisi tekemässä kolmea &lt;em&gt;Silmarillion&lt;/em&gt;-elokuvaa. Saksalainen Netzwelt tarkisti väitteen ja totesi sen vääräksi: Tolkienin perikunta ei ole ilmoittanut oikeussopimuksesta eikä hanketta ole vahvistettu. Jacksonin aiemmin kertomat keskustelut oikeuksista eivät tarkoita, että sopimus tai elokuvatuotanto olisi toteutunut. Huhun oikaisu on olennainen, koska väite levisi laajasti mutta sitä ei pidä käsitellä uutena elokuvajulkistuksena.&lt;/p&gt;
+&lt;p&gt;Lähde: &lt;a href="https://www.netzwelt.de/news/261849-drei-neue-herr-ringe-filme-zum-silmarillion-viralen-posts-fake.html"&gt;Netzwelt, 8.12.2026&lt;/a&gt;.&lt;/p&gt;
+
+</content:encoded><guid isPermaLink="false">47836e1a-af26-47a2-a48c-7ca5e29bc259</guid><pubDate>Wed, 09 Dec 2026 00:04:10 +0200</pubDate></item>
+</channel>
 </rss>
