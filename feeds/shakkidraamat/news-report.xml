@@ -4,5 +4,25 @@
     <title>Aiheseurain: Shakkidraamatt</title>
     <description>Aiheseuraimen shakkidraamaseurannan RSS-syöte</description>
     <language>fi</language>
-  </channel>
+  
+<item xmlns:content="http://purl.org/rss/1.0/modules/content/"><title>Shakkimaailman kiistat ja kohut 1.–8.12.2026</title>
+<description>Raportissa käsitellään FIDE-presidentti Timur Turlovin ja hänen johtamansa Freedom Holdingin saamaa Yhdysvaltain SEC:n siviilikannetta sekä Chess.comin espanjankielisen MM-lähetyksen kommentointikohua ja siitä seurannutta anteeksipyyntöä.</description>
+<content:encoded>
+&lt;h2&gt;Shakkimaailman kiistat ja kohut 1.–8.12.2026&lt;/h2&gt;
+
+&lt;h3&gt;1. Yhdysvaltain SEC haastoi FIDE-presidentti Timur Turlovin ja Freedom Holdingin oikeuteen&lt;/h3&gt;
+&lt;p&gt;&lt;strong&gt;4.12.2026&lt;/strong&gt; Yhdysvaltain arvopaperimarkkinoita valvova SEC nosti siviilikanteen FIDEn presidenttiä Timur Turlovia ja hänen perustamaansa Freedom Holdingia vastaan. SEC:n mukaan yhtiö ja Turlov johtivat sijoittajia harhaan yhtiön ulkomaisesta välitystoiminnasta ja lähes neljän miljardin dollarin osakevastuista. Kyse on viranomaisen väitteistä, ei tuomioistuimen vahvistamista tosiseikoista.&lt;/p&gt;
+&lt;p&gt;Freedom Holding kiisti väitteet ja ilmoitti puolustautuvansa oikeudessa. Yhtiö sanoi, ettei sen asiakkaalle tai sijoittajalle ole aiheutunut väitetystä toiminnasta vahinkoa. Turlov puolestaan vakuutti, ettei oikeusjuttu vaikuta FIDElle annettuihin taloudellisiin sitoumuksiin. Tapaus herättää silti kysymyksiä FIDEn riippuvuudesta presidenttinsä yrityksen sponsoroinnista ja mahdollisista eturistiriidoista: Freedom Holding on ollut näkyvä FIDE-kumppani ja Genevessä pelattavan vuoden 2026 maailmanmestaruusottelun merkittävä sponsori.&lt;/p&gt;
+&lt;p&gt;Lähde: &lt;a href="https://www.theguardian.com/sport/2026/dec/04/timur-turlov-world-chess-president-sec-fraud-lawsuit-freedom-holding"&gt;The Guardian, 4.12.2026&lt;/a&gt;.&lt;/p&gt;
+
+&lt;h3&gt;2. Chess.comin espanjankielisen MM-lähetyksen kommentointi aiheutti rasismikohun&lt;/h3&gt;
+&lt;p&gt;&lt;strong&gt;7.–8.12.2026&lt;/strong&gt; Chess.comin espanjankielisen lähetyksen kommentaattorit Pepe Cuenca, David Martínez ja Miguel Santos joutuivat arvostelun kohteeksi maailmanmestaruusottelun 11. pelin yhteydessä. Lähetyksestä levinneillä tallenteilla kommentaattorit matkivat intialaista aksenttia ja käyttivät muun muassa curryyn liittyviä vitsejä Gukesh Dommarajun pelatessa. Katsojat pitivät kommentointia rasistisena tai vähintään asiattomia stereotypioita vahvistavana.&lt;/p&gt;
+&lt;p&gt;Chess.com tuomitsi kommentoinnin intialaisyhteisöä loukkaavana ja sanoi, ettei loukkaaville stereotypioille ole sijaa lähetyksissään. Cuenca pyysi 8.12. anteeksi ja sanoi, ettei ollut ymmärtänyt aksentin matkimisen historiallista herkkyyttä. Hän kiisti tarkoituksensa olleen pilkata ketään. FIDE Enterprisesin toimitusjohtaja Emil Sutovsky arvosteli kommentointia ja piti siihen liittyneitä vitsejä mauttomina. Intialainen suurmestari ja valmentaja Srinath Narayanan puolestaan sanoi antavansa kommentaattoreille epäselvässä tarkoituskysymyksessä epäilyksen edun, mutta piti intialaisten ja heidän aksenttiensa kuvaamistapaa huonona makuna.&lt;/p&gt;
+&lt;p&gt;Kohu varjosti Gukeshin tärkeää voittoa Javokhir Sindarovista 11. pelissä. Tapauksen ydin ei siten ollut pelkästään yksittäinen sanavalinta, vaan myös se, millaisia kulttuurisia stereotypioita suuren kansainvälisen shakkilähetyksen kommentaattorit voivat käyttää ja miten lähetysalusta kantaa vastuuta sisällöstään.&lt;/p&gt;
+&lt;p&gt;Lähteet: &lt;a href="https://www.theguardian.com/sport/2026/dec/08/chess-com-racism-gukesh-sindarov-world-chess-championship"&gt;The Guardian, 8.12.2026&lt;/a&gt;; &lt;a href="https://www.aljazeera.com/sports/2026/12/8/chess-racist-commentary-allegations-overshadow-gukeshs-game-11-win"&gt;Al Jazeera / Reuters, 8.12.2026&lt;/a&gt;.&lt;/p&gt;
+
+&lt;h3&gt;Yhteenveto&lt;/h3&gt;
+&lt;p&gt;Raportointijaksolla shakkimaailman näkyvimmät kiistat liittyivät hallinnon ja rahoituksen luotettavuuteen sekä kansainvälisen huipputason lähetyksen vastuulliseen kommentointiin. Turlovia koskeva SEC:n kanne on vasta oikeudellinen väitekokonaisuus, kun taas lähetyskohussa Chess.com ja kommentaattori reagoivat jo julkiseen arvosteluun anteeksipyynnöllä ja tuomitsemalla stereotyyppisen kommentoinnin.&lt;/p&gt;
+</content:encoded><guid isPermaLink="false">a4d2e7ee-1f92-4f04-8430-df1562e4718f</guid><pubDate>Tue, 08 Dec 2026 23:57:48 +0200</pubDate></item>
+</channel>
 </rss>
