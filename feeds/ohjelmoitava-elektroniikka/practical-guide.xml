@@ -4,5 +4,95 @@
     <title>Aiheseurain: Ohjelmoitavan elektroniikan ideaopas</title>
     <description>Aiheseuraimen ohjelmoitavan elektroniikan ideaoppaan RSS-syöte</description>
     <language>fi</language>
-  </channel>
+  
+<item xmlns:content="http://purl.org/rss/1.0/modules/content/"><title>Rakenna oma fyysinen ohjauspaneeli ESP32:lla</title>
+<description>ESP32-pohjaisesta makropadista voi tehdä ohjelmoitavan näppäimistön, työpöydän pikatoimintopaneelin tai kodin automaation ohjaimen. Opas käy läpi kaksi toteutuspolkua, komponentit, kytkennät, ohjelmiston, testauksen ja laajennukset.</description>
+<content:encoded>
+&lt;h2&gt;Rakenna oma fyysinen ohjauspaneeli ESP32:lla&lt;/h2&gt;
+&lt;p&gt;Erillinen ohjauspaneeli voi olla yllättävän hyödyllinen elektroniikkaprojekti: muutamalla painikkeella käynnistät usein käytetyn toiminnon, vaihdat työtilaa, ohjaat mediaa tai lähetät komennon kotiautomaatioon. Sama laite voi näyttää myös tilatietoja pienellä näytöllä. Projektin kiinnostavin puoli ei ole pelkkä näppäimistö, vaan se, että fyysinen käyttöliittymä voidaan suunnitella juuri omaan käyttötapaan.&lt;/p&gt;
+&lt;p&gt;ESP32 on tähän sopiva alusta, koska sen eri versioissa on Wi-Fi- ja Bluetooth-yhteyksiä sekä riittävästi GPIO-liitäntöjä painikkeille ja näytöille. Kaikki ESP32-mallit eivät kuitenkaan tarjoa samoja USB- tai Bluetooth HID -ominaisuuksia. Valitse ensin käyttötapa ja tarkista sen jälkeen täsmällisen kehityskortin ominaisuudet.&lt;/p&gt;
+
+&lt;h2&gt;Kolme toteutustapaa&lt;/h2&gt;
+&lt;h3&gt;1. Kahdeksan näppäimen Bluetooth-makropadi&lt;/h3&gt;
+&lt;p&gt;ESP32-C3 SuperMiniin perustuva &lt;a href="https://github.com/mrblomblo/esp32c3-macropad"&gt;ESP32-C3 BLE MacroPad&lt;/a&gt; on konkreettinen avoimen lähdekoodin esimerkki pienestä 2 × 4 -makropadista. Siinä on kahdeksan mekaanista painiketta, OLED-näyttö ja BLE HID -näppäimistötoiminto. Näppäinten määrityksiä voi muuttaa selaimessa Bluetooth-yhteyden kautta. Projekti tukee myös medianäppäimiä ja näppäinyhdistelmiä, ja asetukset säilyvät virrankatkaisun yli.&lt;/p&gt;
+&lt;p&gt;Tämä sopii esimerkiksi tekstinkäsittelyn, kuvankäsittelyn, ohjelmointiympäristön tai videoneuvottelujen pikanäppäimille. Erillistä tietokoneohjelmaa ei tarvita tavalliseen näppäinkäyttöön, mutta laite täytyy parittaa isäntälaitteen kanssa.&lt;/p&gt;
+&lt;h3&gt;2. Kosketusnäytöllinen ohjauspaneeli ja tilanäyttö&lt;/h3&gt;
+&lt;p&gt;&lt;a href="https://github.com/jantielens/esp32-macropad"&gt;ESP32 Macropad&lt;/a&gt; on laajempi avoimen lähdekoodin firmwarekokonaisuus, joka muuttaa tuetun ESP32-kosketusnäyttö- tai e-paperilaitteen mukautettavaksi ohjauspaneeliksi. Painikkeilla voi lähettää näppäinkomentoja, ohjata mediatoimintoja tai rakentaa mittaristoja. Projektin käyttöönotto tapahtuu tuetun laitteen selainpohjaisen asennusohjelman ja paikallisen verkkokäyttöliittymän kautta.&lt;/p&gt;
+&lt;p&gt;Tämä on hyvä reitti, jos haluat kokeilla valmista käyttöliittymää ennen oman laitteiston ja firmware-ohjelmiston suunnittelua. Tarkista kuitenkin tuettujen laitteiden luettelo: firmware ei ole yleispätevä kaikille ESP32-korteille. HID-toiminnot riippuvat myös valitusta USB- tai BLE-yhteydestä ja isäntälaitteen tuesta.&lt;/p&gt;
+&lt;h3&gt;3. Kymmenen painikkeen omarakenteinen ohjain&lt;/h3&gt;
+&lt;p&gt;&lt;a href="https://github.com/CasketPizza/MacroLad"&gt;MacroLad&lt;/a&gt; näyttää toisenlaisen lähestymistavan: ESP32-S3:een perustuva laite yhdistää mekaaniset painikkeet, RGB-LEDit, OLED-näytön ja selainkäyttöliittymän. Projektissa on yksityiskohtainen pinni- ja kytkentäkuvaus sekä 3D-tulostettava kotelo. Se sopii inspiraatioksi, jos haluat suunnitella oman ulkoasun ja näppäinasettelun etkä vain ottaa valmista laitetta käyttöön.&lt;/p&gt;
+
+&lt;h2&gt;Suositeltu aloitus: neljän painikkeen prototyyppi&lt;/h2&gt;
+&lt;p&gt;Ennen kahdeksan tai kymmenen painikkeen kotelon rakentamista tee pöydälle pieni neljän painikkeen prototyyppi. Näin voit testata painikkeiden toimintalogiikan, yhteyden ja kohdelaitteen asetukset ennen kuin käytät aikaa juottamiseen tai kotelon valmistamiseen.&lt;/p&gt;
+&lt;h3&gt;Tarvikkeet&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;ESP32-kehityskortti, jonka tarkka malli tukee valitsemaasi USB- tai BLE HID -toteutusta.&lt;/li&gt;
+&lt;li&gt;Neljä hetkellistä painiketta (normally open).&lt;/li&gt;
+&lt;li&gt;Koekytkentälevy ja hyppylankoja.&lt;/li&gt;
+&lt;li&gt;USB-kaapeli ohjelmointiin ja virransyöttöön.&lt;/li&gt;
+&lt;li&gt;Valinnainen I²C-OLED-näyttö, esimerkiksi SSD1306-pohjainen 128 × 32 tai 128 × 64 -näyttö.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Jos tavoitteena on tavallisten näppäinyhdistelmien lähettäminen, valitse nimenomaan HID-yhteensopiva kortti ja kirjasto. ESP32-C3-projektin README dokumentoi yhden toimivan kortti- ja pinniyhdistelmän; sen GPIO-numeroita ei pidä kopioida sokkona toisen ESP32-mallin kytkentään.&lt;/p&gt;
+
+&lt;h3&gt;Kytkentä&lt;/h3&gt;
+&lt;ol&gt;
+&lt;li&gt;Valitse neljä kehityskortin GPIO-pinniä, jotka ovat käytettävissä kyseisessä kortissa eivätkä ole käynnistystilaan, flash-muistiin tai USB-toimintoihin varattuja.&lt;/li&gt;
+&lt;li&gt;Kytke jokainen painike oman GPIO-pinnin ja GND:n väliin.&lt;/li&gt;
+&lt;li&gt;Ota ohjelmassa käyttöön sisäiset ylösvetovastukset (pull-up). Tällöin painikkeen vapaa tila luetaan HIGH- ja painettu tila LOW-arvona.&lt;/li&gt;
+&lt;li&gt;Jos lisäät OLED-näytön, kytke sen SDA- ja SCL-linjat kortin dokumentoituihin I²C-pinneihin. Tarkista näytön käyttöjännite ja I²C-osoite ennen käyttöönottoa.&lt;/li&gt;
+&lt;li&gt;Älä syötä moottoreita, LED-nauhoja tai muita suurivirtaisia kuormia suoraan GPIO-pinneistä. Niille tarvitaan sopiva erillinen ohjain ja virtalähde.&lt;/li&gt;
+&lt;/ol&gt;
+
+&lt;h3&gt;Ohjelmiston toimintalogiikka&lt;/h3&gt;
+&lt;p&gt;Toteuta ensin yksinkertainen tilakone, jossa jokaisella painikkeella on oma toiminto. Ohjelman kannattaa käsitellä painallukset tapahtumina eikä lähettää komentoa jokaisella silmukan kierroksella.&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;Lue painikkeiden tilat säännöllisesti.&lt;/li&gt;
+&lt;li&gt;Suodata mekaaninen kontaktivärinä (debounce). Esimerkiksi 15–30 millisekunnin vakaa tila on käyttökelpoinen lähtökohta, mutta sopiva arvo riippuu painikkeista ja toteutuksesta.&lt;/li&gt;
+&lt;li&gt;Tunnista vain vapaa–painettu-siirtymä ja lähetä siihen sidottu HID-komento.&lt;/li&gt;
+&lt;li&gt;Kun painike vapautuu, vapauta myös mahdolliset näppäimet. Muuten isäntälaite voi tulkita näppäimen jääneen pohjaan.&lt;/li&gt;
+&lt;li&gt;Näytä OLED-näytöllä valitun profiilin nimi tai viimeksi suoritettu toiminto. Lisää näyttö vasta, kun painikkeiden perustoiminta on vakaa.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;Aluksi toiminnot voivat olla esimerkiksi kopiointi, liittäminen, sovelluksen vaihtaminen ja mikrofonin mykistys. Valitse näppäinkoodit kohdelaitteen ja sovelluksen mukaan. BLE HID -toteutuksessa laite paritetaan tietokoneeseen tai puhelimeen kuten Bluetooth-näppäimistö.&lt;/p&gt;
+
+&lt;h2&gt;Laajenna ohjainta omiin tarpeisiin&lt;/h2&gt;
+&lt;h3&gt;Profiilit ja kontekstisidonnaiset painikkeet&lt;/h3&gt;
+&lt;p&gt;Yksi fyysinen painike voi tehdä eri asioita eri profiileissa. Profiili voidaan valita erillisellä painikkeella, pitkällä painalluksella tai tietokoneen puolelta. Näytöllä kannattaa näyttää aina aktiivinen profiili, jotta väärän toiminnon käynnistämisen riski pienenee. Tallenna käyttäjän määritykset kortin pysyvään muistiin, jotta ne säilyvät uudelleenkäynnistyksessä.&lt;/p&gt;
+&lt;h3&gt;Kotiautomaatio ja verkkokomennot&lt;/h3&gt;
+&lt;p&gt;Kun paikallinen näppäimistöohjain toimii, voit lisätä Wi-Fi-yhteyden ja lähettää komentoja esimerkiksi oman kodin automaatiojärjestelmään. Käytä tunnistautumista ja rajaa rajapinta luotettuun lähiverkkoon. Älä kovakoodaa salasanoja julkiseen lähdekoodivarastoon. Verkkotoiminnoille kannattaa lisätä aikakatkaisu ja selkeä virheilmoitus, jotta painallus ei näytä onnistuneelta silloin, kun yhteys ei toimi.&lt;/p&gt;
+&lt;h3&gt;Mittaristo tai e-paperinäyttö&lt;/h3&gt;
+&lt;p&gt;Jos ohjauspaneelin tärkein tehtävä on näyttää tietoa, e-paperi voi olla LCD-näyttöä sopivampi: se kuluttaa energiaa lähinnä kuvan päivityksen aikana ja säilyttää kuvan ilman jatkuvaa virkistystä. Päivitysnopeus ja haamukuvien muodostuminen on silti huomioitava. ESP32 Macropad -projektin dokumentaatio tarjoaa lähtökohdan e-paperilaitteiden käyttöön, mutta yhteensopivuus on tarkistettava laitekohtaisesti.&lt;/p&gt;
+
+&lt;h2&gt;Testaa ennen kotelointia&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;Varmista jokaisen painikkeen toiminta erikseen ja testaa myös nopeat toistuvat painallukset.&lt;/li&gt;
+&lt;li&gt;Testaa, ettei yksi painallus tuota useita komentoja ja ettei näppäin jää loogisesti painetuksi.&lt;/li&gt;
+&lt;li&gt;Katkaise virta ja käynnistä laite uudelleen: profiilien ja näppäinmääritysten pitää säilyä, jos ne on tarkoitus tallentaa pysyvästi.&lt;/li&gt;
+&lt;li&gt;Testaa Bluetooth-yhteyden katkeaminen ja uudelleenparitus sekä se, miten laite ilmoittaa yhteyden tilan.&lt;/li&gt;
+&lt;li&gt;Jos käytät verkkokomentoja, testaa myös Wi-Fi-verkon puuttuminen ja palvelimen virhetilanne.&lt;/li&gt;
+&lt;li&gt;Vasta tämän jälkeen suunnittele kotelo, painikkeiden etäisyydet ja näytön sijoitus.&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h2&gt;Vaikeustaso, aika ja kustannukset&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;Neljän painikkeen prototyyppi:&lt;/strong&gt; aloittelija–keskitaso, noin 1–3 tuntia, jos ohjelmointiympäristö ja kortti ovat jo tuttuja. Tarvittavat osat ovat edullisia, mutta kortin, näytön ja painikkeiden hinnat vaihtelevat. Tämä arvio ei sisällä 3D-tulostusta tai kotelon viimeistelyä.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Kahdeksan painikkeen BLE-makropadi:&lt;/strong&gt; keskitaso, noin yhden viikonlopun projekti, jos rakennat kotelon ja kokoat laitteen itse. Ohjelmiston voi ottaa pohjaksi valmiista ESP32-C3-projektista. Mekaaninen näppäinasettelu, juotokset ja BLE-yhteyden virhetilanteet ovat tavallisesti suurimmat työvaiheet.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Monitoiminen kosketusnäyttö- tai e-paperipaneeli:&lt;/strong&gt; keskitaso–edistynyt. Valmiin tuetun laitteen firmware-asennus voi olla nopea, mutta omien näkymien, laiteintegraatioiden ja kotelon suunnittelu kasvattaa työn määrää selvästi.&lt;/p&gt;
+&lt;p&gt;Hinta kannattaa laskea valitun kortin ja näytön mukaan ennen tilaamista. Painikkeiden lisäksi kotelo, liittimet, johdot, mahdollinen piirilevy ja virtalähde voivat muodostaa merkittävän osan kokonaiskustannuksesta.&lt;/p&gt;
+
+&lt;h2&gt;Turvallisuus ja toteutuksen rajat&lt;/h2&gt;
+&lt;p&gt;Pidä ensimmäinen versio USB- tai muulla pienjännitteisellä virtalähteellä toimivana. Älä kytke verkkosähköä ohjauspaneelin koekytkentälevyyn tai suoraan mikrokontrolleriin. Jos laite myöhemmin ohjaa verkkovirtakuormia, käytä asianmukaisesti eristettyä, koteloitua ja kyseiseen käyttöön hyväksyttyä laitetta; verkkosähköasennukset kuuluvat pätevälle tekijälle.&lt;/p&gt;
+&lt;p&gt;Tarkista lisäksi, että valitun ESP32-kortin GPIO-pinnit kestävät käytetyn logiikkatason. ESP32:n GPIO ei ole yleisesti 5 voltin tolerantti. Älä myöskään oleta, että kaikki ESP32-kortit tukevat samaa Bluetooth-profiilia tai USB HID -toimintoa.&lt;/p&gt;
+
+&lt;h2&gt;Hyödylliset projektit ja ohjeet&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href="https://github.com/mrblomblo/esp32c3-macropad"&gt;ESP32-C3 BLE MacroPad&lt;/a&gt; – pieni kahdeksan painikkeen BLE-näppäimistö, jonka README sisältää laiteluettelon, pinniyhteydet, ohjelmistoriippuvuudet ja käyttöönoton.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/jantielens/esp32-macropad"&gt;ESP32 Macropad&lt;/a&gt; – laajempi firmwarekosonaisuus kosketusnäyttö-, e-paperi- ja HID-ohjauspaneeleihin. Tarkista tuettujen laitteiden luettelo ennen osien hankintaa.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/CasketPizza/MacroLad"&gt;MacroLad&lt;/a&gt; – ESP32-S3-makropadin kytkennät, näppäinmääritykset, RGB-valaistus, OLED ja koteloinnin lähtökohdat.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://electro.rocks/en/projekti/ideas/"&gt;Electro.rocks: Ideas for your own projects&lt;/a&gt; – tuoreita Arduino- ja ESP32-projekti-ideoita sekä hyvä vaiheittainen menetelmä: määritä toiminto, piirrä lohkokaavio, tarkista virrantarve ja rakenna pienin toimiva versio.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://docs.espressif.com/projects/arduino-esp32/en/latest/"&gt;Arduino-ESP32-dokumentaatio&lt;/a&gt; – virallinen lähtökohta korttien ominaisuuksien, GPIO:n ja ohjelmointirajapintojen tarkistamiseen.&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h2&gt;Mistä kannattaa aloittaa?&lt;/h2&gt;
+&lt;p&gt;Jos haluat oppia elektroniikan ja ohjelmoinnin perusteita, aloita neljän painikkeen koekytkennästä ja lisää näyttö vasta myöhemmin. Jos tavoite on saada nopeasti käyttökelpoinen työpöytäpaneeli, kokeile ensin valmista ESP32 Macropad -firmwarea yhteensopivalla laitteella. Jos taas haluat nimenomaan rakentaa oman näppäimistön, ESP32-C3 BLE MacroPad tarjoaa konkreettisen, dokumentoidun kahdeksan näppäimen mallin. Kaikissa vaihtoehdoissa tärkein suunnitteluperiaate on sama: tee ensin pieni, testattu toiminto ja lisää ominaisuuksia vasta sen jälkeen.&lt;/p&gt;
+</content:encoded><guid isPermaLink="false">9e8969b1-7aef-4ca4-8a1c-3e13da72c8f8</guid><pubDate>Thu, 10 Dec 2026 11:27:38 +0200</pubDate></item>
+</channel>
 </rss>
