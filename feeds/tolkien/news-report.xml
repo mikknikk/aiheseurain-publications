@@ -1,11 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0">
+<rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/">
   <channel>
     <title>Aiheseurain: Tolkien-uutiset</title>
+    <link>https://mikknikk.github.io/aiheseurain/</link>
     <description>Aiheseuraimen Tolkien-uutisraporttien RSS-syöte</description>
     <language>fi</language>
   
-<item xmlns:content="http://purl.org/rss/1.0/modules/content/"><title>Tolkien-uutiset 1.–9.12.2026</title>
+<item><title>Tolkien-uutiset 1.–9.12.2026</title>
 <description>Joulukuun alun keskeisiä Tolkien-aiheisia uutisia: Tolkien 2027 -juhlatapahtuma, uusi julkaisu BBC:n radiokuunnelmasta, Keski-Maan pienoismallipelin uudet hahmot sekä Rohanin ja Gollumin elokuva- ja televisiotuotantojen kuulumiset.</description>
 <content:encoded>
 &lt;h2&gt;Tolkien-uutiset 1.–9.12.2026&lt;/h2&gt;
@@ -36,7 +37,7 @@
 
 </content:encoded><guid isPermaLink="false">47836e1a-af26-47a2-a48c-7ca5e29bc259</guid><pubDate>Wed, 09 Dec 2026 00:04:10 +0200</pubDate></item>
 
-<item xmlns:content="http://purl.org/rss/1.0/modules/content/"><title>Tolkien-uutiset 9.–10.12.2026</title>
+<item><title>Tolkien-uutiset 9.–10.12.2026</title>
 <description>Tolkienin harvinaista kirjeaineistoa ja Tengwarilla signeerattu Taru sormusten herrasta -trilogia olivat esillä kahdessa joulukuun 9. päivän huutokaupassa. Lisäksi tarkistettiin Suomen Tolkien-yhteisöjen tulevat tapahtumat.</description>
 <content:encoded>
 &lt;h2&gt;Tolkien-uutiset 9.–10.12.2026&lt;/h2&gt;
@@ -56,7 +57,7 @@
 &lt;p&gt;Lähteet: &lt;a href="https://suomentolkienseura.fi/tapahtumat/tulevat-miitit/"&gt;Suomen Tolkien-seura Kontu, tulevat miitit&lt;/a&gt;; &lt;a href="https://pv.kapsi.fi/morel/index.html"&gt;Morel, Tampereen smialin tapahtumat&lt;/a&gt;.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">22e9de2c-b516-45a7-a961-32f2941dd8cf</guid><pubDate>Thu, 10 Dec 2026 10:48:19 +0200</pubDate></item>
 
-<item xmlns:content="http://purl.org/rss/1.0/modules/content/"><title>Tolkien-uutiset 10.–11.12.2026</title>
+<item><title>Tolkien-uutiset 10.–11.12.2026</title>
 <description>Crystal Dynamics ja Middle-earth Enterprises julkistivat uuden Legolas-pelin The Game Awardsissa. Suomen Tolkien-yhteisöjen tapahtumakalentereista ei löytynyt raportointijaksolla uutta julkistusta; aiemmin ilmoitetut joulukuun ja tammikuun tapahtumat ovat edelleen ajankohtaisia.</description>
 <content:encoded>
 &lt;h2&gt;Tolkien-uutiset 10.–11.12.2026&lt;/h2&gt;
