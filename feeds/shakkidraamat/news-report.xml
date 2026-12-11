@@ -1,11 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0">
+<rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/">
   <channel>
     <title>Aiheseurain: Shakkidraamatt</title>
+    <link>https://mikknikk.github.io/aiheseurain/</link>
     <description>Aiheseuraimen shakkidraamaseurannan RSS-syöte</description>
     <language>fi</language>
   
-<item xmlns:content="http://purl.org/rss/1.0/modules/content/"><title>Shakkimaailman kiistat ja kohut 1.–8.12.2026</title>
+<item><title>Shakkimaailman kiistat ja kohut 1.–8.12.2026</title>
 <description>Raportissa käsitellään FIDE-presidentti Timur Turlovin ja hänen johtamansa Freedom Holdingin saamaa Yhdysvaltain SEC:n siviilikannetta sekä Chess.comin espanjankielisen MM-lähetyksen kommentointikohua ja siitä seurannutta anteeksipyyntöä.</description>
 <content:encoded>
 &lt;h2&gt;Shakkimaailman kiistat ja kohut 1.–8.12.2026&lt;/h2&gt;
@@ -25,7 +26,7 @@
 &lt;p&gt;Raportointijaksolla shakkimaailman näkyvimmät kiistat liittyivät hallinnon ja rahoituksen luotettavuuteen sekä kansainvälisen huipputason lähetyksen vastuulliseen kommentointiin. Turlovia koskeva SEC:n kanne on vasta oikeudellinen väitekokonaisuus, kun taas lähetyskohussa Chess.com ja kommentaattori reagoivat jo julkiseen arvosteluun anteeksipyynnöllä ja tuomitsemalla stereotyyppisen kommentoinnin.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">a4d2e7ee-1f92-4f04-8430-df1562e4718f</guid><pubDate>Tue, 08 Dec 2026 23:57:48 +0200</pubDate></item>
 
-<item xmlns:content="http://purl.org/rss/1.0/modules/content/"><title>Shakkimaailman kiistat ja kohut – 9.12.2026</title>
+<item><title>Shakkimaailman kiistat ja kohut – 9.12.2026</title>
 <description>Raportissa seurataan Chess.comin espanjankielisen MM-lähetyksen kommentointikohun jälkiselvittelyä sekä maailmanmestaruusottelun 12. pelin vaikutusta tilanteeseen.</description>
 <content:encoded>
 &lt;h2&gt;Shakkimaailman kiistat ja kohut – 9.12.2026&lt;/h2&gt;
@@ -45,7 +46,7 @@
 &lt;p&gt;Uutta kehitystä nähtiin ennen kaikkea Chess.comin lähetyskohun jälkiselvittelyssä: myös muut lähetyksen kommentaattorit ottivat julkisesti kantaa ja pahoittelivat tapahtunutta. Samalla Sindarov otti maailmanmestaruusottelussa ratkaisevan tuntuisen johtoaseman. Aiemman raportin SEC–Turlov-tapaukseen ei löytynyt tältä jaksolta vastaavaa uutta, luotettavasti vahvistettua kehitystä.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">13e7371b-0d3e-45da-96d8-2d236616a44e</guid><pubDate>Wed, 09 Dec 2026 09:36:28 +0200</pubDate></item>
 
-<item xmlns:content="http://purl.org/rss/1.0/modules/content/"><title>Shakkimaailman kiistat ja kohut – 10.–11.12.2026</title>
+<item><title>Shakkimaailman kiistat ja kohut – 10.–11.12.2026</title>
 <description>Raportissa käsitellään Chess.comin espanjankielisen kommentaattoriryhmän puolustamista ja anteeksipyyntöä seurannutta kohua sekä Javokhir Sindarovin maailmanmestaruutta ratkaissutta ottelua.</description>
 <content:encoded>
 &lt;h2&gt;Shakkimaailman kiistat ja kohut – 10.–11.12.2026&lt;/h2&gt;
