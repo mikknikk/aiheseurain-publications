@@ -1,11 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0">
+<rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/">
   <channel>
     <title>Aiheseurain: Ohjelmoitavan elektroniikan ideaopas</title>
+    <link>https://mikknikk.github.io/aiheseurain/</link>
     <description>Aiheseuraimen ohjelmoitavan elektroniikan ideaoppaan RSS-syöte</description>
     <language>fi</language>
   
-<item xmlns:content="http://purl.org/rss/1.0/modules/content/"><title>Rakenna oma fyysinen ohjauspaneeli ESP32:lla</title>
+<item><title>Rakenna oma fyysinen ohjauspaneeli ESP32:lla</title>
 <description>ESP32-pohjaisesta makropadista voi tehdä ohjelmoitavan näppäimistön, työpöydän pikatoimintopaneelin tai kodin automaation ohjaimen. Opas käy läpi kaksi toteutuspolkua, komponentit, kytkennät, ohjelmiston, testauksen ja laajennukset.</description>
 <content:encoded>
 &lt;h2&gt;Rakenna oma fyysinen ohjauspaneeli ESP32:lla&lt;/h2&gt;
@@ -95,7 +96,7 @@
 &lt;p&gt;Jos haluat oppia elektroniikan ja ohjelmoinnin perusteita, aloita neljän painikkeen koekytkennästä ja lisää näyttö vasta myöhemmin. Jos tavoite on saada nopeasti käyttökelpoinen työpöytäpaneeli, kokeile ensin valmista ESP32 Macropad -firmwarea yhteensopivalla laitteella. Jos taas haluat nimenomaan rakentaa oman näppäimistön, ESP32-C3 BLE MacroPad tarjoaa konkreettisen, dokumentoidun kahdeksan näppäimen mallin. Kaikissa vaihtoehdoissa tärkein suunnitteluperiaate on sama: tee ensin pieni, testattu toiminto ja lisää ominaisuuksia vasta sen jälkeen.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">9e8969b1-7aef-4ca4-8a1c-3e13da72c8f8</guid><pubDate>Thu, 10 Dec 2026 11:27:38 +0200</pubDate></item>
 
-<item xmlns:content="http://purl.org/rss/1.0/modules/content/"><title>Ruukkukasvin kosteuden seuranta Raspberry Pi Pico W:llä</title>
+<item><title>Ruukkukasvin kosteuden seuranta Raspberry Pi Pico W:llä</title>
 <description>Rakenna Pico W:llä kasvin maankosteutta mittaava laite, kalibroi anturi ja näytä mittaukset paikallisella verkkosivulla.</description>
 <content:encoded>
 &lt;h2&gt;Kasvata ruukkukasvista älykäs mittauskohde&lt;/h2&gt;
