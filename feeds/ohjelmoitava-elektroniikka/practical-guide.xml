@@ -94,5 +94,37 @@
 &lt;h2&gt;Mistä kannattaa aloittaa?&lt;/h2&gt;
 &lt;p&gt;Jos haluat oppia elektroniikan ja ohjelmoinnin perusteita, aloita neljän painikkeen koekytkennästä ja lisää näyttö vasta myöhemmin. Jos tavoite on saada nopeasti käyttökelpoinen työpöytäpaneeli, kokeile ensin valmista ESP32 Macropad -firmwarea yhteensopivalla laitteella. Jos taas haluat nimenomaan rakentaa oman näppäimistön, ESP32-C3 BLE MacroPad tarjoaa konkreettisen, dokumentoidun kahdeksan näppäimen mallin. Kaikissa vaihtoehdoissa tärkein suunnitteluperiaate on sama: tee ensin pieni, testattu toiminto ja lisää ominaisuuksia vasta sen jälkeen.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">9e8969b1-7aef-4ca4-8a1c-3e13da72c8f8</guid><pubDate>Thu, 10 Dec 2026 11:27:38 +0200</pubDate></item>
+
+<item xmlns:content="http://purl.org/rss/1.0/modules/content/"><title>Ruukkukasvin kosteuden seuranta Raspberry Pi Pico W:llä</title>
+<description>Rakenna Pico W:llä kasvin maankosteutta mittaava laite, kalibroi anturi ja näytä mittaukset paikallisella verkkosivulla.</description>
+<content:encoded>
+&lt;h2&gt;Kasvata ruukkukasvista älykäs mittauskohde&lt;/h2&gt;
+&lt;p&gt;Pico W tai Pico 2 W voi mitata kasvualustan kosteutta ja tarjota tulokset lähiverkon verkkosivulla. Tässä oppaassa rakennetaan ensin luotettava mittauslaite ja vasta sitten lisätään Wi-Fi. Laite antaa kastelumuistutuksen, mutta ei ohjaa pumppua automaattisesti.&lt;/p&gt;
+&lt;h2&gt;Tarvikkeet&lt;/h2&gt;
+&lt;ul&gt;&lt;li&gt;Raspberry Pi Pico W tai Pico 2 W.&lt;/li&gt;&lt;li&gt;Kapasitiivinen maankosteusanturi, jonka analoginen lähtö sopii 3,3 voltin logiikalle.&lt;/li&gt;&lt;li&gt;Koekytkentälevy, hyppylankoja ja USB-datakaapeli.&lt;/li&gt;&lt;li&gt;Valinnainen BME280 lämpötilan, ilmankosteuden ja ilmanpaineen mittaamiseen.&lt;/li&gt;&lt;/ul&gt;
+&lt;p&gt;Kapasitiivinen anturi on yleensä pitkäikäiseen ruukkukäyttöön resistiivistä kaksipiikkistä anturia parempi: mittaus ei johda tasavirtaa maaperän läpi, joten elektrodien korroosio vähenee. Suojaa anturin elektroniikka roiskeilta.&lt;/p&gt;
+&lt;h2&gt;Kytkentä&lt;/h2&gt;
+&lt;ol&gt;&lt;li&gt;Kytke anturin GND Pico W:n GND-liitäntään.&lt;/li&gt;&lt;li&gt;Syötä anturia vain sen valmistajan määrittämällä jännitteellä; käytä 3V3-lähtöä, jos anturi tukee 3,3 volttia.&lt;/li&gt;&lt;li&gt;Kytke analoginen lähtö Pico W:n ADC-tuloon, esimerkiksi GP26/ADC0:aan.&lt;/li&gt;&lt;li&gt;BME280 kytketään dokumentoituihin I²C SDA- ja SCL-pinneihin.&lt;/li&gt;&lt;li&gt;Pidä elektroniikka poissa kasteluvedestä.&lt;/li&gt;&lt;/ol&gt;
+&lt;p&gt;Pico W:n GPIO-logiikka on 3,3 volttia. Älä koskaan syötä ADC-tuloon suurempaa jännitettä; tarkista anturin lähtö myös silloin, kun sitä syötetään 5 voltilla.&lt;/p&gt;
+&lt;h2&gt;Kalibrointi&lt;/h2&gt;
+&lt;ol&gt;&lt;li&gt;Lataa MicroPython ja tarkista Thonnylla, että ADC-lukema muuttuu anturia siirrettäessä.&lt;/li&gt;&lt;li&gt;Tallenna kuivan vertailutilanteen lukema asetukseksi DRY_RAW.&lt;/li&gt;&lt;li&gt;Kastele multa kasville sopivaan normaaliin tasoon, anna veden valua pois ja tallenna lukema asetukseksi WET_RAW.&lt;/li&gt;&lt;li&gt;Laske suhteellinen arvo kaavalla (DRY_RAW − raw) / (DRY_RAW − WET_RAW) × 100 ja rajaa tulos välille 0–100.&lt;/li&gt;&lt;li&gt;Toista mittaukset eri päivinä. Valitse kasteluraja kasvilajin ja kasvualustan mukaan.&lt;/li&gt;&lt;/ol&gt;
+&lt;p&gt;Prosentti on vain saman anturin ja ruukun suhteellinen mittari, ei tarkka vesipitoisuus. Älä kopioi yhden ruukun raja-arvoja toiseen kasviin.&lt;/p&gt;
+&lt;h2&gt;Ohjelmisto ja verkkosivu&lt;/h2&gt;
+&lt;ol&gt;&lt;li&gt;Lue anturia esimerkiksi 10–15 minuutin välein, sillä mullan kosteus muuttuu hitaasti.&lt;/li&gt;&lt;li&gt;Suodata useampi lukema mediaanilla tai keskiarvolla.&lt;/li&gt;&lt;li&gt;Tee muistutus vasta, kun useampi peräkkäinen lukema alittaa rajan.&lt;/li&gt;&lt;li&gt;Näytä verkkosivulla kosteus, viimeisin mittausaika, anturin tila ja mahdolliset BME280-arvot.&lt;/li&gt;&lt;li&gt;Jos Wi-Fi katkeaa, jatka mittaamista ja yritä yhteyttä uudelleen viiveellä.&lt;/li&gt;&lt;/ol&gt;
+&lt;p&gt;Pidä Wi-Fi-tunnukset paikallisessa asetustiedostossa, älä julkaise niitä lähdekoodissa. Rajaa verkkosivu lähiverkkoon; älä avaa laitetta suoraan internetiin ilman tunnistautumista.&lt;/p&gt;
+&lt;h2&gt;Testaus ja laajennukset&lt;/h2&gt;
+&lt;ul&gt;&lt;li&gt;Vertaa lukemia kuivassa, normaalisti kastellussa ja kosteassa mullassa.&lt;/li&gt;&lt;li&gt;Testaa Wi-Fi-katkos ja laitteen uudelleenkäynnistys.&lt;/li&gt;&lt;li&gt;Seuraa laitetta useita päiviä ennen kuin luotat muistutukseen.&lt;/li&gt;&lt;li&gt;Lisää useita ruukkuja omilla kalibroinneillaan tai julkaise mittaukset MQTT:llä Home Assistantiin.&lt;/li&gt;&lt;/ul&gt;
+&lt;p&gt;Automaattinen pumppu on erillinen jatkoprojekti: se tarvitsee ylivuotosuojan, aikarajan, manuaalisen ohituksen ja asianmukaisen pienjänniteohjauksen. Älä kytke verkkosähköä koekytkentälevyyn tai pumppua suoraan GPIO-pinniin.&lt;/p&gt;
+&lt;h2&gt;Vaikeustaso ja resurssit&lt;/h2&gt;
+&lt;p&gt;Perusmittari on aloittelija–keskitasoa ja vie arviolta 2–4 tuntia, jos MicroPython on tuttu. Verkkosivu ja BME280 nostavat työn keskitasolle. Usean ruukun MQTT-järjestelmä on keskitaso–edistynyt.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href="https://projects.raspberrypi.org/en/projects/get-started-pico-w"&gt;Raspberry Pi: Pico W -aloitusopas&lt;/a&gt; – WLAN, MicroPython ja verkkopalvelin.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://www.raspberrypi.com/news/raspberry-pi-pico-projects/"&gt;Raspberry Pi: Pico-projektit&lt;/a&gt; – kasvin kosteusvahti ja BME280-pohjainen IoT-esimerkki.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://learn.adafruit.com/adafruit-stemma-soil-sensor-i2c-capacitive-moisture-sensor"&gt;Adafruit: kapasitiivinen maankosteusanturi&lt;/a&gt; – anturityypin toimintaperiaate ja käyttö.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/kritishmohapatra/100_Days_100_IoT_Projects"&gt;100 Days 100 IoT Projects&lt;/a&gt; – avoimia MicroPython-, ESP32- ja Pico-esimerkkejä.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://electro.rocks/en/projekti/ideas/"&gt;Electro.rocks: projektien ideointi&lt;/a&gt; – lohkokaavio, virrankulutus ja pienimmän toimivan version rakentaminen.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Aloita yhdestä ruukusta ilman verkkoyhteyttä. Kalibroi anturi ja seuraa lukemia useita päiviä; lisää verkkosivu vasta, kun mittaus toimii luotettavasti.&lt;/p&gt;
+</content:encoded><guid isPermaLink="false">d71e1a6c-3947-499d-b7ff-4e9ad1a52c1f</guid><pubDate>Fri, 11 Dec 2026 22:18:22 +0200</pubDate></item>
 </channel>
 </rss>
