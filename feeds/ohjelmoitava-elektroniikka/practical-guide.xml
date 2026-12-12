@@ -127,5 +127,102 @@
 &lt;/ul&gt;
 &lt;p&gt;Aloita yhdestä ruukusta ilman verkkoyhteyttä. Kalibroi anturi ja seuraa lukemia useita päiviä; lisää verkkosivu vasta, kun mittaus toimii luotettavasti.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">d71e1a6c-3947-499d-b7ff-4e9ad1a52c1f</guid><pubDate>Fri, 11 Dec 2026 22:18:22 +0200</pubDate></item>
+
+<item><title>Rakenna ESP32:lla vähävirtainen e-paperinen kotinäyttö</title>
+<description>Koosta työpöydälle tai eteiseen aina näkyvä tilanäyttö, joka näyttää Home Assistantin lämpötilat, säätilan, ovien ja ikkunoiden tilan sekä energiankulutuksen. Opas käy läpi laitteiston, ESPHome-toteutuksen, näytön päivityslogiikan ja virransäästön.</description>
+<content:encoded>
+&lt;h2&gt;Yhdellä vilkaisulla kodin tilanne&lt;/h2&gt;
+&lt;p&gt;E-paperinäyttö sopii tietopaneeliin, jonka sisältö muuttuu muutaman minuutin tai tunnin välein: sää, kalenteri, huonelämpötilat, ovien tila, energiankulutus tai esimerkiksi 3D-tulostimen tila. Näyttö säilyttää kuvan ilman jatkuvaa taustavaloa, joten se on luonteva vaihtoehto aina näkyvälle työpöytänäytölle.&lt;/p&gt;
+&lt;p&gt;Tässä projektissa ESP32 hakee tiedot Home Assistantista ESPHomen kautta ja piirtää ne Waveshare-e-paperipaneelille. Kyseessä on eri käyttötapaus kuin aiemmin käsitelty fyysinen ohjauspaneeli: painikkeiden ja komentojen sijasta rakennetaan passiivinen, yhdellä vilkaisulla luettava kodin tilannekuva.&lt;/p&gt;
+
+&lt;h2&gt;Esimerkkitoteutus ja sen rakenne&lt;/h2&gt;
+&lt;p&gt;Avoimen lähdekoodin &lt;a href="https://github.com/ofilis/esp32display"&gt;ESP32Display-projekti&lt;/a&gt; käyttää ESP32-WROOM-32-kehityskorttia, Waveshare 4,2 tuuman 400 × 300 pikselin e-paperinäyttöä, sen Raw Panel Driver HAT -ohjainkorttia, ESPHomea ja Home Assistantia. Esimerkkikokonaisuus näyttää muun muassa kellonajan, sään, ennusteen, lämpötiloja, liiketunnistimia, ovien ja ikkunoiden tiloja, sähkönkulutusta sekä laitteen verkkotietoja.&lt;/p&gt;
+&lt;p&gt;Periaate on yksinkertainen: Home Assistantin sensorit ja template-sensorit tarjoavat arvot, ESPHome lukee ne ESP32:lle ja näytön renderöintikoodi piirtää tekstin, kuvakkeet ja asettelun e-paperille.&lt;/p&gt;
+
+&lt;h2&gt;Tarvikkeet&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;ESP32-WROOM-32-kehityskortti tai muu valitun ESPHome-näyttökomponentin kanssa yhteensopivaksi varmistettu ESP32.&lt;/li&gt;
+&lt;li&gt;Waveshare 4,2 tuuman 400 × 300 e-paperipaneeli.&lt;/li&gt;
+&lt;li&gt;Näytölle täsmälleen sopiva Waveshare-ohjainkortti tai Raw Panel Driver HAT. Tarkista paneelin sukupolvi ja ohjainkortin yhteensopivuus ennen tilaamista.&lt;/li&gt;
+&lt;li&gt;USB-virtalähde ja datakaapeli ohjelmointia varten.&lt;/li&gt;
+&lt;li&gt;Jumper-johdot tai valmistajan kaapeli sekä kotelo tai teline.&lt;/li&gt;
+&lt;li&gt;Home Assistant -palvelin ja Wi-Fi-verkko.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Projektin lähdekoodissa käytetty laitteistoyhdistelmä on esimerkki, ei yleispätevä pinni- tai näyttöprofiili. E-paperipaneelien ohjaimet, liitännät ja päivitysominaisuudet vaihtelevat. Noudata aina juuri oman paneelin ja ohjainkortin dokumentaatiota.&lt;/p&gt;
+
+&lt;h2&gt;Ensin pieni toimiva versio&lt;/h2&gt;
+&lt;ol&gt;
+&lt;li&gt;&lt;strong&gt;Tarkista näyttöpaketti.&lt;/strong&gt; Varmista paneelin tarkka mallimerkintä, resoluutio, ohjainkortti ja jännitevaatimukset. Tarkista myös, että ESPHome-versiosi tukee kyseistä Waveshare-näyttöä.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Kokoa laitteisto ilman koteloa.&lt;/strong&gt; Liitä ESP32 ohjainkorttiin valmistajan kytkentäkaavion mukaan. Älä päättele SPI-pinnien järjestystä pelkästään liittimen sijainnista.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Asenna ESPHome.&lt;/strong&gt; Lisää ESP32-laite Home Assistantin ESPHome-lisäosaan tai käytössä olevaan ESPHome-hallintaan. Määritä kortin oikea alusta, Wi-Fi-yhteys ja salaisuudet erillisiin secrets-asetuksiin.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Ota näyttö käyttöön testikuvalla.&lt;/strong&gt; Aloita kellosta ja yhdestä tekstirivistä. Varmista, että kuva piirtyy oikein ja näyttö tyhjenee tai päivittyy odotetusti ennen kuin lisäät useita tietolähteitä.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Lisää Home Assistant -sensorit.&lt;/strong&gt; Aloita esimerkiksi ulkolämpötilasta, olohuoneen lämpötilasta ja yhdestä ovitunnistimesta. Käytä entiteettien todellisia tunnisteita omasta Home Assistantistasi.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Rakenna näkymä.&lt;/strong&gt; Piirrä tärkeimmät arvot suurimmalla tekstillä ja harvemmin tarvittavat tiedot pienempinä. Näytä myös viimeisimmän onnistuneen päivityksen aika.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Lisää loput tiedot yksi kerrallaan.&lt;/strong&gt; Sääennuste, energiankulutus ja kalenteri kannattaa lisätä vasta, kun perusnäyttö toimii vakaasti.&lt;/li&gt;
+&lt;/ol&gt;
+
+&lt;h2&gt;Esimerkkiasettelu&lt;/h2&gt;
+&lt;p&gt;400 × 300 pikselin näytölle voi tehdä neljä selkeää aluetta:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Yläpalkki:&lt;/strong&gt; viikonpäivä, päivämäärä ja kellonaika.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Sää:&lt;/strong&gt; ulkolämpötila, sääkuvake, tuuli ja päivän ylin/alimmainen lämpötila.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Koti:&lt;/strong&gt; tärkeimpien huoneiden lämpötilat sekä ovien ja ikkunoiden avoin/suljettu-tila.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Energia ja laitteet:&lt;/strong&gt; tämänhetkinen tehonkulutus tai valitun laitteen tila.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Älä yritä näyttää kaikkia kodin sensoreita yhtä aikaa. E-paperi on parhaimmillaan tiiviissä tilannekuvassa, ei pienikokoisena korvikkeena puhelimen hallintanäkymälle.&lt;/p&gt;
+
+&lt;h2&gt;Päivitysrytmi ja virrankulutus&lt;/h2&gt;
+&lt;p&gt;E-paperi ei tarvitse jatkuvaa kuvan virkistämistä, mutta ESP32 tarvitsee silti virtaa Wi-Fi-yhteyteen, tiedonhakuun ja näytön ohjaukseen. Aloita esimerkiksi seuraavalla päivitysmallilla:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Kellonaika: päivitä vain silloin, kun minuutti vaihtuu.&lt;/li&gt;
+&lt;li&gt;Huone- ja ulkolämpötilat: esimerkiksi 10–30 minuutin välein.&lt;/li&gt;
+&lt;li&gt;Sääennuste: esimerkiksi muutaman tunnin välein.&lt;/li&gt;
+&lt;li&gt;Ovi- tai hälytystila: päivitä tärkeä muutos heti, mutta vältä tarpeettomia koko näytön päivityksiä.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Valitse lopulliset välit kodin käyttötarpeen mukaan. Näytön osittainen päivitys voi vähentää välkkymistä, mutta kaikki paneelit ja ajurit eivät tue sitä samalla tavalla. Täysi päivitys voi olla tarpeen ajoittain haamukuvien vähentämiseksi. Tarkista paneelin valmistajan suosittelema päivitystapa.&lt;/p&gt;
+&lt;p&gt;Jos laite toimii USB-virtalähteellä, jatkuva Wi-Fi-yhteys on yksinkertainen ratkaisu. Akkukäytössä tarvitset erikseen suunnitellun syvälepotilan, herätyslogiikan ja akun jännitteen seurannan. Älä oleta, että tavallinen ESPHome-esimerkkikonfiguraatio on automaattisesti akkukäyttöön optimoitu.&lt;/p&gt;
+
+&lt;h2&gt;Testaus ja vianetsintä&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;Varmista ensin, että näyttö toimii tunnetulla testikuvalla ennen Home Assistant -integraatiota.&lt;/li&gt;
+&lt;li&gt;Jos kuva on kääntynyt tai väärän kokoinen, tarkista resoluutio, suunta ja paneelin mallikohtainen konfiguraatio.&lt;/li&gt;
+&lt;li&gt;Jos näyttö ei päivity, tarkista SPI-liitännät, ohjainkortin yhteensopivuus ja ESPHomen lokit.&lt;/li&gt;
+&lt;li&gt;Jos sensorin arvo puuttuu, varmista Home Assistant -entiteetin tunniste ja että ESPHome-laite saa tiedon.&lt;/li&gt;
+&lt;li&gt;Katkaise Wi-Fi-yhteys testin ajaksi. Näytölle pitäisi jäädä viimeisin kuva, ja laite voi näyttää tiedon vanhenemisesta seuraavalla onnistuneella päivityksellä.&lt;/li&gt;
+&lt;li&gt;Seuraa usean päivän ajan näytön haamukuvia, päivityksen luotettavuutta ja laitteen lämpenemistä ennen lopullista kotelointia.&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h2&gt;Vaihtoehtoja ja jatkokehitys&lt;/h2&gt;
+&lt;h3&gt;Valmis ESP32-pohjainen näyttöprojekti&lt;/h3&gt;
+&lt;p&gt;&lt;a href="https://github.com/VoIPshare/ESP32-eInk-Dashboard"&gt;VoIPsharen ESP32 ePaper Desk Dashboard&lt;/a&gt; on laajempi esimerkki, jossa ESP32 hakee tietoja suoraan useista palveluista ja tarjoaa oman verkkosivun asetusten määrittelyyn. Se sisältää muun muassa kalenteri-, sää-, osake-, paketti- ja 3D-tulostinnäkymiä. Tämä vaihtoehto sopii, jos haluat Home Assistantista riippumattoman tietopaneelin, mutta huomaa, että eri tietolähteiden API-avaimet ja käyttöehdot voivat tuoda ylläpitotyötä.&lt;/p&gt;
+&lt;h3&gt;Pienempi ja vähävirtainen anturinäyttö&lt;/h3&gt;
+&lt;p&gt;&lt;a href="https://github.com/Miceuz/paper-wifi"&gt;Paper-WiFi&lt;/a&gt; on ESP32-C3-pohjainen avoimen laitteiston näyttöalusta. Sen dokumentaatiossa ilmoitetaan 2,13 tuuman 212 × 104 pikselin näyttö, kaksi AA-paristoa, 38 mikroampeerin lepotilavirta ja lämpötila-/kosteusanturit. Se on kiinnostava vaihtoehto pienelle mittausnäytölle, mutta rajallinen GPIO-määrä ja valmis laitteistorakenne tekevät siitä eri valinnan kuin yleiskäyttöinen ESP32 + isompi paneeli.&lt;/p&gt;
+&lt;h3&gt;Omia sovelluksia&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;Eteisen lähtönäkymä: sää, päivän kalenteri ja joukkoliikenteen lähtöajat.&lt;/li&gt;
+&lt;li&gt;Työpajan näyttö: 3D-tulostimen tila, ilmanvaihto, lämpötila ja energiankulutus.&lt;/li&gt;
+&lt;li&gt;Kasvihuoneen koonti: lämpötila, kosteus ja kastelujärjestelmän tila.&lt;/li&gt;
+&lt;li&gt;Esteetön kodin tilannekuva: suuret tekstit ja vain muutama tärkeä tila, kuten ulko-ovi, liesi tai hälytysjärjestelmä.&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h2&gt;Vaikeustaso ja arvio&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;Vaikeustaso:&lt;/strong&gt; keskitaso. ESPHome ja Home Assistant helpottavat tiedonsiirtoa, mutta näyttöajurin, laitteiston ja asettelun yhteensovittaminen vaatii huolellisuutta.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Arvioitu työ:&lt;/strong&gt; muutamasta tunnista ensimmäiseen testikuvaan useampaan iltaan viimeisteltyyn näkymään. Arvio riippuu siitä, ovatko Home Assistant ja ESPHome jo käytössä.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Kustannukset:&lt;/strong&gt; määräytyvät etenkin näytön, ohjainkortin ja kotelon mukaan. Tarkista osien yhteensopivuus ennen ostamista; pelkkä samankokoinen e-paperipaneeli ei takaa yhteensopivuutta.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Sopii:&lt;/strong&gt; Home Assistant -käyttäjälle, joka haluaa kodin tilasta aina näkyvän, vähäeleisen näytön ilman jatkuvasti valaistua LCD-paneelia.&lt;/p&gt;
+
+&lt;h2&gt;Turvallisuus ja tietosuoja&lt;/h2&gt;
+&lt;p&gt;Käytä valmistajan määrittelemää virtalähdettä ja pidä paljaat liitokset suojattuina. Älä kytke verkkosähköä koekytkentälevyyn. Jos näytät kotisi ovien, hälytysten tai läsnäolon tietoja, sijoita laite niin, etteivät vieraat näe tarpeettomia yksityiskohtia. Säilytä Wi-Fi-salaisuudet ja mahdolliset API-avaimet paikallisissa salaisuustiedostoissa, älä julkaise niitä GitHubissa. Älä avaa Home Assistantia tai laitteen hallintasivua suoraan internetiin ilman asianmukaista suojausta.&lt;/p&gt;
+
+&lt;h2&gt;Alkuperäiset projektit ja dokumentaatio&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href="https://github.com/ofilis/esp32display"&gt;ESP32Display: ESP32, Waveshare ja Home Assistant&lt;/a&gt; – valmis esimerkkikokonaisuus laitteistosta, ESPHome-konfiguraatiosta ja näkymästä.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/VoIPshare/ESP32-eInk-Dashboard"&gt;ESP32 ePaper Desk Dashboard&lt;/a&gt; – itsenäisempi, suoraan palveluista tietoja hakeva kojelauta ja laitekohtainen asetussivu.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/Miceuz/paper-wifi"&gt;Paper-WiFi&lt;/a&gt; – avoin vähävirtainen ESP32-C3-e-paperialusta, piirilevy- ja kotelotiedostot sekä MQTT-ohjeet.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://www.esphome.io/"&gt;ESPHome-dokumentaatio&lt;/a&gt; – laitteiden määrittely, sensorit, Home Assistant -integraatio ja näyttökomponentit.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://www.waveshare.com/wiki/4.2inch_e-Paper_Module"&gt;Waveshare 4.2 tuuman e-Paper -dokumentaatio&lt;/a&gt; – paneeliversion, liitäntöjen ja ohjauksen tarkistamisen lähtökohta.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Hyvä ensimmäinen tavoite on näyttää vain kellonaika ja yksi Home Assistantin lämpötila-anturi. Kun yhteys ja näyttöpäivitys toimivat luotettavasti, lisää yksi tietoryhmä kerrallaan. Näin ongelmat on helpompi paikantaa ja lopputuloksesta tulee selkeämpi.&lt;/p&gt;
+</content:encoded><guid isPermaLink="false">48e8e861-5192-49c9-b251-613af9322fad</guid><pubDate>Sat, 12 Dec 2026 22:19:48 +0200</pubDate></item>
 </channel>
 </rss>
