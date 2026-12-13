@@ -116,34 +116,40 @@
 &lt;p&gt;Kalenterien taustatiedot: &lt;a href="https://suomentolkienseura.fi/in-english/events/"&gt;Suomen Tolkien-seuran tapahtumat&lt;/a&gt; ja &lt;a href="https://pv.kapsi.fi/morel/index.html"&gt;Morel, Tampereen smial&lt;/a&gt;.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">ea75747b-d07b-49e4-8163-cd758759b90e</guid><pubDate>Wed, 09 Dec 2026 10:11:20 +0200</pubDate></item>
 
-<item><title>Tolkien-uutiset 12.–13.12.2026</title>
+
+<item xmlns:content="http://purl.org/rss/1.0/modules/content/">
+<title>Tolkien-uutiset 12.–13.12.2026</title>
 <description>Tolkien Library julkaisi uusia oppaita ja tutkimuksellisia artikkeleita Tolkienin kirjojen keräilystä, Oxfordin sanakirjatyöstä ja Hobitin riimukirjoituksesta. Lisäksi tarkasteltiin Cor Blokin taiteeseen liittyvää uutta kirjoitusta.</description>
 <content:encoded>
-<h2>Uusia Tolkien-aiheisia oppaita ja tutkimusartikkeleita</h2>
+&lt;h2&gt;Uusia Tolkien-aiheisia oppaita ja tutkimusartikkeleita&lt;/h2&gt;
 
-<h3>Tolkienin käsin sidottujen kirjojen keräilyyn julkaistiin päivitetty opas</h3>
-<p>Tolkien Library julkaisi 13. joulukuuta päivitetyn oppaan uudelleen sidottujen Tolkien-kirjojen keräilystä. Opas painottaa, ettei näyttävä nahkasidos yksin kerro kirjan painoksesta, täydellisyydestä tai historiasta. Keräilijää neuvotaan tarkistamaan jokaisen osan nimiö- ja tekijänoikeussivut, kartat ja muut liitteet, alkuperäisten kansien säilyminen sekä sitojan tunnistamiseen liittyvät dokumentit. Erityistä huomiota kiinnitetään siihen, ettei sitojan signeerausta pidä sekoittaa Tolkienin nimikirjoitukseen eikä jälleenmyyjän attribuutiota pitää todisteena tekijästä.</p>
-<p>Opas käsittelee myös harvinaisia taidesidoksia, kuten Philip Smithin veistoksellisia teoksia, ja muistuttaa arvokkaiden kirjojen konservointitarpeista. Kyse on keräily- ja tutkimusresurssin päivityksestä, ei uudesta Tolkien-julkaisusta tai huutokaupasta.</p>
-<p>Lähde: <a href="https://tolkienlibrary.com/collecting-rebound-tolkien-books">Tolkien Library: Collecting Rebound Tolkien Books, 13.12.2026</a>.</p>
+&lt;h3&gt;Tolkienin käsin sidottujen kirjojen keräilyyn julkaistiin päivitetty opas&lt;/h3&gt;
+&lt;p&gt;Tolkien Library julkaisi 13. joulukuuta päivitetyn oppaan uudelleen sidottujen Tolkien-kirjojen keräilystä. Opas painottaa, ettei näyttävä nahkasidos yksin kerro kirjan painoksesta, täydellisyydestä tai historiasta. Keräilijää neuvotaan tarkistamaan jokaisen osan nimiö- ja tekijänoikeussivut, kartat ja muut liitteet, alkuperäisten kansien säilyminen sekä sitojan tunnistamiseen liittyvät dokumentit. Erityistä huomiota kiinnitetään siihen, ettei sitojan signeerausta pidä sekoittaa Tolkienin nimikirjoitukseen eikä jälleenmyyjän attribuutiota pitää todisteena tekijästä.&lt;/p&gt;
+&lt;p&gt;Opas käsittelee myös harvinaisia taidesidoksia, kuten Philip Smithin veistoksellisia teoksia, ja muistuttaa arvokkaiden kirjojen konservointitarpeista. Kyse on keräily- ja tutkimusresurssin päivityksestä, ei uudesta Tolkien-julkaisusta tai huutokaupasta.&lt;/p&gt;
+&lt;p&gt;Lähde: &lt;a href="https://tolkienlibrary.com/collecting-rebound-tolkien-books"&gt;Tolkien Library: Collecting Rebound Tolkien Books, 13.12.2026&lt;/a&gt;.&lt;/p&gt;
 
-<h3>Uusi arvio tarkastelee Tolkienin työtä Oxford English Dictionaryn parissa</h3>
-<p>Tolkien Library julkaisi 13. joulukuuta arvion teoksesta <em>The Ring of Words: Tolkien and the Oxford English Dictionary</em>. Peter Gilliverin, Jeremy Marshallin ja Edmund Weinerin vuonna 2006 julkaisema kirja käsittelee Tolkienin sanakirjatyötä ensimmäisen maailmansodan jälkeisinä vuosina. Arvion mukaan säilyneet työpaperit näyttävät konkreettisesti, miten Tolkien analysoi sanojen merkityksiä, käyttöhistoriaa ja etymologioita Henry Bradleyn johtamassa toimitustyössä.</p>
-<p>Arviossa nostetaan esiin muun muassa sanojen <em>walrus</em> ja <em>wold</em> käsittely. Luonnokset paljastavat Tolkienin työskentelyn vaiheita ja toimituksellista yhteistyötä tavalla, jota painettu sanakirjateksti ei yksin osoita. Aihe yhdistää Tolkienin filologisen ammattitaustan hänen myöhempään kirjalliseen kielenkäyttöönsä.</p>
-<p>Lähde: <a href="https://tolkienlibrary.com/booksabouttolkien-ringofwords">Tolkien Library: The Ring of Words: Tolkien, the OED and His English, 13.12.2026</a>.</p>
+&lt;h3&gt;Uusi arvio tarkastelee Tolkienin työtä Oxford English Dictionaryn parissa&lt;/h3&gt;
+&lt;p&gt;Tolkien Library julkaisi 13. joulukuuta arvion teoksesta &lt;em&gt;The Ring of Words: Tolkien and the Oxford English Dictionary&lt;/em&gt;. Peter Gilliverin, Jeremy Marshallin ja Edmund Weinerin vuonna 2006 julkaisema kirja käsittelee Tolkienin sanakirjatyötä ensimmäisen maailmansodan jälkeisinä vuosina. Arvion mukaan säilyneet työpaperit näyttävät konkreettisesti, miten Tolkien analysoi sanojen merkityksiä, käyttöhistoriaa ja etymologioita Henry Bradleyn johtamassa toimitustyössä.&lt;/p&gt;
+&lt;p&gt;Arviossa nostetaan esiin muun muassa sanojen &lt;em&gt;walrus&lt;/em&gt; ja &lt;em&gt;wold&lt;/em&gt; käsittely. Luonnokset paljastavat Tolkienin työskentelyn vaiheita ja toimituksellista yhteistyötä tavalla, jota painettu sanakirjateksti ei yksin osoita. Aihe yhdistää Tolkienin filologisen ammattitaustan hänen myöhempään kirjalliseen kielenkäyttöönsä.&lt;/p&gt;
+&lt;p&gt;Lähde: &lt;a href="https://tolkienlibrary.com/booksabouttolkien-ringofwords"&gt;Tolkien Library: The Ring of Words: Tolkien, the OED and His English, 13.12.2026&lt;/a&gt;.&lt;/p&gt;
 
-<h3>Hobitin riimukirjoituksen lukemiseen julkaistiin kuvallinen opas</h3>
-<p>Tolkien Library julkaisi 13. joulukuuta artikkelin, joka opastaa lukemaan <em>Hobitin</em> kansikuvan ja Throrin kartan riimukirjoitusta Tolkienin oman avaimen avulla. Artikkeli käy läpi, miten englanninkielistä tekstiä voidaan lukea riimumerkeillä, miten kartan ilmansuunnat on järjestetty ja miten kuun kirjaimet liittyvät tarinan salaiseen oveen.</p>
-<p>Kirjoitus tarkastelee myös painetun kirjan valmistusta ja sitä, miten kartan ja varsinaisen tekstin sanamuodot eroavat toisistaan. Se on uusi lukemista ja Tolkienin kuvitusta avaava tutkimuksellinen opas, ei uusi painos tai aiemmin tuntematon Tolkien-teksti.</p>
-<p>Lähde: <a href="https://tolkienlibrary.com/press/2186-reading-the-runes-on-your-hobbit">Tolkien Library: Reading the Runes on Your Hobbit, 13.12.2026</a>.</p>
+&lt;h3&gt;Hobitin riimukirjoituksen lukemiseen julkaistiin kuvallinen opas&lt;/h3&gt;
+&lt;p&gt;Tolkien Library julkaisi 13. joulukuuta artikkelin, joka opastaa lukemaan &lt;em&gt;Hobitin&lt;/em&gt; kansikuvan ja Throrin kartan riimukirjoitusta Tolkienin oman avaimen avulla. Artikkeli käy läpi, miten englanninkielistä tekstiä voidaan lukea riimumerkeillä, miten kartan ilmansuunnat on järjestetty ja miten kuun kirjaimet liittyvät tarinan salaiseen oveen.&lt;/p&gt;
+&lt;p&gt;Kirjoitus tarkastelee myös painetun kirjan valmistusta ja sitä, miten kartan ja varsinaisen tekstin sanamuodot eroavat toisistaan. Se on uusi lukemista ja Tolkienin kuvitusta avaava tutkimuksellinen opas, ei uusi painos tai aiemmin tuntematon Tolkien-teksti.&lt;/p&gt;
+&lt;p&gt;Lähde: &lt;a href="https://tolkienlibrary.com/press/2186-reading-the-runes-on-your-hobbit"&gt;Tolkien Library: Reading the Runes on Your Hobbit, 13.12.2026&lt;/a&gt;.&lt;/p&gt;
 
-<h3>Cor Blokin taiteesta ja Tolkien-kirjan tekemisestä julkaistiin henkilökohtainen katsaus</h3>
-<p>Tolkien Library julkaisi 12. joulukuuta kirjoituksen <em>Making A Tolkien Tapestry: My Work with Cor Blok</em>. Pieter Collier kertoo siinä Cor Blokin maalausten jäljittämisestä, niiden omistajien kontaktoinnista ja vuonna 2011 julkaistun <em>A Tolkien Tapestry</em> -kirjan kokoamisesta. Kirjoitus kuvaa myös, kuinka yksi aiemmin kadoksissa ollut maalaus löytyi kirjan ilmestymisen jälkeen.</p>
-<p>Julkaisupäivä osuu raportointijaksoon, mutta sivusto ei ilmoita tarkkaa kellonaikaa. Siksi sen kuulumista 12. joulukuuta klo 15.29 alkaneeseen jaksoon ei voi varmistaa. Se on kuitenkin uusi ja aiheen kannalta kiinnostava julkaisu, joten se mainitaan aikarajauksen epävarmuus huomioiden.</p>
-<p>Lähde: <a href="https://tolkienlibrary.com/news">Tolkien Library, Articles &amp; Interviews, 12.12.2026</a>.</p>
+&lt;h3&gt;Cor Blokin taiteesta ja Tolkien-kirjan tekemisestä julkaistiin henkilökohtainen katsaus&lt;/h3&gt;
+&lt;p&gt;Tolkien Library julkaisi 12. joulukuuta kirjoituksen &lt;em&gt;Making A Tolkien Tapestry: My Work with Cor Blok&lt;/em&gt;. Pieter Collier kertoo siinä Cor Blokin maalausten jäljittämisestä, niiden omistajien kontaktoinnista ja vuonna 2011 julkaistun &lt;em&gt;A Tolkien Tapestry&lt;/em&gt; -kirjan kokoamisesta. Kirjoitus kuvaa myös, kuinka yksi aiemmin kadoksissa ollut maalaus löytyi kirjan ilmestymisen jälkeen.&lt;/p&gt;
+&lt;p&gt;Julkaisupäivä osuu raportointijaksoon, mutta sivusto ei ilmoita tarkkaa kellonaikaa. Siksi sen kuulumista 12. joulukuuta klo 15.29 alkaneeseen jaksoon ei voi varmistaa. Se on kuitenkin uusi ja aiheen kannalta kiinnostava julkaisu, joten se mainitaan aikarajauksen epävarmuus huomioiden.&lt;/p&gt;
+&lt;p&gt;Lähde: &lt;a href="https://tolkienlibrary.com/news"&gt;Tolkien Library, Articles &amp;amp; Interviews, 12.12.2026&lt;/a&gt;.&lt;/p&gt;
 
-<h2>Seurannan yhteenveto</h2>
-<p>Raportointijaksolla havaittiin uusia Tolkienin kirjallisuutta, filologiaa, kuvitusta ja keräilyä käsitteleviä julkaisuja. Tarkistetut aiheet täydentävät aiempaa uutisvirtaa, mutta eivät merkitse uusia elokuva-, televisio- tai pelituotantojulkistuksia. The One Ringin uutislistalla Legolas-peli ja Embracerin teemapuistokeskustelut olivat edelleen tuoreimmat varsinaiset viihdeteollisuuden uutiset, eikä niitä raportoida uudelleen ilman olennaista uutta kehitystä.</p>
-<p>Lähteet: <a href="https://www.theonering.com/news-articles/">The One Ring: Tolkien News</a>; <a href="https://tolkienlibrary.com/news">Tolkien Library: Articles &amp; Interviews</a>.</p>
-</content:encoded><guid isPermaLink="false">bfc3b047-9292-4177-99ca-d7cced055fe1</guid><pubDate>Sun, 13 Dec 2026 23:49:04 +0200</pubDate></item>
+&lt;h2&gt;Seurannan yhteenveto&lt;/h2&gt;
+&lt;p&gt;Raportointijaksolla havaittiin uusia Tolkienin kirjallisuutta, filologiaa, kuvitusta ja keräilyä käsitteleviä julkaisuja. Tarkistetut aiheet täydentävät aiempaa uutisvirtaa, mutta eivät merkitse uusia elokuva-, televisio- tai pelituotantojulkistuksia. The One Ringin uutislistalla Legolas-peli ja Embracerin teemapuistokeskustelut olivat edelleen tuoreimmat varsinaiset viihdeteollisuuden uutiset, eikä niitä raportoida uudelleen ilman olennaista uutta kehitystä.&lt;/p&gt;
+&lt;p&gt;Lähteet: &lt;a href="https://www.theonering.com/news-articles/"&gt;The One Ring: Tolkien News&lt;/a&gt;; &lt;a href="https://tolkienlibrary.com/news"&gt;Tolkien Library: Articles &amp;amp; Interviews&lt;/a&gt;.&lt;/p&gt;
+</content:encoded>
+<guid isPermaLink="false">bfc3b047-9292-4177-99ca-d7cced055fe1</guid>
+<pubDate>Sun, 13 Dec 2026 23:49:04 +0200</pubDate>
+</item>
+
 </channel>
 </rss>
