@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-12-14T20:17:56+02:00",
+  "generated_at": "2026-12-14T20:51:36+02:00",
   "feeds": [
     {
       "topic_id": "avaruus",
@@ -41,6 +41,11 @@
       "topic_id": "shakkidraamat",
       "task_type_id": "news-report",
       "path": "shakkidraamat/news-report.xml"
+    },
+    {
+      "topic_id": "striimauskulttuuri",
+      "task_type_id": "news-report",
+      "path": "striimauskulttuuri/news-report.xml"
     },
     {
       "topic_id": "taylor-swift",
