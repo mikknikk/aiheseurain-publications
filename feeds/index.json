@@ -1,11 +1,16 @@
 {
   "version": 1,
-  "generated_at": "2026-12-14T20:51:54+02:00",
+  "generated_at": "2026-12-14T20:52:12+02:00",
   "feeds": [
     {
       "topic_id": "avaruus",
       "task_type_id": "news-report",
       "path": "avaruus/news-report.xml"
+    },
+    {
+      "topic_id": "euroviisut",
+      "task_type_id": "news-report",
+      "path": "euroviisut/news-report.xml"
     },
     {
       "topic_id": "gurmeet-ram-rahim",
