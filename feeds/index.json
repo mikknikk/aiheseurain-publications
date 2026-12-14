@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "generated_at": "2026-12-14T17:12:55+02:00",
+  "feeds": [
+    {
+      "topic_id": "avaruus",
+      "task_type_id": "news-report",
+      "path": "avaruus/news-report.xml"
+    },
+    {
+      "topic_id": "gurmeet-ram-rahim",
+      "task_type_id": "news-report",
+      "path": "gurmeet-ram-rahim/news-report.xml"
+    },
+    {
+      "topic_id": "intialaiset-elokuvat",
+      "task_type_id": "news-report",
+      "path": "intialaiset-elokuvat/news-report.xml"
+    },
+    {
+      "topic_id": "intialaiset-elokuvat",
+      "task_type_id": "screening-monitor",
+      "path": "intialaiset-elokuvat/screening-monitor.xml"
+    },
+    {
+      "topic_id": "muumit",
+      "task_type_id": "event-monitor",
+      "path": "muumit/event-monitor.xml"
+    },
+    {
+      "topic_id": "muumit",
+      "task_type_id": "news-report",
+      "path": "muumit/news-report.xml"
+    },
+    {
+      "topic_id": "ohjelmoitava-elektroniikka",
+      "task_type_id": "practical-guide",
+      "path": "ohjelmoitava-elektroniikka/practical-guide.xml"
+    },
+    {
+      "topic_id": "shakkidraamat",
+      "task_type_id": "news-report",
+      "path": "shakkidraamat/news-report.xml"
+    },
+    {
+      "topic_id": "taylor-swift",
+      "task_type_id": "news-report",
+      "path": "taylor-swift/news-report.xml"
+    },
+    {
+      "topic_id": "tokusatsu",
+      "task_type_id": "news-report",
+      "path": "tokusatsu/news-report.xml"
+    },
+    {
+      "topic_id": "tokusatsu",
+      "task_type_id": "review",
+      "path": "tokusatsu/review.xml"
+    },
+    {
+      "topic_id": "tolkien",
+      "task_type_id": "news-report",
+      "path": "tolkien/news-report.xml"
+    },
+    {
+      "topic_id": "uutiset",
+      "task_type_id": "news-report",
+      "path": "uutiset/news-report.xml"
+    },
+    {
+      "topic_id": "wakaliwood",
+      "task_type_id": "news-report",
+      "path": "wakaliwood/news-report.xml"
+    }
+  ]
+}
