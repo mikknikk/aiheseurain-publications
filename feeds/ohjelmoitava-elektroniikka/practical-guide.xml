@@ -333,5 +333,103 @@ sensor:
 &lt;/ul&gt;
 &lt;p&gt;Aloita yhdellä huoneella ja ilman näyttöä. Kun mittaus, Wi-Fi-yhteys ja Home Assistantin historiagraafi toimivat luotettavasti, lisää kotelo, paikallinen merkkivalo tai toinen mittauspiste. Pidä ensimmäinen versio mahdollisimman yksinkertaisena: silloin on helpompi erottaa anturin, kytkennän ja ohjelmiston ongelmat toisistaan.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">7835790b-a075-485e-ba34-8382ca8bc920</guid><pubDate>Mon, 14 Dec 2026 08:58:07 +0200</pubDate></item>
+
+<item><title>Tunnista pihapiirin linnut äänen perusteella Raspberry Pi -kuunteluasemalla</title>
+<description>Raspberry Pi ja USB-mikrofoni muodostavat ympärivuorokautisen kuunteluaseman, joka tunnistaa lintujen ääniä BirdNET-Pi:llä, tallentaa lyhyitä näytteitä ja näyttää lajien esiintymishistorian selaimessa. Opas käy läpi laitteiston, asennuksen, mikrofonin sijoittelun, havaintojen tarkistamisen ja tietosuojan.</description>
+<content:encoded>
+&lt;h2&gt;Kuunteluasema muuttaa äänen havaintodataksi&lt;/h2&gt;
+&lt;p&gt;Pihapiirin lintuja voi tarkkailla myös silloin, kun kukaan ei ole ikkunassa kiikaroimassa. Raspberry Pi -tietokoneeseen liitetty USB-mikrofoni voi kuunnella ympäristöä jatkuvasti. &lt;strong&gt;BirdNET-Pi&lt;/strong&gt; käsittelee äänimateriaalia BirdNET-tekoälymallilla, tunnistaa mahdollisia lintulajeja ja tallentaa havaintoihin liittyviä tietoja sekä lyhyitä ääninäytteitä. Tuloksia voi tarkastella paikallisessa verkkokäyttöliittymässä: lajiluettelona, aikajanoina, kuvaajina ja spektrogrammeina.&lt;/p&gt;
+&lt;p&gt;Kyseessä on olemassa oleva avoimen yhteisön projekti, ei pelkkä kokeellinen idea. Cornell Lab of Ornithologyn BirdNET-sivusto esittelee BirdNET-Pi:n yhteisöprojektina ja tarjoaa nykyisen käyttöönotto-oppaan. Tunnistus tapahtuu Raspberry Pi:llä, joten jatkuvaan analyysiin ei tarvita erillistä pilvipalvelua. Havaintojen jakaminen BirdWeather-verkostoon on valinnainen lisätoiminto.&lt;/p&gt;
+&lt;p&gt;Tämä projekti tuo ohjelmoitavan elektroniikan käyttöön uudenlaisen anturin: mikrofonin. Aiemmissa oppaissa käsiteltiin painikkeita, kosteus- ja CO₂-antureita sekä näyttöjä; nyt fyysisen ympäristön tapahtumat muutetaan äänen perusteella luokitelluksi havaintoaineistoksi. BirdNET on kuitenkin erikoistunut lintujen ääniin, eikä BirdNET-Pi ole yleiskäyttöinen äänentunnistin.&lt;/p&gt;
+
+&lt;h2&gt;Valitse laitteisto&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Raspberry Pi 4B tai Raspberry Pi 5.&lt;/strong&gt; Nykyinen BirdNET-Pi-opas suosittelee näitä jatkuvaan analyysiin. Raspberry Pi 3B+ ja Zero 2 W voivat myös suorittaa tunnistusta kevyemmällä järjestelmäkokoonpanolla, mutta lajihistorian ja analytiikan käyttöliittymä hidastuu ajan myötä. Ensimmäiseen rakennelmaan valitsisin Pi 4B:n tai Pi 5:n.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;USB-mikrofoni.&lt;/strong&gt; Aloita valmiilla USB-mikrofonilla, joka näkyy Raspberry Pi:lle suoraan äänilaitteena. BirdNET-Pi:n nykyinen ohje suosittelee plug-and-play-USB-mikrofoneja ja mainitsee esimerkiksi Boya- ja Saramonic-tyyppiset ratkaisut. Erillistä USB-äänikorttia kannattaa välttää peruskokoonpanossa, koska se voi lisätä maalenkkien aiheuttamaa hurinaa.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;32 Gt:n tai suurempi microSD-kortti.&lt;/strong&gt; Valitse nopea ja laadukas kortti. Jatkuva tallennus ja analyysi kirjoittavat dataa kortille; suurempi kapasiteetti antaa enemmän liikkumavaraa, vaikka ohjelmistossa on automaattinen vanhojen tallenteiden hallinta.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Raspberry Pi -malliin sopiva virtalähde.&lt;/strong&gt; Käytä valmistajan suosittelemaa tai muuten luotettavaa virtalähdettä. Älä mitoita jatkuvasti käynnissä olevaa laitetta satunnaisen puhelinlaturin varaan.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Kotelo ja mikrofonin sääsuoja.&lt;/strong&gt; Raspberry Pi tarvitsee kuivan ja lämpötilaltaan sopivan suojakotelon. Ulkomikrofonille tarvitaan erillinen, äänen läpäisevä mutta sateelta ja tuulelta suojaava ratkaisu.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Verkkoyhteys.&lt;/strong&gt; Ethernet on hyvä vaihtoehto kiinteälle asemalle; Wi-Fi toimii, jos kuuluvuus on riittävä. Ensiasennuksessa tarvitaan toinen tietokone tai näyttö ja näppäimistö, mutta laitetta voi käyttää myöhemmin selaimella.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Mikrofonin laatu ja sijoitus vaikuttavat tunnistustuloksiin enemmän kuin moni muu yksittäinen komponentti. Älä siis käytä kaikkea budjettia tehokkaimpaan Raspberry Pi -malliin ja jätä mikrofonia sattuman varaan. Ensimmäiseen kokeiluun riittää yksi USB-mikrofoni; erillinen stereomikrofonijärjestelmä on myöhempi laajennus.&lt;/p&gt;
+
+&lt;h2&gt;Kokoa ja valmistele Raspberry Pi&lt;/h2&gt;
+&lt;ol&gt;
+&lt;li&gt;Lataa &lt;a href="https://www.raspberrypi.com/software/"&gt;Raspberry Pi Imager&lt;/a&gt; ja valitse laitteellesi &lt;strong&gt;Raspberry Pi OS Lite (64-bit)&lt;/strong&gt;. BirdNET-Pi Enhanced suosittelee tällä hetkellä 64-bittistä Trixie-pohjaista Raspberry Pi OS -versiota. Älä valitse 32-bittistä kuvaa: Enhanced-version dokumentaatio ilmoittaa, ettei 32-bittinen käyttöjärjestelmä toimi.&lt;/li&gt;
+&lt;li&gt;Määritä Imagerissa laitteen nimi, käyttäjätunnus ja vahva salasana, aikavyöhyke, Wi-Fi-yhteys sekä SSH-etäkäyttö. SSH-avaintunnistautuminen on hyvä valinta, jos hallitset sitä jo ennestään. Imager osaa tallentaa nämä asetukset suoraan kortille ennen ensimmäistä käynnistystä.&lt;/li&gt;
+&lt;li&gt;Kirjoita käyttöjärjestelmä microSD-kortille ja anna Imagerin tarkistaa kirjoituksen onnistuminen. Aseta kortti Raspberry Pi:hin, kytke verkkoyhteys ja käynnistä laite.&lt;/li&gt;
+&lt;li&gt;Yhdistä laitteeseen SSH:lla tai paikallisella näytöllä. Tarkista arkkitehtuuri komennolla &lt;code&gt;uname -m&lt;/code&gt;. Tuloksen pitää olla &lt;code&gt;aarch64&lt;/code&gt;, joka kertoo 64-bittisestä ARM-käyttöjärjestelmästä.&lt;/li&gt;
+&lt;li&gt;Liitä USB-mikrofoni suoraan Raspberry Pi:n USB-porttiin. Jos mahdollista, varmista ennen ohjelmiston asennusta, että käyttöjärjestelmä tunnistaa mikrofonin. Näin mahdolliset laitteisto-ongelmat voi erottaa BirdNET-Pi:n asennusongelmista.&lt;/li&gt;
+&lt;/ol&gt;
+
+&lt;h2&gt;Asenna BirdNET-Pi Enhanced&lt;/h2&gt;
+&lt;p&gt;BirdNET-Pi:stä on useita yhteisön ylläpitämiä versioita. Cornellin BirdNET-opas esittelee kaksi päähaaraa: &lt;strong&gt;Nachtzuster&lt;/strong&gt; painottaa vakaata ja kevyttä taustajärjestelmää, kun taas &lt;strong&gt;zach7036:n Enhanced Version&lt;/strong&gt; tarjoaa uudistetun käyttöliittymän, laajemmat kuvaajat, lajien aktiivisuusanalyysit, sääyhteyden ja havaintojen tarkistustyökaluja. Tässä oppaassa käytetään Enhanced-versiota, koska sen tarkistus- ja yksityisyysasetukset tukevat hyvin pitkäaikaista pihapiirin seurantaa.&lt;/p&gt;
+&lt;p&gt;Lue ensin &lt;a href="https://github.com/zach7036/BirdNET-Pi-Enhanced-Version"&gt;Enhanced-version README ja asennusohje&lt;/a&gt;. Projekti suosittelee asentamista puhtaaseen 64-bittiseen Raspberry Pi OS -järjestelmään eikä olemassa olevan verkkopalvelimen päälle: se hallitsee itse laitteen verkkopalvelinasetuksia. Älä siis asenna sitä samalle Pi:lle, jolla pyörii jo jokin muu verkkopalvelin.&lt;/p&gt;
+&lt;p&gt;Virallinen ohje tarjoaa asennuksen yhdellä komentorivillä. Turvallisempi tapa on ensin ladata asennusskripti, lukea se ja vasta sitten suorittaa se:&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;curl -fsSL -o newinstaller.sh https://raw.githubusercontent.com/zach7036/BirdNET-Pi-Enhanced-Version/main/newinstaller.sh
+less newinstaller.sh
+bash newinstaller.sh&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Asennus hakee tarvittavat riippuvuudet ja voi kestää jonkin aikaa; Raspberry Pi saattaa näyttää välillä pysähtyneeltä, vaikka se kokoaa ohjelmistopaketteja. Ohjelmisto käynnistää laitteen asennuksen jälkeen uudelleen. Jos asennus epäonnistuu, tarkista ensin kotihakemistoon syntyvä &lt;code&gt;installation-YYYY-MM-DD.txt&lt;/code&gt;-lokitiedosto ja projektin ajantasainen vianmääritysohje. Älä kopioi vanhoista vuoden 2023 tutoriaaleista niiden silloista asennuskomentoa: käytä valitsemasi nykyisen version omaa ohjetta.&lt;/p&gt;
+
+&lt;h2&gt;Ensimmäinen käyttöönotto ja havaintojen tarkistaminen&lt;/h2&gt;
+&lt;ol&gt;
+&lt;li&gt;Avaa samalla lähiverkolla olevalla tietokoneella tai puhelimella osoite &lt;code&gt;http://birdnetpi.local&lt;/code&gt;. Jos nimi ei ratkea, käytä Raspberry Pi:n IP-osoitetta.&lt;/li&gt;
+&lt;li&gt;Ensimmäisen kirjautumisen oletustunnus on &lt;code&gt;birdnet&lt;/code&gt; ja oletussalasana on tyhjä. Aseta heti vahva ylläpitäjän salasana. Älä jätä tyhjää salasanaa käyttöön.&lt;/li&gt;
+&lt;li&gt;Aseta aseman sijainti kohdassa Settings → Settings → Location &amp; Weather. Sijaintitieto auttaa rajaamaan tunnistuksia alueella mahdollisiin lajeihin ja mahdollistaa säädatan yhdistämisen havaintoihin. Yksityisyyden vuoksi käytä tarvittaessa hieman yleistettyä sijaintia, älä kotisi tarkkoja koordinaatteja.&lt;/li&gt;
+&lt;li&gt;Avaa Live-näkymä ja tarkista, että mikrofoni välittää ääntä ja spektrogrammi näyttää ympäristön äänitapahtumia. Tee ensin lyhyt testi lähellä tuttua lintujen laulupaikkaa.&lt;/li&gt;
+&lt;li&gt;Kun laji tunnistuu, kuuntele siihen liittyvä tallenne. Tarkista myös kellonaika, sijainti, lajin tyypillinen esiintymisalue ja havaintojen toistuvuus. BirdNETin luottamusarvo on mallin pisteytys, ei mitattu todennäköisyys siitä, että tunnistus on varmasti oikea.&lt;/li&gt;
+&lt;li&gt;Käytä Review-toimintoa epäselvien tai harvinaisten tunnistusten tarkistamiseen. Älä vie havaintoja eBird-tarkistuslistalle tai jaa niitä eteenpäin pelkän automaattisen tunnistuksen perusteella.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;Yksittäinen väärä tunnistus ei tarkoita, että laite olisi rikki. Taustamelu, tuuli, liikenne, muiden eläinten äänet ja samankaltaiset laulut voivat tuottaa vääriä osumia. Tavoitteena on löytää kiinnostavia ääninäytteitä ja seurata pitkän aikavälin muutoksia, ei korvata lintuharrastajan tai asiantuntijan tekemää lajimääritystä.&lt;/p&gt;
+
+&lt;h2&gt;Mikrofonin sijoittelu ratkaisee paljon&lt;/h2&gt;
+&lt;p&gt;Aloita sijoittamalla mikrofoni ulos suojaisaan paikkaan, jossa se kuulee lintujen ääniä mutta ei ole suoraan sateen, voimakkaan tuulen tai jatkuvan koneäänen armoilla. Räystään alunen tai muu säältä suojattu kohta voi toimia paremmin kuin avoin, tuulinen tolppa. Älä kuitenkaan sulje mikrofonia ilmatiiviiseen koteloon: äänen on päästävä kapselille. Raspberry Pi:n elektroniikka ja mikrofoni kannattaa erottaa toisistaan niin, että tietokone pysyy kuivana ja mikrofonille jää akustisesti toimiva, suojattu reitti ulkoilmaan.&lt;/p&gt;
+&lt;p&gt;PixCamsin rakennusohjeessa Raspberry Pi sijoitetaan IP67-suojattuun sähkökoteloon, ja kotelon läpi tuodaan erikseen sääsuojatut USB- ja verkkoliitännät. Tämä on hyvä esimerkki siitä, miten elektroniikan voi suojata ja silti tuoda mikrofonin ulkopuolelle. Ohje on vuodelta 2022, joten käytä sitä koteloinnin ideana, älä nykyisen ohjelmiston asennusohjeena.&lt;/p&gt;
+&lt;p&gt;Testaa ensin mikrofonia useassa paikassa. Vertaa taustakohinaa, lintujen äänten voimakkuutta ja tunnistusten määrää. Siirrä laitetta vain yksi asia kerrallaan, jotta huomaat, johtuuko muutos mikrofonin paikasta, säästä vai ohjelmiston asetuksista. Suojaa kaapelin läpiviennit ja varmista, ettei kotelon sisälle pääse kondenssivettä. Raspberry Pi:n lämmönpoisto pitää suunnitella erikseen, jos laite sijoitetaan tiiviiseen ulkokoteloon.&lt;/p&gt;
+
+&lt;h2&gt;Mitä havaintoaineistolla voi tehdä?&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Aamukonsertti:&lt;/strong&gt; selvitä, missä järjestyksessä eri lajit aloittavat laulunsa aamulla ja miten ajankohdat muuttuvat vuodenajan mukaan.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Vuodenaikojen seuranta:&lt;/strong&gt; tarkastele, milloin muuttolajit alkavat kuulua, mitkä lajit katoavat talveksi ja mitkä jäävät lähialueelle ympärivuotisesti.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Sää ja aktiivisuus:&lt;/strong&gt; vertaa havaintojen määrää lämpötilaan, tuuleen ja sateeseen. Enhanced-versio voi liittää havaintoihin tuntikohtaista Open-Meteo-säätietoa; sen voi myös kytkeä pois asetuksista.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Omat hälytykset:&lt;/strong&gt; määritä ilmoitus, kun valittu laji havaitaan tai kun asema havaitsee uuden lajin. Ilmoituksia voi välittää useisiin palveluihin, mutta jokainen ulkoinen integraatio kannattaa ottaa käyttöön harkiten.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Kansalaistiede:&lt;/strong&gt; tarkistettuja havaintoja voi viedä eBird-työnkulkuun tai jakaa BirdWeatheriin. Julkinen jakaminen on valinnaista; paikallinen seuranta toimii myös ilman sitä.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Kun dataa kertyy viikkojen ja kuukausien ajan, yksittäisen tunnistuksen sijaan kiinnostavaksi nousee toistuva kuvio: muuttuuko aamun laulujärjestys, saapuuko jokin laji aiempaa aikaisemmin tai onko tietyllä säällä havaintoja tavallista vähemmän? Tällaiset päätelmät vaativat riittävän pitkän aineiston ja havaintojen laadun tarkistamista.&lt;/p&gt;
+
+&lt;h2&gt;Vaihtoehdot ja jatkokehitys&lt;/h2&gt;
+&lt;p&gt;Perusratkaisu on yksi USB-mikrofoni ja Raspberry Pi sisätiloissa tai suojatussa ulkokotelossa. Kun perusasema toimii luotettavasti, sitä voi kehittää useaan suuntaan:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Stereomikrofoni ja SASS-rakenne:&lt;/strong&gt; kahdella mikrofonikapselilla ja pienikohinaisella etuvahvistimella voi rakentaa laajemman äänimaiseman tallentavan järjestelmän. Tämä on selvästi vaativampi elektroniikkaprojekti: se edellyttää mikrofonikapselien, kaapeloinnin, esivahvistimen ja USB-ääniliitännän yhteensovittamista. DD4WH:n SASS-wiki tarjoaa konkreettisen rakennusesimerkin.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;PoE-verkkovirta:&lt;/strong&gt; jos asema sijoitetaan kauemmas reitittimestä, Ethernet-kaapeli voi tuoda sekä verkkoyhteyden että virran sopivalla PoE-ratkaisulla. Käytä yhteensopivaa PoE-sovitinta ja kotelon läpivientejä; tavallista Ethernet-porttia ei pidä kytkeä suoraan virtalähteeseen.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Aurinkosähkö ja etäasema:&lt;/strong&gt; yhteisön rakennusohjeissa esitellään myös aurinkokäyttöisiä asemia. Jatkuvasti analysoiva Raspberry Pi kuluttaa kuitenkin selvästi enemmän energiaa kuin pieni anturimikrokontrolleri. Akku, lataussäädin, aurinkopaneeli, verkkoyhteys ja tallennustilan hallinta pitää mitoittaa mittaamalla todellinen kulutus, ei arvaamalla.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Oma analytiikka:&lt;/strong&gt; Enhanced-version dokumentoitu JSON-rajapinta mahdollistaa omien koontinäyttöjen, kotiautomaation tai data-analyysin rakentamisen. Aloita lukevista GET-rajapinnoista ennen kuin rakennat järjestelmään kirjoittavia toimintoja.&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h2&gt;Vaikeustaso, aika ja kustannukset&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;Vaikeustaso:&lt;/strong&gt; keskitaso. Peruskokoonpano ei vaadi juottamista, mutta Linuxin, verkkoyhteyden ja komentorivin perusosaaminen helpottaa asennusta ja vianetsintää. Ulkokotelon rakentaminen ja mikrofonin sääsuojaus nostavat vaikeustasoa.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Arvioitu toteutusaika:&lt;/strong&gt; noin 2–4 tuntia käyttöjärjestelmän, ohjelmiston ja ensimmäisen tunnistuksen käyttöönottoon. Ulkokotelon rakentamiseen, mikrofonin sijoitteluun ja testaukseen kannattaa varata lisäksi muutama tunti.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Kustannukset:&lt;/strong&gt; perusasemalle voi varata karkeasti noin 120–250 euroa riippuen Raspberry Pi -mallista, mikrofonista, muistikortista ja kotelosta. Tämä on suuntaa-antava oma arvio, ei ajantasainen myyjähintojen vertailu. PoE, laadukas stereomikrofoni, aurinkosähkö ja suurempi akusto nostavat kokonaiskustannusta.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Sopii:&lt;/strong&gt; lintujen tarkkailusta, bioakustiikasta, Raspberry Pi -järjestelmistä ja paikallisesta tekoälystä kiinnostuneelle rakentelijalle, joka haluaa pitkäaikaisen mittausaineiston yksittäisten kokeilujen sijaan.&lt;/p&gt;
+
+&lt;h2&gt;Tietosuoja, turvallisuus ja lisenssi&lt;/h2&gt;
+&lt;p&gt;Mikrofoni tallentaa ympäristöääniä, joten sijoita se niin, ettei se kerää naapureiden keskusteluja tai muuta tarpeetonta yksityistä ääntä. Enhanced-versiossa on ihmisen puheen tunnistamiseen liittyvä suodatus ja asetuksia siihen, mitä tallennetaan ja mitä poistuu lähiverkosta. Suodatus ei kuitenkaan takaa, ettei puhetta voisi tallentua. Pidä asema ensisijaisesti paikallisena, älä avaa live-äänivirtaa julkiseen internetiin ja ota BirdWeather-, ilmoitus- ja muut jakamisintegraatiot käyttöön vain tietoisesti. Älä myöskään julkaise kotisi tarkkoja koordinaatteja.&lt;/p&gt;
+&lt;p&gt;Vaihda oletussalasana heti, pidä Raspberry Pi:n käyttöjärjestelmä ja ohjelmisto päivitettyinä ja vältä hallintakäyttöliittymän suoraa avaamista internetiin. Jos rakennat ulkoaseman, käytä vain tarkoitukseen sopivia pienjännitteisiä virtalähteitä ja sääsuojattuja liittimiä. Älä tee verkkosähkön kytkentöjä itse ulkokoteloon ilman asianmukaista osaamista.&lt;/p&gt;
+&lt;p&gt;BirdNET-Pi ja BirdNET-Lite on projektin dokumentaation mukaan lisensoitu Creative Commons Attribution-NonCommercial-ShareAlike 4.0 -lisenssillä. Lisenssi ei salli kaupallista käyttöä. Tarkista lisenssi myös ennen muokatun version jakamista.&lt;/p&gt;
+
+&lt;h2&gt;Projektit ja dokumentaatio&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href="https://birdnet.cornell.edu/birdnet-pi/"&gt;Cornell Lab: BirdNET-Pi -käyttöönotto-opas&lt;/a&gt; – nykyiset laitteistosuositukset, kahden yhteisöhaaran vertailu ja asennuskomennot.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/zach7036/BirdNET-Pi-Enhanced-Version"&gt;BirdNET-Pi Enhanced Version&lt;/a&gt; – ohjelmiston lähdekoodi, asennus, ominaisuudet, tietosuoja, varmuuskopiointi ja API-dokumentaatio.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/Nachtzuster/BirdNET-Pi"&gt;Nachtzuster/BirdNET-Pi&lt;/a&gt; – vaihtoehtoinen, taustajärjestelmän luotettavuuteen ja keveyteen painottuva yhteisöhaara.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://www.raspberrypi.com/documentation/computers/imager.html"&gt;Raspberry Pi Imager -dokumentaatio&lt;/a&gt; – käyttöjärjestelmän kirjoittaminen sekä käyttäjän, Wi-Fi-yhteyden ja SSH:n ennakkomääritys.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://pixcams.com/building-a-birdnet-pi-real-time-acoustic-bird-id-station/"&gt;PixCams: Building a BirdNET Real-Time Acoustic Bird ID Station&lt;/a&gt; – yksityiskohtainen esimerkki ulkokotelosta, sääsuojatuista liitännöistä ja PoE-virransyötöstä.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://core-electronics.com.au/projects/bird-calls-raspberry-pi/"&gt;Core Electronics: Identify Birds through Sound with a Raspberry Pi&lt;/a&gt; – aloittelijaystävällinen peruskokoonpano USB-mikrofonilla. Artikkelin vanha asennuskomento kannattaa korvata nykyisen version ohjeella.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/DD4WH/SASS/wiki/Stereo--%28Mono%29-recording-low-noise-low-cost-system"&gt;DD4WH: SASS-stereomikrofonin rakennusohje&lt;/a&gt; – edistyneempi vaihtoehto pienikohinaisen stereoäänimaiseman tallentamiseen.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://www.birdweather.com/birdnetpi"&gt;BirdWeather: BirdNET-Pi&lt;/a&gt; – valinnainen yhteisöverkosto, johon asemalta voi jakaa havaintoja.&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;p&gt;Hyvä ensimmäinen tavoite on saada yksi mikrofoni toimimaan sisätiloissa ja nähdä ensimmäinen uskottava lintuhavainto. Kun tunnistukset ja tallenteiden tarkistaminen toimivat, siirrä mikrofoni suojattuun ulkopaikkaan ja kerää aineistoa vähintään muutaman viikon ajan. Vasta sen jälkeen kannattaa investoida stereomikrofoniin, PoE-kotelointiin tai aurinkokäyttöön.&lt;/p&gt;
+</content:encoded><guid isPermaLink="false">9f252547-f3e5-452d-8585-4fadd17be8e1</guid><pubDate>Mon, 14 Dec 2026 22:56:22 +0200</pubDate></item>
 </channel>
 </rss>
