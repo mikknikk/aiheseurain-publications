@@ -542,5 +542,164 @@ sensor:
 &lt;li&gt;&lt;a href="https://github.com/bragesom/esp32-air-quality-monitor"&gt;ESP32 Air Quality Monitor (Theia)&lt;/a&gt; – itsenäinen ESP32/SCD30-ratkaisu paikalliseen näyttöön, SD-korttilokiin ja verkkokäyttöliittymään ilman pilvipalvelua.&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;Hyvä ensimmäinen tavoite on saada kaksi mittausta toimimaan luotettavasti ja tarkastella niiden käyttäytymistä viikon ajan. Kun tiedät, miten huoneen käyttö ja ilmanvaihto näkyvät mittauksissa, voit päättää, tarvitaanko näyttöä, historiatallennusta tai automaatiota.&lt;/p&gt;</content:encoded><guid isPermaLink="false">bb58aec1-6ec0-40f1-aff2-2f5ed694b9b1</guid><pubDate>Tue, 15 Dec 2026 14:22:43 +0200</pubDate></item>
+
+<item><title>Rakenna ESP32:lla mmWave-läsnäolotunnistin ja liitä se Home Assistantiin</title>
+<description>Ohje HLK-LD2410C-tutkan liittämiseen ESP32:een ja ESPHomeen. Rakennat kamerattoman läsnäolotunnistimen, joka erottaa liikkeen ja paikallaan olevan ihmisen, kalibroit sen huoneeseen ja käytät sitä Home Assistant -automaatioissa.</description>
+<content:encoded>
+
+&lt;h2&gt;Mitä rakennetaan?&lt;/h2&gt;
+&lt;p&gt;Tässä oppaassa rakennetaan huoneeseen läsnäolotunnistin, joka tunnistaa ihmisen myös silloin, kun tämä istuu lähes paikallaan. Ratkaisu käyttää ESP32-kehitysalustaa, HLK-LD2410C-millimetriaaltotutkaa ja ESPHome-ohjelmistoa. ESPHome välittää tunnistustiedot paikalliseen Home Assistantiin, jossa niitä voidaan käyttää esimerkiksi valojen, ilmanvaihdon tai muun automaation ohjaamiseen.&lt;/p&gt;
+&lt;p&gt;LD2410C käyttää 24 GHz:n FMCW-tutkaa. Valmistajan ilmoittama tunnistusalue on noin 0,75–6 metriä ja keila noin ±60 astetta. Se erottaa liikkuvan ja paikallaan olevan kohteen, joten se soveltuu paremmin huoneessa oleskelun tunnistamiseen kuin tavallinen PIR-liiketunnistin. Se ei kuitenkaan tunnista henkilöä eikä laske luotettavasti huoneessa olevien ihmisten määrää.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Vaikeustaso:&lt;/strong&gt; keskitaso. &lt;strong&gt;Työaika:&lt;/strong&gt; noin 1–2 tuntia kokoamiseen ja käyttöönottoon, minkä lisäksi kannattaa varata aikaa huonekohtaiselle kalibroinnille. Esimerkkikokoonpanoa ei ole fyysisesti testattu tässä ympäristössä; kytkennät ja asetukset perustuvat valmistajan dokumentaatioon ja ESPHomen nykyiseen komponenttiohjeeseen.&lt;/p&gt;
+
+&lt;h2&gt;Tarvikkeet&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;ESP32 DevKit -kehitysalusta. Esimerkin GPIO16- ja GPIO17-pinnit sopivat tavalliseen ESP32 DevKit -korttiin; tarkista oman korttisi pinout ennen kytkentää.&lt;/li&gt;
+&lt;li&gt;HLK-LD2410C 24 GHz -läsnäolotutkamoduuli.&lt;/li&gt;
+&lt;li&gt;USB-virtalähde ja kaapeli ESP32:lle. Tutkamoduuli tarvitsee vakaan 5 V syötön, jonka virtakyky on vähintään 200 mA.&lt;/li&gt;
+&lt;li&gt;Dupont-johdot tai juotettavat pinnit, pieni kotelo ja tarvittaessa koekytkentälevy.&lt;/li&gt;
+&lt;li&gt;Home Assistant -palvelin, jossa ESPHome-integraatio tai ESPHome Device Builder on käytettävissä.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;LD2410C:n logiikkataso on 3,3 V, vaikka moduulin käyttöjännite on 5 V. Älä syötä tutkamoduulia ESP32:n 3,3 V -nastasta: käytä 5 V -syöttöä ja yhdistä laitteiden maat. UART-linjoja ei normaalisti tarvitse tasomuunnella, kun käytössä on LD2410C:n 3,3 V:n signaalitaso.&lt;/p&gt;
+
+&lt;h2&gt;Kytkennät&lt;/h2&gt;
+&lt;table&gt;
+&lt;tr&gt;&lt;th&gt;LD2410C&lt;/th&gt;&lt;th&gt;ESP32 DevKit&lt;/th&gt;&lt;th&gt;Huomio&lt;/th&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;VCC&lt;/td&gt;&lt;td&gt;5V / VIN&lt;/td&gt;&lt;td&gt;Vakaa 5 V syöttö, virtakyky vähintään 200 mA.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;GND&lt;/td&gt;&lt;td&gt;GND&lt;/td&gt;&lt;td&gt;Yhteinen maa on välttämätön.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;TX&lt;/td&gt;&lt;td&gt;GPIO16 (RX)&lt;/td&gt;&lt;td&gt;Tutkan lähetys kytketään ESP32:n vastaanottoon.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;RX&lt;/td&gt;&lt;td&gt;GPIO17 (TX)&lt;/td&gt;&lt;td&gt;Tutkan vastaanotto kytketään ESP32:n lähetykseen.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;OUT&lt;/td&gt;&lt;td&gt;Ei kytketä&lt;/td&gt;&lt;td&gt;UART-yhteys välittää jo läsnäolotilan ja etäisyystiedot.&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;
+&lt;p&gt;TX- ja RX-linjat risteävät: tutkan TX menee ESP32:n RX-nastaan ja tutkan RX ESP32:n TX-nastaan. Käytä laitteiden yhteistä GND-yhteyttä. Jos korttisi ei tarjoa GPIO16- ja GPIO17-pinnejä tai ne ovat varattuja esimerkiksi PSRAM-muistille, valitse kaksi vapaata laitteistotason UART-pinniä ja muuta YAML-esimerkin pinnit niitä vastaaviksi.&lt;/p&gt;
+
+&lt;h2&gt;ESPHome-konfiguraatio&lt;/h2&gt;
+&lt;p&gt;Luo ESPHomeen uusi ESP32-laite ja määritä sille ensin tavalliset Wi-Fi-, API- ja OTA-asetukset. Lisää sen jälkeen alla oleva LD2410-osuus laitteen YAML-konfiguraatioon. Esimerkki käyttää ESPHomen virallista &lt;code&gt;ld2410&lt;/code&gt;-komponenttia ja moduulin tehdasasetusten mukaista 256000 baudinopeutta.&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;uart:
+  id: ld2410_uart
+  tx_pin: GPIO17
+  rx_pin: GPIO16
+  baud_rate: 256000
+  parity: NONE
+  stop_bits: 1
+
+ld2410:
+  uart_id: ld2410_uart
+
+binary_sensor:
+  - platform: ld2410
+    has_target:
+      name: "Huoneen läsnäolo"
+    has_moving_target:
+      name: "Huoneessa liikettä"
+    has_still_target:
+      name: "Paikallaan oleva henkilö"
+
+sensor:
+  - platform: ld2410
+    detection_distance:
+      name: "Tunnistusetäisyys"
+    moving_distance:
+      name: "Liikkuvan kohteen etäisyys"
+    still_distance:
+      name: "Paikallaan olevan kohteen etäisyys"
+    moving_energy:
+      name: "Liike-energia"
+    still_energy:
+      name: "Paikallaanolon energia"
+
+number:
+  - platform: ld2410
+    timeout:
+      name: "Läsnäolon poistumisviive"
+    max_move_distance_gate:
+      name: "Liikkeen enimmäisetäisyysportti"
+    max_still_distance_gate:
+      name: "Paikallaanolon enimmäisetäisyysportti"
+
+button:
+  - platform: ld2410
+    background_correction:
+      name: "Tutkan taustakalibrointi"
+
+switch:
+  - platform: ld2410
+    engineering_mode:
+      name: "Tutkan tekninen tila"&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;ESPHome tuo Home Assistantiin läsnäolon, liikkeen ja paikallaan olevan kohteen erillisinä binäärisensoreina. Lisäksi saat etäisyys- ja energiamittauksia, joiden avulla voit arvioida, mistä suunnasta tai miltä etäisyysalueelta väärä tunnistus syntyy. &lt;code&gt;engineering_mode&lt;/code&gt; kannattaa pitää normaalikäytössä pois päältä, koska se lisää laitteen kuormitusta.&lt;/p&gt;
+
+&lt;h2&gt;Käyttöönotto ja kalibrointi&lt;/h2&gt;
+&lt;ol&gt;
+&lt;li&gt;Asenna ESPHome-konfiguraatio ESP32:een ja lisää laite Home Assistantiin. Tarkista lokista, että UART-yhteys toimii eikä laite ilmoita jatkuvia yhteys- tai kehysvirheitä.&lt;/li&gt;
+&lt;li&gt;Varmista, että Home Assistantissa näkyy kolme binäärisensoria: läsnäolo, liike ja paikallaan oleva kohde. Testaa ensin kävelemällä huoneessa ja sen jälkeen istumalla paikallasi.&lt;/li&gt;
+&lt;li&gt;Asenna tutka lopulliseen paikkaansa. Suuntaa se huoneen käyttöalueelle, älä suoraan käytävään tai seinään, jonka toisella puolella liikkuu ihmisiä. Tutka voi havaita myös huoneen ulkopuolisia liikkeitä asennuksesta ja rakennusmateriaaleista riippuen.&lt;/li&gt;
+&lt;li&gt;Jos moduulin laiteohjelmisto on vähintään V2.44, voit käynnistää Home Assistantista &lt;em&gt;Tutkan taustakalibrointi&lt;/em&gt; -painikkeen. Huoneen pitää olla tyhjä ihmisistä kalibroinnin ajan. Jätä kuitenkin normaalit taustatekijät, kuten ilmanvaihto ja tuuletin, päälle, jotta tutka oppii todellisen käyttöympäristön taustakohinan.&lt;/li&gt;
+&lt;li&gt;Jos automaattikalibrointi ei ole käytettävissä tai tunnistus on epävakaa, ota tekninen tila käyttöön ja tarkastele etäisyysporttien liike- ja paikallaanoloenergian arvoja. Säädä porttikohtaisia kynnysarvoja ja enimmäisetäisyyttä pienin askelin. Poista tekninen tila käytöstä, kun säätö on valmis.&lt;/li&gt;
+&lt;li&gt;Aloita rajaamalla sekä liikkeen että paikallaanolon enimmäisetäisyys vain siihen alueeseen, jota haluat seurata. LD2410:n oletusetäisyysportti on 0,75 metriä; asetuksissa voidaan käyttää myös 0,2 metrin erotuskykyä. Enimmäisetäisyysportin arvo on 2–8, ja oletusarvo 8 kattaa koko noin kuuden metrin alueen.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;ESPHome-komponentin oletusarvoinen poistumisviive on viisi sekuntia. Se on usein liian lyhyt valaistuksen ohjaukseen, joten voit kasvattaa &lt;em&gt;Läsnäolon poistumisviive&lt;/em&gt; -arvoa tai lisätä Home Assistant -automaatioon erillisen poissaoloviiveen. Älä säädä kaikkia porttikynnyksiä kerralla: muuta yhtä asetusta, testaa ja kirjaa tulos.&lt;/p&gt;
+
+&lt;h2&gt;Esimerkki: valot päälle ja pois läsnäolon mukaan&lt;/h2&gt;
+&lt;p&gt;Kun ESPHome-laite on lisätty Home Assistantiin, voit käyttää sen läsnäolobinäärisensoria valaistuksen ohjaukseen. Alla oleva esimerkki käyttää paikkamerkkien sijasta esimerkkientiteettejä; vaihda ne oman laitteesi ja valaisimesi entiteettitunnuksiin. Poissaolotila vaaditaan yhtäjaksoisesti 30 sekunnin ajan ennen valojen sammuttamista.&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;alias: Huoneen valo läsnäolon mukaan
+trigger:
+  - platform: state
+    entity_id: binary_sensor.huoneen_lasnaolo
+    to: "on"
+    id: presence
+  - platform: state
+    entity_id: binary_sensor.huoneen_lasnaolo
+    to: "off"
+    for: "00:00:30"
+    id: absence
+action:
+  - choose:
+      - conditions:
+          - condition: trigger
+            id: presence
+        sequence:
+          - service: light.turn_on
+            target:
+              entity_id: light.huone
+      - conditions:
+          - condition: trigger
+            id: absence
+        sequence:
+          - service: light.turn_off
+            target:
+              entity_id: light.huone
+mode: restart&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Jos huoneessa on ikkunoita, lisää automaatioon valoisuusehto erillisellä valoisuusanturilla. LD2410C:n läsnäolotieto kertoo, onko huoneessa havaittu kohde; se ei yksin kerro, kannattaako valot sytyttää.&lt;/p&gt;
+
+&lt;h2&gt;Vianetsintä&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Ei lainkaan havaintoja:&lt;/strong&gt; tarkista 5 V syöttö, yhteinen GND, TX/RX-linjojen ristiinkytkentä ja 256000 baudinopeus. Varmista myös parity NONE ja stop_bits 1.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Laite käynnistyy uudelleen tai yhteys katkeilee:&lt;/strong&gt; älä syötä tutkaa 3,3 V -nastasta. Käytä vakaata 5 V virtalähdettä, jonka virtakyky ylittää 200 mA.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Läsnäolo jää päälle tyhjässä huoneessa:&lt;/strong&gt; rajaa enimmäisetäisyys, tarkista viereiset tilat ja liikkuvat esineet sekä kalibroi taustakohina uudelleen.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Paikallaan oleva henkilö katoaa tunnistuksesta:&lt;/strong&gt; tarkista still-energia ja paikallaanolon porttikohtaiset kynnykset. Varmista, ettei paikallaanolon enimmäisetäisyys ole asetettu liian lyhyeksi.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Tunnistus reagoi käytävään tai viereiseen huoneeseen:&lt;/strong&gt; muuta tutkan suuntaa, lyhennä enimmäisetäisyyttä ja nosta tarvittaessa kyseisten etäisyysporttien kynnysarvoja.&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h2&gt;Rajoitukset ja turvallinen käyttö&lt;/h2&gt;
+&lt;p&gt;LD2410C ei tuota kuvaa eikä ääntä, mutta läsnäolotieto voi silti paljastaa, milloin huonetta käytetään. Pidä Home Assistantin ja ESPHomen yhteydet paikallisina ja suojaa verkkoon pääsy asianmukaisesti. Älä sijoita tutkaa niin, että se valvoo naapurin asuntoa tai muuta tilaa, jonka käyttöön sinulla ei ole oikeutta.&lt;/p&gt;
+&lt;p&gt;Tutka ei tunnista ihmisen henkilöllisyyttä eikä ole luotettava henkilömäärän laskuri. Se voi antaa virheellisiä havaintoja esimerkiksi seinien läpi, liikkuvista verhoista, tuulettimista tai muista taustatekijöistä. Älä käytä sitä murtohälyttimen, paloturvallisuuden, kaatumisen tunnistuksen tai muun turvallisuuskriittisen järjestelmän ainoana anturina.&lt;/p&gt;
+
+&lt;h2&gt;Laajennusideoita&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;Yhdistä läsnäolotieto erilliseen valoisuusanturiin, jolloin valot syttyvät vain pimeällä.&lt;/li&gt;
+&lt;li&gt;Käytä paikallaanolon tunnistusta ilmanvaihdon tehostamiseen ja poissaoloviivettä sen palauttamiseen normaalille tasolle.&lt;/li&gt;
+&lt;li&gt;Vertaa LD2410C:n havaintoja PIR-liiketunnistimeen ja käytä niitä yhdessä, jos haluat vähentää yksittäisen anturin virheitä.&lt;/li&gt;
+&lt;li&gt;Lisää huonekohtainen kalibrointinäkymä Home Assistantiin ja seuraa liike- sekä paikallaanoloenergian arvoja ennen automaatioiden käyttöönottoa.&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h2&gt;Lähteet&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href="https://esphome.io/components/sensor/ld2410/"&gt;ESPHome: LD2410-komponentin virallinen dokumentaatio&lt;/a&gt; – UART-asetukset, binäärisensorit, mittaukset, etäisyysportit ja taustakalibrointi.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://www.elecohm.com/wp-content/uploads/2024/12/HLK-LD2410C-2.pdf"&gt;Hi-Link HLK-LD2410C -käyttöohje ja tekniset tiedot&lt;/a&gt; – käyttöjännite, virrantarve, UART ja lähtöjen logiikkatasot.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://www.home-assistant.io/docs/automation/trigger/"&gt;Home Assistant: automaatioiden käynnistimet&lt;/a&gt; – tilamuutokset ja viiveellä toimivat käynnistimet.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://www.home-assistant.io/docs/automation/action/"&gt;Home Assistant: automaatioiden toiminnot&lt;/a&gt; – valojen ohjaus ja choose-rakenteet.&lt;/li&gt;
+&lt;/ul&gt;
+
+</content:encoded><guid isPermaLink="false">8d308b4e-4e98-4f7d-8784-5472c4d88450</guid><pubDate>Tue, 15 Dec 2026 23:54:55 +0200</pubDate></item>
 </channel>
 </rss>
