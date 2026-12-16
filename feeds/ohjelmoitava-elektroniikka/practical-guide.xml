@@ -701,5 +701,167 @@ mode: restart&lt;/code&gt;&lt;/pre&gt;
 &lt;/ul&gt;
 
 </content:encoded><guid isPermaLink="false">8d308b4e-4e98-4f7d-8784-5472c4d88450</guid><pubDate>Tue, 15 Dec 2026 23:54:55 +0200</pubDate></item>
+
+<item><title>Mittaa 12 voltin tasavirtakuorman kulutus ESP32:lla ja INA219-anturilla</title>
+<description>Rakenna Home Assistantiin liitettävä mittari, joka seuraa 12 V DC -laitteen jännitettä, virtaa, tehoa ja energiankulutusta. Opas sisältää komponentit, korkean puolen virtamittauksen kytkennän, ESPHome-konfiguraation, käyttöönoton, kalibroinnin ja turvallisuusrajat.</description>
+<content:encoded>
+&lt;h2&gt;Projektin idea: näe, mitä 12 voltin laite oikeasti kuluttaa&lt;/h2&gt;
+&lt;p&gt;ESP32:n ja INA219-mittausmoduulin avulla voit seurata esimerkiksi 12 voltin reitittimen, LED-valaisimen, tuulettimen tai muun pienjännitteisen tasavirtakuorman jännitettä, virtaa ja hetkellistä tehoa. ESPHome välittää mittaukset Home Assistantiin, jossa voit näyttää kulutuksen mittarissa, piirtää historiakäyriä ja laskea käytetyn energian kilowattitunteina.&lt;/p&gt;
+&lt;p&gt;Projektin hyöty on siinä, että näet kuorman todellisen käyttäytymisen eri tilanteissa. Voit esimerkiksi verrata laitteen valmiustilan ja aktiivisen käytön kulutusta tai selvittää, kuinka paljon 12 V laite käyttää energiaa vuorokaudessa. Mittaus tapahtuu virtalähteen ja kuorman positiivisen johtimen välissä, joten anturi ei muuta kuorman maareferenssiä.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Vaikeustaso:&lt;/strong&gt; aloittelija–keskitaso. &lt;strong&gt;Arvioitu toteutusaika:&lt;/strong&gt; 1–3 tuntia, jos ESPHome ja Home Assistant ovat jo käytössä. &lt;strong&gt;Arvioitu kustannus:&lt;/strong&gt; noin 12–30 euroa osien ja koteloinnin mukaan. Ohje on dokumentaatioon perustuva esimerkkitoteutus; laitteistoa ei ole fyysisesti rakennettu tai testattu tätä raporttia varten.&lt;/p&gt;
+
+&lt;h2&gt;Tarvikkeet ja rajaukset&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;ESP32 DevKit -kehityskortti, esimerkiksi tavallinen ESP32-WROOM-32-pohjainen kortti.&lt;/li&gt;
+&lt;li&gt;INA219 I²C -virtamittausmoduuli, jossa on tunnettu 0,1 ohmin shunttivastus.&lt;/li&gt;
+&lt;li&gt;Vakaa, eristetty 12 V DC -virtalähde, joka soveltuu mitattavalle kuormalle.&lt;/li&gt;
+&lt;li&gt;Kuorma, jonka virta pysyy tässä esimerkkitoteutuksessa enintään 1 ampeerissa.&lt;/li&gt;
+&lt;li&gt;USB-virtalähde ja datakaapeli ESP32:n ohjelmointiin ja virransyöttöön.&lt;/li&gt;
+&lt;li&gt;Sulake ja sulakepesä 12 V kuorman plusjohtoon, mitoitettuna kuorman ja johdotuksen mukaan.&lt;/li&gt;
+&lt;li&gt;Koekytkentälevy tai ruuviliittimet, sopivat johdot ja tarvittaessa kotelo.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Valitse ensimmäiseen kokeiluun vain pienjännitteinen, tasavirralla toimiva kuorma. Tämä ohje ei ole verkkosähkön mittausohje: älä kytke 230 V AC -johtoja INA219-moduuliin, koekytkentälevylle tai ESP32:een. Jos mittaat suurempaa virtaa tai käytät moottoria, lämmitintä tai muuta induktiivista kuormaa, valitse siihen erikseen mitoitettu mittaus- ja suojaratkaisu.&lt;/p&gt;
+&lt;p&gt;INA219-piiri pystyy mittaamaan korkean puolen jännitettä enintään 26 V:n syöttötasolla Adafruitin moduuliohjeen mukaan. Piirin mittausalue voidaan konfiguroida 16 tai 32 voltin väyläalueelle, mutta tässä käytetään 12 V järjestelmälle 16 V asetusta. Tarkista aina oman moduulisi piiriversio, shunttivastus ja valmistajan raja-arvot.&lt;/p&gt;
+
+&lt;h2&gt;Miten INA219 mittaa virran?&lt;/h2&gt;
+&lt;p&gt;INA219 mittaa shunttivastuksen yli syntyvän pienen jännite-eron ja laskee siitä virran. Kun kuorma on kytketty virtalähteen plusjohtoon sarjaan shunttivastuksen kautta, moduuli voi mitata virtaa niin sanotulta korkean puolen puolelta (high-side current sensing). Tällöin kuorman miinusjohdon ja ESP32:n yhteistä maata ei tarvitse katkaista mittausta varten.&lt;/p&gt;
+&lt;p&gt;Esimerkkimoduulin 0,1 ohmin shuntti tuottaa 1 ampeerin virralla 0,1 voltin jännitehäviön. Shuntin lämpöhäviö on tällöin (P=I^2R=1^2\times0,1=0,1\) wattia. INA219:n ±320 millivoltin suurin shunttimittausalue vastaa 0,1 ohmin vastuksella teoreettisesti 3,2 ampeeria, mutta tätä ei pidä tulkita koko moduulin turvalliseksi jatkuvaksi virtarajaksi. Piirilevyn liittimet, kuparivedot ja shunttivastuksen teholuokka voivat rajoittaa käyttöä aiemmin.&lt;/p&gt;
+&lt;p&gt;Tässä oppaassa asetetaan ohjelmiston odotetuksi enimmäisvirraksi 1,0 A. Se on kalibrointiin käytettävä asetus, ei laitteiston ylivirtasuoja. Sulake ja virtalähteen virtarajoitus ovat edelleen tarpeen.&lt;/p&gt;
+
+&lt;h2&gt;Kytkentä vaihe vaiheelta&lt;/h2&gt;
+&lt;p&gt;INA219-moduulissa on kaksi erillistä sähköistä puolta: mittausliittimet VIN+ ja VIN− sekä logiikan VCC-, GND-, SDA- ja SCL-liitännät. Älä sekoita 12 voltin mittausjännitettä moduulin 3,3 voltin logiikkasyöttöön.&lt;/p&gt;
+&lt;table&gt;
+&lt;tr&gt;&lt;th&gt;INA219-liitäntä&lt;/th&gt;&lt;th&gt;Kytke tähän&lt;/th&gt;&lt;th&gt;Selitys&lt;/th&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;VIN+&lt;/td&gt;&lt;td&gt;12 V virtalähteen plus, sulakkeen jälkeen&lt;/td&gt;&lt;td&gt;Virta tulee anturin shuntin kautta kuormalle.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;VIN−&lt;/td&gt;&lt;td&gt;Kuorman plus&lt;/td&gt;&lt;td&gt;Anturin jälkeinen plusjohdin kuormalle.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;VCC&lt;/td&gt;&lt;td&gt;ESP32:n 3V3&lt;/td&gt;&lt;td&gt;Anturin logiikkasyöttö, ei 12 V.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;GND&lt;/td&gt;&lt;td&gt;ESP32:n GND ja 12 V virtalähteen miinus&lt;/td&gt;&lt;td&gt;Kaikilla laitteilla on yhteinen maa.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;SDA&lt;/td&gt;&lt;td&gt;ESP32 GPIO21&lt;/td&gt;&lt;td&gt;I²C-datalinja.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;SCL&lt;/td&gt;&lt;td&gt;ESP32 GPIO22&lt;/td&gt;&lt;td&gt;I²C-kellolinja.&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;
+&lt;ol&gt;
+&lt;li&gt;Katkaise 12 V virtalähteen jännite ja varmista, ettei kuorma ole kytkettynä.&lt;/li&gt;
+&lt;li&gt;Kytke virtalähteen plusjohto ensin sopivan sulakkeen kautta INA219:n VIN+-liitäntään.&lt;/li&gt;
+&lt;li&gt;Kytke INA219:n VIN− kuorman plusliitäntään.&lt;/li&gt;
+&lt;li&gt;Kytke kuorman miinus suoraan 12 V virtalähteen miinukseen.&lt;/li&gt;
+&lt;li&gt;Kytke ESP32:n GND samaan 12 V järjestelmän miinukseen. Yhteinen maa tarvitaan I²C-viestintään.&lt;/li&gt;
+&lt;li&gt;Kytke INA219:n VCC ESP32:n 3V3-liitäntään sekä SDA ja SCL GPIO21- ja GPIO22-pinnejin.&lt;/li&gt;
+&lt;li&gt;Varmista moduulin piirilevyn merkinnöistä, että I²C-linjojen ylösvetovastukset vetävät linjat 3,3 volttiin. Älä kytke 5 V:n logiikkatasoa ESP32:n GPIO-pinneihin.&lt;/li&gt;
+&lt;li&gt;Tarkista kytkennät ennen kuin kytket 12 V virtalähteen päälle. Mittaa tarvittaessa yleismittarilla, ettei plus- ja miinusjohtimien välillä ole oikosulkua.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;ESP32 saa tässä esimerkissä virtansa USB-liitännästä. Älä syötä 12 volttia ESP32:n 3V3-, 5V- tai VIN-liitäntään, ellei kortin valmistaja nimenomaisesti määrittele kyseistä syöttöä ja sen rajoja. Käytä erillistä, asianmukaista USB-virtalähdettä.&lt;/p&gt;
+
+&lt;h2&gt;ESPHome-konfiguraatio&lt;/h2&gt;
+&lt;p&gt;Lisää ESP32 Home Assistantiin ESPHome Device Builderilla ja ota käyttöön Wi-Fi-, API- ja OTA-asetukset. Alla oleva esimerkki näyttää INA219:n neljä mittausta: väyläjännitteen, shunttijännitteen, virran ja tehon. ESPHome-komponentti edellyttää, että I²C-väylä on määritelty erikseen.&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;esphome:
+  name: dc-power-monitor
+  friendly_name: 12 V DC -kulutusmittari
+
+esp32:
+  board: esp32dev
+  framework:
+    type: arduino
+
+logger:
+
+api:
+
+ota:
+  - platform: esphome
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+
+i2c:
+  sda: GPIO21
+  scl: GPIO22
+  scan: true
+  frequency: 100kHz
+
+sensor:
+  - platform: ina219
+    address: 0x40
+    shunt_resistance: 0.1 ohm
+    max_voltage: 16.0V
+    max_current: 1.0A
+    update_interval: 5s
+
+    bus_voltage:
+      name: "12 V kuorman jännite"
+      accuracy_decimals: 2
+
+    shunt_voltage:
+      name: "INA219 shunttijännite"
+      accuracy_decimals: 4
+
+    current:
+      name: "12 V kuorman virta"
+      accuracy_decimals: 3
+
+    power:
+      name: "12 V kuorman teho"
+      accuracy_decimals: 2&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Esimerkki olettaa, että kortti on tavallinen ESP32 DevKit ja että INA219-moduulin I²C-osoite on 0x40. Osoite voi muuttua moduulin osoitejumpperien tai valmistajan toteutuksen mukaan. Käynnistyksen yhteydessä ESPHome voi etsiä I²C-laitteita, ja lokista voi tarkistaa, löytyykö anturi. Jos osoite on eri, muuta konfiguraation &lt;code&gt;address&lt;/code&gt;-arvoa.&lt;/p&gt;
+&lt;p&gt;ESPHome-parametrit &lt;code&gt;max_voltage&lt;/code&gt; ja &lt;code&gt;max_current&lt;/code&gt; auttavat mittauspiirin konfiguroinnissa odotetun käyttöalueen mukaan. &lt;code&gt;max_current: 1.0A&lt;/code&gt; ei rajoita virtaa eikä suojaa shunttia. Jos kuorma voi ylittää tämän arvon, suunnittele mittaus uudelleen ja valitse shuntti sekä moduuli niiden todellisen virrankeston mukaan.&lt;/p&gt;
+
+&lt;h2&gt;Käyttöönotto ja mittauksen tarkistus&lt;/h2&gt;
+&lt;ol&gt;
+&lt;li&gt;Asenna ESPHome-konfiguraatio ESP32:een ja avaa laitteen loki.&lt;/li&gt;
+&lt;li&gt;Varmista, että I²C-skannaus löytää INA219:n. Tavallisen moduulin oletusosoite on 0x40.&lt;/li&gt;
+&lt;li&gt;Pidä 12 V kuorma ensin irti. Tarkista, että väyläjännite näyttää järkevää arvoa eikä virta ole merkittävästi positiivinen.&lt;/li&gt;
+&lt;li&gt;Kytke kuorma ja tarkista, että virta ja teho kasvavat. Jos virran etumerkki on negatiivinen, tarkista VIN+- ja VIN−-liitäntöjen suunta.&lt;/li&gt;
+&lt;li&gt;Mittaa yleismittarilla kuorman jännite ja vertaa sitä INA219:n väyläjännitteeseen. Vertaa virtaa tarvittaessa sarjaan kytketyllä, riittävän tarkalla tasavirtamittarilla.&lt;/li&gt;
+&lt;li&gt;Testaa vähintään kaksi kuormitustilaa, esimerkiksi valmiustila ja aktiivinen käyttö. Kirjaa ylös vertailumittarin ja INA219:n lukemat.&lt;/li&gt;
+&lt;li&gt;Anna laitteen käydä pidempään ja tarkkaile, lämpenevätkö shuntti, liittimet tai johdot epätavallisesti. Jos jokin osa kuumenee, katkaise virta ja selvitä syy.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;INA219:n mittaus ei ole automaattisesti kalibroitu laboratoriomittaus. Tarkkuuteen vaikuttavat shunttivastuksen todellinen arvo, moduulin laatu, johdotus, lämpötila, mittausalue ja kuorman vaihtelu. Jos haluat parantaa tarkkuutta, tarkista shunttivastuksen arvo ja toleranssi sekä vertaa mittausta tunnettuun vertailulaitteeseen.&lt;/p&gt;
+
+&lt;h2&gt;Energiankulutus kilowattitunteina Home Assistantissa&lt;/h2&gt;
+&lt;p&gt;INA219 antaa hetkellisen tehon watteina. Energiankulutus saadaan integroimalla teho ajan yli. Esimerkiksi 12,0 voltin kuorma, joka käyttää 0,8 ampeeria, kuluttaa hetkellisesti noin 9,6 wattia. Jos se käy samalla teholla kymmenen tuntia, energiaa kuluu noin 96 wattituntia eli 0,096 kilowattituntia.&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;Avaa Home Assistantissa &lt;strong&gt;Asetukset → Laitteet ja palvelut → Aputoiminnot&lt;/strong&gt;.&lt;/li&gt;
+&lt;li&gt;Luo uusi &lt;strong&gt;Integral sensor&lt;/strong&gt; eli integraalianturi.&lt;/li&gt;
+&lt;li&gt;Valitse syötteeksi ESPHome-laitteen tehosensori.&lt;/li&gt;
+&lt;li&gt;Valitse aikayksiköksi tunnit ja mittayksikön etuliitteeksi kilo, jotta tulos muodostuu kilowattitunneiksi.&lt;/li&gt;
+&lt;li&gt;Nimeä anturi esimerkiksi ”12 V kuorman energia”.&lt;/li&gt;
+&lt;li&gt;Jos haluat päivä-, viikko- tai kuukausikohtaiset summat, luo energiantuonnin anturista Utility Meter -apuohjelma.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;Integraalianturi alkaa kerryttää energiaa luontihetkestään eteenpäin; aiempia kulutuksia ei lasketa takautuvasti. Tarkista, että energiasensorin yksikkö ja tilaluokka ovat Home Assistantin energiaominaisuuksien edellyttämällä tavalla. Jos kuorma voi tuottaa energiaa takaisin virtalähteeseen, positiivisen ja negatiivisen tehon käsittely pitää suunnitella erikseen.&lt;/p&gt;
+
+&lt;h2&gt;Laajennukset ja vaihtoehdot&lt;/h2&gt;
+&lt;h3&gt;Seuraa useampaa kuormaa&lt;/h3&gt;
+&lt;p&gt;Voit lisätä jokaiselle kuormalle oman INA219-moduulin, jos niiden I²C-osoitteet voidaan asettaa erillisiksi. Useita antureita voi liittää samaan I²C-väylään, mutta osoiteristiriidat on ratkaistava moduulin jumpperien tai I²C-multiplekserin avulla. Jokaisella kuormalla tulee olla oma oikein mitoitettu shuntti ja sulake.&lt;/p&gt;
+&lt;h3&gt;Suurempi virta tai parempi mittaustarkkuus&lt;/h3&gt;
+&lt;p&gt;Jos kuorma ylittää yhden ampeerin, älä vain muuta &lt;code&gt;max_current&lt;/code&gt;-arvoa suuremmaksi. Tarkista shuntin virrankesto, tehohäviö, liittimet ja piirilevyn kuparivedot. Suurempiin virtoihin voi sopia paremmin ulkoinen, pienemmän resistanssin shuntti ja siihen tarkoitettu mittauspiiri, esimerkiksi INA226-yhteensopiva moduuli. Valitse kokonaisuus mittausalueen, tarkkuuden ja lämmönhallinnan perusteella.&lt;/p&gt;
+&lt;h3&gt;Lisää kuorman tilatiedot&lt;/h3&gt;
+&lt;p&gt;Voit lisätä ESP32:een painikkeen tai digitaalisen tulon, joka merkitsee kuorman toimintatilan. Home Assistantissa voit silloin verrata energiankulutusta esimerkiksi laitteen valmius-, normaali- ja tehotilassa. Toinen mahdollisuus on tallentaa jännite, virta ja teho tietokantaan ja tehdä niistä pitkän aikavälin kuvaajat.&lt;/p&gt;
+
+&lt;h2&gt;Vianetsintä&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;INA219 ei löydy I²C-skannauksessa:&lt;/strong&gt; tarkista VCC, GND, SDA ja SCL sekä kortin pinout. Varmista, että moduuli saa 3,3 V logiikkasyötön ja että I²C-osoite on oikea.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Virta on aina nolla:&lt;/strong&gt; tarkista, että kuorman plus kulkee VIN+- ja VIN−-liitäntöjen kautta. Pelkkä kuorman rinnalle kytketty anturi ei mittaa virtaa.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Virran etumerkki on väärä:&lt;/strong&gt; vaihda mittausjohtimien suunta VIN+- ja VIN−-liitäntöjen välillä, kun virta on katkaistu.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Jännite näyttää väärältä:&lt;/strong&gt; tarkista yhteinen maa ja vertaa arvoa yleismittariin. Varmista myös, että mittaat kuorman puoleista väyläjännitettä etkä syötä 12 V logiikan VCC-nastaan.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Lukemat hyppivät:&lt;/strong&gt; tarkista liittimet, johtimien pituudet, virtalähteen vakaus ja kuorman mahdolliset virtapiikit. Pidennä päivitysväliä tai suodata mittauksia, jos nopeaa reagointia ei tarvita.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Shuntti tai liitin kuumenee:&lt;/strong&gt; katkaise virta. Tarkista virta, shuntin teholuokka, johtimien poikkipinta ja liitosten laatu. Älä jatka käyttöä, ennen kuin lämpenemisen syy on ratkaistu.&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h2&gt;Turvallisuus&lt;/h2&gt;
+&lt;p&gt;Pidä ensimmäinen toteutus 12 voltin tasavirrassa ja käytä virtalähdettä, jossa on ylivirta- ja oikosulkusuojaus. Sijoita sulake mahdollisimman lähelle virtalähteen plusnapaa ja mitoita se johdotuksen sekä kuorman mukaan. Älä ylitä moduulin, shuntin, liittimien tai johtimien nimellisarvoja.&lt;/p&gt;
+&lt;p&gt;Moottorit ja muut induktiiviset kuormat voivat synnyttää kytkentäpiikkejä, jotka vaurioittavat mittauspiiriä. Käytä kuormalle sopivaa takaisinkytkentädiodia, TVS-suojaa tai moottoriohjainta valmistajan ohjeiden mukaisesti. Älä kytke moottoria suoraan ESP32:n GPIO-pinniin. Pidä virtalähde irrotettuna aina, kun muutat johdotusta.&lt;/p&gt;
+
+&lt;h2&gt;Hyödylliset lähteet&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href="https://esphome.io/components/sensor/ina219/"&gt;ESPHome: INA219 DC Current Sensor&lt;/a&gt; – virallinen komponenttidokumentaatio, I²C-asetukset ja kaikki neljä mittauskanavaa.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://learn.adafruit.com/adafruit-ina219-current-sensor-breakout"&gt;Adafruit: INA219 Current Sensor Breakout&lt;/a&gt; – korkean puolen mittauksen toimintaperiaate, shunttivastuksen ominaisuudet ja induktiivisten kuormien varoitukset.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://www.ti.com/lit/ds/symlink/ina219.pdf"&gt;Texas Instruments: INA219-datasheet&lt;/a&gt; – sähköiset raja-arvot, mittausalueet, shunttijännite ja mittauspiirin konfigurointi.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://www.home-assistant.io/docs/energy/electricity-grid/"&gt;Home Assistant: Energy dashboard ja integraalianturi&lt;/a&gt; – tehon integrointi energiaksi ja energiasensorin vaatimukset.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://esphome.io/components/sensor/ina2xx/"&gt;ESPHome: INA2xx-mittauspiirit&lt;/a&gt; – vaihtoehtoinen komponenttiperhe, jos INA219:n virta- tai tarkkuusalue ei riitä.&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h2&gt;Hyvä ensimmäinen tavoite&lt;/h2&gt;
+&lt;p&gt;Rakenna ensin yksi mittauskanava ja mittaa vain yhtä 12 V kuormaa. Varmista yleismittarilla jännite ja vertailumittarilla virta ennen kuin luotat Home Assistantin historiatietoihin. Kun perusmittaus toimii vakaasti, lisää energiaintegraali ja vasta sen jälkeen useampia kuormia tai automaatioita. Näin erotat mittauspiirin, ESPHome-konfiguraation ja Home Assistantin ongelmat toisistaan.&lt;/p&gt;
+</content:encoded><guid isPermaLink="false">f2f1580b-cfb0-403c-a13e-672a7c5f7e8d</guid><pubDate>Wed, 16 Dec 2026 06:59:23 +0200</pubDate></item>
 </channel>
 </rss>
