@@ -239,5 +239,20 @@
 &lt;h2&gt;Rajaus ja päällekkäisyystarkistus&lt;/h2&gt;
 &lt;p&gt;Varsinainen raportointijakso oli 17.12.2026 klo 06.53.14–07.36.26 Suomen aikaa. Jakson lyhyydestä huolimatta raporttiin otettiin mukaan myös 9.–16. joulukuuta julkaistuja olennaisia, aiemmin Uutiset/Avaruus-syötteessä käsittelemättömiä tutkimus- ja tehtäväpäivityksiä. Aiemmin raportoidut ESA:n eurooppalaisen miehitetyn avaruuslennon ohjelmapäätös, Roman-avaruusteleskoopin ensikuvat, OSIRIS-RExin Bennu-näytteiden aiemmat löydöt ja Starship Flight 16:n aikataulu jätettiin toistamatta. Hubble-teleskoopin uusi kuva vuonna 2023 havaitusta supernovasta jätettiin pois, koska se ei tuonut uutta tutkimustulosta. USSF-491-lennon lopputulosta ei raportoitu, koska vahvistettua laukaisutietoa ei ollut saatavilla.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">de4e383b-a102-4bd0-8a50-1390ab8c2e23</guid><pubDate>Thu, 17 Dec 2026 07:38:05 +0200</pubDate></item>
+
+<item><title>Avaruusraportti 17.12.2026: SpaceX laukaisi salaisen USSF-491-tehtävän kiertoradalle</title>
+<description>SpaceX:n Falcon 9 nousi Vandenbergistä 17. joulukuuta ja vei Yhdysvaltain avaruusvoimien luokitellun USSF-491-tehtävän matalalle Maan kiertoradalle. Ensimmäinen vaihe palasi onnistuneesti droneshipille. Hyötykuorman tarkkaa sisältöä ei ole julkistettu.</description>
+<content:encoded>
+&lt;h2&gt;SpaceX laukaisi USSF-491-tehtävän Vandenbergistä&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;17.12.2026 klo 08.19 Suomen aikaa&lt;/strong&gt; SpaceX:n Falcon 9 -kantoraketti nousi Vandenberg Space Force Basen laukaisukompleksista 4E Kaliforniassa Yhdysvaltain avaruusvoimien USSF-491-tehtävälle. Laukaisu tapahtui kello 06.19 UTC, ja tehtävä suuntautui matalalle Maan kiertoradalle. Space.comin laukaisuraportin mukaan lento sujui suunnitellusti: raketin ensimmäinen vaihe palasi noin kahdeksan ja puolen minuutin kuluttua laukaisusta Of Course I Still Love You -droneshipille Tyynellämerellä.&lt;/p&gt;
+&lt;p&gt;Tehtävän hyötykuorma on luokiteltu, eikä SpaceX tai Yhdysvaltain avaruusvoimat ole julkistanut sen tarkkaa sisältöä. Laukaisuseurannan ja alan ennakkotietojen perusteella tehtävä liittyy Space Data Network (SDN) Backbone -verkkoon, jonka tarkoituksena on muodostaa matalalle kiertoradalle sotilaalliseen käyttöön hajautettu, suuren kapasiteetin tiedonsiirtoverkko. Space.comin mukaan Starshield-satelliittien kuulumista hyötykuormaan on arvioitu, mutta sitä ei ole voitu vahvistaa. Siksi niitä ei pidä esittää varmistettuna hyötykuormana.&lt;/p&gt;
+&lt;p&gt;Space.comin mukaan USSF-491 oli Falcon 9:n vuoden 2026 131. laukaisu ja kyseisen ensimmäisen vaiheen 19. lento. Toistokäyttöisen kantoraketin onnistunut palautus on erillinen onnistuminen itse hyötykuorman kiertoradalle viennistä; luokitellun tehtävän tarkkaa kiertorataa tai satelliittien käyttöönoton yksityiskohtia ei ole julkisesti vahvistettu.&lt;/p&gt;
+&lt;h3&gt;Lähteet&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href="https://www.space.com/space-exploration/launches-spacecraft/spacex-falcon-9-launch-space-force-classified-ussf-491-mission"&gt;Space.com: SpaceX launches classified mission to orbit for the U.S. Space Force&lt;/a&gt; (17.12.2026).&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://www.everylaunch.space/launches/falcon-9-block-5-ussf-491"&gt;EveryLaunch: Falcon 9 Block 5 – USSF-491, laukaisun toteutuminen ja tehtävän perustiedot&lt;/a&gt; (17.12.2026).&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://www.spacex.com/launches/ussf491"&gt;SpaceX: USSF-491-tehtävän virallinen sivu&lt;/a&gt;.&lt;/li&gt;
+&lt;/ul&gt;
+</content:encoded><guid isPermaLink="false">0d571979-1030-48aa-abaa-8f84e00fae1a</guid><pubDate>Thu, 17 Dec 2026 15:50:47 +0200</pubDate></item>
 </channel>
 </rss>
