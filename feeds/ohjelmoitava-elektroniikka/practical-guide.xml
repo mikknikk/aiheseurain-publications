@@ -1109,5 +1109,68 @@ actions:
 &lt;/ul&gt;
 &lt;p&gt;Hyvä ensimmäinen tavoite on yksi huone ja yksi valo. Varmista ensin, että anturi tunnistaa paikallaan istumisen ja pysyy hiljaa tyhjässä huoneessa. Lisää vasta sen jälkeen automaatio ja viimeistele kotelointi, kun mittaukset ovat olleet luotettavia.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">3789a87a-72ca-4f37-a342-31beb6cd0797</guid><pubDate>Thu, 17 Dec 2026 07:48:02 +0200</pubDate></item>
+
+<item><title>TinyGo 0.45 ja ESP32-P4: näin arvioit uuden alustan ensimmäiseen projektiin</title>
+<description>TinyGo 0.45 tuo alustavan ESP32-P4-tuen ja uusia oheislaitetoimintoja. Käytännön opas auttaa tarkistamaan kehitysympäristön, valitsemaan tuetun kortin ja etenemään pienestä USB-sarjaporttitestistä kohti omaa laiteprojektia.</description>
+<content:encoded>
+&lt;h2&gt;Go-kieli siirtyy yhä lähemmäs mikrokontrolleria&lt;/h2&gt;
+&lt;p&gt;TinyGo 0.45.0 julkaistiin joulukuun alussa 2026. Julkaisun merkittävimpiin laitteistomuutoksiin kuuluu alustava tuki Espressifin ESP32-P4-piirille. TinyGo-projektin mukaan ensimmäinen toteutus kattaa muun muassa USB-sarjaliikenteen, PSRAM-muistin, GDMA:n, I²C:n, SPI:n, liukulukuyksikön ja moniydinaikatauluttimen. ESP32-P4:n kellotaajuudeksi ilmoitetaan 360 MHz. Kyse on kuitenkin alustavasta tuesta, ei lupauksesta siitä, että jokainen piirille tarkoitettu kortti tai oheislaite toimisi jo kaikissa käyttötapauksissa.&lt;/p&gt;
+&lt;p&gt;Julkaisun toinen tärkeä muutos on kehityskoneen vaatimus: TinyGo 0.45 tarvitsee Go 1.26:n tai uudemman. Vanha Go-asennus voi siis estää kääntämisen, vaikka itse mikrokontrollerikortti olisi tuettu.&lt;/p&gt;
+&lt;p&gt;Lähde: &lt;a href="https://tinygo.org/blog/2026/tinygo-0.45-reflect-on-this/"&gt;TinyGo-tiimin julkaisutiedote 0.45&lt;/a&gt; (2.12.2026) ja &lt;a href="https://github.com/tinygo-org/tinygo/releases"&gt;TinyGon virallinen julkaisuarkisto&lt;/a&gt;.&lt;/p&gt;
+
+&lt;h2&gt;Mitä ESP32-P4:llä kannattaa kokeilla?&lt;/h2&gt;
+&lt;p&gt;ESP32-P4 on suunnattu erityisesti ihmisen ja laitteen välisiin käyttöliittymiin (HMI). Sen ympärille voi rakentaa esimerkiksi kosketusnäytöllisen ohjauspaneelin, mittauspäätteen, paikallisen käyttöliittymän tai laitteen, joka kerää anturitietoa ja esittää sen näytöllä. TinyGo 0.45:n alustatuki antaa Go-ohjelmoijalle mahdollisuuden kokeilla näitä sovelluksia ilman, että koko ohjelmisto täytyy kirjoittaa C/C++:lla.&lt;/p&gt;
+&lt;p&gt;Julkaisussa mainitaan kolme korttia: Waveshare ESP32-P4-NANO, Elecrow CrowPanel ESP32-P4 10.1 ja Waveshare ESP32-P4-Module-DEV-KIT. Korttien liitännät, näytöt, virransyöttö ja laajennusmahdollisuudet poikkeavat toisistaan. Valitse kortti vasta, kun olet listannut projektin tarvitsemat liitännät ja näytön ominaisuudet.&lt;/p&gt;
+
+&lt;h2&gt;Vaihe 1: varmista kehitysympäristö&lt;/h2&gt;
+&lt;ol&gt;
+&lt;li&gt;Tarkista Go-versio komennolla &lt;code&gt;go version&lt;/code&gt;. Päivitä Go vähintään versioon 1.26.&lt;/li&gt;
+&lt;li&gt;Asenna TinyGo 0.45.0 käyttöjärjestelmällesi tarkoitetulla tavalla. Käytä virallista &lt;a href="https://tinygo.org/getting-started/install/"&gt;asennusohjetta&lt;/a&gt; äläkä sekoita järjestelmän Go-kääntäjää ja TinyGo-asennusta toisiinsa.&lt;/li&gt;
+&lt;li&gt;Tarkista, että asennus vastaa odotettua versiota komennolla &lt;code&gt;tinygo version&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;Listaa käytettävissä olevat laitekohteet komennolla &lt;code&gt;tinygo targets&lt;/code&gt; ja etsi oman korttisi täsmällinen kohdenimi.&lt;/li&gt;
+&lt;li&gt;Lue kyseisen kohteen laitekohtainen määritys ja tarkista USB-liitäntä, flash-muisti, PSRAM sekä käytettävissä olevat GPIO-, I²C- ja SPI-toiminnot.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;Älä arvaa kortin kohdenimeä tai kopioi toisen ESP32-P4-kortin asetuksia. Jos korttisi ei näy TinyGon tuettujen kohteiden luettelossa, älä oleta yleisen ESP32-kohteen toimivan sille.&lt;/p&gt;
+
+&lt;h2&gt;Vaihe 2: aloita USB-sarjayhteydestä&lt;/h2&gt;
+&lt;p&gt;Ensimmäisen kokeen kannattaa olla mahdollisimman pieni: käännä ohjelma, lataa se kortille ja varmista, että laite pystyy lähettämään käynnistysviestin USB-sarjaporttiin. Näin erotat työkaluketjun, USB-yhteyden ja varsinaisen sovelluslogiikan ongelmat toisistaan ennen näytön tai anturien lisäämistä.&lt;/p&gt;
+&lt;p&gt;TinyGon esimerkkiohjelmat ja kohdekohtaiset ohjeet löytyvät &lt;a href="https://tinygo.org/docs/"&gt;virallisesta dokumentaatiosta&lt;/a&gt;. Käytä juuri valitulle ESP32-P4-kohteelle dokumentoitua sarjaporttirajapintaa ja tarkista ennen kääntämistä, että kyseinen toiminto kuuluu tuen piiriin. USB-sarjaportin toimiminen ei vielä todista, että näytönohjaimet, kamerat tai kaikki muut oheislaitteet olisivat tuettuja.&lt;/p&gt;
+
+&lt;h2&gt;Vaihe 3: lisää oheislaitteet yksi kerrallaan&lt;/h2&gt;
+&lt;p&gt;Kun perusyhteys toimii, etene pienin askelin:&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;Kokeile yhtä I²C-laitetta, esimerkiksi lämpötila-anturia. Tarkista anturin käyttöjännite, osoite ja väylän pull-up-vastukset.&lt;/li&gt;
+&lt;li&gt;Kokeile SPI-väylää esimerkiksi näytön kanssa. Varmista kortin dokumentaatiosta kellon, datalinjojen ja chip select -signaalin pinnit.&lt;/li&gt;
+&lt;li&gt;Mittaa PSRAM-muistin tunnistuminen ja käytettävyys erillisellä testillä ennen kuin sijoitat siihen suuria kuvapuskureita.&lt;/li&gt;
+&lt;li&gt;Lisää vasta tämän jälkeen käyttöliittymän piirto, kosketusohjaus ja taustalla tapahtuva mittaus tai verkkoliikenne.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;Pidä jokaisesta vaiheesta toimiva versio tallessa. Jos uusi oheislaite rikkoo ohjelman, voit palata viimeiseen toimivaan kokoonpanoon ja rajata ongelman yhteen muutokseen.&lt;/p&gt;
+
+&lt;h2&gt;Mitä TinyGo 0.45 tuo muille alustoille?&lt;/h2&gt;
+&lt;p&gt;Julkaisu ei koske vain ESP32-P4:ää. Alkuperäisen ESP32:n cores-aikataulutin toimii nyt, WROVER-moduulien PSRAM-tukea on parannettu, ja ESP32-S3:n Octal-PSRAM-tuki on mukana. ESP32-C6 saa Wi-Fi-tuen espradio-paketin kautta sekä PWM-, SPI- ja flash-toimintoja. ESP32- ja ESP32-S3-alustoille lisättiin kapasitiivisen kosketuksen tukea, ja useille ESP32-perheen laitteille tuli watchdog-tuki. Lisäksi mukana on Arduino Nano R4:n kohde.&lt;/p&gt;
+&lt;p&gt;Tarkka ominaisuuslista löytyy &lt;a href="https://tinygo.org/blog/2026/tinygo-0.45-reflect-on-this/"&gt;TinyGo-tiimin julkaisutiedotteesta&lt;/a&gt; ja &lt;a href="https://github.com/tinygo-org/tinygo/releases/tag/v0.45.0"&gt;version 0.45.0 julkaisutiedoista&lt;/a&gt;. Tarkista jokainen tarvitsemasi oheislaite erikseen: saman ESP32-perheen eri piirit eivät tarjoa identtistä laitteistotukea.&lt;/p&gt;
+
+&lt;h2&gt;Projektiehdotus: pieni HMI-mittauspääte&lt;/h2&gt;
+&lt;p&gt;Hyvä ensimmäinen oma projekti on työpöydälle sijoitettava mittauspääte. Se voi näyttää yhden tai kahden anturin mittausarvot, viimeisimmän päivitysajan ja yksinkertaisen tilailmaisimen. ESP32-P4-kortin valintaan vaikuttavat erityisesti näytön liitäntä, muistin tarve ja se, halutaanko käyttöliittymään kosketusohjaus.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Laitteisto:&lt;/strong&gt; tuettu ESP32-P4-kehityskortti, yhteensopiva näyttö, yksi I²C-anturi, USB-virtalähde ja tarvittavat kaapelit.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Ohjelmisto:&lt;/strong&gt; TinyGo 0.45.0, Go 1.26 tai uudempi sekä kortin kohteelle sopivat ajurit ja kirjastot.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Ensimmäinen tavoite:&lt;/strong&gt; näytä käynnistysviesti ja anturin raakalukema. Lisää yksiköt, suodatus ja graafinen käyttöliittymä vasta mittauksen toimittua.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Testaus:&lt;/strong&gt; käynnistä laite useita kertoja, irrota anturi, testaa virheellinen lukema ja varmista, ettei käyttöliittymä jää näyttämään vanhaa arvoa ilman tilatietoa.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Tämä on sovellettava projektiehdotus, ei väite valmiiksi testatusta ESP32-P4-toteutuksesta. Tarkista näytön ajurin ja kosketusohjaimen TinyGo-yhteensopivuus ennen komponenttien tilaamista. Jos ajuria ei ole, voit aloittaa sarjaporttiin tulostavasta mittauspäätteestä tai valita näytölle toisen ohjelmointiympäristön.&lt;/p&gt;
+
+&lt;h2&gt;Vaikeustaso ja resurssit&lt;/h2&gt;
+&lt;p&gt;TinyGo-ympäristön asentaminen ja yksinkertainen sarjaporttikoe ovat keskitasoa Go- ja komentorivityökalut tuntevalle. Täysi kosketusnäytöllinen HMI-laite on edistynyt projekti, koska kortin laiteajurit, näyttö, muistinhallinta ja käyttöliittymä täytyy sovittaa yhteen. Aika ja kustannukset riippuvat valitusta kortista ja näytöstä; älä tee hankintapäätöstä pelkän piirisarjan ominaisuuslistan perusteella.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href="https://tinygo.org/docs/"&gt;TinyGo-dokumentaatio&lt;/a&gt; – asennus, komennot, laitekohteet ja ohjelmointirajapinnat.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://tinygo.org/blog/2026/tinygo-0.45-reflect-on-this/"&gt;TinyGo 0.45 – Reflect On This&lt;/a&gt; – virallinen laitteistotuen ja ohjelmistomuutosten kuvaus.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/tinygo-org/tinygo/releases/tag/v0.45.0"&gt;TinyGo v0.45.0&lt;/a&gt; – version julkaisutiedot ja lähdekoodiin liittyvät muutokset.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://www.espressif.com/en/products/socs/esp32-p4"&gt;Espressif ESP32-P4&lt;/a&gt; – piirin virallinen tuotesivu ja tekniset lähtötiedot.&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h2&gt;Mistä kannattaa aloittaa?&lt;/h2&gt;
+&lt;p&gt;Jos sinulla on jo ESP32-P4-kortti, aloita tarkistamalla sen tarkka malli TinyGon kohdeluettelosta. Asenna Go 1.26+, TinyGo 0.45.0 ja testaa USB-sarjayhteys. Jos vasta harkitset kortin hankintaa, valitse ensin projektiin tarvittava näyttö ja liitännät ja varmista niiden ajurituki. TinyGo 0.45 avaa kiinnostavan uuden reitin Go-ohjelmointiin mikrokontrollereilla, mutta onnistunut projekti alkaa edelleen laitekohtaisen yhteensopivuuden tarkistamisesta.&lt;/p&gt;
+</content:encoded><guid isPermaLink="false">bde70c53-875f-4496-8d52-ea61b8b8997f</guid><pubDate>Thu, 17 Dec 2026 19:20:48 +0200</pubDate></item>
 </channel>
 </rss>
