@@ -863,5 +863,102 @@ sensor:
 &lt;h2&gt;Hyvä ensimmäinen tavoite&lt;/h2&gt;
 &lt;p&gt;Rakenna ensin yksi mittauskanava ja mittaa vain yhtä 12 V kuormaa. Varmista yleismittarilla jännite ja vertailumittarilla virta ennen kuin luotat Home Assistantin historiatietoihin. Kun perusmittaus toimii vakaasti, lisää energiaintegraali ja vasta sen jälkeen useampia kuormia tai automaatioita. Näin erotat mittauspiirin, ESPHome-konfiguraation ja Home Assistantin ongelmat toisistaan.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">f2f1580b-cfb0-403c-a13e-672a7c5f7e8d</guid><pubDate>Wed, 16 Dec 2026 06:59:23 +0200</pubDate></item>
+
+<item><title>Rakenna paristokäyttöinen e-paper-sääasema ESP32:lla</title>
+<description>Pieni ESP32-C3 ja 1,54 tuuman kolmivärinen e-paper-näyttö muodostavat sääaseman, joka hakee säätiedot verkosta, päivittää näytön muutaman tunnin välein ja nukkuu päivitysten välissä. Ohje kattaa osat, kytkennät, ohjelmiston, virransäästön ja turvallisen testauksen.</description>
+<content:encoded>
+&lt;h2&gt;Idea: säätaulu, joka ei tarvitse jatkuvasti päällä olevaa näyttöä&lt;/h2&gt;
+&lt;p&gt;ESP32:lla voi rakentaa pienen sääaseman, joka näyttää esimerkiksi lämpötilan, tuntuman, kosteuden, tuulen, säätilan sekä auringonnousun ja -laskun. E-paper-näyttö säilyttää kuvan ilman jatkuvaa virransyöttöä, joten mikrokontrolleri voi hakea tiedot, piirtää uuden näkymän ja siirtyä sen jälkeen syvään lepotilaan.&lt;/p&gt;
+&lt;p&gt;Tämä opas perustuu avoimeen &lt;a href="https://github.com/barkinsarikartal/ESP32_e-Paper_Weather_Station"&gt;ESP32 e-Paper Weather Station&lt;/a&gt; -projektiin. Sen toteutus tukee sekä ESP32-WROOM-32U-kehityskorttia että Seeed Studio XIAO ESP32C3:a, Wavesharen 1,54 tuuman kolmiväristä B V2 -näyttöä ja OpenWeatherMapin rajapintaa. Projekti päivittää näytön onnistuneen tiedonhaun jälkeen neljän tunnin välein ja yrittää verkkovirheen jälkeen uudelleen kymmenen minuutin kuluttua.&lt;/p&gt;
+&lt;p&gt;Kyse on verkkopalvelun säätiedoista, ei paikallisesta ulkoanturista. Laite tarvitsee Wi-Fi-yhteyden ja API-avaimen. Halutessasi voit lisätä myöhemmin esimerkiksi BME280-anturin mittaamaan sisätilan lämpötilaa, kosteutta ja ilmanpainetta.&lt;/p&gt;
+
+&lt;h2&gt;Tarvikkeet&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Seeed Studio XIAO ESP32C3&lt;/strong&gt; – pieni Wi-Fi- ja Bluetooth LE -mikrokontrollerikortti, jossa on USB-C ja akun latauspiiri.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Waveshare 1.54inch e-Paper Module (B) V2&lt;/strong&gt; – 200 × 200 pikselin musta-valko-punainen näyttö, jossa on SPI-liitäntä ja SSD1680-ohjain.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;3,7 voltin suojattu Li-ion-akku&lt;/strong&gt; tai tarkoitukseen sopiva suojattu LiPo-akku. Projektin esimerkissä käytetään 18650-kennoa.&lt;/li&gt;
+&lt;li&gt;USB-C-datakaapeli ohjelmointiin ja lataukseen.&lt;/li&gt;
+&lt;li&gt;Hyppylankoja ja tarvittaessa juotosvälineet tai valmiiksi juotetut liitinrimat.&lt;/li&gt;
+&lt;li&gt;Valinnainen 3D-tulostettu kotelo ja akun pidike.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Yksinkertaisin prototyyppi voidaan tehdä ilman koteloa. Jos aiot käyttää laitetta akulla, varmista ennen hankintaa, että akun liitäntä sopii valitsemaasi XIAO-kortin versioon. Älä käytä vaurioitunutta tai suojaamatonta kennoa.&lt;/p&gt;
+
+&lt;h2&gt;Kytkentä XIAO ESP32C3:een&lt;/h2&gt;
+&lt;p&gt;Projektin dokumentoima pinniyhdistelmä on seuraava. Kytke näytön logiikka ja syöttö 3,3 volttiin; älä oleta, että kaikkien näyttöversioiden tai paljaiden paneelien 5 voltin yhteensopivuus olisi sama.&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;&lt;tr&gt;&lt;th&gt;E-paper-näyttö&lt;/th&gt;&lt;th&gt;XIAO ESP32C3&lt;/th&gt;&lt;th&gt;Tehtävä&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;&lt;td&gt;VCC&lt;/td&gt;&lt;td&gt;3V3&lt;/td&gt;&lt;td&gt;Virransyöttö&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;GND&lt;/td&gt;&lt;td&gt;GND&lt;/td&gt;&lt;td&gt;Maadoitus&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;DIN&lt;/td&gt;&lt;td&gt;D10 / GPIO10&lt;/td&gt;&lt;td&gt;SPI MOSI&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;CLK&lt;/td&gt;&lt;td&gt;D8 / GPIO8&lt;/td&gt;&lt;td&gt;SPI SCK&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;CS&lt;/td&gt;&lt;td&gt;D7 / GPIO20&lt;/td&gt;&lt;td&gt;Chip select&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;DC&lt;/td&gt;&lt;td&gt;D6 / GPIO21&lt;/td&gt;&lt;td&gt;Data/command&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;RST&lt;/td&gt;&lt;td&gt;D1 / GPIO3&lt;/td&gt;&lt;td&gt;Reset&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;BUSY&lt;/td&gt;&lt;td&gt;D0 / GPIO2&lt;/td&gt;&lt;td&gt;Näytön varattu-tila&lt;/td&gt;&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;Kytke johdot virrattomana ja tarkista kortin sekä näytön merkinnät ennen virran kytkemistä. Varmista erityisesti, että MOSI ja SCK eivät mene keskenään ristiin ja että BUSY-pinni on kytketty oikeaan GPIO-liitäntään. Näyttö käyttää SPI-väylää; sen kuvan muodostaminen ei tapahdu samalla tavalla kuin jatkuvasti päivittyvällä OLED-näytöllä.&lt;/p&gt;
+
+&lt;h2&gt;Ohjelmiston käyttöönotto&lt;/h2&gt;
+&lt;ol&gt;
+&lt;li&gt;Asenna Arduino IDE ja Espressifin ESP32-korttipaketti. Valitse laitteeksi Seeed Studio XIAO ESP32C3.&lt;/li&gt;
+&lt;li&gt;Lataa projektin lähdekoodi komennolla &lt;code&gt;git clone https://github.com/barkinsarikartal/ESP32_e-Paper_Weather_Station.git&lt;/code&gt; tai GitHubin ZIP-pakettina.&lt;/li&gt;
+&lt;li&gt;Asenna Arduino IDE:n kirjastonhallinnasta GxEPD2, Adafruit GFX Library ja ArduinoJson. &lt;code&gt;WiFi&lt;/code&gt; ja &lt;code&gt;HTTPClient&lt;/code&gt; tulevat ESP32-korttipaketin mukana.&lt;/li&gt;
+&lt;li&gt;Avaa &lt;code&gt;ESP32_e-Paper_Weather_Station.ino&lt;/code&gt; ja ota käyttöön &lt;code&gt;BOARD_XIAO_ESP32C3&lt;/code&gt;. Varmista, että &lt;code&gt;config.h&lt;/code&gt;-tiedoston pinnit vastaavat käytössä olevaa korttia ja näyttöä.&lt;/li&gt;
+&lt;li&gt;Lisää &lt;code&gt;config.h&lt;/code&gt;-tiedostoon oman Wi-Fi-verkkosi tunnukset ja OpenWeatherMap API -avain. Älä julkaise avainta julkisessa GitHub-repositoriossa.&lt;/li&gt;
+&lt;li&gt;Lataa ohjelma kortille USB-C-kaapelilla ja tarkista sarjamonitorista, että Wi-Fi-yhteys ja API-pyyntö onnistuvat.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;Projektin alkuperäinen esimerkkiasetus käyttää paikkakunnan nimeä. OpenWeatherMap suosittelee nykyisessä rajapintadokumentaatiossaan koordinaatteja, koska sisäänrakennettu paikkakuntahaku on vanhentunut. Suomessa kannattaa siksi käyttää oman havaintopaikan leveys- ja pituusastetta sekä metrisiä yksiköitä. Pyyntö muodostetaan esimerkiksi näin:&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;https://api.openweathermap.org/data/2.5/weather?lat=LAT&amp;amp;lon=LON&amp;amp;units=metric&amp;amp;lang=fi&amp;amp;appid=API_KEY&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Korvaa &lt;code&gt;LAT&lt;/code&gt;, &lt;code&gt;LON&lt;/code&gt; ja &lt;code&gt;API_KEY&lt;/code&gt; omilla arvoillasi. Rajapinnan nykyinen sääpalvelu palauttaa muun muassa lämpötilan, tuntuman, kosteuden, tuulen, sääkuvauksen sekä auringonnousun ja -laskun ajat. API-avaimen käyttöehdot ja mahdolliset käyttörajat riippuvat valitusta palvelutasosta.&lt;/p&gt;
+
+&lt;h2&gt;Näkymän ja päivitysrytmin suunnittelu&lt;/h2&gt;
+&lt;p&gt;200 × 200 pikselin näyttö on pieni, joten valitse vain nopeasti luettavat tiedot. Hyvä perusnäkymä sisältää paikkakunnan, päivämäärän, suuren lämpötilalukeman, lyhyen sääkuvauksen, kosteuden ja tuulen. Punainen väri kannattaa säästää esimerkiksi tärkeälle huomiolle tai sade-/varoituskuvakkeelle. Jos käytät projektin valmista kuvakekirjastoa, tarkista myös, että kuvakkeiden ja tekstien kontrasti säilyy näytön musta-valko-punaisessa paletissa.&lt;/p&gt;
+&lt;p&gt;E-paper ei sovellu jatkuvaan animaatioon tai sekunnin välein vaihtuvaan mittaristoon. Wavesharen ilmoittama koko näytön päivitysaika on noin 14 sekuntia, ja värillinen näyttö välähtää päivityksen aikana. Valmistajan ohje suosittelee vähintään 180 sekunnin päivitysväliä sekä vähintään yhtä päivitystä vuorokaudessa. Projektin neljän tunnin päivitysrytmi on tämän kanssa yhteensopiva.&lt;/p&gt;
+&lt;p&gt;Älä päivitä näyttöä turhaan. Kun verkkoyhteys tai API epäonnistuu, säilytä edellinen toimiva näkymä ja yritä myöhemmin uudelleen. Tämä on myös alkuperäisen projektin toimintatapa: virhetilanteessa näyttöä ei tyhjennetä virheilmoituksella, vaan laite palaa lepotilasta uuteen yritykseen kymmenen minuutin kuluttua.&lt;/p&gt;
+
+&lt;h2&gt;Akku ja virransäästö&lt;/h2&gt;
+&lt;p&gt;XIAO ESP32C3:ssa on akun latauspiiri, joten alkuperäisen projektin mukaan erillistä TP4056-laturimoduulia tai MT3608-jännitteenkorotinta ei tarvita, kun käytetään XIAO-kortin BAT+ ja BAT− -liitäntöjä. Tarkista oman korttiversiosi dokumentaatiosta akun liitäntä ja napaisuus ennen kytkemistä. Oikosulku tai väärin päin kytketty akku voi vahingoittaa sekä akkua että korttia.&lt;/p&gt;
+&lt;p&gt;Syvässä lepotilassa XIAO ESP32C3:n virrankulutus on valmistajan ilmoituksen mukaan noin 44 mikroampeeria, mutta Wi-Fi-yhteyden aikana kulutus nousee huomattavasti. Todellinen akunkesto riippuu muun muassa signaalin voimakkuudesta, yhteyden muodostamiseen kuluvasta ajasta, näytön päivityksestä ja akun kunnosta. Alkuperäisen projektin tekijä raportoi 1500 mAh:n kennolla noin viikon käyttöajan ESP32-WROOM-32U-versiolla, mutta XIAO-version akunkestoa ei ollut testattu. Älä siis oleta samaa käyttöaikaa tai kuukausien akunkestoa ilman omia mittauksia.&lt;/p&gt;
+&lt;p&gt;Projektissa ei ole akun varaustason mittausta. Jos haluat näyttää varaustason, lisää erillinen akkumittauspiiri tai sopiva jännitteenjakaja ja varmista, että ADC-tulon jännite pysyy sallitulla alueella. Älä kytke akun napajännitettä suoraan GPIO-tuloon ilman oikeaa mittauskytkentää.&lt;/p&gt;
+
+&lt;h2&gt;Testaa laite ennen kotelointia&lt;/h2&gt;
+&lt;ol&gt;
+&lt;li&gt;Testaa ensin näytön valmistajan tai projektin mukana tuleva esimerkkikuva. Näin erotat SPI-kytkennän ongelmat API-ongelmista.&lt;/li&gt;
+&lt;li&gt;Varmista, että laite saa Wi-Fi-yhteyden ja että API palauttaa kelvollisen JSON-vastauksen.&lt;/li&gt;
+&lt;li&gt;Tarkista, että lämpötila on Celsius-asteina ja tuulen nopeuden yksikkö on ymmärrettävä. Varmista myös, että aikaleimat näkyvät paikallisessa ajassa eivätkä UTC-ajassa.&lt;/li&gt;
+&lt;li&gt;Katkaise Wi-Fi-yhteys hetkeksi ja varmista, että laite säilyttää edellisen näytön eikä jää jatkuvaan uudelleenkäynnistykseen.&lt;/li&gt;
+&lt;li&gt;Testaa vähintään muutama päivitysjakso USB-virralla ennen akun käyttöönottoa.&lt;/li&gt;
+&lt;li&gt;Mittaa virrankulutus erikseen päivityksen ja syvän lepotilan aikana, jos akunkesto on projektin tärkeä tavoite.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;Jos näyttö jää BUSY-tilaan, tarkista ensin SPI-johdot, reset-kytkentä ja korttikohtainen pinniasetus. Jos kuva jää haamukuvaiseksi, tee valmistajan ohjeen mukainen täysi tyhjennys/päivitys. E-paperin lepotilasta herätettäessä näyttö pitää alustaa uudelleen ennen uuden kuvan lähettämistä.&lt;/p&gt;
+
+&lt;h2&gt;Vaihtoehto: suuri seinäsääasema&lt;/h2&gt;
+&lt;p&gt;Jos haluat pöydälle sijoitettavan pikkunäytön sijasta seinälle sopivan 7,5 tuuman säätaulun, &lt;a href="https://github.com/lmarzen/esp32-weather-epd"&gt;lmarzen/esp32-weather-epd&lt;/a&gt; on laajempi avoimen lähdekoodin toteutus. Se käyttää FireBeetle 2 ESP32-E -korttia, 7,5 tuuman 800 × 480 e-paper-näyttöä, BME280-sisäanturia ja 3,7 voltin LiPo-akkua. Ohjelmisto hakee ulkosään OpenWeatherMapista ja näyttää lisäksi sisätilan lämpötilan ja kosteuden.&lt;/p&gt;
+&lt;p&gt;Projektin tekijä ilmoittaa syvän lepotilan kulutukseksi noin 14 mikroampeeria ja päivityksen aikaiseksi kulutukseksi noin 83 milliampeeria. README arvioi 5000 mAh:n akulle 6–12 kuukauden käyttöaikaa 30 minuutin päivitysvälillä, mutta tämä on projektin tekijän arvio ja riippuu käytetystä näytöstä, akun todellisesta kapasiteetista ja yhteysolosuhteista. Toteutus käyttää DESPI-C02-sovitinlevyä, ja README varoittaa tietyistä Waveshare HAT -versioista; tarkista yhteensopivuus ennen osien tilaamista. Ohjelmiston lisenssi on GPL-3.0.&lt;/p&gt;
+
+&lt;h2&gt;Vaikeustaso, kustannukset ja jatkokehitys&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;Vaikeustaso:&lt;/strong&gt; aloittelija–keskitaso, jos Arduino IDE ja perusjohdotukset ovat tuttuja. SPI-näytön kytkentä, API-avaimen asetus ja syvän lepotilan testaus vaativat hieman vianetsintää.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Arvioitu aika:&lt;/strong&gt; noin 2–5 tuntia valmiin ohjelmiston käyttöönottoon ja testaukseen. Kotelon suunnittelu, 3D-tulostus ja akunkeston mittaaminen ovat erillisiä työvaiheita.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Kustannukset:&lt;/strong&gt; kortin, näytön ja akun hinnat vaihtelevat myyjän ja saatavuuden mukaan. Laske lisäksi kotelo, liittimet ja mahdolliset juotosvälineet. API-palvelun mahdolliset maksut tai käyttörajat tarkistetaan palveluntarjoajalta.&lt;/p&gt;
+&lt;p&gt;Kun peruslaite toimii, voit laajentaa sitä esimerkiksi seuraavasti:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Lisää BME280-anturi ja näytä sisälämpötila, kosteus ja ilmanpaine erillään verkkopalvelun ulkosäätiedoista.&lt;/li&gt;
+&lt;li&gt;Lisää sääennusteen tuntikäyrä, jos valitsemasi API-tuote tarjoaa ennustetietoja ja näyttötilaa riittää.&lt;/li&gt;
+&lt;li&gt;Rakenna usean huoneen tai paikkakunnan näkymä, jonka välillä vaihdetaan painikkeella.&lt;/li&gt;
+&lt;li&gt;Lisää akun varaustason mittaus ja näytä viimeisimmän onnistuneen päivityksen aika.&lt;/li&gt;
+&lt;li&gt;Suunnittele kotelo, jossa näyttö on suojassa iskuilta mutta akku voidaan ladata helposti USB-C:n kautta.&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h2&gt;Projektit ja tekniset lähteet&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href="https://github.com/barkinsarikartal/ESP32_e-Paper_Weather_Station"&gt;ESP32 e-Paper Weather Station – lähdekoodi, kytkentäkaaviot ja kotelotiedostot&lt;/a&gt;. Projektin README sisältää XIAO ESP32C3:n pinniyhdistelmän, Arduino-kirjastot ja päivityslogiikan. Lisenssi MIT.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://www.waveshare.com/wiki/1.54inch_e-Paper_Module_%28B%29_Manual"&gt;Waveshare 1.54inch e-Paper Module (B) Manual&lt;/a&gt;. Näytön versiot, sähköiset ominaisuudet, SPI-komennot ja päivitystä koskevat varoitukset.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://wiki.seeedstudio.com/XIAO_ESP32C3_Getting_Started/"&gt;Seeed Studio XIAO ESP32C3 – Getting Started&lt;/a&gt;. Kortin ominaisuudet, akunkytkentä ja virrankulutustiedot.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://openweathermap.org/api/current"&gt;OpenWeatherMap Current Weather API&lt;/a&gt;. Rajapinnan koordinaattiparametrit, API-avain, JSON-vastaus ja yksikkövalinnat.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/lmarzen/esp32-weather-epd"&gt;lmarzen/esp32-weather-epd&lt;/a&gt;. Suurempi 7,5 tuuman seinäsääasema, jossa on BME280-sisäanturi ja yksityiskohtaiset virransäästöohjeet.&lt;/li&gt;
+&lt;/ul&gt;
+</content:encoded><guid isPermaLink="false">b14beb22-5a04-4917-872b-5b2161a7fe74</guid><pubDate>Thu, 17 Dec 2026 06:58:20 +0200</pubDate></item>
 </channel>
 </rss>
