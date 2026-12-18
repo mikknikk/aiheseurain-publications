@@ -1172,5 +1172,126 @@ actions:
 &lt;h2&gt;Mistä kannattaa aloittaa?&lt;/h2&gt;
 &lt;p&gt;Jos sinulla on jo ESP32-P4-kortti, aloita tarkistamalla sen tarkka malli TinyGon kohdeluettelosta. Asenna Go 1.26+, TinyGo 0.45.0 ja testaa USB-sarjayhteys. Jos vasta harkitset kortin hankintaa, valitse ensin projektiin tarvittava näyttö ja liitännät ja varmista niiden ajurituki. TinyGo 0.45 avaa kiinnostavan uuden reitin Go-ohjelmointiin mikrokontrollereilla, mutta onnistunut projekti alkaa edelleen laitekohtaisen yhteensopivuuden tarkistamisesta.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">bde70c53-875f-4496-8d52-ea61b8b8997f</guid><pubDate>Thu, 17 Dec 2026 19:20:48 +0200</pubDate></item>
+
+<item><title>Rakenna ESP32:lla langallinen ovi- tai ikkunatunnistin Home Assistantiin</title>
+<description>Yksinkertainen ESP32-kehitysalusta ja magneettinen reed-kytkin riittävät oven tai ikkunan aukiolotiedon välittämiseen Home Assistantiin. Oppaassa käydään läpi kytkentä, ESPHome-laiteohjelmisto, käyttöönotto, testaus ja jatkokehitys.</description>
+<content:encoded>
+&lt;p&gt;Magneettinen ovi- tai ikkunatunnistin on yksi helpoimmista tavoista aloittaa fyysisen ympäristön liittäminen älykotiin. Tässä projektissa ESP32 lukee reed-kytkimen tilan ja välittää sen langattomasti Home Assistantiin. Lopputuloksena saat järjestelmään binäärisen anturin, jonka avulla voit esimerkiksi ilmoittaa avoimesta ikkunasta, estää lämmityksen tehostamisen tai kirjata oven avautumiset.&lt;/p&gt;
+&lt;p&gt;Toteutus käyttää ESPHomea, joten mikrokontrollerin ohjelmointi tehdään YAML-määrityksellä eikä erillistä C++-ohjelmaa tarvitse kirjoittaa. ESPHome luo asetusten perusteella laiteohjelmiston ja yhdistää laitteen Home Assistantiin natiivin API-yhteyden kautta. Home Assistantin ESPHome-integraatio vastaanottaa tilamuutokset suoraan laitteelta.&lt;/p&gt;
+
+&lt;h2&gt;1. Mitä rakennetaan?&lt;/h2&gt;
+&lt;p&gt;Reed-kytkin on pieni magneettisesti ohjattu kosketin. Kun magneetti tuodaan kytkimen lähelle, koskettimen tila muuttuu. Kiinnittämällä kytkimen oven tai ikkunan karmiin ja magneetin liikkuvaan osaan voidaan päätellä, onko rakenne auki vai kiinni.&lt;/p&gt;
+&lt;p&gt;Projektin perusversiossa ESP32 sijoitetaan lähelle tunnistettavaa ovea tai ikkunaa. Reed-kytkin liitetään yhteen GPIO-tuloon ja maahan. ESP32:n Wi-Fi-yhteys välittää tilan Home Assistantiin. Tunnistin ei mittaa etäisyyttä eikä tunnista, kuka oven avasi: se kertoo vain magneetin ja kytkimen välisen tilan.&lt;/p&gt;
+
+&lt;h2&gt;2. Tarvikkeet&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;ESP32-kehitysalusta, esimerkiksi ESP32 DevKit -tyyppinen kortti.&lt;/li&gt;
+&lt;li&gt;Magneettinen reed-kytkin, mieluiten koteloitu ovi-/ikkunatunnistin, jossa on kaksi johtoa.&lt;/li&gt;
+&lt;li&gt;USB-kaapeli ja sopiva USB-virtalähde.&lt;/li&gt;
+&lt;li&gt;Jumper-johtoja tai ruuviliittimellinen pieni kytkentälevy.&lt;/li&gt;
+&lt;li&gt;Kaksipuolista teippiä tai ruuveja kytkimen ja magneetin kiinnittämiseen.&lt;/li&gt;
+&lt;li&gt;Tietokone, jolla ESPHome-laite määritetään ja ohjelmoidaan, sekä toimiva Home Assistant -asennus ja Wi-Fi-verkko.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;Vaikeustaso:&lt;/strong&gt; aloittelija. &lt;strong&gt;Arvioitu toteutusaika:&lt;/strong&gt; noin 30–60 minuuttia ensimmäisellä kerralla, jos Home Assistant ja ESPHome ovat jo käytössä. &lt;strong&gt;Kustannus:&lt;/strong&gt; yleensä muutamia euroja reed-kytkimestä ja noin 5–15 euroa kehitysalustasta; hinnat riippuvat kortista ja hankintapaikasta. Arviot eivät sisällä Home Assistant -palvelinta tai virtalähdettä.&lt;/p&gt;
+
+&lt;h2&gt;3. Kytkentä&lt;/h2&gt;
+&lt;p&gt;Käytä tässä esimerkissä GPIO27-liitäntää. Tarkista oman kehitysalustasi pinnimerkinnät: korttien fyysinen järjestys vaihtelee, vaikka GPIO-numerointi olisi sama. GPIO27 on esimerkin valinta, ei vaatimus; voit vaihtaa sen toiseen vapaaseen, tavalliseen GPIO-tuloon korttisi dokumentaation perusteella.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Reed-kytkimen ensimmäinen johto: ESP32:n GPIO27.&lt;/li&gt;
+&lt;li&gt;Reed-kytkimen toinen johto: ESP32:n GND.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;ESP32:n sisäinen ylösvetovastus pitää tulon normaalisti HIGH-tilassa. Kun magneetti sulkee normaalisti avoimen reed-kytkimen, GPIO yhdistyy maahan ja muuttuu LOW-tilaan. Kun ovi tai ikkuna avataan ja magneetti siirtyy pois, kytkin avautuu ja tulo palaa HIGH-tilaan. Näin HIGH tarkoittaa tässä kytkentätavassa avointa ovea tai ikkunaa.&lt;/p&gt;
+&lt;p&gt;ESP32:n GPIO on 3,3 voltin logiikkaa. Älä kytke GPIO-tuloon 5 V:n signaalia tai verkkosähköä. Reed-kytkimen yksinkertainen kuivakosketin ei tarvitse erillistä käyttöjännitettä. Jos käytät pitkää johtoa, lisää tarvittaessa ulkoinen noin 10 kΩ:n ylösvetovastus 3,3 V:n ja GPIO-tulon väliin sekä arvioi häiriösuojaus; sisäinen ylösveto on suhteellisen heikko ja pitkät johdot voivat poimia häiriöitä.&lt;/p&gt;
+
+&lt;h2&gt;4. ESPHome-määritys&lt;/h2&gt;
+&lt;p&gt;Luo ESPHomessa uusi laite ja valitse omaa korttiasi vastaava ESP32-variantti. Seuraava esimerkki on tarkoitettu tavalliselle ESP32 DevKit -kortille. Vaihda laitteen nimi ja korttimääritys tarvittaessa. Wi-Fi- ja API-avaimet kannattaa tallentaa ESPHomen secrets-tiedostoon eikä kirjoittaa niitä julkiseen YAML-tiedostoon.&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;esphome:
+  name: ikkuna-olohuone
+  friendly_name: Olohuoneen ikkuna
+
+esp32:
+  board: esp32dev
+  framework:
+    type: esp-idf
+
+logger:
+
+api:
+  encryption:
+    key: !secret api_encryption_key
+
+ota:
+  - platform: esphome
+    password: !secret ota_password
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+
+  ap:
+    ssid: "Ikkuna-Olohuone Fallback"
+    password: !secret fallback_ap_password
+
+captive_portal:
+
+binary_sensor:
+  - platform: gpio
+    name: "Ikkuna"
+    device_class: window
+    pin:
+      number: GPIO27
+      mode:
+        input: true
+        pullup: true
+    filters:
+      - delayed_on: 30ms
+      - delayed_off: 30ms&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;ESPHome käyttää tässä GPIO-binäärianturia. &lt;code&gt;mode&lt;/code&gt;-asetuksen &lt;code&gt;pullup: true&lt;/code&gt; aktivoi sisäisen ylösvetovastuksen. &lt;code&gt;device_class: window&lt;/code&gt; antaa Home Assistantille tiedon anturin semantiikasta, ja 30 millisekunnin viive suodattaa hyvin lyhyitä kontaktin heilahteluja. Jos anturin tila näkyy väärin päin, tarkista ensin reed-kytkimen normaalitila ja magneetin sijainti. Tarvittaessa voit lisätä pinnimääritykseen &lt;code&gt;inverted: true&lt;/code&gt;, mutta älä tee sitä sokkona: varmista ensin, että auki/kiinni-logiikka vastaa todellista asentoa.&lt;/p&gt;
+&lt;p&gt;ESPHome-versioiden määritysrakenne voi muuttua. Jos käytössäsi oleva laiteohjelmistoversio ilmoittaa virheestä esimerkiksi OTA-määrityksen kohdalla, tarkista juuri kyseisen version ESPHome-dokumentaatio ja käytä sen mukaista syntaksia. Älä kopioi verkosta vanhaa konfiguraatiota tarkistamatta sen yhteensopivuutta.&lt;/p&gt;
+
+&lt;h2&gt;5. Ohjelmointi ja käyttöönotto&lt;/h2&gt;
+&lt;ol&gt;
+&lt;li&gt;Tallenna YAML-määritys ESPHomeen ja tarkista, että laitteen nimi, korttimalli ja salaisuudet ovat oikein.&lt;/li&gt;
+&lt;li&gt;Kytke ESP32 tietokoneeseen USB-kaapelilla ja asenna ensimmäinen laiteohjelmisto ESPHomen tarjoamalla USB-/sarjaliitäntävaihtoehdolla.&lt;/li&gt;
+&lt;li&gt;Kun laite käynnistyy ja liittyy Wi-Fi-verkkoon, tarkista ESPHomen lokista, ettei yhteys- tai GPIO-virheitä näy.&lt;/li&gt;
+&lt;li&gt;Avaa Home Assistantissa &lt;em&gt;Asetukset → Laitteet ja palvelut&lt;/em&gt;. ESPHome-laitteen pitäisi löytyä löydettyjen integraatioiden joukosta. Lisää se tarvittaessa manuaalisesti ESPHome-integraation kautta.&lt;/li&gt;
+&lt;li&gt;Varmista, että laite näkyy Home Assistantissa ja että sen &lt;em&gt;Ikkuna&lt;/em&gt;-binäärianturi päivittyy.&lt;/li&gt;
+&lt;li&gt;Kun perusyhteys toimii, voit tehdä myöhemmät laiteohjelmistopäivitykset langattomasti ESPHomen OTA-toiminnolla.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;ESPHome Native API on tarkoitettu suoraan ESPHome-laitteen ja Home Assistantin väliseen yhteyteen. Se lähettää tilamuutokset laitteelta ilman, että Home Assistantin tarvitsee kysellä anturin tilaa jatkuvasti. Pidä API-salaus käytössä ja käytä yksilöllisiä salasanoja.&lt;/p&gt;
+
+&lt;h2&gt;6. Testaa ja kiinnitä anturi&lt;/h2&gt;
+&lt;p&gt;Testaa ensin pöydällä. Vie magneetti reed-kytkimen lähelle ja siirrä se sitten kauemmas. Home Assistantin anturin pitäisi näyttää suljetun ikkunan tilaa magneetin ollessa kohdallaan ja avoimen ikkunan tilaa magneetin siirtyessä pois. Jos tila on päinvastainen, tarkista kytkimen normaalisti avoin/suljettu tyyppi ja kytkennän logiikka.&lt;/p&gt;
+&lt;p&gt;Kiinnitä reed-kytkin ja magneetti vasta testin jälkeen. Aseta ne valmistajan ilmoittaman toimintaetäisyyden sisälle oven tai ikkunan ollessa kiinni. Testaa useita avaus- ja sulkemiskertoja sekä tarkista, ettei anturi värähtele rajalla. Kiinnityksen on kestettävä oven liike ja lämpötilan vaihtelut. Älä aseta elektroniikkaa paikkaan, jossa se voi kastua tai joutua puristuksiin.&lt;/p&gt;
+&lt;p&gt;Muista, että tämä on Wi-Fi-yhteydestä ja USB-virtalähteestä riippuva laite. Jos ESP32 menettää virran tai verkkoyhteyden, Home Assistant ei välttämättä saa uutta tilatietoa. Tuotantokäytössä kannattaa lisätä erillinen online-/offline-valvonta ja käsitellä yhteyskatko tuntemattomana tilana, ei automaattisesti suljettuna ikkunana.&lt;/p&gt;
+
+&lt;h2&gt;7. Tee tunnistimesta hyödyllinen&lt;/h2&gt;
+&lt;p&gt;Kun anturi näkyy Home Assistantissa, voit käyttää sitä automaatioiden ehtona. Esimerkiksi:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Ilmoita, jos ikkuna on auki silloin, kun asunnon lämmityksen pitäisi olla normaalissa tilassa.&lt;/li&gt;
+&lt;li&gt;Keskeytä kyseisen huoneen lämmityksen tehostus, kun ikkuna avataan.&lt;/li&gt;
+&lt;li&gt;Kirjaa oven tai ikkunan avautumis- ja sulkeutumisajat historiaan.&lt;/li&gt;
+&lt;li&gt;Yhdistä tieto läsnäoloon: ilmoita vain silloin, kun asunto on tyhjä.&lt;/li&gt;
+&lt;li&gt;Lisää käyttöliittymään selkeä avoinna/kiinni-tila ja viive, jonka jälkeen pitkään auki ollut ikkuna huomautetaan.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Älä kuitenkaan käytä yksittäistä magneettikytkintä murtohälytysjärjestelmän ainoana turvakerroksena. DIY-anturi voi olla hyödyllinen kodin automaatiossa, mutta sen yhteys, virransyöttö ja fyysinen asennus eivät välttämättä täytä sertifioidun turvajärjestelmän vaatimuksia.&lt;/p&gt;
+
+&lt;h2&gt;8. Jatkokehitys&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Useita ikkunoita:&lt;/strong&gt; lisää jokaiselle kytkimelle oma GPIO-tulo ja oma &lt;code&gt;binary_sensor&lt;/code&gt;-määritys tai käytä useampaa ESP32-laitetta eri huoneissa.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Paristokäyttö:&lt;/strong&gt; tutki ESP32:n deep sleep -tilaa ja herätystä ulkoisesta GPIO-signaalista. Tämä vaatii laitteistosta ja ESP32-mallista riippuvan herätyspinnin valinnan sekä sen, että laite ehtii muodostaa Wi-Fi-yhteyden ja lähettää tapahtuman ennen uutta nukkumista. Pelkkä USB-virtalähteellä toimiva esimerkki ei ole sellaisenaan paristokäyttöinen.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Johtokatkon tunnistus:&lt;/strong&gt; harkitse suljettua virtapiiriä, vastusverkkoa tai erillistä valvontaa, jos haluat erottaa avoimen ikkunan ja katkenneen anturijohdon toisistaan.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Langaton lisäys:&lt;/strong&gt; jos ESP32:n sijoittaminen jokaiseen ikkunaan on hankalaa, voit tutkia valmiita Zigbee- tai Thread-oviaukkoantureita ja käyttää ESP32:ta esimerkiksi protokollasilta- tai Bluetooth-proxy-laitteena.&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h2&gt;Aiheesta muualla&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href="https://esphome.io/components/binary_sensor/gpio/"&gt;ESPHome: GPIO Binary Sensor&lt;/a&gt; – GPIO-tulon määrittely, keskeytykset ja binäärianturin asetukset.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://esphome.io/guides/configuration-types/"&gt;ESPHome: Configuration Types&lt;/a&gt; – pinnien &lt;code&gt;mode&lt;/code&gt;-, &lt;code&gt;pullup&lt;/code&gt;- ja &lt;code&gt;inverted&lt;/code&gt;-asetukset.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://esphome.io/components/api/"&gt;ESPHome: Native API&lt;/a&gt; – yhteys Home Assistantiin ja API-salauksen määritys.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://www.home-assistant.io/integrations/esphome/"&gt;Home Assistant: ESPHome-integraatio&lt;/a&gt; – laitteen lisääminen, automaattinen löytyminen ja yhteyden hallinta.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://docs.espressif.com/projects/arduino-esp32/en/latest/api/gpio.html"&gt;Espressif: GPIO&lt;/a&gt; – GPIO-tulojen toimintatilat ja sisäiset ylösveto-/alavetovastukset.&lt;/li&gt;
+&lt;/ul&gt;
+</content:encoded><guid isPermaLink="false">fa16347a-a0e5-44dc-b84d-c8d2a249b3e8</guid><pubDate>Fri, 18 Dec 2026 07:09:29 +0200</pubDate></item>
 </channel>
 </rss>
