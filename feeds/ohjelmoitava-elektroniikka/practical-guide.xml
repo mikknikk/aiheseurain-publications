@@ -1592,5 +1592,157 @@ while True:
 &lt;/ul&gt;
 &lt;p&gt;&lt;em&gt;Toteutuksen rajaus:&lt;/em&gt; Ohje käyttää MicroPythonia ja erillistä BME280-ajuritiedostoa. Koodia ei ole ajettu fyysisellä ESP32-kortilla tässä raportissa; se perustuu MicroPythonin dokumentoituun API:in ja ajurin ESP32-esimerkkiin. Tarkista oman kehityskortin pinout, anturilevyn jännitteet ja ajuriversio ennen virran kytkemistä.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">84f0a193-15ed-40aa-ac10-971c9740fc65</guid><pubDate>Sat, 19 Dec 2026 06:44:39 +0200</pubDate></item>
+
+<item><title>Rakenna Raspberry Pi Picolla kolmen säätimen ja neljän painikkeen USB-MIDI-ohjain</title>
+<description>Raspberry Pi Pico ja CircuitPython riittävät pienen USB-MIDI-ohjaimen rakentamiseen. Kolme potentiometriä lähettää MIDI CC -säätöviestejä ja neljä painiketta nuottiviestejä suoraan tietokoneen musiikkiohjelmistoon. Ohje sisältää kytkennät, ohjelmakoodin, testauksen ja laajennusideat.</description>
+<content:encoded>
+&lt;p&gt;Tässä projektissa rakennetaan pieni fyysinen ohjain musiikki- ja ääniohjelmistoille. Raspberry Pi Pico näkyy tietokoneelle USB-MIDI-laitteena: kolme kiertonuppia ohjaa ohjelmistosyntetisaattorin tai DAW-ohjelman parametreja ja neljä painiketta lähettää MIDI-nuotteja. Ohjain sopii esimerkiksi suodattimen, äänenvoimakkuuden ja modulaation säätämiseen sekä näytteiden, rumpuäänien tai muiden nuottiin sidottujen toimintojen laukaisemiseen.&lt;/p&gt;
+&lt;p&gt;Tämä ei ole USB-näppäimistömakro-ohjain. Aiemmassa ohjeessa esitelty USB-HID-laite lähettää tietokoneelle näppäinkomentoja; tässä käytetään standardoitua MIDI-protokollaa, jonka DAW- ja soitinohjelmistot tunnistavat suoraan. Adafruit on dokumentoinut Raspberry Pi Picolla toteutetun USB-MIDI-ohjaimen, jossa käytetään arcade-painikkeita. Tässä esimerkissä samaa perusratkaisua sovelletaan kolmen analogisen säätimen ja neljän painikkeen yhdistelmään.&lt;/p&gt;
+
+&lt;h2&gt;Mitä rakennetaan?&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;Kolme 10 kΩ:n lineaarista potentiometriä lähettää MIDI Control Change -viestejä: CC1 (modulaatio), CC7 (äänenvoimakkuus) ja CC74 (brightness, jota monet syntetisaattorit käyttävät suodattimen rajataajuuden ohjaukseen).&lt;/li&gt;
+&lt;li&gt;Neljä painiketta lähettää MIDI Note On -viestin painettaessa ja Note Off -viestin vapautettaessa.&lt;/li&gt;
+&lt;li&gt;Raspberry Pi Pico yhdistyy tietokoneeseen yhdellä USB-kaapelilla. Erillistä MIDI-liitäntää, verkkoyhteyttä tai virtalähdettä ei tarvita.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;Vaikeustaso:&lt;/strong&gt; aloittelija–keskitaso. &lt;strong&gt;Arvioitu toteutusaika:&lt;/strong&gt; 1–2 tuntia, jos perusjuottamista ei tarvita. &lt;strong&gt;Arvioidut kustannukset:&lt;/strong&gt; noin 10–20 euroa, jos Pico ja komponentit pitää hankkia; kotelo ja toimituskulut voivat nostaa hintaa. &lt;strong&gt;Tarvittavat taidot:&lt;/strong&gt; perusymmärrys kytkennöistä ja Python-koodin tallentamisesta mikrokontrollerille.&lt;/p&gt;
+
+&lt;h2&gt;Tarvikkeet&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;Raspberry Pi Pico (ensimmäisen sukupolven RP2040-malli). Pico H, jossa on valmiiksi juotetut pinnit, helpottaa breadboard-kytkentää.&lt;/li&gt;
+&lt;li&gt;3 × 10 kΩ:n lineaarinen potentiometri, esimerkiksi B10K, sekä kolme nuppia.&lt;/li&gt;
+&lt;li&gt;4 × normaalisti avoin hetkellinen painonappi.&lt;/li&gt;
+&lt;li&gt;Breadboard ja kytkentäjohtoja.&lt;/li&gt;
+&lt;li&gt;USB-datakaapeli, joka sopii Pico-kortin micro-USB-liitäntään. Pelkkä latauskaapeli ei riitä.&lt;/li&gt;
+&lt;li&gt;Tietokone, jossa on MIDI:tä tukeva DAW, soitinohjelmisto tai MIDI-monitori.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Potentiometreille ei tarvita erillisiä vastuksia. Painikkeiden tilan lukemiseen käytetään Picon sisäisiä ylösvetovastuksia. Kotelo, etulevy ja nuppien merkinnät ovat valinnaisia.&lt;/p&gt;
+
+&lt;h2&gt;1. Kytke potentiometrit ja painikkeet&lt;/h2&gt;
+&lt;p&gt;Pico RP2040:ssa on kolme käyttäjälle helposti käytettävää analogiatuloa: GP26/ADC0, GP27/ADC1 ja GP28/ADC2. Kytke jokaisen potentiometrin toinen ulompi jalka 3V3(OUT)-liitäntään, toinen ulompi jalka GND-liitäntään ja keskimmäinen liukuva kosketin omaan ADC-pinniinsä.&lt;/p&gt;
+&lt;table&gt;
+&lt;tr&gt;&lt;th&gt;Ohjainosa&lt;/th&gt;&lt;th&gt;Pico-liitäntä&lt;/th&gt;&lt;th&gt;Toiminto&lt;/th&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Potentiometri 1, keskijalka&lt;/td&gt;&lt;td&gt;GP26 / ADC0&lt;/td&gt;&lt;td&gt;CC1 – modulaatio&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Potentiometri 2, keskijalka&lt;/td&gt;&lt;td&gt;GP27 / ADC1&lt;/td&gt;&lt;td&gt;CC7 – äänenvoimakkuus&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Potentiometri 3, keskijalka&lt;/td&gt;&lt;td&gt;GP28 / ADC2&lt;/td&gt;&lt;td&gt;CC74 – brightness / suodatin&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Kaikkien potentiometrien toinen ulompi jalka&lt;/td&gt;&lt;td&gt;3V3(OUT)&lt;/td&gt;&lt;td&gt;3,3 V syöttö&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Kaikkien potentiometrien toinen ulompi jalka&lt;/td&gt;&lt;td&gt;GND&lt;/td&gt;&lt;td&gt;Maa&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Painike 1–4, signaalipuoli&lt;/td&gt;&lt;td&gt;GP14, GP15, GP16, GP17&lt;/td&gt;&lt;td&gt;MIDI-nuotit 60–63&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Painikkeiden toinen puoli&lt;/td&gt;&lt;td&gt;GND&lt;/td&gt;&lt;td&gt;Painallus vetää GPIO:n maahan&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;
+&lt;p&gt;Potentiometrin ulompien jalkojen suunnalla ei ole toiminnan kannalta väliä: jos käännät nupin ja arvo pienenee vastapäivään odotetun sijasta, vaihda kyseisen potentiometrin kaksi ulompaa johtoa keskenään. Painikkeen toinen jalka kytketään GPIO-pinniin ja toinen GND:hen. Koodin sisäinen pull-up pitää tulon normaalisti ylhäällä ja painallus vetää sen alas.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Tärkeä jänniteraja:&lt;/strong&gt; Picon GPIO- ja ADC-tulot eivät ole 5 voltin tuloja. Kytke potentiometrit vain 3,3 voltin ja GND:n väliin. Älä kytke niiden ulompia jalkoja VBUS- tai muuhun 5 V -syöttöön. Varmista ennen USB-kaapelin kytkemistä, ettei 3V3 ja GND ole oikosulussa.&lt;/p&gt;
+
+&lt;h2&gt;2. Asenna CircuitPython&lt;/h2&gt;
+&lt;ol&gt;
+&lt;li&gt;Lataa Raspberry Pi Picolle tarkoitettu vakaa CircuitPython UF2 -tiedosto osoitteesta &lt;a href="https://circuitpython.org/board/raspberry_pi_pico/"&gt;CircuitPythonin Raspberry Pi Pico -sivulta&lt;/a&gt;.&lt;/li&gt;
+&lt;li&gt;Irrota Pico USB:stä, pidä BOOTSEL-painiketta pohjassa ja kytke USB-kaapeli tietokoneeseen. Vapauta painike, kun tietokoneelle ilmestyy RPI-RP2-asema.&lt;/li&gt;
+&lt;li&gt;Kopioi ladattu UF2-tiedosto RPI-RP2-asemalle. Pico käynnistyy uudelleen ja tietokoneelle ilmestyy CIRCUITPY-asema.&lt;/li&gt;
+&lt;li&gt;Lataa samaa CircuitPython-versiota vastaava Adafruit CircuitPython Library Bundle. Kopioi paketista &lt;code&gt;adafruit_midi&lt;/code&gt;-kansio Pico-aseman &lt;code&gt;lib&lt;/code&gt;-hakemistoon. Luo &lt;code&gt;lib&lt;/code&gt;-hakemisto, jos sitä ei vielä ole.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;Tässä projektissa &lt;code&gt;board&lt;/code&gt;, &lt;code&gt;analogio&lt;/code&gt;, &lt;code&gt;keypad&lt;/code&gt; ja &lt;code&gt;usb_midi&lt;/code&gt; kuuluvat CircuitPythonin mukana tuleviin moduuleihin. Erillisenä kirjastona tarvitaan &lt;code&gt;adafruit_midi&lt;/code&gt;. USB-MIDI on CircuitPythonissa normaalisti käytössä oletusarvoisesti, joten erillistä &lt;code&gt;usb_midi.enable()&lt;/code&gt;-kutsua ei yleensä tarvita.&lt;/p&gt;
+
+&lt;h2&gt;3. Tallenna ohjelma tiedostoksi code.py&lt;/h2&gt;
+&lt;p&gt;Luo CIRCUITPY-aseman juureen tiedosto &lt;code&gt;code.py&lt;/code&gt; ja kopioi siihen seuraava ohjelma. CircuitPython käynnistää sen automaattisesti, kun tiedosto tallennetaan tai Pico käynnistyy uudelleen.&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;import time
+import board
+import analogio
+import keypad
+import usb_midi
+import adafruit_midi
+from adafruit_midi.control_change import ControlChange
+from adafruit_midi.note_on import NoteOn
+from adafruit_midi.note_off import NoteOff
+
+# USB MIDI channel 1 (CircuitPython channels are zero-indexed).
+midi = adafruit_midi.MIDI(midi_out=usb_midi.ports[1], out_channel=0)
+
+# Three 10k linear potentiometers: GP26, GP27, GP28.
+knobs = [
+    (analogio.AnalogIn(board.GP26), 1),   # Modulation
+    (analogio.AnalogIn(board.GP27), 7),   # Volume
+    (analogio.AnalogIn(board.GP28), 74),  # Brightness / filter cutoff
+]
+last_values = [None] * len(knobs)
+
+# Four normally-open buttons: each pin is grounded when pressed.
+button_notes = (60, 61, 62, 63)
+buttons = keypad.Keys(
+    (board.GP14, board.GP15, board.GP16, board.GP17),
+    value_when_pressed=False,
+    pull=True,
+    interval=0.01,
+    debounce_threshold=2,
+)
+
+while True:
+    # Convert the 16-bit ADC reading to the MIDI range 0..127.
+    for index, (adc, cc_number) in enumerate(knobs):
+        value = (adc.value * 127 + 32767) // 65535
+        previous = last_values[index]
+        if previous is None or abs(value - previous) &gt;= 2:
+            midi.send(ControlChange(cc_number, value))
+            last_values[index] = value
+
+    # Send Note On/Off for every debounced button transition.
+    event = buttons.events.get()
+    while event is not None:
+        note = button_notes[event.key_number]
+        if event.pressed:
+            midi.send(NoteOn(note, 100))
+        else:
+            midi.send(NoteOff(note, 0))
+        event = buttons.events.get()
+
+    time.sleep(0.005)&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Ohjelma lähettää ensimmäisen lukeman jokaisesta nupista heti käynnistyksen jälkeen. Sen jälkeen uusi Control Change -viesti lähetetään vain, kun arvo muuttuu vähintään kahdella MIDI-yksiköllä. Tämä vähentää analogiatulon pienen kohinan aiheuttamaa tarpeetonta viestitulvaa. Painikkeet skannataan CircuitPythonin &lt;code&gt;keypad&lt;/code&gt;-moduulilla, joka hoitaa tilanvaihtotapahtumat ja noin 20 millisekunnin painalluksen vakautuksen.&lt;/p&gt;
+
+&lt;h2&gt;4. Testaa MIDI-yhteys tietokoneella&lt;/h2&gt;
+&lt;ol&gt;
+&lt;li&gt;Jätä Pico USB-kaapelilla tietokoneeseen ja odota, että &lt;code&gt;code.py&lt;/code&gt; käynnistyy. Käyttöjärjestelmän pitäisi tunnistaa CircuitPythonin USB-MIDI-laite.&lt;/li&gt;
+&lt;li&gt;Avaa DAW-ohjelma tai MIDI-monitori ja valitse Pico/CircuitPython MIDI-sisääntuloksi. Jos käytät DAW-ohjelmaa, ota MIDI-sisääntulo käyttöön ja valitse MIDI-kanava 1.&lt;/li&gt;
+&lt;li&gt;Käännä potentiometrejä. MIDI-monitorissa pitäisi näkyä Control Change -viestejä numeroilla 1, 7 ja 74, joiden arvo vaihtelee välillä 0–127.&lt;/li&gt;
+&lt;li&gt;Paina painikkeita. Niiden pitäisi lähettää Note On -viestit numeroille 60, 61, 62 ja 63. Vapautus lähettää vastaavan Note Off -viestin.&lt;/li&gt;
+&lt;li&gt;Kokeile DAW-ohjelman MIDI Learn -toimintoa ja liitä nupit haluamiisi säätimiin. Painikkeet voi määrittää esimerkiksi rumpuääniin, näytteisiin tai ohjelmiston MIDI-toimintoihin.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;MIDI-nuotinumerot ovat ohjelmistosta riippumattomia, mutta oktaavien nimitykset vaihtelevat eri ohjelmissa. Siksi nuotti 60 voi näkyä yhdessä ohjelmassa nimellä C3 ja toisessa C4. Käytä tarvittaessa MIDI-monitorissa näkyvää numeroa.&lt;/p&gt;
+
+&lt;h2&gt;5. Vianetsintä&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Tietokone ei näe MIDI-laitetta:&lt;/strong&gt; tarkista ensin, että USB-kaapeli siirtää dataa. Varmista, että käytössä on Pico-kortille tarkoitettu CircuitPython-versio ja että &lt;code&gt;usb_midi&lt;/code&gt; ei ole erikseen poistettu käytöstä &lt;code&gt;boot.py&lt;/code&gt;-tiedostossa. Irrota ja kytke Pico uudelleen sekä käynnistä DAW tarvittaessa uudelleen.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Ohjelma ilmoittaa, ettei adafruit_midi-moduulia löydy:&lt;/strong&gt; tarkista, että &lt;code&gt;adafruit_midi&lt;/code&gt;-kansio on CIRCUITPY-aseman &lt;code&gt;lib&lt;/code&gt;-hakemistossa ja että kirjaston versio vastaa CircuitPythonin versiota.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Nuppi lähettää vain arvoja 0 tai 127:&lt;/strong&gt; tarkista potentiometrin keskijalan kytkentä ADC-pinniin ja varmista, ettei se ole kytketty vahingossa ulompaan jalkaan. Tarkista myös, että potentiometrin toinen pää on 3V3:ssa ja toinen GND:ssä.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Nuppi toimii väärään suuntaan:&lt;/strong&gt; vaihda potentiometrin kaksi ulompaa johtoa keskenään tai käännä arvo ohjelmallisesti laskemalla &lt;code&gt;127 - value&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Painike ei reagoi tai jää päälle:&lt;/strong&gt; tarkista, että painike yhdistää GPIO-pinnin GND:hen vain painettaessa. Jos painikkeessa on neljä jalkaa, selvitä yleismittarilla, mitkä jalat muodostavat saman kytkinparin.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;MIDI-viestejä tulee liikaa:&lt;/strong&gt; kasvata koodissa muutoksen kynnystä arvosta 2 esimerkiksi arvoon 3 tai 4. Näin pienet ADC-heilahtelut eivät aiheuta viestejä.&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h2&gt;6. Muokkaa ohjainta omaan käyttöön&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Vaihda CC-numeroita:&lt;/strong&gt; muokkaa &lt;code&gt;knobs&lt;/code&gt;-listan toista arvoa. MIDI CC -numero 1 on modulaatio, 7 äänenvoimakkuus ja 74 brightness, mutta vastaanottava ohjelma voi määritellä niiden merkityksen omalla tavallaan.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Vaihda painikkeiden nuotteja:&lt;/strong&gt; muokkaa &lt;code&gt;button_notes&lt;/code&gt;-taulukkoa. Voit valita esimerkiksi rumpukartan mukaiset nuotit tai käyttää painikkeita ohjelmiston omien MIDI-toimintojen ohjaamiseen.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Lisää neljäs nuppi:&lt;/strong&gt; alkuperäisessä Picossa kolme ADC-pinniä on helppo ottaa käyttöön. Neljättä analogiatuloa varten voit käyttää 74HC4051-tyyppistä analogiamultiplekseriä tai muuta ADC-laajennusta. Tällöin tarvitaan lisäjohdotus ja koodiin multiplekserin valintapinnien ohjaus.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Lisää pyöröenkooderi:&lt;/strong&gt; pyöröenkooderilla voi toteuttaa esimerkiksi askeltavan säätimen tai valikko-ohjaimen. Se sopii paremmin arvojen tarkkaan muuttamiseen kuin tavallinen potentiometri, koska se ei ole sidottu absoluuttiseen asentoon.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Rakenna kotelo:&lt;/strong&gt; asenna Pico, nupit ja painikkeet 3D-tulostettuun tai käsin tehtyyn koteloon. Jätä USB-liitännälle vedonpoisto ja riittävästi tilaa johdoille.&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h2&gt;Miksi tämä toteutus kannattaa?&lt;/h2&gt;
+&lt;p&gt;Pico tarjoaa edullisen ja helposti ohjelmoitavan tavan rakentaa oma MIDI-ohjain. USB-MIDI on laajasti tuettu standardi, joten sama laite voi ohjata erilaisia syntetisaattoreita, äänitysohjelmia ja MIDI-yhteensopivia työkaluja ilman erillistä ajuria tai verkkopalvelua. Kolmen nupin ja neljän painikkeen rakenne on riittävän pieni ensimmäiseksi projektiksi, mutta se on myös helppo laajentaa suuremmaksi ohjauspinnaksi.&lt;/p&gt;
+&lt;p&gt;Adafruitin Pico MIDI -esimerkki osoittaa, että painikkeisiin perustuva USB-MIDI-ohjain on toteutettu käytännössä. Tässä esitetty 3-nuppinen ja 4-painikkeinen malli on dokumentoituihin CircuitPython-rajapintoihin perustuva sovellus, ei tässä raportissa fyysisellä laitteella testattu valmis tuote. Ohjelmakoodin Python-syntaksi on tarkistettu, mutta toiminta on varmistettava omalla Pico-kortilla ja DAW-ohjelmistolla.&lt;/p&gt;
+
+&lt;h2&gt;Lähteet ja hyödylliset ohjeet&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href="https://circuitpython.org/board/raspberry_pi_pico/"&gt;CircuitPython: Raspberry Pi Pico -lataussivu&lt;/a&gt; – oikea UF2-laiteohjelmisto ja asennus.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://docs.circuitpython.org/en/stable/shared-bindings/usb_midi/index.html"&gt;CircuitPython: usb_midi-dokumentaatio&lt;/a&gt; – USB-MIDI-portit ja viestien lähettäminen tietokoneelle.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://docs.circuitpython.org/en/latest/shared-bindings/keypad/"&gt;CircuitPython: keypad-dokumentaatio&lt;/a&gt; – painikkeiden skannaus ja ohjelmallinen debouncing.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://learn.adafruit.com/grand-central-usb-midi-controller-in-circuitpython/code-usb-midi-in-circuitpython"&gt;Adafruit: Grand Central USB MIDI Controller in CircuitPython&lt;/a&gt; – MIDI-viestien ja Control Change -säätimien koodiesimerkkejä.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://learn.adafruit.com/raspberry-pi-pico-led-arcade-button-midi-controller-fighter"&gt;Adafruit: Raspberry Pi Pico and LED Arcade Button MIDI Controller&lt;/a&gt; – toteutunut Pico-pohjainen USB-MIDI-ohjain, jossa painikkeet laukaisevat nuottiviestejä.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://www.raspberrypi.com/documentation/microcontrollers/pico-series.html"&gt;Raspberry Pi: Pico-sarjan dokumentaatio&lt;/a&gt; – kortin liitännät, virtalähde ja RP2040:n ominaisuudet.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/adafruit/Adafruit_CircuitPython_MIDI"&gt;Adafruit CircuitPython MIDI -kirjasto&lt;/a&gt; – lähdekoodi, viestiluokat ja asennusohjeet.&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h2&gt;Turvallisuus ja rajoitukset&lt;/h2&gt;
+&lt;p&gt;Tämä projekti toimii pienjännitteellä ja saa virtansa USB-liitännästä. Älä kytke 5 V -signaaleja Picon 3,3 V:n GPIO- tai ADC-tuloihin. Irrota USB-kaapeli ennen johdotuksen muuttamista. Älä syötä Picoon samanaikaisesti useita ristiriitaisia virtalähteitä ilman, että tunnet kortin virransyötön rakenteen. USB-MIDI-viestit lähetetään vain tietokoneelle kytketyn USB-yhteyden kautta; laite ei itsessään lähetä tietoja internetiin.&lt;/p&gt;
+</content:encoded><guid isPermaLink="false">ca2007f7-1c0e-42cb-a691-ad8f1b0f7f21</guid><pubDate>Sat, 19 Dec 2026 07:24:49 +0200</pubDate></item>
 </channel>
 </rss>
