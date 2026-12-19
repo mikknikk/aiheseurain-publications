@@ -1421,5 +1421,176 @@ while True:
 &lt;li&gt;&lt;a href="https://learn.adafruit.com/piper-make-with-the-raspberry-pi-pico/pi-pico-macropad"&gt;Adafruit: Two Keyboard Macro Pad&lt;/a&gt; – toinen, kahden painikkeen makronäppäimistötoteutus. Tässä oppaassa toteutus tehdään CircuitPythonilla ja laajennetaan neljään painikkeeseen.&lt;/li&gt;
 &lt;/ul&gt;
 </content:encoded><guid isPermaLink="false">c729d604-f3a7-4a1d-b122-008c25ed4cf7</guid><pubDate>Fri, 18 Dec 2026 07:42:25 +0200</pubDate></item>
+
+<item><title>Rakenna ESP32:lla Wi-Fi-huoneilman mittari BME280-anturilla</title>
+<description>Vaiheittainen MicroPython-projekti yhdistää ESP32-kehitysalustan ja BME280-anturin. Laite mittaa lämpötilaa, suhteellista kosteutta ja ilmanpainetta sekä näyttää tulokset lähiverkon verkkosivulla ilman erillistä näyttöä.</description>
+<content:encoded>
+&lt;p&gt;Tässä projektissa rakennetaan pieni huoneilman mittari, jota voi seurata puhelimen tai tietokoneen selaimella. ESP32 lukee BME280-anturilta lämpötilan, suhteellisen kosteuden ja ilmanpaineen I²C-väylän kautta ja tarjoaa mittaustulokset yksinkertaisella verkkosivulla paikallisessa Wi-Fi-verkossa. Erillistä näyttöä ei tarvita, ja samalla projektissa harjoitellaan mikrokontrollerin anturiliitäntää, MicroPython-ohjelmointia ja kevyen HTTP-palvelimen toteuttamista.&lt;/p&gt;
+
+&lt;h2&gt;Mitä rakennetaan?&lt;/h2&gt;
+&lt;p&gt;ESP32 toimii Wi-Fi-verkkoon liittyvänä mittauspalvelimena. BME280 mittaa lämpötilan, ilmanpaineen ja suhteellisen kosteuden. Kun käyttäjä avaa laitteen IP-osoitteen selaimessa, ESP32 lukee anturin arvot ja muodostaa niistä verkkosivun. Sivu päivittyy automaattisesti kymmenen sekunnin välein.&lt;/p&gt;
+&lt;p&gt;BME280 sopii tähän, koska se sisältää kolme ympäristömittausta samassa pienessä komponentissa ja tukee I²C-liitäntää. Huomaa, että BMP280-mallista puuttuu kosteusmittaus: hanki nimenomaan BME280, jos haluat kaikki kolme arvoa.&lt;/p&gt;
+
+&lt;h2&gt;Tarvikkeet ja vaikeustaso&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;ESP32-kehitysalusta, esimerkiksi ESP32-DevKitC tai vastaava ESP32-WROOM-32-pohjainen kortti.&lt;/li&gt;
+&lt;li&gt;BME280-anturilevy, jossa on I²C-liitännät.&lt;/li&gt;
+&lt;li&gt;Neljä naaras–naaras- tai sopivaa kytkentäjohtoa kortin ja anturin liittämiseen.&lt;/li&gt;
+&lt;li&gt;USB-datakaapeli ja tietokone MicroPythonin asentamiseen sekä tiedostojen siirtämiseen.&lt;/li&gt;
+&lt;li&gt;2,4 GHz:n Wi-Fi-verkko, jonka tunnukset ovat käytettävissä.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;Vaikeustaso:&lt;/strong&gt; aloittelija–keskitaso, jos Pythonin perusteet ovat tuttuja. &lt;strong&gt;Arvioitu toteutusaika:&lt;/strong&gt; 45–90 minuuttia. &lt;strong&gt;Kustannukset:&lt;/strong&gt; noin 10–25 euroa, jos ESP32- ja BME280-moduulit pitää hankkia; hinta vaihtelee kortin, anturilevyn ja toimittajan mukaan. Arviot eivät sisällä jo olemassa olevaa tietokonetta tai USB-kaapelia.&lt;/p&gt;
+
+&lt;h2&gt;1. Kytke BME280 ESP32:een&lt;/h2&gt;
+&lt;p&gt;Käytä tässä esimerkissä tavallista ESP32-DevKitC-tyyppistä korttia, jossa GPIO21 ja GPIO22 ovat käytettävissä. MicroPythonin I²C-väylälle määritetään SDA-pinniksi GPIO21 ja SCL-pinniksi GPIO22. ESP32-korttien liitännät voivat vaihdella, joten tarkista oman korttisi pinout ennen johtojen kytkemistä.&lt;/p&gt;
+&lt;table&gt;
+&lt;tr&gt;&lt;th&gt;BME280&lt;/th&gt;&lt;th&gt;ESP32&lt;/th&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;VIN / VCC&lt;/td&gt;&lt;td&gt;3V3&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;GND&lt;/td&gt;&lt;td&gt;GND&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;SDA&lt;/td&gt;&lt;td&gt;GPIO21&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;SCL&lt;/td&gt;&lt;td&gt;GPIO22&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;
+&lt;p&gt;Kytke anturi 3,3 voltin syöttöön ja varmista, että anturilevyn logiikkatasot ovat 3,3 volttia. Boschin BME280-piirin käyttöjännite on 1,71–3,6 V ja I/O-jännite 1,2–3,6 V. Älä syötä paljasta BME280-piiriä 5 voltilla. Valmiiden breakout-levyjen jännitteensieto voi vaihdella, joten tarkista myös juuri oman moduulisi dokumentaatio.&lt;/p&gt;
+
+&lt;h2&gt;2. Asenna MicroPython ESP32:een&lt;/h2&gt;
+&lt;ol&gt;
+&lt;li&gt;Avaa &lt;a href="https://micropython.org/download/ESP32_GENERIC/"&gt;MicroPythonin ESP32_GENERIC-lataussivu&lt;/a&gt; ja valitse omalle kortille sopiva vakaa firmware. ESP32-WROOM-32-pohjaiselle DevKitC-kortille tämä on tavallisesti ESP32_GENERIC.&lt;/li&gt;
+&lt;li&gt;Asenna firmware MicroPythonin ohjeiden mukaisesti. Tarvitset USB-sarjaportin ja asennustyökalun, esimerkiksi esptoolin. Jos kortti ei siirry lataustilaan automaattisesti, käytä BOOT-painiketta kortin ohjeiden mukaisesti.&lt;/li&gt;
+&lt;li&gt;Yhdistä korttiin sarjakonsolilla, esimerkiksi Thonnyllä. Valitse tulkiksi MicroPython (ESP32) ja oikea sarjaportti.&lt;/li&gt;
+&lt;li&gt;Avaa REPL-konsoli ja varmista, että saat MicroPython-kehotteen.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;ESP32:n MicroPython-portti sisältää tarvittavat &lt;code&gt;machine&lt;/code&gt;-, &lt;code&gt;network&lt;/code&gt;- ja &lt;code&gt;socket&lt;/code&gt;-moduulit. Erillistä verkkopalvelinkirjastoa ei tässä projektissa tarvita.&lt;/p&gt;
+
+&lt;h2&gt;3. Asenna BME280-ajuri&lt;/h2&gt;
+&lt;p&gt;MicroPython ei sisällä BME280-ajuria automaattisesti. Lataa &lt;a href="https://raw.githubusercontent.com/neliogodoi/MicroPython-BME280/master/bme280.py"&gt;bme280.py-ajuritiedosto&lt;/a&gt; projektin alkuperäisestä GitHub-repositoriosta ja siirrä se ESP32:n tiedostojärjestelmän juureen. Ajurin README sisältää ESP32-esimerkin, jossa käytetään GPIO21- ja GPIO22-pinneihin kytkettyä I²C-väylää. Ajuri on julkaistu MIT-lisenssillä.&lt;/p&gt;
+
+&lt;h2&gt;4. Tarkista anturin yhteys&lt;/h2&gt;
+&lt;p&gt;Aja Thonnyn REPL-konsolissa seuraava lyhyt testi:&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;from machine import Pin, I2C
+import bme280
+
+i2c = I2C(0, scl=Pin(22), sda=Pin(21), freq=100000)
+print([hex(address) for address in i2c.scan()])
+
+sensor = bme280.BME280(i2c=i2c)
+print(sensor.formated_values)&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;BME280:n tavallinen I²C-osoite on 0x76 tai 0x77. Jos skannaus näyttää osoitteen 0x77 eikä ajurin oletusosoite löydä anturia, luo olio näin: &lt;code&gt;sensor = bme280.BME280(address=0x77, i2c=i2c)&lt;/code&gt;. Jos lista on tyhjä, tarkista 3V3- ja GND-johdot, SDA/SCL-pinnit sekä anturilevyn I²C-tila. BME280:n CSB-pinni pitää olla I²C-käyttöä varten oikeassa tilassa; useimmilla valmiilla moduuleilla tämä on hoidettu levyllä.&lt;/p&gt;
+
+&lt;h2&gt;5. Tallenna verkkopalvelinohjelma&lt;/h2&gt;
+&lt;p&gt;Luo ESP32:n tiedostojärjestelmään &lt;code&gt;main.py&lt;/code&gt;. Vaihda ohjelman alussa Wi-Fi-verkon nimi ja salasana omiksesi. Koodi yhdistää verkkoon, käynnistää HTTP-palvelimen porttiin 80 ja näyttää anturin arvot selaimessa.&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;import network
+import socket
+import time
+from machine import Pin, I2C
+import bme280
+
+# Täytä oman 2,4 GHz Wi-Fi-verkkosi tiedot.
+SSID = "OMA_WIFI_VERKKO"
+PASSWORD = "OMA_WIFI_SALASANA"
+
+# ESP32-DevKitC-tyyppisen kortin I2C-pinnit.
+i2c = I2C(0, scl=Pin(22), sda=Pin(21), freq=100000)
+addresses = i2c.scan()
+print("I2C-laitteet:", [hex(address) for address in addresses])
+
+if 0x76 in addresses:
+    sensor = bme280.BME280(address=0x76, i2c=i2c)
+elif 0x77 in addresses:
+    sensor = bme280.BME280(address=0x77, i2c=i2c)
+else:
+    raise RuntimeError("BME280-anturia ei loydy I2C-vaylasta")
+
+# Yhdistä Wi-Fi-verkkoon.
+wlan = network.WLAN(network.STA_IF)
+wlan.active(True)
+wlan.connect(SSID, PASSWORD)
+
+for attempt in range(30):
+    if wlan.isconnected():
+        break
+    time.sleep(1)
+else:
+    raise RuntimeError("Wi-Fi-yhteys ei muodostunut")
+
+ip_address = wlan.ifconfig()[0]
+print("Avaa selaimessa: http://" + ip_address)
+
+# Käynnistä paikallinen HTTP-palvelin.
+server = socket.socket()
+server.bind(("0.0.0.0", 80))
+server.listen(2)
+
+def make_page():
+    temperature, pressure, humidity = sensor.formated_values
+
+    return (
+        "&lt;!doctype html&gt;"
+        "&lt;html lang='fi'&gt;"
+        "&lt;head&gt;"
+        "&lt;meta charset='utf-8'&gt;"
+        "&lt;meta name='viewport' content='width=device-width, initial-scale=1'&gt;"
+        "&lt;meta http-equiv='refresh' content='10'&gt;"
+        "&lt;title&gt;Huoneilman mittari&lt;/title&gt;"
+        "&lt;/head&gt;"
+        "&lt;body style='font-family: sans-serif; max-width: 34rem; "
+        "margin: 2rem auto; padding: 0 1rem;'&gt;"
+        "&lt;h1&gt;Huoneilman mittari&lt;/h1&gt;"
+        "&lt;p&gt;Lämpötila: &lt;strong&gt;" + temperature + "&lt;/strong&gt;&lt;/p&gt;"
+        "&lt;p&gt;Ilmanpaine: &lt;strong&gt;" + pressure + "&lt;/strong&gt;&lt;/p&gt;"
+        "&lt;p&gt;Suhteellinen kosteus: &lt;strong&gt;" + humidity + "&lt;/strong&gt;&lt;/p&gt;"
+        "&lt;p&gt;Päivittyy automaattisesti 10 sekunnin välein.&lt;/p&gt;"
+        "&lt;/body&gt;&lt;/html&gt;"
+    )
+
+while True:
+    connection, client = server.accept()
+    try:
+        request = connection.recv(1024)
+        body = make_page().encode("utf-8")
+        header = (
+            "HTTP/1.1 200 OK\r\n"
+            "Content-Type: text/html; charset=utf-8\r\n"
+            "Connection: close\r\n"
+            "Content-Length: {}\r\n\r\n".format(len(body))
+        ).encode("ascii")
+        connection.sendall(header + body)
+    except Exception as error:
+        print("HTTP-virhe:", error)
+    finally:
+        connection.close()&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Kun &lt;code&gt;main.py&lt;/code&gt; tallennetaan ESP32:lle ja laite käynnistyy uudelleen, ohjelma käynnistyy automaattisesti. Konsoliin tulostuu laitteen IP-osoite. Avaa sama osoite puhelimen tai tietokoneen selaimessa, kun laite on samassa lähiverkossa.&lt;/p&gt;
+
+&lt;h2&gt;6. Testaa ja etsi mahdolliset viat&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Selaimeen ei saa yhteyttä:&lt;/strong&gt; varmista, että ESP32 liittyi Wi-Fi-verkkoon ja että selainlaite on samassa lähiverkossa. Tarkista konsolista tulostettu IP-osoite. Vierasverkko tai reitittimen asiakaseristys voi estää laitteiden välisen yhteyden.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Anturia ei löydy:&lt;/strong&gt; suorita &lt;code&gt;i2c.scan()&lt;/code&gt; uudelleen ja tarkista johdotus sekä anturin I²C-osoite. Jos osoite on 0x77, varmista että ohjelma valitsee sen.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Kosteusarvo puuttuu tai on virheellinen:&lt;/strong&gt; varmista, että moduulissa on BME280 eikä BMP280. Tarkista myös, että ajuritiedosto on nimeltään täsmälleen &lt;code&gt;bme280.py&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Mittausarvot vaikuttavat hitailta:&lt;/strong&gt; huoneilman lämpötila ja kosteus muuttuvat luonnostaan hitaasti. Älä vertaa anturia välittömästi lämpimään käteen tai hengitysilmaan, sillä paikallinen lämmitys ja kosteus vääristävät lukemaa.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;BME280 on ympäristöanturi, ei kalibroitu sääasema tai lääketieteellinen mittalaite. Ilmanpaineeseen vaikuttavat myös korkeus merenpinnasta ja säätilanne. Tarkkoihin vertailumittauksiin anturi pitää kalibroida ja sijoittaa tarkoituksenmukaisesti.&lt;/p&gt;
+
+&lt;h2&gt;7. Jatkokehitysideoita&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Mittausmuisti:&lt;/strong&gt; tallenna mittaustulokset aikaleimoineen ESP32:n tiedostojärjestelmään tai erilliseen tietokantaan. Voit lisätä verkkosivulle vuorokauden lämpötila- ja kosteushistorian.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;MQTT ja kotiautomaatio:&lt;/strong&gt; lähetä mittaustulokset MQTT-välittäjälle ja tuo ne esimerkiksi Home Assistantiin. Käytä tunnistautumista ja salattua yhteyttä, jos verkko ja välittäjä tukevat niitä.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Näyttö:&lt;/strong&gt; lisää I²C-väylään pieni SSD1306-OLED-näyttö. BME280 ja näyttö voivat käyttää samaa väylää, kun niiden osoitteet ovat eri.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Useita mittauspisteitä:&lt;/strong&gt; rakenna toinen ESP32-anturisolmu ja vertaa eri huoneiden olosuhteita. Anna jokaiselle laitteelle yksilöllinen nimi ja IP-osoitteen sijasta pysyvämpi tunniste.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Hälytykset:&lt;/strong&gt; lisää raja-arvot, joiden ylittyessä laite lähettää ilmoituksen. Valitse rajat käyttötarkoituksen mukaan äläkä käsittele yksittäistä anturilukemaa varmana terveys- tai rakennusteknisenä arviona.&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h2&gt;Turvallisuus ja tietosuoja&lt;/h2&gt;
+&lt;p&gt;Esimerkin verkkopalvelimessa ei ole käyttäjätunnistusta eikä salausta. Käytä sitä vain luotetussa paikallisverkossa, äläkä avaa porttia 80 suoraan internetiin reitittimen porttiohjauksella. Älä sijoita Wi-Fi-salasanaa julkiseen GitHub-repositorioon tai jaa sitä sisältävää &lt;code&gt;main.py&lt;/code&gt;-tiedostoa. Jos projektia laajennetaan etäkäyttöön, lisää asianmukainen tunnistautuminen ja salattu yhteys.&lt;/p&gt;
+
+&lt;h2&gt;Lähteet ja lisäohjeet&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href="https://docs.micropython.org/en/latest/esp32/tutorial/"&gt;MicroPython: ESP32 tutorial&lt;/a&gt; – firmware, GPIO, I²C, Wi-Fi ja ESP32:n peruskäyttö.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://docs.micropython.org/en/latest/library/network.WLAN.html"&gt;MicroPython: network.WLAN&lt;/a&gt; – WLAN-verkkoliitännän käyttö.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://docs.micropython.org/en/latest/library/socket.html"&gt;MicroPython: socket&lt;/a&gt; – TCP- ja HTTP-yhteyksien toteutus.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/neliogodoi/MicroPython-BME280"&gt;Nelio Godoi: MicroPython-BME280&lt;/a&gt; – ESP32-yhteensopiva ajuri ja esimerkkikytkentä GPIO21/GPIO22-pinneillä.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://www.bosch-sensortec.com/en/products/environmental-sensors/humidity-sensors-bme280"&gt;Bosch Sensortec: BME280&lt;/a&gt; – anturin ominaisuudet, mittausalueet ja sähköiset rajat.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://documentation.espressif.com/esp-dev-kits/en/latest/esp32/esp-dev-kits-en-master-esp32.pdf"&gt;Espressif: ESP32-DevKitC dokumentaatio&lt;/a&gt; – kortin liitännät ja GPIO-pinnit.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;em&gt;Toteutuksen rajaus:&lt;/em&gt; Ohje käyttää MicroPythonia ja erillistä BME280-ajuritiedostoa. Koodia ei ole ajettu fyysisellä ESP32-kortilla tässä raportissa; se perustuu MicroPythonin dokumentoituun API:in ja ajurin ESP32-esimerkkiin. Tarkista oman kehityskortin pinout, anturilevyn jännitteet ja ajuriversio ennen virran kytkemistä.&lt;/p&gt;
+</content:encoded><guid isPermaLink="false">84f0a193-15ed-40aa-ac10-971c9740fc65</guid><pubDate>Sat, 19 Dec 2026 06:44:39 +0200</pubDate></item>
 </channel>
 </rss>
