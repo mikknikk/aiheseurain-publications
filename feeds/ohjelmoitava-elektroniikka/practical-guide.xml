@@ -2178,5 +2178,102 @@ print("Tiedosto tallennettu:", OUTPUT_FILE)&lt;/code&gt;&lt;/pre&gt;
 &lt;/ul&gt;
 &lt;p&gt;Ohjelmakoodit on laadittu ohjeen pohjalta, mutta niitä ei ole tässä raportissa ajettu fyysisellä ESP32- ja BH1750-laitteistolla. Tarkista oman kehityskorttisi pinnit, MicroPython-versio ja anturimoduulin sähköiset ominaisuudet ennen käyttöönottoa.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">4af489f6-1687-4a83-a0dd-9b8d88c12d45</guid><pubDate>Sun, 20 Dec 2026 07:31:12 +0200</pubDate></item>
+
+<item><title>Rakenna Raspberry Pi Picosta 16-kanavainen logiikka-analysaattori – tutki I²C-, SPI- ja UART-liikennettä PulseView’llä</title>
+<description>RP2040-pohjaisesta Raspberry Pi Picosta saa avoimen μLA-firmwarella edullisen 16-kanavaisen logiikka-analysaattorin. Ohjeessa asennetaan valmis firmware, kytketään Pico turvallisesti 3,3 voltin I²C-väylään ja puretaan liikenne PulseView’n protokolladekooderilla.</description>
+<content:encoded>
+&lt;p&gt;Mikrokontrolleriprojektin ongelma ei aina ole ohjelmakoodissa. Anturi ei vastaa, SPI-näyttö näyttää satunnaisia pikseleitä tai UART-laitteen viestit katkeilevat, eikä sarjaportin tuloste kerro, mitä johtimissa oikeasti tapahtuu. Tällaisissa tilanteissa logiikka-analysaattori on yksi hyödyllisimmistä vianetsintävälineistä: se tallentaa digitaalisten signaalien tilan ajan funktiona ja näyttää esimerkiksi kellopulssit, databitit ja protokollan tapahtumat.&lt;/p&gt;
+
+&lt;p&gt;Raspberry Pi Pico -kehityskortista voi tehdä tähän tarkoitukseen yksinkertaisen USB-logiikka-analysaattorin ilman oman mittausfirmwaren ohjelmointia. Avoimen lähdekoodin &lt;em&gt;μLA (Micro Logic Analyzer)&lt;/em&gt; -projekti tarjoaa RP2040:lle valmiin firmware-ohjelmiston, joka käyttää PIO-laitteistoa näytteistykseen ja puhuu PulseView’n ymmärtämää SUMP/OLS-protokollaa. Projektin dokumentoitu kokoonpano tarjoaa 16 digitaalikanavaa, enintään 100 MHz:n näytteistystaajuuden ja 200 kilotavun näytemuistin. Käytännössä tämä tekee Picosta hyödyllisen työkalun erityisesti mikrokontrollerien digitaalisten väylien tutkimiseen.&lt;/p&gt;
+
+&lt;h2&gt;Mitä rakennetaan?&lt;/h2&gt;
+&lt;p&gt;Lopputuloksena on tietokoneeseen USB:llä liitettävä mittalaite, jossa Pico toimii signaalien näytteistäjänä ja PulseView näyttää tallennetun aaltomuodon. PulseView’n I²C-, SPI- ja UART-dekooderit muuttavat bittijonot luettaviksi tapahtumiksi. Esimerkiksi I²C-kaappauksesta voi nähdä laitteen osoitteen, luku- tai kirjoitussuunnan, siirretyt tavut ja kuittaukset.&lt;/p&gt;
+&lt;p&gt;Tämä on digitaalinen logiikka-analysaattori, ei yleiskäyttöinen oskilloskooppi. Se kertoo, milloin signaali on loogisesti ylhäällä tai alhaalla, mutta ei mittaa tarkasti analogista jännitteen muotoa, nousuaikaa, kohinaa tai signaalin laatua. Se sopii siksi protokollien ja digitaalisen ohjauksen vianetsintään, ei virtalähteiden tai analogisten piirien mittaukseen.&lt;/p&gt;
+
+&lt;h2&gt;Tarvikkeet ja vaikeustaso&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;Raspberry Pi Pico, jossa on RP2040-mikrokontrolleri. Tämä ohje käyttää alkuperäistä Pico-korttia; μLA-projektin dokumentoitu laitetuki koskee RP2040-kortteja.&lt;/li&gt;
+&lt;li&gt;USB-datakaapeli, jolla Pico voidaan liittää tietokoneeseen ja siirtää firmware kortille.&lt;/li&gt;
+&lt;li&gt;Kaksi noin 1 kΩ:n sarjavastusta signaalitulojen virran rajoittamiseen.&lt;/li&gt;
+&lt;li&gt;Kolme hyppylankaa: SDA, SCL ja yhteinen maa.&lt;/li&gt;
+&lt;li&gt;Tutkittava 3,3 V:n I²C-laite, esimerkiksi anturimoduuli, OLED-näyttö tai muu jo toimiva kehityskortin ja oheislaitteen yhdistelmä.&lt;/li&gt;
+&lt;li&gt;Tietokone, johon voidaan asentaa PulseView.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;Vaikeustaso:&lt;/strong&gt; aloittelija–keskitaso. &lt;strong&gt;Arvioitu käyttöönottoaika:&lt;/strong&gt; noin 30–60 minuuttia, jos tietokoneen USB-ajurit ja ohjelmistot toimivat normaalisti. &lt;strong&gt;Kustannukset:&lt;/strong&gt; pienet, jos Pico on jo käytettävissä; muutoin tarvitaan yksi Pico-kortti ja muutama passiivikomponentti. Tarkka hinta riippuu kortin toimittajasta ja toimituskuluista.&lt;/p&gt;
+
+&lt;h2&gt;1. Asenna μLA-firmware Picoon&lt;/h2&gt;
+&lt;ol&gt;
+&lt;li&gt;Avaa &lt;a href="https://github.com/dotcypress/ula/releases"&gt;μLA-projektin Releases-sivu&lt;/a&gt; ja lataa uusimman julkaisun RP2040-kortille tarkoitettu UF2-firmware. Tarkista julkaisun tiedoista, että tiedosto on tarkoitettu Raspberry Pi Picolle eikä jollekin toiselle RP2040-kortille.&lt;/li&gt;
+&lt;li&gt;Irrota Pico tietokoneesta. Paina kortin BOOTSEL-painike pohjaan ja pidä sitä painettuna samalla, kun liität USB-kaapelin tietokoneeseen.&lt;/li&gt;
+&lt;li&gt;Tietokoneen pitäisi näyttää Pico USB-massamuistina, jonka nimi on tavallisesti &lt;code&gt;RPI-RP2&lt;/code&gt;. Kopioi ladattu UF2-tiedosto tälle asemalle.&lt;/li&gt;
+&lt;li&gt;Kortti käynnistyy uudelleen firmware-asennuksen jälkeen. Irrota ja liitä USB-kaapeli tarvittaessa uudelleen.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;μLA käyttää SUMP/OLS-yhteensopivaa protokollaa. Sen vuoksi PulseView’ssa laite valitaan Openbench Logic Sniffer -yhteensopivana analysaattorina, ei sigrok-pico-projektin omalla laiteajurilla.&lt;/p&gt;
+
+&lt;h2&gt;2. Asenna PulseView ja yhdistä mittalaite&lt;/h2&gt;
+&lt;ol&gt;
+&lt;li&gt;Asenna PulseView &lt;a href="https://sigrok.org/wiki/Downloads"&gt;sigrok-projektin lataussivulta&lt;/a&gt;. PulseView on graafinen käyttöliittymä, jolla kaappauksia voi tarkastella, zoomata ja dekoodata.&lt;/li&gt;
+&lt;li&gt;Käynnistä PulseView ja avaa laitteen yhdistämisikkuna.&lt;/li&gt;
+&lt;li&gt;Valitse laitteeksi &lt;strong&gt;Openbench Logic Sniffer &amp;amp; SUMP compatible&lt;/strong&gt; ja liitä se Picon sarjaporttiin. Windowsissa portti näkyy yleensä COM-porttina; Linuxissa nimi voi olla esimerkiksi &lt;code&gt;/dev/ttyACM0&lt;/code&gt;. Portin nimi vaihtelee tietokoneen ja käyttöjärjestelmän mukaan.&lt;/li&gt;
+&lt;li&gt;Kun laite on tunnistettu, valitse käytettävät kanavat ja näytteistystaajuus. Aloita esimerkiksi kahdella kanavalla ja 5 MHz:n näytteistystaajuudella, kun tutkit enintään 400 kHz:n I²C-väylää.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;μLA:n ilmoittama 100 MHz on laitteiston enimmäisnäytteistystaajuus, ei suositus käyttää sitä aina. Suuri näytteistystaajuus kuluttaa näytemuistin nopeasti, joten valitse pienin taajuus, jolla signaalin yksityiskohdat näkyvät luotettavasti. Protokolladekooderille suositellaan yleensä vähintään 4–5 näytettä nopeimman kellosignaalin jaksoa kohti. 400 kHz:n I²C:lle 5 MHz on siten hyvä aloitusarvo.&lt;/p&gt;
+
+&lt;h2&gt;3. Kytke Pico tutkittavaan I²C-väylään&lt;/h2&gt;
+&lt;p&gt;Seuraavassa kytkennässä tutkitaan tavallista kaksijohtoista I²C-väylää. Picon GP0 toimii SDA-kanavana ja GP1 SCL-kanavana. μLA:n kanavat vastaavat GPIO-pinnien numeroita, joten GP0 näkyy kanavana 0 ja GP1 kanavana 1.&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Pico&lt;/th&gt;&lt;th&gt;Kytkentä&lt;/th&gt;&lt;th&gt;Tutkittava laite&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;&lt;td&gt;GP0, fyysinen pinni 1&lt;/td&gt;&lt;td&gt;1 kΩ:n sarjavastuksen kautta&lt;/td&gt;&lt;td&gt;SDA&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;GP1, fyysinen pinni 2&lt;/td&gt;&lt;td&gt;1 kΩ:n sarjavastuksen kautta&lt;/td&gt;&lt;td&gt;SCL&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;GND, esimerkiksi fyysinen pinni 3&lt;/td&gt;&lt;td&gt;Suora yhteys&lt;/td&gt;&lt;td&gt;GND&lt;/td&gt;&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;Kytke vain signaalit ja yhteinen maa. Älä kytke Picon 3V3-pinniä tutkittavan laitteen virtasyöttöön tässä mittauskytkennässä. Varmista ennen kytkemistä, että tutkittavan väylän logiikkataso on yhteensopiva Picon 3,3 V:n GPIO-tulojen kanssa ja että I²C-väylän vetovastukset on kytketty oikeaan käyttöjännitteeseen.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Tärkeä turvallisuusraja:&lt;/strong&gt; RP2040:n GPIO-tuloja ei ole tarkoitettu 5 V:n logiikkatasolle. 1 kΩ:n sarjavastus rajoittaa virtaa, mutta se ei muuta 5 V:n signaalia 3,3 V:n signaaliksi eikä tee kytkennästä automaattisesti turvallista. Käytä 5 V:n väylään asianmukaista tasonsiirrintä tai muuta tarkoitukseen suunniteltua suojattua mittausetupia. Älä koskaan kytke logiikka-analysaattoria verkkovirtaan, verkkovirtalaitteen sisäosiin tai muuhun vaarallisen jännitetason piiriin.&lt;/p&gt;
+
+&lt;h2&gt;4. Tallenna liikenne ja pura I²C-viestit&lt;/h2&gt;
+&lt;ol&gt;
+&lt;li&gt;Käynnistä tutkittava laite tai ohjelma niin, että se tekee I²C-liikennettä. Esimerkiksi anturin alustaminen ja mittausarvon lukeminen tuottavat tavallisesti osoite- ja datasiirtoja.&lt;/li&gt;
+&lt;li&gt;Aloita kaappaus PulseView’ssa. Jos käytössä on jatkuvasti liikennöivä laite, voit käynnistää kaappauksen ennen kuin käynnistät laitteen tai käynnistät sen anturikirjaston uudelleen.&lt;/li&gt;
+&lt;li&gt;Pysäytä kaappaus, kun haluttu liikenne on tallentunut. Zoomaa aaltomuotoon, kunnes yksittäiset kellopulssit erottuvat.&lt;/li&gt;
+&lt;li&gt;Avaa protokolladekooderien valitsin, lisää &lt;strong&gt;I²C&lt;/strong&gt; ja määritä kanavat: &lt;strong&gt;SDA = kanava 0 / GP0&lt;/strong&gt; ja &lt;strong&gt;SCL = kanava 1 / GP1&lt;/strong&gt;.&lt;/li&gt;
+&lt;li&gt;PulseView näyttää I²C-tapahtumat aaltomuodon alla. Voit tarkastella START- ja STOP-ehtoja, laitteen osoitetta, luku- tai kirjoitussuuntaa, datatavuja sekä ACK- ja NACK-kuittauksia.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;Jos osoitteet tai tavut näyttävät epäuskottavilta, tarkista ensin, että SDA ja SCL eivät ole vaihtuneet keskenään ja että molemmat signaalit ovat tallentuneet samalla kaappauksella. Tarkista myös näytteistystaajuus: liian harva näytteistys voi kadottaa lyhyitä pulsseja tai saada dekooderin tulkitsemaan datan väärin. PulseView’n I²C-dekooderi näyttää liikenteen tulkittuna, mutta dekooderin tulos on aina riippuvainen oikeista kanavamäärityksistä ja riittävästä näytteistyksestä.&lt;/p&gt;
+
+&lt;h2&gt;5. Sovella samaa mittalaitetta muihin väyliin&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;SPI:&lt;/strong&gt; mittaa vähintään kellolinja, MOSI, MISO ja CS. PulseView’n SPI-dekooderissa määritetään lisäksi kellon polariteetti ja vaihe (CPOL/CPHA) tutkittavan laitteen mukaan.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;UART:&lt;/strong&gt; kytke vastaanottokanava tutkittavan laitteen TX-linjaan ja yhteinen maa. Lisää UART-dekooderi ja aseta oikea baudinopeus, databitit, pariteetti ja stop-bitit.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;GPIO-ohjaus:&lt;/strong&gt; seuraa painikkeen, keskeytyslinjan tai moottoriohjaimen digitaalisen ohjaussignaalin muutoksia. Näin voit selvittää, syntyykö ohjauspulssi oikealla hetkellä ja oikean pituisena.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Usean signaalin ajoitus:&lt;/strong&gt; tallenna esimerkiksi anturin datalinja ja erillinen debug-signaali yhtä aikaa. Näet, tapahtuuko ohjelman ilmoittama tapahtuma samanaikaisesti fyysisen väyläliikenteen kanssa.&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h2&gt;Rajoitukset ja vaihtoehtoinen firmware&lt;/h2&gt;
+&lt;p&gt;μLA on erityisen käyttökelpoinen, kun halutaan nopeasti käyttöön otettava digitaalinen analysaattori. Sen 16 kanavaa riittävät moniin I²C-, SPI- ja UART-vianetsintätapauksiin. Näytemuisti on kuitenkin rajallinen: mitä suurempi näytteistystaajuus ja mitä useampia kanavia käytetään, sitä lyhyemmän aikajakson kaappaus kattaa. Myöskään 100 MHz:n näytteistys ei tarkoita, että kaikki 100 MHz:n signaalit olisivat luotettavasti mitattavissa millä tahansa johdotuksella. Mittausjohtojen pituus, signaalin reunat ja maadoitus vaikuttavat tulokseen.&lt;/p&gt;
+&lt;p&gt;Jos tarvitset myös analogisia kanavia tai haluat käyttää PulseView’n omaa Raspberry Pi Pico -ajuria, vaihtoehtona on &lt;a href="https://github.com/pico-coder/sigrok-pico"&gt;sigrok-pico&lt;/a&gt;. Sen dokumentaatio listaa 21 digitaalikanavaa ja kolme analogiakanavaa; analoginen esitys on 7-bittinen, joten se ei korvaa tarkkaa oskilloskooppia. Projektissa on myös erilliset UF2-versiot Pico 2 -kortille. Huomaa, että projektin README varoittaa vanhojen PulseView 0.4.2- ja sigrok-cli 0.7.2 -versioiden yhteensopivuuspuutteista, joten ohjelmistoversio pitää tarkistaa ennen asennusta.&lt;/p&gt;
+
+&lt;h2&gt;Vianetsintä&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Pico ei näy BOOTSEL-asemana:&lt;/strong&gt; varmista, että USB-kaapeli siirtää dataa eikä ole pelkkä latauskaapeli. Pidä BOOTSEL-painiketta pohjassa jo ennen USB-kaapelin kytkemistä.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;PulseView ei löydä analysaattoria:&lt;/strong&gt; tarkista käyttöjärjestelmän laiteluettelosta sarjaportin nimi, sulje muut samaa porttia käyttävät ohjelmat ja varmista, että valittuna on Openbench Logic Sniffer / SUMP -yhteensopiva laite.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Kaappaus näyttää vain tasaisen viivan:&lt;/strong&gt; varmista yhteinen maa, oikea GPIO-pinni ja se, että tutkittava laite todella lähettää liikennettä. Tarkista myös, ettei signaali ole kytketty väärään kanavaan.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;I²C-dekooderi näyttää virheellisiä osoitteita tai NACK-kuittauksia:&lt;/strong&gt; tarkista SDA/SCL-kanavien järjestys, väylän vetovastukset, logiikkataso ja näytteistystaajuus. NACK voi olla myös tutkittavan laitteen todellinen vastaus, ei analysaattorin virhe.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Kaappaus päättyy liian aikaisin:&lt;/strong&gt; pienennä näytteistystaajuutta, poista käyttämättömät kanavat tai rajaa tallennus lyhyempään tapahtumaan.&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h2&gt;Jatkokehitys ja hyödylliset lähteet&lt;/h2&gt;
+&lt;p&gt;Kun perusmittaus toimii, voit rakentaa Picolle pysyvän mittausadapterin, jossa on naarasliittimet, selkeä kanavamerkintä ja irrotettavat mittausjohdot. Lisää tarvittaessa erilliset, oikein mitoitetut tasonsiirtimet 1,8 V:n tai 5 V:n logiikkatasoille. Tällöin adapteri kannattaa suunnitella väyläkohtaisesti: I²C tarvitsee kaksisuuntaisen tasonsiirron, kun taas UART- ja SPI-linjat ovat yleensä yksisuuntaisia kytkentöjä signaalin suunnan mukaan.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href="https://github.com/dotcypress/ula"&gt;μLA GitHub -projekti&lt;/a&gt; – firmware, tekniset tiedot ja asennusohjeet 16-kanavaiselle RP2040-logiikka-analysaattorille.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/dotcypress/ula/releases"&gt;μLA Releases&lt;/a&gt; – valmiit firmware-julkaisut.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://sigrok.org/wiki/Downloads"&gt;sigrok / PulseView Downloads&lt;/a&gt; – PulseView’n ja komentorivityökalujen lataukset.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/sigrokproject/pulseview/blob/master/manual/decoders.txt"&gt;PulseView: Protocol Decoders&lt;/a&gt; – I²C-dekooderin käyttö, signaalien määritys ja dekooderien ketjuttaminen.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf"&gt;RP2040 Datasheet&lt;/a&gt; – mikrokontrollerin sähköiset ominaisuudet ja GPIO-rajapinta.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/pico-coder/sigrok-pico"&gt;sigrok-pico GitHub -projekti&lt;/a&gt; – vaihtoehtoinen Pico/Pico 2 -firmware, jossa on digitaalisten kanavien lisäksi rajallinen analoginen näytteistys.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Tässä ohjeessa käytetään valmista μLA-firmwarea ja dokumentoitua PulseView-yhteyttä; omaa mittauskoodia ei tarvitse kirjoittaa. Ohjeen kytkentää ei ole testattu fyysisellä laitteistolla tässä raportissa, joten tarkista oman Pico-korttisi pinout, firmware-julkaisun laiteyhteensopivuus ja tutkittavan piirin jännitetasot ennen virran kytkemistä.&lt;/p&gt;
+</content:encoded><guid isPermaLink="false">733610d2-8daa-4578-894a-e5334fc4bfb7</guid><pubDate>Sun, 20 Dec 2026 08:01:17 +0200</pubDate></item>
 </channel>
 </rss>
