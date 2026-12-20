@@ -1961,5 +1961,222 @@ while True:
 &lt;li&gt;&lt;a href="https://microcontrollerslab.com/raspberry-pi-pico-ds18b20-web-server-weather-station/"&gt;Microcontrollers Lab: Raspberry Pi Pico DS18B20 Web Server&lt;/a&gt; – vastaava toteutusmalli lämpötilan näyttämiseksi selaimessa.&lt;/li&gt;
 &lt;/ul&gt;
 </content:encoded><guid isPermaLink="false">dfec0d4b-18a2-4c69-9ac5-802f5f460583</guid><pubDate>Sun, 20 Dec 2026 07:01:30 +0200</pubDate></item>
+
+<item><title>Mittaa huoneen valaistus ja tallenna päivän valokäyrä ESP32:lla</title>
+<description>Rakenna ESP32-kehitysalustasta ja BH1750-anturista yksinkertainen valaistusloggeri. Laite mittaa ympäristön valaistusvoimakkuutta lukseina ja lähettää mittaukset USB-sarjaportin kautta tietokoneelle, joka tallentaa ne aikaleimattuun CSV-tiedostoon. Näin voit selvittää esimerkiksi työpisteen päivänvalon vaihtelun ja vertailla eri sijoituspaikkoja.</description>
+<content:encoded>
+&lt;p&gt;Tässä projektissa rakennetaan pieni valaistusloggeri, jolla voi mitata huoneen tai työpisteen valaistusvoimakkuutta koko päivän ajan. ESP32 lukee BH1750-digitaalianturia I²C-väylän kautta ja lähettää mittausarvot USB-sarjaporttiin. Tietokoneella suoritettava Python-ohjelma lisää jokaiseen mittaukseen kellonajan ja tallentaa tulokset CSV-tiedostoon, jonka voi avata esimerkiksi LibreOfficessa, Excelissä tai analysoida Pythonilla.&lt;/p&gt;
+&lt;p&gt;Toteutus on tarkoituksella paikallinen: se ei tarvitse Wi-Fi-verkkoa, pilvipalvelua, tietokantaa tai Home Assistantia. Tämä erottaa sen aiemmin esitellystä Pico W:n verkkolämpömittarista. Lopputuloksena on mittaussarja, josta näkee, miten päivänvalo, verhot, keinovalaistus ja anturin sijoitus vaikuttavat lukemaan.&lt;/p&gt;
+
+&lt;h2&gt;Mihin mittaria voi käyttää?&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;Selvitä, kuinka paljon työpisteelle tulee päivänvaloa eri vuorokaudenaikoina.&lt;/li&gt;
+&lt;li&gt;Vertaa työpöydän, ikkunan ja huoneen eri nurkkien valaistusta.&lt;/li&gt;
+&lt;li&gt;Arvioi verhojen, sälekaihtimien tai valaisimen sijoittelun vaikutusta.&lt;/li&gt;
+&lt;li&gt;Tallenna valaistuksen vaihtelu usean päivän ajan ja vertaa pilvisiä sekä aurinkoisia päiviä.&lt;/li&gt;
+&lt;li&gt;Kerää lähtöaineistoa myöhempää automaattisen valaistuksen ohjausprojektia varten.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;BH1750 mittaa valaistusvoimakkuutta lukseina (lx), eli pinnalle saapuvan valovirran määrää pinta-alaa kohti. Se ei mittaa suoraan kasvien fotosynteettisesti aktiivista säteilyä (PPFD), joten sitä ei pidä käyttää yksin kasvivalaisun tieteelliseen optimointiin. Myöskään työpaikan valaistusvaatimusten viralliseen todentamiseen harrastemittari ei sovellu.&lt;/p&gt;
+
+&lt;h2&gt;Tarvikkeet ja vaikeustaso&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;ESP32 DevKit V1 -kehitysalusta tai vastaava tavallinen ESP32-kortti, jossa on USB-sarjaliitäntä.&lt;/li&gt;
+&lt;li&gt;BH1750-valoisuusanturin I²C-breakout-moduuli.&lt;/li&gt;
+&lt;li&gt;Neljä kytkentäjohtoa ja tarvittaessa koekytkentälevy.&lt;/li&gt;
+&lt;li&gt;USB-kaapeli ja tietokone.&lt;/li&gt;
+&lt;li&gt;Tietokoneelle Python 3 ja pySerial-kirjasto.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;Vaikeustaso:&lt;/strong&gt; aloittelija–keskitaso. &lt;strong&gt;Arvioitu toteutusaika:&lt;/strong&gt; noin 30–60 minuuttia, jos MicroPython on jo asennettu. Erillistä virtalähdettä ei tarvita, koska ESP32 saa käyttövirtansa USB:stä. Anturi on edullinen ja laajalti saatavilla, mutta moduulien liitinjärjestys ja jännitetuki vaihtelevat valmistajittain.&lt;/p&gt;
+
+&lt;h2&gt;1. Kytke BH1750 ESP32:een&lt;/h2&gt;
+&lt;p&gt;Käytä tässä esimerkissä ESP32 DevKit V1 -korttia. Sen tavalliset I²C-liitännät ovat GPIO21 (SDA) ja GPIO22 (SCL). ESP32:n I²C-väylän pinnit voi kuitenkin määrittää ohjelmassa, joten tarkista oman kehityskorttisi pinout ennen kytkentää.&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;&lt;tr&gt;&lt;th&gt;BH1750-moduuli&lt;/th&gt;&lt;th&gt;ESP32 DevKit V1&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;&lt;td&gt;VCC / VIN&lt;/td&gt;&lt;td&gt;3V3&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;GND&lt;/td&gt;&lt;td&gt;GND&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;SDA&lt;/td&gt;&lt;td&gt;GPIO21&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;SCL&lt;/td&gt;&lt;td&gt;GPIO22&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;ADDR&lt;/td&gt;&lt;td&gt;Jätä kytkemättä (oletusosoite 0x23)&lt;/td&gt;&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;Kytke anturi 3,3 voltin jännitteeseen. ESP32:n GPIO-pinnit eivät ole 5 voltin sietäviä. Varmista, että valitsemasi BH1750-moduulin I²C-linjojen ylösvetovastukset ovat 3,3 voltissa; joissakin moduuleissa on valmiit vastukset ja jännitetason sovitus, mutta kaikissa ei. Älä syötä 5 voltin I²C-signaalia ESP32:n SDA- tai SCL-pinniin.&lt;/p&gt;
+&lt;p&gt;BH1750:n I²C-oletusosoite on 0x23. Jos ADDR-pinni kytketään korkealle, osoite vaihtuu arvoon 0x5C. Tässä ohjeessa käytetään oletusosoitetta.&lt;/p&gt;
+
+&lt;h2&gt;2. Asenna MicroPython ESP32:een&lt;/h2&gt;
+&lt;p&gt;Jos kortissa ei ole vielä MicroPythonia, asenna sille sopiva virallinen ESP32-firmware Raspberry Pi Pico -ohjeiden sijaan ESP32:n omien MicroPython-ohjeiden mukaan. Käytä korttimallillesi tarkoitettua firmware-tiedostoa. Yhdistä kortti tietokoneeseen USB:llä ja asenna firmware esimerkiksi Thonnylla tai esptoolilla.&lt;/p&gt;
+&lt;p&gt;Avaa Thonny ja valitse tulkiksi MicroPython (ESP32). Valitse oikea sarjaportti. Jos yhteys toimii, Thonnyn Shell-ikkunassa näkyy MicroPython-kehote. Käytä samaa USB-porttia myöhemmin mittausten vastaanottamiseen.&lt;/p&gt;
+
+&lt;h2&gt;3. Tallenna mittausohjelma ESP32:een&lt;/h2&gt;
+&lt;p&gt;Luo Thonnyssa uusi tiedosto ja tallenna se ESP32:n juureen nimellä &lt;code&gt;main.py&lt;/code&gt;. MicroPython suorittaa sen automaattisesti käynnistyksen yhteydessä. Ohjelma tarkistaa ensin, löytyykö BH1750 I²C-väylältä, ja mittaa sen jälkeen valaistuksen noin kerran sekunnissa.&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;from machine import Pin, SoftI2C
+import time
+
+# ESP32 DevKit V1 -kortin esimerkkipinnit.
+# Muuta nämä oman korttisi pinoutin mukaan.
+SDA_PIN = 21
+SCL_PIN = 22
+
+# BH1750:n osoite: 0x23, jos ADDR on irti tai maissa.
+# Jos ADDR on kytketty 3,3 volttiin, käytä 0x5C.
+BH1750_ADDR = 0x23
+
+i2c = SoftI2C(
+    sda=Pin(SDA_PIN),
+    scl=Pin(SCL_PIN),
+    freq=100000
+)
+
+devices = i2c.scan()
+print("I2C devices:", [hex(address) for address in devices])
+
+if BH1750_ADDR not in devices:
+    raise RuntimeError(
+        "BH1750 ei loytynyt. Tarkista johdot ja I2C-osoite."
+    )
+
+# Kytke anturi päälle.
+i2c.writeto(BH1750_ADDR, b"\x01")
+time.sleep_ms(10)
+
+print("uptime_ms,lux")
+
+while True:
+    try:
+        # One-time high-resolution measurement.
+        i2c.writeto(BH1750_ADDR, b"\x20")
+
+        # Korkean resoluution mittaus voi kestää noin 120–180 ms.
+        time.sleep_ms(180)
+
+        data = i2c.readfrom(BH1750_ADDR, 2)
+        raw = int.from_bytes(data, "big")
+        lux = raw / 1.2
+
+        # Aikaleima on laitteen käynnistyksestä kulunut aika.
+        print("{},{:.1f}".format(time.ticks_ms(), lux))
+
+    except OSError as error:
+        print("ERROR,{}".format(error))
+
+    time.sleep_ms(820)&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Koodi käyttää BH1750:n yhden mittauksen korkean resoluution tilaa. Anturi palauttaa kaksi tavua, joista muodostetaan 16-bittinen lukema; tulos jaetaan 1,2:lla, jotta se saadaan lukseina. Mittausväli on noin sekunti. Ensimmäinen sarake kertoo ESP32:n käynnistyksestä kuluneen ajan millisekunteina, toinen mitatun valaistusvoimakkuuden.&lt;/p&gt;
+&lt;p&gt;Jos Thonnyn Shell näyttää esimerkiksi &lt;code&gt;uptime_ms,lux&lt;/code&gt; ja sen jälkeen rivejä kuten &lt;code&gt;18342,246.7&lt;/code&gt;, anturi tuottaa mittauksia. Jos näkyy virhe anturin löytymisestä, tarkista johdotus, I²C-pinnit ja osoite. Jos I²C-skannaus näyttää osoitteen &lt;code&gt;0x5c&lt;/code&gt;, vaihda ohjelman &lt;code&gt;BH1750_ADDR&lt;/code&gt; vastaamaan sitä.&lt;/p&gt;
+
+&lt;h2&gt;4. Tallenna mittaukset tietokoneelle CSV-tiedostoon&lt;/h2&gt;
+&lt;p&gt;ESP32 lähettää lukemat USB-sarjaportin kautta. Tietokoneen Python-ohjelma lisää niihin oman paikallisen kellonaikansa. Näin mittaustiedostoon saadaan oikeat päivämäärät ilman ESP32:n reaaliaikakelloa tai Wi-Fi-yhteyttä.&lt;/p&gt;
+&lt;p&gt;Asenna ensin pySerial:&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;python -m pip install pyserial&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Selvitä sarjaportin nimi. Windowsissa se on yleensä esimerkiksi &lt;code&gt;COM5&lt;/code&gt;. macOS- ja Linux-järjestelmissä nimi voi olla esimerkiksi &lt;code&gt;/dev/cu.usbserial-0001&lt;/code&gt; tai &lt;code&gt;/dev/ttyUSB0&lt;/code&gt;. Voit listata portit komennolla:&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;python -m serial.tools.list_ports&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Tallenna seuraava ohjelma tietokoneelle nimellä &lt;code&gt;loggaa_valoisuus.py&lt;/code&gt;. Muuta PORT-arvo vastaamaan omaa sarjaporttiasi.&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;import csv
+from datetime import datetime
+import serial
+
+PORT = "COM5"       # Vaihda oman laitteen sarjaportiksi.
+BAUDRATE = 115200
+OUTPUT_FILE = "valoisuus.csv"
+
+with serial.Serial(PORT, BAUDRATE, timeout=2) as device:
+    # ESP32 saattaa käynnistyä uudelleen, kun sarjaportti avataan.
+    import time
+    time.sleep(2)
+    device.reset_input_buffer()
+
+    with open(
+        OUTPUT_FILE,
+        "a",
+        newline="",
+        encoding="utf-8"
+    ) as file:
+        writer = csv.writer(file)
+
+        if file.tell() == 0:
+            writer.writerow([
+                "timestamp_local",
+                "device_uptime_ms",
+                "illuminance_lux"
+            ])
+
+        print("Tallennus käynnissä. Lopeta painamalla Ctrl+C.")
+
+        try:
+            while True:
+                line = device.readline().decode(
+                    "utf-8",
+                    errors="replace"
+                ).strip()
+
+                if not line:
+                    continue
+
+                parts = line.split(",")
+                if len(parts) != 2:
+                    # Ohita käynnistystekstit ja muut ilmoitukset.
+                    continue
+
+                try:
+                    uptime_ms = int(parts[0])
+                    lux = float(parts[1])
+                except ValueError:
+                    # Ohita esimerkiksi ERROR-rivit.
+                    continue
+
+                timestamp = datetime.now().astimezone().isoformat(
+                    timespec="seconds"
+                )
+
+                writer.writerow([timestamp, uptime_ms, lux])
+                file.flush()
+
+                print("{}  {:.1f} lx".format(timestamp, lux))
+
+        except KeyboardInterrupt:
+            print("\nTallennus lopetettu.")
+
+print("Tiedosto tallennettu:", OUTPUT_FILE)&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Sulje Thonnyn Shell-yhteys ennen loggerin käynnistämistä, koska samaa sarjaporttia ei voi yleensä käyttää kahdesta ohjelmasta yhtä aikaa. Käynnistä sitten tietokoneen komentoriviltä &lt;code&gt;python loggaa_valoisuus.py&lt;/code&gt;. Ohjelma luo samaan kansioon tiedoston &lt;code&gt;valoisuus.csv&lt;/code&gt; ja lisää siihen uusia mittauksia. Lopeta tallennus näppäinyhdistelmällä Ctrl+C. Jos käytät samaa tiedostoa myöhemmin uudelleen, uudet rivit lisätään vanhojen perään.&lt;/p&gt;
+
+&lt;h2&gt;5. Tee mittaus ja tarkastele tuloksia&lt;/h2&gt;
+&lt;ol&gt;
+&lt;li&gt;Aseta anturi siihen paikkaan, jonka valaistusta haluat mitata. Jos mittaat työpöydän valaistusta, sijoita anturi suunnilleen työtason korkeudelle ja suuntaa se samaan suuntaan kuin mittauskohteessa oleva pinta.&lt;/li&gt;
+&lt;li&gt;Varmista, ettei anturi ole aivan valaisimen vieressä tai suoraan LED-valonlähteen edessä, ellei tarkoitus ole mitata juuri sitä valoa.&lt;/li&gt;
+&lt;li&gt;Käynnistä loggeri ja anna mittauksen jatkua vähintään muutaman tunnin. Koko päivän mittaus näyttää päivänvalon vaihtelun selkeämmin.&lt;/li&gt;
+&lt;li&gt;Avaa &lt;code&gt;valoisuus.csv&lt;/code&gt; taulukkolaskentaohjelmassa. Tuo tiedosto CSV-muodossa ja tarkista, että desimaalierotin ja sarakkeet tulkitaan oikein.&lt;/li&gt;
+&lt;li&gt;Piirrä viivakaavio, jossa vaaka-akselina on aikaleima ja pystyakselina valaistusvoimakkuus lukseina.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;Tee vertailumittauksia samalla tavalla eri paikoissa. Esimerkiksi ikkuna, työpöydän keskikohta ja huoneen peräseinä voivat näyttää hyvin erilaisia valaistusprofiileja. Pidä anturin asento ja korkeus mahdollisimman samoina, jotta vertailu on mielekäs.&lt;/p&gt;
+
+&lt;h2&gt;Vianetsintä ja mittauksen luotettavuus&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;I²C-skannaus ei löydä anturia:&lt;/strong&gt; tarkista 3,3 V:n syöttö, yhteinen maa, SDA/SCL-pinnit ja moduulin osoite. Varmista myös, että anturin liittimien järjestys vastaa piirilevyn merkintöjä.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Lukema on aina nolla:&lt;/strong&gt; kokeile valaista anturia taskulampulla ja tarkista, ettei sen päällä ole läpinäkymätöntä suojaa. Varmista, että mittauskomento lähetetään ennen lukemista.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Lukema vaihtelee voimakkaasti:&lt;/strong&gt; tarkista, ettei anturiin osu nopeasti vaihtuvaa valoa, esimerkiksi näytön välkkymistä tai suoraan auringonvalossa liikkuvia varjoja. Kokeile pidempää mittausväliä tai usean lukeman keskiarvoa.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;CSV-tiedostoon ei tule rivejä:&lt;/strong&gt; sulje Thonny ja muut sarjaporttia käyttävät ohjelmat, tarkista PORT-arvo ja varmista, että ESP32 lähettää edelleen mittauksia.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Tiedostossa on virheellisiä rivejä:&lt;/strong&gt; ohjelma ohittaa käynnistystekstit ja virheilmoitukset. Jos kortti käynnistyy kesken mittauksen uudelleen, laitteen uptime-laskuri alkaa alusta, mutta tietokoneen aikaleima pysyy oikeana.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;BH1750 on harrastekäyttöön tarkoitettu valoisuusanturi, ei kalibroitu laboratoriomittari. Mittaustulokseen vaikuttavat anturin suunta, suojalasi, valon spektri ja moduulin toteutus. Käytä tuloksia ensisijaisesti saman anturin tekemien vertailumittausten ja valaistuksen muutosten arviointiin. Jos tarvitset tarkkoja tai määräysten mukaisia luksiarvoja, käytä kalibroitua valaistusvoimakkuusmittaria.&lt;/p&gt;
+
+&lt;h2&gt;Jatkokehitysideoita&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Automaattinen kuvaaja:&lt;/strong&gt; lisää tietokoneohjelmaan matplotlib-kirjasto ja päivitä kuvaaja säännöllisesti. Voit esimerkiksi laskea päivän minimi-, maksimi- ja keskiarvot.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Useita mittauspisteitä:&lt;/strong&gt; rakenna useampi ESP32-anturi ja lisää CSV-riveihin laitteen tunniste. Tällöin eri huoneiden tai työpisteiden mittauksia voi verrata samassa kuvaajassa.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Näyttö:&lt;/strong&gt; lisää pieni I²C-OLED-näyttö, joka näyttää nykyisen luksimäärän ja mittausten keskiarvon ilman tietokonetta.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Langaton tiedonsiirto:&lt;/strong&gt; siirrä mittaukset Wi-Fi-yhteydellä MQTT-välittäjälle ja tallenna ne esimerkiksi Home Assistantiin tai InfluxDB:hen. Tällöin USB-kaapelia ei tarvita, mutta verkkoyhteyden suojaus ja laitteen virransyöttö on suunniteltava erikseen.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Automaattinen valaistus:&lt;/strong&gt; lisää erillinen matalajännitteinen LED-kuorma ja asianmukainen MOSFET-ohjain. Tee siitä oma jatkoprojektinsa: anturin sijainti, hystereesi ja valonlähteen PWM-yhteensopivuus pitää suunnitella huolellisesti, jotta järjestelmä ei ala vilkkua tai säädä valoa jatkuvasti edestakaisin.&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h2&gt;Lähteet ja hyödylliset ohjeet&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href="https://docs.micropython.org/en/latest/esp32/tutorial/"&gt;MicroPython: ESP32-tutoriaali&lt;/a&gt; – virallinen ohje MicroPythonin käyttöön ESP32:lla.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://docs.micropython.org/en/latest/esp32/quickref.html"&gt;MicroPython: ESP32 Quick Reference&lt;/a&gt; – I²C- ja SoftI2C-rajapintojen sekä pinnien käyttö.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/DavesCodeMusings/BH1750-MicroPython"&gt;DavesCodeMusings: BH1750-MicroPython&lt;/a&gt; – BH1750:n MicroPython-ajuri, ESP32-kytkentäesimerkki ja mittauksen muunnos lukseiksi.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://learn.adafruit.com/adafruit-bh1750-ambient-light-sensor/pinouts"&gt;Adafruit: BH1750 – pinout ja I²C-osoite&lt;/a&gt; – moduulin virtapinnit, SDA/SCL ja osoitteen valinta.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://pyserial.readthedocs.io/en/latest/shortintro.html"&gt;pySerial: Short Introduction&lt;/a&gt; – sarjaportin avaaminen ja rivimuotoisen datan lukeminen Pythonilla.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://pyserial.readthedocs.io/en/latest/pyserial.html"&gt;pySerial: dokumentaatio&lt;/a&gt; – tuetut käyttöjärjestelmät, porttiasetukset ja sarjaliikenteen API.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Ohjelmakoodit on laadittu ohjeen pohjalta, mutta niitä ei ole tässä raportissa ajettu fyysisellä ESP32- ja BH1750-laitteistolla. Tarkista oman kehityskorttisi pinnit, MicroPython-versio ja anturimoduulin sähköiset ominaisuudet ennen käyttöönottoa.&lt;/p&gt;
+</content:encoded><guid isPermaLink="false">4af489f6-1687-4a83-a0dd-9b8d88c12d45</guid><pubDate>Sun, 20 Dec 2026 07:31:12 +0200</pubDate></item>
 </channel>
 </rss>
