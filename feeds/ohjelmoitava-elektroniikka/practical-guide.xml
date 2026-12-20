@@ -1744,5 +1744,222 @@ while True:
 &lt;h2&gt;Turvallisuus ja rajoitukset&lt;/h2&gt;
 &lt;p&gt;Tämä projekti toimii pienjännitteellä ja saa virtansa USB-liitännästä. Älä kytke 5 V -signaaleja Picon 3,3 V:n GPIO- tai ADC-tuloihin. Irrota USB-kaapeli ennen johdotuksen muuttamista. Älä syötä Picoon samanaikaisesti useita ristiriitaisia virtalähteitä ilman, että tunnet kortin virransyötön rakenteen. USB-MIDI-viestit lähetetään vain tietokoneelle kytketyn USB-yhteyden kautta; laite ei itsessään lähetä tietoja internetiin.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">ca2007f7-1c0e-42cb-a691-ad8f1b0f7f21</guid><pubDate>Sat, 19 Dec 2026 07:24:49 +0200</pubDate></item>
+
+<item><title>Rakenna Pico W:llä verkkoselaimessa näkyvä lämpömittari</title>
+<description>Raspberry Pi Pico W:n ja DS18B20-anturin avulla voi rakentaa langattoman lämpömittarin, jonka lukema näkyy lähiverkon verkkosivulla. Oppaassa käydään läpi kytkentä, MicroPython-asennus, Wi-Fi-yhteys, valmis palvelinkoodi ja vianetsintä.</description>
+<content:encoded>
+&lt;p&gt;Raspberry Pi Pico W:stä ja DS18B20-lämpötila-anturista voi rakentaa pienen verkkolämpömittarin, jonka lukemaa tarkastellaan puhelimen tai tietokoneen selaimella. Pico W liittyy kodin Wi-Fi-verkkoon ja tarjoaa lähiverkossa yksinkertaisen verkkosivun. Erillistä Raspberry Pi -palvelinta, pilvipalvelua tai ulkoista ohjelmistokirjastoa ei tarvita.&lt;/p&gt;
+
+&lt;h2&gt;Mitä rakennetaan?&lt;/h2&gt;
+&lt;p&gt;Lopputuloksena on USB-virtalähteellä toimiva mittauslaite, joka lukee DS18B20-anturia ja näyttää lämpötilan selaimessa. Sivu päivittyy automaattisesti kymmenen sekunnin välein. Ratkaisu sopii esimerkiksi huoneen, varaston, kasvihuoneen tai akvaarion lämpötilan seurantaan, kun anturi ja sen kaapeli on valittu käyttöympäristöön sopiviksi. Tässä oppaassa ei rakenneta automaattista lämmityksen tai jäähdytyksen ohjausta, vaan pelkkä mittaus- ja näyttöjärjestelmä.&lt;/p&gt;
+
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Vaikeustaso:&lt;/strong&gt; aloittelija–keskitaso. Perustason johdotus ja MicroPython-tiedostojen tallentaminen riittävät.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Arvioitu toteutusaika:&lt;/strong&gt; noin 45–90 minuuttia, jos Pico W:n ohjelmointiympäristö on ennestään tuttu.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Tarvittavat taidot:&lt;/strong&gt; perusymmärrys GPIO-pinneistä, tiedostojen tallentamisesta ja Wi-Fi-verkon tunnuksista.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Kustannukset:&lt;/strong&gt; Pico W, anturi, vastus ja johdot. Tarkka hinta riippuu hankintapaikasta ja anturin koteloinnista.&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h2&gt;Tarvikkeet&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;Raspberry Pi Pico W (tai Pico 2 W) juotetuilla pinneillä.&lt;/li&gt;
+&lt;li&gt;DS18B20-digitaalinen lämpötila-anturi. Vesitiiviiksi koteloitu anturipää on käytännöllinen kosteissa tai märissä mittauskohteissa.&lt;/li&gt;
+&lt;li&gt;4,7 kΩ vastus datalinjan ylösvetovastukseksi.&lt;/li&gt;
+&lt;li&gt;Leipälauta ja kolme kytkentäjohtoa.&lt;/li&gt;
+&lt;li&gt;USB-datakaapeli ja sopiva USB-virtalähde.&lt;/li&gt;
+&lt;li&gt;Tietokone MicroPythonin asentamiseen sekä puhelin tai tietokone, jolla verkkosivua käytetään.&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;p&gt;DS18B20 mittaa lämpötilaa −55…+125 °C:n alueella. Valmistajan ilmoittama tarkkuus on ±0,5 °C välillä −10…+85 °C. 12 bitin mittaustarkkuudella muunnos kestää enintään 750 millisekuntia. Mittaustarkkuus ei ole sama asia kuin näytettävien desimaalien määrä: esimerkiksi kahden desimaalin näyttäminen ei tee anturista 0,01 asteen tarkkuista.&lt;/p&gt;
+
+&lt;h2&gt;1. Kytke anturi Pico W:hen&lt;/h2&gt;
+&lt;p&gt;Kytkentä käyttää Pico W:n GP16-pinniä 1-Wire-datalinjana. Anturi kytketään ulkoisella 3,3 voltin syötöllä, ei loistevirtatilassa. Käytä anturin valmistajan pinout-kuvaa: vesitiiviiden anturikaapeleiden johdinvärit eivät ole yleispäteviä.&lt;/p&gt;
+&lt;table&gt;
+&lt;tr&gt;&lt;th&gt;DS18B20&lt;/th&gt;&lt;th&gt;Pico W&lt;/th&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;VDD / käyttöjännite&lt;/td&gt;&lt;td&gt;3V3(OUT)&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;DQ / data&lt;/td&gt;&lt;td&gt;GP16&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;GND&lt;/td&gt;&lt;td&gt;GND&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;
+&lt;p&gt;Kytke lisäksi 4,7 kΩ vastus GP16-datalinjan ja 3V3(OUT)-pinnin väliin. Vastus pitää datalinjan normaalisti ylhäällä. Älä kytke datalinjaa 5 volttiin: Pico W:n GPIO-tulot on tarkoitettu 3,3 voltin logiikalle. Tarkista kytkennät ennen USB-virran kytkemistä.&lt;/p&gt;
+
+&lt;h2&gt;2. Asenna MicroPython Pico W:hen&lt;/h2&gt;
+&lt;ol&gt;
+&lt;li&gt;Avaa &lt;a href="https://www.raspberrypi.com/documentation/microcontrollers/micropython.html"&gt;Raspberry Pi:n MicroPython-ohje&lt;/a&gt; ja lataa nimenomaan Pico W:lle tarkoitettu UF2-laiteohjelmisto.&lt;/li&gt;
+&lt;li&gt;Irrota Pico W USB:stä. Pidä BOOTSEL-painiketta pohjassa ja kytke USB-kaapeli tietokoneeseen. Vapauta painike, kun tietokoneelle ilmestyy RPI-RP2-asema.&lt;/li&gt;
+&lt;li&gt;Kopioi ladattu UF2-tiedosto RPI-RP2-asemalle. Pico W käynnistyy uudelleen MicroPythonilla.&lt;/li&gt;
+&lt;li&gt;Asenna tietokoneelle Thonny tai käytä muuta MicroPythonin REPL- ja tiedostonsiirtotyökalua. Valitse tulkiksi MicroPython (Raspberry Pi Pico).&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;Tässä projektissa käytetään MicroPythonin mukana tulevia &lt;code&gt;network&lt;/code&gt;-, &lt;code&gt;socket&lt;/code&gt;- ja &lt;code&gt;time&lt;/code&gt;-moduuleja sekä Pico-portin &lt;code&gt;onewire&lt;/code&gt;- ja &lt;code&gt;ds18x20&lt;/code&gt;-ajureita. Erillisiä Python-kirjastoja ei tarvitse asentaa.&lt;/p&gt;
+
+&lt;h2&gt;3. Lisää Wi-Fi-tunnukset&lt;/h2&gt;
+&lt;p&gt;Luo Pico W:n tiedostojärjestelmän juureen tiedosto &lt;code&gt;secrets.py&lt;/code&gt; ja kirjoita siihen oman lähiverkkosi tunnukset:&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;WIFI_SSID = "OMA_WIFI_VERKKO"
+WIFI_PASSWORD = "OMA_WIFI_SALASANA"&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Tallenna tiedosto Pico W:hen. Älä julkaise sitä GitHubissa tai muussa julkisessa paikassa, koska se sisältää verkon salasanan. Laite liittyy tavalliseen 2,4 GHz:n Wi-Fi-verkkoon; Pico W ei tue 5 GHz:n Wi-Fi-yhteyttä.&lt;/p&gt;
+
+&lt;h2&gt;4. Tallenna verkkopalvelimen ohjelma&lt;/h2&gt;
+&lt;p&gt;Luo Pico W:n juureen tiedosto &lt;code&gt;main.py&lt;/code&gt;. MicroPython käynnistää sen automaattisesti laitteen käynnistyessä. Ohjelma muodostaa Wi-Fi-yhteyden, etsii 1-Wire-väylältä anturin ja käynnistää HTTP-palvelimen porttiin 80.&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;import network
+import socket
+import time
+from machine import Pin
+import onewire
+import ds18x20
+from secrets import WIFI_SSID, WIFI_PASSWORD
+
+# DS18B20 data line and 4.7 kOhm pull-up resistor.
+DATA_PIN = 16
+sensor_bus = ds18x20.DS18X20(
+    onewire.OneWire(Pin(DATA_PIN))
+)
+sensor_ids = sensor_bus.scan()
+
+if not sensor_ids:
+    raise RuntimeError("DS18B20-anturia ei loytynyt")
+
+def connect_wifi():
+    wlan = network.WLAN(network.STA_IF)
+    wlan.active(True)
+
+    if not wlan.isconnected():
+        wlan.connect(WIFI_SSID, WIFI_PASSWORD)
+        started = time.ticks_ms()
+
+        while not wlan.isconnected():
+            if time.ticks_diff(time.ticks_ms(), started) &gt; 20000:
+                raise RuntimeError("Wi-Fi-yhteys ei muodostunut")
+            time.sleep_ms(250)
+
+    ip = wlan.ifconfig()[0]
+    print("Wi-Fi connected, open http://" + ip + "/")
+    return wlan
+
+def read_temperature():
+    sensor_bus.convert_temp()
+    # 12-bit DS18B20 conversion can take up to 750 ms.
+    time.sleep_ms(750)
+    value = sensor_bus.read_temp(sensor_ids[0])
+
+    if value is None:
+        raise OSError("Anturin lukeminen epaonnistui")
+
+    return value
+
+def make_page(value=None, error=None):
+    if error is not None:
+        reading = "&lt;p class='error'&gt;Mittausvirhe: " + str(error) + "&lt;/p&gt;"
+    else:
+        reading = (
+            "&lt;div class='temperature'&gt;"
+            + "{:.2f}".format(value)
+            + " &amp;deg;C&lt;/div&gt;"
+        )
+
+    return """&lt;!doctype html&gt;
+&lt;html lang="fi"&gt;
+&lt;head&gt;
+  &lt;meta charset="utf-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+  &lt;meta http-equiv="refresh" content="10"&gt;
+  &lt;title&gt;Lämpömittari&lt;/title&gt;
+  &lt;style&gt;
+    body { font-family: sans-serif; max-width: 34rem;
+           margin: 3rem auto; padding: 0 1rem; text-align: center; }
+    .temperature { font-size: 3rem; font-weight: bold; margin: 2rem 0; }
+    .error { color: #a00; }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Lämpömittari&lt;/h1&gt;
+  """ + reading + """
+  &lt;p&gt;Sivu päivittyy 10 sekunnin välein.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;"""
+
+def serve_client(client):
+    try:
+        client.settimeout(4)
+        request = client.recv(1024)
+        if not request:
+            return
+
+        try:
+            temperature = read_temperature()
+            body = make_page(value=temperature)
+        except Exception as exc:
+            body = make_page(error=exc)
+
+        body_bytes = body.encode("utf-8")
+        headers = (
+            "HTTP/1.1 200 OK\r\n"
+            "Content-Type: text/html; charset=utf-8\r\n"
+            "Cache-Control: no-store\r\n"
+            "Connection: close\r\n"
+            "Content-Length: {}\r\n\r\n"
+        ).format(len(body_bytes))
+
+        client.sendall(headers.encode("utf-8") + body_bytes)
+
+    except Exception as exc:
+        print("HTTP client error:", exc)
+    finally:
+        client.close()
+
+wlan = connect_wifi()
+
+server = socket.socket()
+server.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+server.bind(("0.0.0.0", 80))
+server.listen(2)
+
+print("Web server ready")
+
+while True:
+    client, address = server.accept()
+    serve_client(client)&lt;/code&gt;&lt;/pre&gt;
+
+&lt;p&gt;Tallenna tiedosto ja käynnistä Pico W uudelleen. Thonnyn konsoliin pitäisi ilmestyä IP-osoite, esimerkiksi &lt;code&gt;192.168.1.42&lt;/code&gt;. Kirjoita osoite saman lähiverkon puhelimen tai tietokoneen selaimen osoiteriville muodossa &lt;code&gt;http://192.168.1.42/&lt;/code&gt;. Käytä omaa konsolissa näkyvää osoitetta, älä esimerkkiosoitetta.&lt;/p&gt;
+
+&lt;h2&gt;5. Testaa ja varmista mittaus&lt;/h2&gt;
+&lt;ol&gt;
+&lt;li&gt;Avaa selaimessa Pico W:n IP-osoite. Sivulla pitäisi näkyä lämpötila celsiusasteina.&lt;/li&gt;
+&lt;li&gt;Odota vähintään kymmenen sekuntia ja tarkista, että lukema päivittyy.&lt;/li&gt;
+&lt;li&gt;Vertaa tulosta toiseen lämpömittariin samassa paikassa. Pidä anturit hetki rinnakkain, jotta ne ehtivät tasaantua.&lt;/li&gt;
+&lt;li&gt;Kokeile siirtää anturi toiseen lämpötilaan. Älä upota elektroniikkalevyä veteen; ainoastaan asianmukaisesti vesitiivis anturipää kuuluu kosteaan mittausympäristöön.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;Jos haluat, että osoite pysyy samana, tee reitittimessä DHCP-varaus Pico W:n MAC-osoitteelle. Vaihtoehtoisesti voit tarkistaa uuden osoitteen Thonnyn konsolista aina laitteen käynnistyksen jälkeen.&lt;/p&gt;
+
+&lt;h2&gt;Vianetsintä&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Anturia ei löydy:&lt;/strong&gt; tarkista GP16, 3V3(OUT), GND ja 4,7 kΩ ylösvetovastus. Varmista myös anturin oikea pinout. Johtimien värit eivät ole kaikissa anturiprobesissa samoja.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Lukema on jatkuvasti 85 °C:&lt;/strong&gt; DS18B20:n lämpötilarekisterin käynnistysarvo on 85 °C. Ohjelman pitää aloittaa uusi muunnos ja odottaa sen valmistumista ennen lukemista. Tässä koodissa tehdään molemmat; jos 85 °C pysyy, tarkista väylän kytkentä ja anturin laatu.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Wi-Fi-yhteys ei muodostu:&lt;/strong&gt; tarkista SSID ja salasana sekä varmista, että käytössä on 2,4 GHz:n verkko. Pico W:n pitää olla reitittimen kuuluvuusalueella.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Sivu ei avaudu:&lt;/strong&gt; varmista, että selainlaite on samassa lähiverkossa eikä vierasverkossa, joka estää laitteiden välisen liikenteen. Tarkista IP-osoite Thonnyn konsolista.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Lukema hyppii tai näyttää epäuskottavalta:&lt;/strong&gt; tarkista pitkän anturikaapelin liitokset ja vedonpoisto. Kokeile lyhyempää kaapelia ja varmista, että käytössä on aito DS18B20-yhteensopiva anturi.&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h2&gt;Laajennusideoita&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Useita antureita:&lt;/strong&gt; DS18B20-antureilla on yksilölliset 64-bittiset tunnisteet, joten useita antureita voi liittää samaan 1-Wire-väylään. Ohjelmassa voidaan käydä läpi &lt;code&gt;sensor_ids&lt;/code&gt;-lista ja näyttää jokainen mittaus erikseen.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Mittausväli ja historia:&lt;/strong&gt; lisää rengaspuskuri, johon tallennetaan viimeisimmät lukemat, ja piirrä niistä yksinkertainen lämpötilakäyrä verkkosivulle. Pico W:n rajallinen muisti kannattaa huomioida, joten pitkäaikainen historiatietokanta on parempi tallentaa erilliselle palvelimelle.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Hälytysrajat:&lt;/strong&gt; lisää sivulle ilmoitus, jos lämpötila ylittää tai alittaa käyttäjän määrittämän rajan. Pelkkä verkkosivun hälytys ei kuitenkaan ole turvallisuuskriittinen valvontajärjestelmä.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;MQTT ja Home Assistant:&lt;/strong&gt; lähetä lukemat MQTT-välittäjälle ja lisää Home Assistantiin lämpötila-anturi. Tämä vaatii erillisen MQTT-kirjaston ja verkossa toimivan välittäjän.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;OLED-näyttö:&lt;/strong&gt; lisää I²C-väylään pieni näyttö, jolloin lämpötilan voi lukea myös ilman puhelinta.&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h2&gt;Rajoitukset ja turvallisuus&lt;/h2&gt;
+&lt;p&gt;Tämä on lähiverkon HTTP-palvelin, ei internetiin tarkoitettu suojattu palvelu. Älä avaa porttia 80 suoraan internetiin äläkä käytä tätä ratkaisua salassa pidettävien tietojen näyttämiseen. Kaikki lähiverkon laitteet, joilla on pääsy Pico W:n IP-osoitteeseen, voivat lukea sivun. Jos mittaat akvaariota tai muuta vettä, varmista, että anturipää, kaapelin liitos ja läpiviennit ovat tarkoitukseen sopivia ja että vain anturipää joutuu kosketuksiin veden kanssa. Älä sijoita Pico W -levyä tai leipälautaa kosteaan tilaan ilman asianmukaista kotelointia.&lt;/p&gt;
+&lt;p&gt;Koodi on kirjoitettu MicroPythonin Pico W -rajapinnoille ja DS18B20:n 1-Wire-ajureille. Sitä ei ole tässä raportissa ajettu fyysisellä Pico W -laitteella, joten varmista kytkentä ja toiminta omalla laitteistolla ennen jatkuvaa käyttöä. Anturin ilmoitettu ±0,5 °C:n tarkkuus koskee valmistajan määrittelemää −10…+85 °C:n lämpötila-aluetta.&lt;/p&gt;
+
+&lt;h2&gt;Lähteet ja jatkolukeminen&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href="https://www.raspberrypi.com/documentation/microcontrollers/micropython.html"&gt;Raspberry Pi: MicroPython&lt;/a&gt; – Pico W:n laiteohjelmiston asennus ja kehitysympäristö.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://projects.raspberrypi.org/en/projects/get-started-pico-w"&gt;Raspberry Pi: Getting started with your Raspberry Pi Pico W&lt;/a&gt; – Wi-Fi-yhteyden ja Pico W:n verkkopalvelimen perusteet.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://docs.micropython.org/en/latest/rp2/quickref.html"&gt;MicroPython: RP2 Quick Reference&lt;/a&gt; – Pico W:n WLAN-rajapinta ja verkkoyhteyden muodostaminen.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://docs.micropython.org/en/v1.25.0/esp8266/tutorial/onewire.html"&gt;MicroPython: Controlling 1-wire devices&lt;/a&gt; – DS18B20:n 1-Wire-periaate, ajurit ja 4,7 kΩ ylösvetovastus.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://www.analog.com/media/en/technical-documentation/data-sheets/DS18B20.pdf"&gt;Analog Devices: DS18B20-datasheet&lt;/a&gt; – anturin käyttöjännite, mittausalue, tarkkuus ja muunnosajat.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://microcontrollerslab.com/raspberry-pi-pico-ds18b20-web-server-weather-station/"&gt;Microcontrollers Lab: Raspberry Pi Pico DS18B20 Web Server&lt;/a&gt; – vastaava toteutusmalli lämpötilan näyttämiseksi selaimessa.&lt;/li&gt;
+&lt;/ul&gt;
+</content:encoded><guid isPermaLink="false">dfec0d4b-18a2-4c69-9ac5-802f5f460583</guid><pubDate>Sun, 20 Dec 2026 07:01:30 +0200</pubDate></item>
 </channel>
 </rss>
