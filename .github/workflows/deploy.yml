@@ -140,3 +140,14 @@ jobs:
           done
 
           echo "Deployment completed successfully."
+
+      - name: Process notification events
+        env:
+          REMOTE_HOST: ${{ secrets.REMOTE_HOST }}
+          REMOTE_PORT: ${{ secrets.REMOTE_PORT }}
+          REMOTE_USER: ${{ secrets.REMOTE_USER }}
+        run: |
+          set -euo pipefail
+          ROOT=/home/aiheseurain/aiheseurain
+          ssh -p "${REMOTE_PORT:-22}" -i ~/.ssh/deploy_key "$REMOTE_USER@$REMOTE_HOST" \
+            "python3 '$ROOT/scripts/notification_events.py' --database '$ROOT/data/database.sqlite3' --feeds '$ROOT/public/feeds' --data '$ROOT/data-repository'"
