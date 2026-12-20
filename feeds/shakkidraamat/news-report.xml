@@ -169,5 +169,22 @@
 
 &lt;p&gt;Raportointijakso: 18.12.2026 klo 15.24.26 – 19.12.2026 klo 08.00 Suomen aikaa. Carlsenin 50 miljoonan dollarin ottelua koskeva kiistäminen tapahtui ennen jakson alkua, mutta se sisällytetään, koska merkittävää ja aiemmin raportoimatonta keskustelua ei ollut käsitelty aiemmassa RSS-syötteessä.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">06533a60-9906-4e6f-96c1-f2f090db06f0</guid><pubDate>Sat, 19 Dec 2026 06:54:41 +0200</pubDate></item>
+
+<item><title>Chess.comin marraskuun Fair Play -tilasto: 435 910 suljettua tiliä ja 17 tittelipelaajaa</title>
+<description>Chess.com julkaisi 16. joulukuuta marraskuun Fair Play -tilastot: palvelu kertoo sulkeneensa 435 910 tiliä sääntöjen vastaiseen toimintaan liittyen, joista 17 kuului tittelipelaajille. Yhtiön mukaan 98 prosenttia sulkemisista tehtiin automaattisesti ja marraskuussa pelattiin lähes miljardi peliä. Luvut ovat palvelun omia tilastoja, eivät riippumattomasti varmennettuja tapauskohtaisia päätöksiä.</description>
+<content:encoded>
+&lt;h2&gt;Chess.com julkaisi marraskuun Fair Play -tilastot&lt;/h2&gt;
+&lt;p&gt;Chess.comin Fair Play -tiimi julkaisi 16. joulukuuta marraskuun 2026 tilastot verkkopalvelun sääntöjen vastaisen toiminnan torjunnasta. Palvelun mukaan marraskuussa tehtiin 1 976 167 Fair Play -ilmoitusta ja suljettiin 435 910 tiliä. Suljettujen tilien joukossa oli 17 tittelipelaajaa: seitsemän FIDE-mestaria (FM), kolme kandidaattimestaria (CM), kaksi naisten FIDE-mestaria (WFM), yksi kansainvälinen mestari (IM), kaksi suurmestaria (GM) ja kaksi kansallista mestaria (NM).&lt;/p&gt;
+&lt;p&gt;Chess.com kertoo 98 prosentin tilisulkemisista olleen automatisoituja. Palvelu palautti pelaajille yhteensä 135 622 925 rating-pistettä. Yhtiön mukaan marraskuussa pelattiin hieman alle miljardi peliä, mikä oli sen mukaan yksi syy ilmoitusten ja sulkemisten ennätyksellisen suureen määrään. Fair Play -tiimi ei julkaissut tittelipelaajien nimiä eikä tapauskohtaisia perusteluja.&lt;/p&gt;
+&lt;p&gt;Tilastot antavat mittakaavaa verkkoalustan huijaustorjunnalle, mutta niitä on tulkittava varovaisesti. Ilmoitusten määrä ei ole sama asia kuin todettujen rikkomusten määrä, eikä julkaisu erittele, millä perusteilla yksittäiset tilit suljettiin tai miten automaattiset ratkaisut jakautuivat eri rikkomustyyppeihin. Myöskään 17 tittelipelaajan tapauksia ei avata nimien tai päätösten tasolla. Luvut ovat Chess.comin omia tietoja, eivät riippumattoman tarkastuksen tuloksia.&lt;/p&gt;
+&lt;p&gt;Yhtiö kertoo suunnittelevansa uusien pelaajien Fair Play -ohjeistuksen kehittämistä. Perusteluna on se, että palveluun liittyy paljon uusia käyttäjiä, joille kilpailullisen verkkoshakin avustussäännöt eivät välttämättä ole tuttuja. Chess.com haluaa selventää esimerkiksi sitä, milloin toisen ihmisen tai ohjelmiston apu pelin aikana on kiellettyä ja miksi sääntöjä valvotaan.&lt;/p&gt;
+&lt;p&gt;Julkaisu on shakkimaailman kiistaseurannassa merkittävä taustatieto, koska se osoittaa, kuinka laajaksi verkkoshakin Fair Play -valvonta on kasvanut ja kuinka suuri osa palvelun omista ratkaisuista tehdään automaation avulla. Se ei kuitenkaan itsessään osoita uutta yksittäistä huijaustapausta tai todista, että kaikki suljetut tilit olisivat syyllistyneet samaan rikkomukseen. Tämän raportin muissa seuratuissa tapauksissa – kuten FIDEn Magnus Carlsen -menettelyssä ja Kirill Shevchenkon paluussa – ei löytynyt uutta aiemmin raportoimattomaksi jäänyttä kehitysvaihetta.&lt;/p&gt;
+
+&lt;h2&gt;Lähde&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href="https://www.chess.com/blog/FairPlay/fair-play-update-november-2026"&gt;Chess.com Fair Play Team, 16.12.2026: Fair Play Update – November 2026&lt;/a&gt; – viralliset kuukausitilastot ja palvelun kommentit uusien pelaajien ohjeistamisesta.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Raportointijakso: 20.12.2026 klo 07.40.00–07.42.00 Suomen aikaa. Mukana on myös 16. joulukuuta julkaistu aiemmin raportoimaton taustatieto, koska uutisraportoinnin ohjeistus sallii merkittävien, ensimmäisen raportointijakson jälkeen tapahtuneiden mutta aiemmin käsittelemättä jääneiden asioiden täydentämisen.&lt;/p&gt;
+</content:encoded><guid isPermaLink="false">23169bd2-c315-4335-8563-80d2d5984714</guid><pubDate>Sun, 20 Dec 2026 07:41:42 +0200</pubDate></item>
 </channel>
 </rss>
