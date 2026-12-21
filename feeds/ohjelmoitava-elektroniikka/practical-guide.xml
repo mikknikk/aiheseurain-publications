@@ -2275,5 +2275,100 @@ print("Tiedosto tallennettu:", OUTPUT_FILE)&lt;/code&gt;&lt;/pre&gt;
 &lt;/ul&gt;
 &lt;p&gt;Tässä ohjeessa käytetään valmista μLA-firmwarea ja dokumentoitua PulseView-yhteyttä; omaa mittauskoodia ei tarvitse kirjoittaa. Ohjeen kytkentää ei ole testattu fyysisellä laitteistolla tässä raportissa, joten tarkista oman Pico-korttisi pinout, firmware-julkaisun laiteyhteensopivuus ja tutkittavan piirin jännitetasot ennen virran kytkemistä.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">733610d2-8daa-4578-894a-e5334fc4bfb7</guid><pubDate>Sun, 20 Dec 2026 08:01:17 +0200</pubDate></item>
+
+<item><title>Rakenna LoRa-sääasema Meshtastic-verkkoon</title>
+<description>Seeed XIAO ESP32-S3- ja Wio-SX1262-kortista sekä BME280-anturista voi rakentaa pienen sääaseman, joka lähettää lämpötilan, kosteuden ja ilmanpaineen Meshtastic-mesh-verkkoon ilman Wi-Fiä tai matkapuhelinverkkoa.</description>
+<content:encoded>
+&lt;p&gt;Tässä projektissa rakennetaan pieni ympäristömittausasema, joka välittää lämpötilan, suhteellisen kosteuden ja ilmanpaineen LoRa-radiolla Meshtastic-verkkoon. Mittausasema sopii esimerkiksi mökille, kasvihuoneen läheisyyteen tai pihalle, jossa halutaan seurata olosuhteita paikallisesta mesh-verkosta ilman internet-yhteyttä. Vastaanottamiseen tarvitaan vähintään yksi toinen Meshtastic-laite, kuten puhelimeen Bluetoothilla yhdistetty päätelaite.&lt;/p&gt;
+&lt;p&gt;Toteutus käyttää valmista Meshtastic-laiteohjelmistoa: omaa radioprotokollaa tai anturien lukuohjelmaa ei tarvitse kirjoittaa. BME280-anturi tunnistetaan tuetuksi ympäristöanturiksi, ja Meshtasticin Telemetry-moduuli lähettää sen mittaukset verkkoon.&lt;/p&gt;
+
+&lt;h2&gt;Projektin yleiskuva&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Lopputulos:&lt;/strong&gt; LoRa-mesh-verkkoon liittyvä mittausasema, joka raportoi lämpötilan, kosteuden ja ilmanpaineen.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Vaikeustaso:&lt;/strong&gt; aloittelija–keskitaso; edellyttää pientä elektroniikkakytkentää ja sovelluksen asetusten muuttamista.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Arvioitu toteutusaika:&lt;/strong&gt; noin 1–2 tuntia, jos kortti on valmiiksi ohjelmoitu.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Kustannukset:&lt;/strong&gt; suuntaa-antavasti noin 35–70 euroa kortista, anturista, antennista ja kotelosta riippuen; hinta ei sisällä mahdollisia toimituskuluja.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Ohjelmointi:&lt;/strong&gt; ei tarvita perusversiossa. Meshtasticin laiteohjelmisto hoitaa radion, anturin tunnistamisen ja mittausten lähettämisen.&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h2&gt;Tarvittavat osat&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Seeed Studio XIAO ESP32-S3 + Wio-SX1262 -paketti:&lt;/strong&gt; ESP32-S3-mikrokontrolleri ja Semtech SX1262 -LoRa-radio samassa pienessä kokonaisuudessa. Paketti sisältää LoRa-antenniliitännän ja mukana toimitettavan antennin. Valitse nimenomaan ESP32-S3-yhteensopiva Wio-SX1262-paketti; nRF52840-version Wio-SX1262-laajennuksen pinout ei ole sama.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;BME280-anturikortti:&lt;/strong&gt; mittaa lämpötilan, suhteellisen kosteuden ja ilmanpaineen I²C-väylän kautta. Valitse 3,3 voltin logiikkaa käyttävä versio.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Johdot:&lt;/strong&gt; neljä lyhyttä hyppyjohtoa 3,3 V:lle, maalle, SDA:lle ja SCL:lle.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Virtalähde:&lt;/strong&gt; USB-C 5 V -virtalähde tai yhteensopiva virtapankki. Akkukäytössä varmista ensin kortin akun liittimen ja latauspiirin yhteensopivuus käytettävän akun kanssa.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Kotelo:&lt;/strong&gt; elektroniikalle roiskeilta suojaava kotelo sekä anturille erillinen, ilmastoitu ja auringolta varjostettu suojus.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Seeed ilmoittaa XIAO ESP32-S3 + Wio-SX1262 -paketin käyttävän SX1262-radiota ja 3,7 voltin nimellisjännitteistä Li-ion-akkua. Paketti on toimitettu Meshtastic-ohjelmistolla esiladattuna 24.10.2024 tai sen jälkeen ostetuissa erissä; vanhempi yksilö voi vaatia erillisen firmware-asennuksen.&lt;/p&gt;
+
+&lt;h2&gt;Kytke BME280 anturikorttiin&lt;/h2&gt;
+&lt;p&gt;XIAO ESP32-S3:n oletusarvoiset I²C-liitännät ovat D4 (SDA, GPIO5) ja D5 (SCL, GPIO6). Kytke BME280 seuraavasti:&lt;/p&gt;
+&lt;table&gt;
+&lt;tr&gt;&lt;th&gt;BME280&lt;/th&gt;&lt;th&gt;XIAO ESP32-S3&lt;/th&gt;&lt;th&gt;Tehtävä&lt;/th&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;VIN / VCC&lt;/td&gt;&lt;td&gt;3V3&lt;/td&gt;&lt;td&gt;3,3 V käyttöjännite&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;GND&lt;/td&gt;&lt;td&gt;GND&lt;/td&gt;&lt;td&gt;Yhteinen maa&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;SDA&lt;/td&gt;&lt;td&gt;D4 / GPIO5&lt;/td&gt;&lt;td&gt;I²C-data&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;SCL&lt;/td&gt;&lt;td&gt;D5 / GPIO6&lt;/td&gt;&lt;td&gt;I²C-kello&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;
+&lt;p&gt;Pidä johdot lyhyinä ja kytke ne virrattomaan laitteeseen. Älä syötä 5 voltin signaalia XIAO-kortin I²C-pinneihin. XIAO ESP32-S3:n I²C-väylän logiikkataso on 3,3 V eikä kortilla ole omia fyysisiä I²C-vetovastuksia. Useissa BME280-breakout-korteissa vetovastukset ovat valmiina; tarkista oman anturikorttisi kytkentäkaavio. Jos niitä ei ole, lisää SDA- ja SCL-linjoihin erilliset noin 4,7 kΩ vetovastukset 3,3 volttiin.&lt;/p&gt;
+&lt;p&gt;BME280:n tavallinen I²C-osoite on 0x76 tai 0x77. Meshtasticin laiteohjelmisto tunnistaa tuetut I²C-anturit käynnistyksen yhteydessä. Anturin voi siksi kytkeä ennen laitteen käynnistämistä; erillistä anturikirjastoa tai omaa mittausohjelmaa ei tarvita.&lt;/p&gt;
+
+&lt;h2&gt;Asenna ja määritä Meshtastic&lt;/h2&gt;
+&lt;ol&gt;
+&lt;li&gt;&lt;strong&gt;Tarkista radioantenni.&lt;/strong&gt; Kiinnitä mukana toimitettu LoRa-antenni Wio-SX1262-kortin IPEX-liitäntään ennen laitteen käynnistämistä ja radiolähetystä. Radiota ei saa lähettää ilman antennia.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Käynnistä kortti ja yhdistä puhelimeen.&lt;/strong&gt; Käytä USB-C-virtalähdettä ja yhdistä laite Meshtastic-sovellukseen Bluetoothilla. Jos kortti ei ole valmiiksi ohjelmoitu, asenna sille juuri XIAO ESP32-S3 + Wio-SX1262 -versiolle tarkoitettu Meshtastic-firmware.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Aseta radioregioniksi EU_868.&lt;/strong&gt; Suomessa Meshtasticin maakohtainen suositus on EU_868. Älä käytä Yhdysvaltain 915 MHz:n asetuksia tai lisensoidun radioamatööritoiminnan tiloja ilman niiden edellytyksiä.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Yhtenäistä verkon asetukset.&lt;/strong&gt; Määritä kanavan nimi, salausavain ja radiopreset samalla tavalla kaikille verkon laitteille. Muutoin ne eivät välttämättä kuule toisiaan.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Ota ympäristötelemetria käyttöön.&lt;/strong&gt; Avaa sovelluksen asetuksista Module Configuration → Telemetry (Sensors) ja aktivoi Environment Metrics. Aseta lähetysväliksi esimerkiksi 1800 sekuntia eli 30 minuuttia. Tämä on myös Meshtasticin dokumentoima oletusväli.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Käynnistä laite uudelleen tarvittaessa.&lt;/strong&gt; Tarkista käynnistyksen jälkeen, että anturi tunnistuu ja ympäristömittaukset näkyvät laitteen tiedoissa.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;Meshtasticin tukemia ympäristöantureita ovat muun muassa BME280, BMP280, BME680, SHT31 ja useat muut I²C-anturit. BME280 on tähän projektiin sopiva, koska yhdellä komponentilla saadaan kolme hyödyllistä mittaussuuretta.&lt;/p&gt;
+
+&lt;h2&gt;Testaa tiedonsiirto&lt;/h2&gt;
+&lt;ol&gt;
+&lt;li&gt;Varmista, että käytössä on toinen Meshtastic-laite, jonka radioregion, kanava ja preset vastaavat mittausaseman asetuksia.&lt;/li&gt;
+&lt;li&gt;Avaa vastaanottavan laitteen Meshtastic-sovelluksessa mittausaseman Node Detail -näkymä.&lt;/li&gt;
+&lt;li&gt;Tarkista, että laitteen ympäristötelemetriassa näkyvät lämpötila, suhteellinen kosteus ja ilmanpaine.&lt;/li&gt;
+&lt;li&gt;Odota asetettu mittausväli tai tee lyhyt testi lyhyemmällä aikavälillä. Palauta testin jälkeen maltillinen lähetysväli.&lt;/li&gt;
+&lt;li&gt;Siirrä mittausasema suunniteltuun paikkaan ja tarkista, että viestit kulkevat myös todellisessa sijoituspaikassa.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;Meshtastic ei ole LoRaWAN eikä tarvitse tukiasemaa tai internet-yhteyttä. Viestit kulkevat Meshtastic-laitteiden muodostamassa mesh-verkossa. Verkon kantama riippuu antennista, korkeudesta, rakennuksista, maastosta ja muiden solmujen sijoittelusta; tiettyä kilometrimäärää ei voi luvata yleispätevästi.&lt;/p&gt;
+
+&lt;h2&gt;Kotelointi ja mittauspaikka&lt;/h2&gt;
+&lt;p&gt;Jos laite sijoitetaan ulos, pidä XIAO- ja radiokortti kuivassa kotelossa. BME280-anturi tarvitsee kuitenkin ilmanvaihtoa, joten sitä ei pidä sulkea samaan ilmatiiviiseen koteloon elektroniikan kanssa. Sijoita anturi lyhyellä johdolla erilliseen tuuletettuun säteilysuojaan: suojaa se suoralta auringonpaisteelta ja sateelta, mutta anna ilman vaihtua vapaasti. Älä aseta anturia aivan seinän, katon tai lämpöä tuottavan elektroniikan viereen, jos haluat mitata ympäröivän ilman lämpötilaa.&lt;/p&gt;
+&lt;p&gt;Anturin ja pääkortin välinen I²C-kaapeli kannattaa pitää lyhyenä. Pitkät johdot lisäävät väylän kapasitanssia ja häiriöherkkyyttä. Jos anturi pitää sijoittaa kauemmas, harkitse erillistä mikrokontrolleria tai muuta tiedonsiirtotapaa sen sijaan, että kasvatat I²C-johdon pituutta hallitsemattomasti.&lt;/p&gt;
+
+&lt;h2&gt;Radioasetukset ja käyttö Suomessa&lt;/h2&gt;
+&lt;p&gt;Meshtasticin dokumentaation mukaan EU_868 käyttää 869,40–869,65 MHz:n taajuusaluetta ja 10 prosentin käyttöaikarajaa. Ohjelmiston ilmoittama 27 dBm:n tehoraja on yläraja, ei tavoite eikä yleinen lupa käyttää mitä tahansa antenni- ja teho-yhdistelmää. Tarkista aina oman laitteen ja antennin vaatimustenmukaisuus sekä Suomessa voimassa olevat radiomääräykset. Älä muuta lähetystehoa tai antennia suurempaan ilman, että sallitut säteilytehon rajat ja käyttöehdot ovat selvillä.&lt;/p&gt;
+&lt;p&gt;Meshtastic-verkko on tarkoitettu pienille viesteille ja telemetrialle, ei jatkuvalle suurten tietomäärien siirrolle. 30 minuutin mittausväli on hyvä lähtökohta yhdelle ympäristöasemalle. Jos verkossa on useita antureita tai paljon käyttäjiä, harvenna lähetyksiä tarpeen mukaan.&lt;/p&gt;
+
+&lt;h2&gt;Vianetsintä&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Anturi ei näy:&lt;/strong&gt; tarkista 3,3 V, GND, SDA/D4 ja SCL/D5. Tarkista myös, että BME280-kortissa on oikea anturipiiri eikä samannäköinen BMP280, sekä että I²C-osoite on 0x76 tai 0x77.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Mittaukset eivät lähde verkkoon:&lt;/strong&gt; varmista, että Environment Metrics on aktivoitu ja että lähetysväli ei ole liian pitkä odotusaikaan nähden.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Toinen laite ei näe solmua:&lt;/strong&gt; tarkista EU_868-asetus, kanava, salausavain, preset ja antennin kytkentä.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Laite käynnistyy uudelleen tai yhteys katkeaa:&lt;/strong&gt; kokeile vakaata USB-virtalähdettä ja tarkista, ettei anturimoduuli tai johdotus aiheuta oikosulkua tai ylikuormita 3,3 V:n syöttöä.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Ulkolämpötila näyttää liian korkealta:&lt;/strong&gt; siirrä anturi pois suorasta auringonpaisteesta, kotelon sisältä ja lämpöä tuottavista komponenteista. Varmista ilmanvaihto ja säteilysuojaus.&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h2&gt;Jatkokehitys&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;Lisää toinen mittausasema kasvihuoneeseen tai varastoon ja vertaile olosuhteita samassa mesh-verkossa.&lt;/li&gt;
+&lt;li&gt;Kokeile SHT31-anturia, jos tarvitset erityisesti lämpötilan ja kosteuden mittausta; tarkista aina Meshtasticin ajantasainen tukilista.&lt;/li&gt;
+&lt;li&gt;Lisää GNSS-moduuli, jos haluat raportoida liikkuvan mittausaseman sijainnin.&lt;/li&gt;
+&lt;li&gt;Rakenna erillinen vastaanotinsolmu, joka välittää telemetriatiedot paikalliseen tietokantaan tai visualisointiin. Tällainen yhdyskäytävä on erillinen jatkoprojekti, eikä sitä tarvita perusmittausverkon toimintaan.&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h2&gt;Hyödylliset lähteet&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href="https://meshtastic.org/docs/hardware/devices/seeed-studio/wio-series/wio-sx1262s/"&gt;Meshtastic: Seeed Wio-SX1262 Series&lt;/a&gt; – laitteiston yhteensopivuus, radiopiiri, antenniliitäntä ja firmware.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://wiki.seeedstudio.com/xiao_esp32s3_%26_wio_SX1262_kit_for_meshtastic/"&gt;Seeed Studio: XIAO ESP32-S3 &amp;amp; Wio-SX1262 Meshtastic Kit&lt;/a&gt; – paketin käyttöönotto, firmware ja laitekohtaiset huomautukset.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://meshtastic.org/docs/configuration/module/telemetry/"&gt;Meshtastic: Telemetry Module Configuration&lt;/a&gt; – tuetut anturit, ympäristötelemetrian aktivointi ja lähetysvälin asetus.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://meshtastic.org/docs/configuration/region-by-country/"&gt;Meshtastic: LoRa Region by Country&lt;/a&gt; – Suomen radioregionin valinta.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://meshtastic.org/docs/configuration/radio/lora/"&gt;Meshtastic: LoRa Radio Configuration&lt;/a&gt; – radiopresetit, lähetysteho ja aluekohtaiset rajoitukset.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://wiki.seeedstudio.com/xiao_esp32s3_getting_started/"&gt;Seeed Studio: XIAO ESP32-S3 Getting Started&lt;/a&gt; – kortin pinout ja D4/D5-I²C-liitännät.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;Huomautus toteutuksen varmistamisesta:&lt;/strong&gt; Tämä opas perustuu valmistajien ja Meshtastic-projektin dokumentaatioon; laitteistoa ei ole fyysisesti koottu ja testattu tämän raportin yhteydessä. Tarkista oman BME280-breakout-korttisi jännitetasot ja vetovastukset sekä Meshtastic-firmwaren ajantasainen sensorituki ennen ulkokäyttöä.&lt;/p&gt;
+</content:encoded><guid isPermaLink="false">19a91ff7-a490-47fa-a055-5a38aad26de3</guid><pubDate>Mon, 21 Dec 2026 06:28:11 +0200</pubDate></item>
 </channel>
 </rss>
