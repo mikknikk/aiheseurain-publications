@@ -2512,5 +2512,116 @@ while True:
 &lt;/ul&gt;
 &lt;p&gt;&lt;strong&gt;Toteutuksen rajaus:&lt;/strong&gt; Kytkentä ja ohjelma on laadittu Pico- ja MicroPython-dokumentaation perusteella. Laitteistoa ei ole fyysisesti koottu eikä koodia ajettu tämän raportin yhteydessä. Tarkista oman korttisi pinout ja testaa painikkeiden logiikkatasot ennen pitkäaikaista käyttöä.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">6ddad6df-bd18-4d02-bc1c-3e98f271109f</guid><pubDate>Mon, 21 Dec 2026 06:58:17 +0200</pubDate></item>
+
+<item><title>Rakenna ESP32:lla NFC-lukija Home Assistantiin – fyysiset tunnisteet ohjaavat kodin automaatioita</title>
+<description>ESP32-kehitysalusta ja PN532-lähilukija muodostavat yksinkertaisen NFC-lukijan, jolla voit käynnistää Home Assistantin valaistus-, musiikki- ja tilanneautomaatioita korteilla tai tarroilla. Opas käy läpi komponentit, I²C-kytkennän, ESPHome-konfiguraation, tunnisteiden rekisteröinnin, automaation, testauksen, vianetsinnän ja turvallisuusrajat.</description>
+<content:encoded>
+&lt;h2&gt;Projektin idea: NFC-tunniste toimii fyysisenä automaatiopainikkeena&lt;/h2&gt;
+&lt;p&gt;Rakenna pieni pöydälle, seinälle tai hyllyyn sijoitettava lukija, joka tunnistaa NFC-kortin tai -tarran ja lähettää sen tunnisteen Home Assistantiin. Home Assistant käynnistää tunnisteelle määritellyn automaation. Yhdellä tunnisteella voi esimerkiksi sytyttää työpisteen valot ja toisella käynnistää iltavalaistuksen. Kortin voi sijoittaa juuri siihen paikkaan, jossa toimintoa tarvitaan.&lt;/p&gt;
+&lt;p&gt;Ratkaisu sopii esimerkiksi seuraaviin käyttötapauksiin:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Työtila:&lt;/strong&gt; työpöydän tunniste käynnistää työtilan valaistuksen, säätää huonelämpötilaa ja asettaa ilmoitukset hiljaisiksi.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Elokuvailta:&lt;/strong&gt; olohuoneen tunniste himmentää valot, sulkee verhot ja käynnistää television tai mediasoittimen.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Nukkumaanmeno:&lt;/strong&gt; yöpöydän tunniste sammuttaa valot, tarkistaa ovien tilan ja asettaa kodin yötilaan.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Musiikki:&lt;/strong&gt; eri kortit käynnistävät eri soittolistat tai radiokanavat. Home Assistantin omassa tag-integraation dokumentaatiossa on esimerkki NFC-tunnisteisiin perustuvasta musiikkisoittimesta.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Tämä on toteutettava DIY-projekti, ei pelkkä ideakuvaus: ESPHome tukee PN532-lukijaa suoraan, ja Home Assistantin Tag-integraatio osaa vastaanottaa lukijan lähettämän tunnistetapahtuman. Erillistä omaa C++- tai Python-kirjastoa ei tarvita.&lt;/p&gt;
+
+&lt;h2&gt;Tarvittavat osat ja työkalut&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;ESP32 DevKit -kehitysalusta, jossa on Wi-Fi.&lt;/li&gt;
+&lt;li&gt;PN532 NFC/RFID -lukijamoduuli, jossa on I²C-liitäntä ja 3,3 voltin logiikka.&lt;/li&gt;
+&lt;li&gt;13,56 MHz:n NFC-tunnisteita, esimerkiksi NTAG213-tarroja tai -kortteja.&lt;/li&gt;
+&lt;li&gt;Neljä kytkentäjohtoa sekä tarvittaessa juotosvälineet ja riviliittimet.&lt;/li&gt;
+&lt;li&gt;USB-kaapeli ja tietokone ESPHome-laiteohjelmiston asentamiseen.&lt;/li&gt;
+&lt;li&gt;Toimiva Home Assistant -palvelin ja ESPHome-integraatio.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;Vaikeustaso:&lt;/strong&gt; keskitaso. Peruskytkentä ja ohjelmiston käyttöönotto onnistuvat elektroniikan harrastajalta, joka tuntee ESP32:n ja Home Assistantin perusteet. Arvioitu toteutusaika on noin 1–2 tuntia, jos ESPHome ja Home Assistant ovat jo käytössä. Kotelointi ja siisti asennus voivat vaatia lisää aikaa.&lt;/p&gt;
+&lt;p&gt;Valitse PN532-moduuli, jonka käyttöjännite ja I²C-logiikkatasot sopivat 3,3 voltin ESP32:lle. Eri valmistajien PN532-korteissa on eroja: joissakin on valmiit I²C-vetovastukset, toisissa ne pitää lisätä erikseen.&lt;/p&gt;
+
+&lt;h2&gt;1. Aseta PN532 I²C-tilaan ja kytke johdot&lt;/h2&gt;
+&lt;p&gt;PN532-moduuleissa on tavallisesti kaksi käyttötilan valintakytkintä tai hyppylankaa. ESPHome-dokumentaation esimerkkimoduulissa I²C-tila valitaan asettamalla kytkin 1 päälle ja kytkin 2 pois päältä. Tarkista kuitenkin aina juuri oman moduulisi piirilevyn merkinnät ja ohje: kytkimien järjestys ei ole kaikissa korteissa sama.&lt;/p&gt;
+&lt;table&gt;
+&lt;tr&gt;&lt;th&gt;ESP32 DevKit&lt;/th&gt;&lt;th&gt;PN532&lt;/th&gt;&lt;th&gt;Huomio&lt;/th&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;3V3&lt;/td&gt;&lt;td&gt;VCC / 3.3V&lt;/td&gt;&lt;td&gt;Käytä moduulin ilmoittamaa käyttöjännitettä.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;GND&lt;/td&gt;&lt;td&gt;GND&lt;/td&gt;&lt;td&gt;Yhteinen maa.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;GPIO21&lt;/td&gt;&lt;td&gt;SDA&lt;/td&gt;&lt;td&gt;ESP32 DevKitin tavallinen I²C-datalinja.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;GPIO22&lt;/td&gt;&lt;td&gt;SCL&lt;/td&gt;&lt;td&gt;ESP32 DevKitin tavallinen I²C-kellolinja.&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;
+&lt;p&gt;GPIO21 ja GPIO22 ovat tavallisia I²C-pinnivalintoja klassisessa ESP32 DevKit -kortissa. Jos käytät ESP32-S3-, C3- tai muuta korttia, tarkista sen pinnikartta ja vaihda YAML-asetukset vastaavasti. Älä kytke 5 voltin signaalia ESP32:n GPIO-pinniin. Adafruitin PN532-breakout on suunniteltu 3,3 voltin järjestelmille; sen I²C-käyttöön ohjeistetaan lisäämään 1,5 kΩ:n vetovastukset SDA- ja SCL-linjoista 3,3 volttiin, ellei käyttämässäsi moduulissa ole niitä jo valmiina.&lt;/p&gt;
+
+&lt;h2&gt;2. Lisää PN532 ESPHome-konfiguraatioon&lt;/h2&gt;
+&lt;p&gt;ESP32:n pitää olla yhdistetty langattomaan verkkoon ja Home Assistantiin ESPHome API -komponentin kautta. Lisää olemassa olevaan laitekonfiguraatioon seuraava I²C- ja PN532-osuus. Jos käytät eri GPIO-pinnejä, muuta ne vastaamaan kytkentääsi.&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;i2c:
+  sda: GPIO21
+  scl: GPIO22
+  scan: true
+
+pn532_i2c:
+  update_interval: 1s
+  on_tag:
+    then:
+      - homeassistant.tag_scanned: !lambda 'return x;'&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;&lt;code&gt;pn532_i2c&lt;/code&gt; käynnistää lukijan I²C-väylässä. Kun uusi tunniste havaitaan, &lt;code&gt;on_tag&lt;/code&gt;-toiminto saa muuttujassa &lt;code&gt;x&lt;/code&gt; tunnisteen UID-tunnisteen, esimerkiksi muodossa &lt;code&gt;74-10-37-94&lt;/code&gt;. &lt;code&gt;homeassistant.tag_scanned&lt;/code&gt; lähettää tunnisteen Home Assistantiin &lt;code&gt;tag_scanned&lt;/code&gt;-tapahtumana. Tämä toiminto edellyttää, että ESPHome-laitteen API-yhteys Home Assistantiin on käytössä.&lt;/p&gt;
+&lt;p&gt;&lt;code&gt;update_interval: 1s&lt;/code&gt; määrittää lukukierroksen tiheyden. ESPHome laukaisee &lt;code&gt;on_tag&lt;/code&gt;-toiminnon, kun tunniste vaihtuu tai poistuu lukijan luota vähintään yhden päivityskierroksen ajaksi. Siksi sama kortti ei normaalisti käynnistä automaatiota jatkuvasti, jos se jätetään lukijan päälle.&lt;/p&gt;
+
+&lt;h2&gt;3. Asenna laite ja rekisteröi tunnisteet&lt;/h2&gt;
+&lt;ol&gt;
+&lt;li&gt;Tallenna konfiguraatio ESPHomeen ja tarkista sen syntaksi.&lt;/li&gt;
+&lt;li&gt;Asenna laiteohjelmisto ESP32:een USB-kaapelilla.&lt;/li&gt;
+&lt;li&gt;Varmista ESPHome-lokeista, että I²C-väylä löytää PN532-moduulin eikä yhteydessä näy virheitä.&lt;/li&gt;
+&lt;li&gt;Vie NFC-kortti tai -tarra aivan lukijan antennin lähelle. Lukija tunnistaa tunnisteen ja tulostaa lokiin sen UID-tunnisteen.&lt;/li&gt;
+&lt;li&gt;Avaa Home Assistantissa &lt;strong&gt;Asetukset → Tunnisteet&lt;/strong&gt;. Anna uudelle tunnisteelle selkeä nimi, esimerkiksi “Työtila” tai “Elokuvailta”.&lt;/li&gt;
+&lt;li&gt;Jos tunniste ei näy luettelossa, avaa &lt;strong&gt;Asetukset → Kehittäjän työkalut → Tapahtumat&lt;/strong&gt;, kuuntele tapahtumaa &lt;code&gt;tag_scanned&lt;/code&gt; ja skannaa tunniste uudelleen. Tarkista tapahtuman tiedoista &lt;code&gt;tag_id&lt;/code&gt; ja varmista, että ESPHome-laite lähettää tapahtuman.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;Home Assistantin Tag-integraatio tallentaa tunnisteen tunnuksen ja antaa sille käyttäjän määrittämän nimen. Nimi helpottaa hallintaa, mutta automaation tekninen tunniste on edelleen UID- tai tag_id-arvo.&lt;/p&gt;
+
+&lt;h2&gt;4. Tee tunnisteelle automaatio&lt;/h2&gt;
+&lt;p&gt;Helpoin tapa on avata Home Assistantin &lt;strong&gt;Asetukset → Tunnisteet&lt;/strong&gt;, valita tunnisteen toimintovalikosta &lt;strong&gt;Luo automaatio&lt;/strong&gt; ja lisätä toiminto visuaalisessa editorissa. Esimerkiksi työtilan NFC-tunniste voi sytyttää työpisteen valon ja käynnistää siihen liittyvän tilanteen.&lt;/p&gt;
+&lt;p&gt;Yksinkertainen YAML-esimerkki, jossa tunniste sytyttää valon:&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;alias: "NFC: työpisteen valo"
+triggers:
+  - trigger: tag
+    tag_id: "74-10-37-94"
+actions:
+  - action: light.turn_on
+    target:
+      entity_id: light.tyopiste&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Korvaa tunnisteen esimerkkitunnus omalla &lt;code&gt;tag_id&lt;/code&gt;-arvollasi ja valon entiteettitunnus omalla Home Assistant -laitteellasi. Voit lisätä toimintoihin myös useita palvelukutsuja, esimerkiksi valaistuksen, kaiuttimen, kaihtimien ja ilmastoinnin ohjauksen.&lt;/p&gt;
+&lt;p&gt;Jos sama tunniste luetaan usealla eri lukijalla, voit rajata automaation käynnistymään vain tietyn lukijan kautta. Home Assistantin tag-triggerissä on tätä varten valinnainen &lt;code&gt;device_id&lt;/code&gt;-ehto.&lt;/p&gt;
+
+&lt;h2&gt;5. Testaa koko ketju ja etsi viat järjestelmällisesti&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;PN532 ei löydy:&lt;/strong&gt; tarkista käyttöjännite, yhteinen GND, SDA/SCL-pinnit sekä moduulin I²C-tilan kytkimet. Varmista myös, että I²C-linjat saavat tarvitsemansa vetovastukset.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Tunnistetta ei lueta:&lt;/strong&gt; kokeile toista 13,56 MHz:n NFC-tunnistetta ja vie se lähelle antennia. Tunnisteen ja antennin suunta sekä etäisyys vaikuttavat lukemiseen.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;UID näkyy ESPHome-lokissa mutta Home Assistant ei reagoi:&lt;/strong&gt; varmista, että ESPHome API -yhteys on aktiivinen. Kuuntele &lt;code&gt;tag_scanned&lt;/code&gt;-tapahtumaa ja tarkista sen &lt;code&gt;tag_id&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Tunniste näkyy mutta automaatio ei käynnisty:&lt;/strong&gt; tarkista automaation tag_id, toiminnon entiteettitunnus ja automaation jäljitys (Trace).&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Sama kortti ei laukaise automaatiota uudelleen:&lt;/strong&gt; nosta kortti pois lukijan luota vähintään yhden päivityskierroksen ajaksi ennen uutta lukua.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Testaa ensin yksinkertaisella valolla tai ilmoituksella. Lisää monimutkaisemmat automaatiot vasta, kun tunnisteen lukeminen ja tapahtuman välitys toimivat luotettavasti.&lt;/p&gt;
+
+&lt;h2&gt;Turvallisuus ja rajoitukset&lt;/h2&gt;
+&lt;p&gt;NFC-tunnisteen UID ei ole vahva todennustapa. Tunnisteiden tunnuksia voidaan joissakin tapauksissa kopioida tai jäljitellä, joten niitä ei pidä käyttää yksinään oven lukituksen avaamiseen, hälytysjärjestelmän poiskytkentään tai muuhun turvallisuuskriittiseen toimintoon. Käytä niitä mukavuustoimintoihin, kuten valaistukseen, musiikkiin ja tilanneautomaatioihin. Jos haluat käynnistää arkaluonteisen toiminnon, lisää erillinen käyttäjän vahvistus ja tarkista Home Assistantin käyttöoikeudet.&lt;/p&gt;
+&lt;p&gt;PN532:n ja ESP32:n välillä käytetään matalajännitteistä elektroniikkaa. Tarkista moduulin jännitevaatimukset ennen kytkemistä, äläkä syötä 5 voltin signaalia ESP32:n GPIO-pinneihin. Irrota virta ennen johdotuksen muuttamista.&lt;/p&gt;
+
+&lt;h2&gt;Vaihtoehdot ja jatkokehitys&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Ilman omaa lukijaa:&lt;/strong&gt; Home Assistantin virallinen mobiilisovellus voi lukea NFC-tunnisteen puhelimella. Tämä on edullisin tapa kokeilla tag-automaatioita, mutta vaatii puhelimen tuomisen tunnisteen lähelle.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;LED- ja äänipalautteet:&lt;/strong&gt; lisää WS2812-LED tai summeri, joka kertoo onnistuneesta luvusta. ESPHome-projektissa voi käyttää esimerkiksi vihreää välähdystä hyväksytylle tunnisteelle ja punaista tuntemattomalle.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Kotelo:&lt;/strong&gt; 3D-tulostettu kotelo suojaa elektroniikkaa ja auttaa sijoittamaan antennin lähelle kotelon pintaa. Älä sijoita antennin ja tunnisteen väliin metallia.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Useita lukijoita:&lt;/strong&gt; sijoita lukijat eri huoneisiin ja käytä Home Assistantin &lt;code&gt;device_id&lt;/code&gt;-tietoa siihen, että sama tunniste tekee eri asioita eri huoneissa.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;NDEF-tiedot:&lt;/strong&gt; PN532 tukee myös NDEF-muotoisten tietojen lukemista ja kirjoittamista. Tällöin tunnisteeseen voi tallentaa esimerkiksi Home Assistantin tag-URL:n ja käsitellä sitä ESPHome-konfiguraatiossa erikseen.&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h2&gt;Hyödylliset lähteet ja valmiit toteutukset&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href="https://esphome.io/components/binary_sensor/pn532/"&gt;ESPHome: PN532 NFC/RFID&lt;/a&gt; – virallinen komponenttidokumentaatio, I²C- ja SPI-asetukset, &lt;code&gt;on_tag&lt;/code&gt;-toiminto ja NDEF-lukeminen.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://www.home-assistant.io/integrations/tag/"&gt;Home Assistant: Tags&lt;/a&gt; – tunnisteiden hallinta, tapahtumat ja esimerkkiprojekti NFC-tunnisteilla toimivasta musiikkisoittimesta.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://www.home-assistant.io/triggers/tag/"&gt;Home Assistant: Tag trigger&lt;/a&gt; – vaiheittaiset ohjeet tunnisteeseen perustuvan automaation luomiseen sekä YAML-esimerkit.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://learn.adafruit.com/adafruit-pn532-rfid-nfc"&gt;Adafruit: PN532 RFID/NFC Breakout and Shield&lt;/a&gt; – laitteiston liitännät, käyttöjännitteet, I²C/SPI-valinnat ja vetovastuksia koskevat ohjeet. Tarkista, että ohjeen versio vastaa käyttämääsi moduulia.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/adonno/tagreader"&gt;adonno/tagreader GitHubissa&lt;/a&gt; – yhteisön avoin Home Assistant -NFC-lukijaprojekti, jossa on ESPHome-konfiguraatio, PN532-lukija, lisä-LEDit, summeri ja 3D-tulostettavan kotelon mallit. Alkuperäinen toteutus käyttää D1 mini -korttia, joten sen laitekohtaiset pinnimääritykset pitää sovittaa omaan ESP32-korttiin.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Kun peruslukija toimii, samaan laitteeseen voi lisätä fyysisen tilannevalon, summerin tai useita NFC-antenneja. Pienestä lukijasta muodostuu näin joustava ja helposti laajennettava käyttöliittymä Home Assistantin automaatioille.&lt;/p&gt;
+</content:encoded><guid isPermaLink="false">1013a1c3-6fb2-4760-b795-d5049fa39bb8</guid><pubDate>Tue, 22 Dec 2026 13:34:13 +0200</pubDate></item>
 </channel>
 </rss>
