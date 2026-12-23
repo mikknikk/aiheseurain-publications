@@ -2757,5 +2757,47 @@ actions:
 
 &lt;p&gt;Hyvä ensimmäinen tavoite on tunnistaa yksi ääni kolmesta luokasta ja näyttää tulos sarjaportissa. Kun tämä toimii aidolla aineistolla ja eri etäisyyksillä, lisää OLED, verkkotapahtumat ja kotelointi yksi ominaisuus kerrallaan. Näin erotat mallin virheet laitteiston ja verkkoyhteyden ongelmista.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">f6439efd-69be-47fe-863d-72fee1232565</guid><pubDate>Tue, 22 Dec 2026 14:30:30 +0200</pubDate></item>
+
+<item><title>Paperinäyttö, joka sammuu kokonaan: rakenna Pico W:llä älykäs e-paperikyltti</title>
+<description>Raspberry Pi Pico W:n ja e-paperinäytön ympärille voi rakentaa paristokäyttöisen infonäytön, joka herää ajastetusti, hakee tiedot Wi-Fi-yhteydellä ja katkaisee sen jälkeen virran kokonaan. Tinta-projekti tarjoaa avoimen laitteiston, firmware-esimerkit ja mitattua kenttädataa.</description>
+<content:encoded>
+&lt;p&gt;E-paperinäyttö sopii tilanteisiin, joissa tieto saa pysyä näkyvissä pitkään mutta laitteen ei tarvitse olla jatkuvasti päällä. Esimerkiksi työhuoneen varausnäyttö, sää- ja sisäilmamittaristo, kodin automaation tilataulu tai historiatietoja esittävä näyttö voi päivittyä vain muutaman kerran tunnissa. Tällöin kiinnostava suunnitteluratkaisu on sammuttaa koko laite päivitysten välissä – ei vain jättää mikrokontrolleria lepotilaan.&lt;/p&gt;
+&lt;h2&gt;Esimerkki: Tinta Raspberry Pi Pico W:llä&lt;/h2&gt;
+&lt;p&gt;&lt;a href="https://github.com/c0de111/tinta"&gt;Tinta&lt;/a&gt; on avoin Pico W -pohjainen e-paperikyltti. Reaaliaikakello herättää laitteen ajastetusti, Pico W hakee sisältöä Wi-Fi-yhteydellä, päivittää näytön ja katkaisee virran laitteistotasolla MOSFET-kytkennällä. Näyttö säilyttää kuvan ilman virtaa. Herätys onnistuu myös painikkeella tai valinnaisella NFC-tapilla. Projektin lähdekoodin lisäksi repositoriossa ovat piirilevysuunnitelmat, kotelon 3D-mallit ja valinnainen telemetriapalvelu.&lt;/p&gt;
+&lt;p&gt;Tinta ei ole pelkkä demokytkentä: projektin README kertoo toimistossa seuratuista 4,2 tuuman laitteista, jotka saavuttivat 393 päivän jatkuvan seurannan ja 5 142 herätyskertaa kolmella AAA-paristolla. Tämä on yksittäisen toteutuksen kenttätulos, ei lupaus jokaisen itse rakennetun laitteen käyttöiästä. Päivitysväli, näytön koko, Wi-Fi-yhteyden muodostumisen kesto ja paristojen ominaisuudet vaikuttavat tulokseen.&lt;/p&gt;
+&lt;h2&gt;Mitä tarvitset omaan prototyyppiin?&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;Raspberry Pi Pico W, jossa on langaton verkkoyhteys.&lt;/li&gt;
+&lt;li&gt;Waveshare-yhteensopiva 4,2 tai 7,5 tuuman e-paperimoduuli. Tarkista ohjaimen ja paneelin täsmällinen versio ennen firmware-valintaa.&lt;/li&gt;
+&lt;li&gt;RTC-moduuli, esimerkiksi DS3231 tai RV-3028, ajastettua herätystä varten.&lt;/li&gt;
+&lt;li&gt;Sopiva MOSFET-virtakytkentä, paristokotelo ja jännitteensäädön ratkaisu valitulle Pico- ja näyttökokoonpanolle.&lt;/li&gt;
+&lt;li&gt;USB-datakaapeli ohjelmointiin; tietokone, jossa on Pico SDK ja ARM GNU -työkaluketju, jos käännät Tintan lähdekoodista.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Tinta käyttää omaa piirilevyään, joten sen koko virtakatkaisuratkaisua ei kannata yrittää jäljitellä irrallisilla johdoilla ennen kuin kytkennän toiminta ja käynnistyslogiikka ovat selvillä. Helpoin ensimmäinen askel on kokeilla projektin valmista UF2-firmwarea tavallisella Pico W:llä ilman näyttöä. Projektin ohjeen mukaan laite käynnistää oman Wi-Fi-tukiaseman, jonka asetussivulla voi määrittää yhteyden.&lt;/p&gt;
+&lt;h2&gt;Kokeile ensin valmista firmwarea&lt;/h2&gt;
+&lt;ol&gt;
+&lt;li&gt;Avaa Tintan &lt;a href="https://github.com/c0de111/tinta/releases"&gt;viimeisin julkaisu&lt;/a&gt; ja valitse käyttötapaukseen sopiva UF2-tiedosto, jos sellainen on saatavilla.&lt;/li&gt;
+&lt;li&gt;Pidä Pico W:n BOOTSEL-painiketta pohjassa, kytke USB ja kopioi UF2 näkyviin tulevalle RPI-RP2-asemalle.&lt;/li&gt;
+&lt;li&gt;Yhdistä laitteen muodostamaan Tinta-XXXX-Wi-Fi-verkkoon ja avaa selaimessa osoite http://192.168.4.1. Määritä verkkoyhteys ja käyttötapauksen asetukset.&lt;/li&gt;
+&lt;li&gt;Testaa ensin toimintaa ilman e-paperimoduulia ja tarkista sarjaportin lokista, että käynnistys, verkkoyhteys ja sammutus etenevät odotetusti.&lt;/li&gt;
+&lt;li&gt;Lisää näyttö vasta tämän jälkeen ja varmista, että valittu paneeli vastaa firmwareen valittua laitemallia.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;Lähdekoodista rakentaminen vaatii projektin ilmoittaman Pico SDK 2.1.0 -version, ARM GNU -työkaluketjun ja CMake 3.12:n tai uudemman. Käyttötapaus valitaan build-komennolla: esimerkiksi &lt;code&gt;./build.sh --seatsurfing&lt;/code&gt;, &lt;code&gt;--historian&lt;/code&gt; tai &lt;code&gt;--homematic&lt;/code&gt;. Sääkarttanäkymä on merkitty kokeelliseksi. Projektissa on myös kaksipaikkainen firmwarepäivitysrakenne, jossa uusi ohjelmisto kirjoitetaan passiiviseen paikkaan ja tarkistetaan ennen käyttöönottoa.&lt;/p&gt;
+&lt;h2&gt;Suunnittele oma käyttötapaus&lt;/h2&gt;
+&lt;p&gt;Tintan kiinnostavin jatko on tehdä oma sisältölähde. Esimerkiksi sääasemassa Pico W hakee palvelimelta valmiiksi koostetun JSON-tietueen, piirtää lämpötilan, kosteuden ja vuorokauden minimi- ja maksimiarvot ja sammuu. Kotiautomaatiossa sama rakenne voi näyttää valittujen laitteiden tilan. Pidä tiedonsiirtovastaus pienenä ja määritä aikakatkaisu: jos Wi-Fi tai palvelu ei vastaa, laite voi näyttää viimeisimmän onnistuneen päivityksen ja sammua hallitusti.&lt;/p&gt;
+&lt;p&gt;Jos haluat aloittaa yksinkertaisemmin ilman Tintan omaa virtakytkentäpiirilevyä, kokeile ensin Pico W:n ja pienen e-paperimoduulin yhdistelmää. Esimerkiksi &lt;a href="https://github.com/jonbrefe/pico-paper-lib"&gt;pico-paper-lib&lt;/a&gt; tarjoaa MicroPython-kirjaston Waveshare 2,9 tuuman SSD1680-näytölle: siinä on tekstin, grafiikan, widgetien ja osittaisen päivityksen tuki. Se on eri toteutus eikä sisällä Tintan täydellistä virrankatkaisujärjestelmää.&lt;/p&gt;
+&lt;h2&gt;Mitä kannattaa testata?&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;Mittaa virrankulutus erikseen päivityksen, Wi-Fi-yhteyden ja sammutetun tilan aikana. Älä arvioi paristokestoa pelkän mikrokontrollerin datalehden perusteella.&lt;/li&gt;
+&lt;li&gt;Testaa RTC-herätys usean vuorokauden ajan ja varmista, että kello säilyttää ajan paristonvaihdon ja sähkökatkon yhteydessä.&lt;/li&gt;
+&lt;li&gt;Tarkista e-paperin päivitystapa: osittainen päivitys voi jättää haamukuvia, kun taas täysi päivitys voi olla hitaampi ja kuluttaa enemmän energiaa.&lt;/li&gt;
+&lt;li&gt;Katkaise Wi-Fi-yhteys ja simuloi palvelun virhe. Näytön pitää palautua hallitusti eikä jäädä toistuvasti käynnistymään.&lt;/li&gt;
+&lt;li&gt;Testaa paristoilla aiotussa lämpötilassa. Valmistajan kapasiteettilukema ei yksin kerro käyttöikää kuormitusprofiilissa.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2&gt;Vaikeustaso ja jatkoideat&lt;/h2&gt;
+&lt;p&gt;Valmiin UF2:n kokeilu on aloittelijallekin mahdollinen, mutta Tintan oman piirilevyn rakentaminen ja firmware-muutokset ovat keskitasoa tai edistynyttä elektroniikka- ja sulautettujen järjestelmien työtä. Työmäärä riippuu siitä, käytätkö valmista laitetta vai suunnitteletko oman piirilevyn, kotelon ja sisältöpalvelun. Kustannukset muodostuvat erityisesti e-paperipaneelista, Pico W:stä, RTC:stä, virtakytkennästä, paristoista ja kotelosta; tarkista osien hinnat ja saatavuus ennen tilaamista.&lt;/p&gt;
+&lt;p&gt;Turvallisuuden kannalta pysy pienjännitteisessä paristokäyttöisessä prototyypissä. Suojaa akut oikosululta, käytä niille tarkoitettua koteloa ja tarkista napaisuus. Älä kytke verkkosähköä omatekoiseen koekytkentään. Jos näyttö sijoitetaan yhteiseen tilaan, huomioi myös sen näyttämän varaustiedon tai muun henkilötiedon yksityisyys.&lt;/p&gt;
+&lt;p&gt;Projektin lähteet: &lt;a href="https://github.com/c0de111/tinta"&gt;Tinta – firmware, piirilevy ja kotelo (Apache-2.0-ohjelmisto; CERN-OHL-S-2.0-laitteisto)&lt;/a&gt;; &lt;a href="https://github.com/c0de111/tinta/blob/main/firmware/README.md"&gt;Tintan firmware- ja rakennusohje&lt;/a&gt;; &lt;a href="https://github.com/jonbrefe/pico-paper-lib"&gt;Pico Paper Library&lt;/a&gt;.&lt;/p&gt;
+</content:encoded><guid isPermaLink="false">44a40045-7e56-40f7-ae91-45d943718808</guid><pubDate>Wed, 23 Dec 2026 06:49:32 +0200</pubDate></item>
 </channel>
 </rss>
