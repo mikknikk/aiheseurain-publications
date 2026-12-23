@@ -2799,5 +2799,124 @@ actions:
 &lt;p&gt;Turvallisuuden kannalta pysy pienjännitteisessä paristokäyttöisessä prototyypissä. Suojaa akut oikosululta, käytä niille tarkoitettua koteloa ja tarkista napaisuus. Älä kytke verkkosähköä omatekoiseen koekytkentään. Jos näyttö sijoitetaan yhteiseen tilaan, huomioi myös sen näyttämän varaustiedon tai muun henkilötiedon yksityisyys.&lt;/p&gt;
 &lt;p&gt;Projektin lähteet: &lt;a href="https://github.com/c0de111/tinta"&gt;Tinta – firmware, piirilevy ja kotelo (Apache-2.0-ohjelmisto; CERN-OHL-S-2.0-laitteisto)&lt;/a&gt;; &lt;a href="https://github.com/c0de111/tinta/blob/main/firmware/README.md"&gt;Tintan firmware- ja rakennusohje&lt;/a&gt;; &lt;a href="https://github.com/jonbrefe/pico-paper-lib"&gt;Pico Paper Library&lt;/a&gt;.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">44a40045-7e56-40f7-ae91-45d943718808</guid><pubDate>Wed, 23 Dec 2026 06:49:32 +0200</pubDate></item>
+
+<item><title>Rakenna ESP32-C3 Super Minillä seitsemän LEDin elektroninen noppa</title>
+<description>ESP32-C3 Super Mini ja MicroPython riittävät fyysiseen noppaan: seitsemän LEDiä näyttää silmäluvun ja painike käynnistää heiton. Opas käy läpi firmware-asennuksen, kytkennät, toimivan ohjelman ja testauksen.</description>
+<content:encoded>
+&lt;p&gt;Pieni elektroninen noppa on hyvä ensimmäinen projekti, jossa mikrokontrolleri ohjaa useita lähtöjä ja lukee painiketta. ESP32-C3 Super Mini on tähän sopivan pieni kehityskortti, ja MicroPythonilla ohjelman voi kirjoittaa ja siirtää kortille ilman raskasta ohjelmointiympäristöä. Rakennamme seitsemän LEDin noppakuvion: keskimmäinen LED näyttää ykkösen, kulmissa olevat neljä LEDiä muodostavat nelosen ja muut silmäluvut syntyvät näiden yhdistelmistä.&lt;/p&gt;
+
+&lt;h2&gt;Mitä rakennetaan?&lt;/h2&gt;
+&lt;p&gt;Painikkeen painallus käynnistää lyhyen animaation, jossa noppakuviot vaihtuvat nopeasti. Lopuksi ohjelma arpoo luvun yhdestä kuuteen ja jättää sitä vastaavan kuvion näkyviin. Uusi painallus heittää nopan uudelleen. Projekti on itsenäinen: se ei tarvitse Wi-Fi-yhteyttä, pilvipalvelua tai puhelinsovellusta.&lt;/p&gt;
+&lt;p&gt;ESP32-C3 Super Mini -kortille on julkaistu myös MicroPython-esimerkkejä, joissa ohjataan LED-valoja, luetaan antureita ja rakennetaan elektroninen noppa viidellä LEDillä. Tässä oppaassa sovellamme samaa lähtökohtaa seitsemän LEDin perinteiseen noppakuvioon ja lisäämme painikkeella käynnistettävän käyttöliittymän.&lt;/p&gt;
+
+&lt;h2&gt;Tarvikkeet&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;ESP32-C3 Super Mini -kehityskortti.&lt;/li&gt;
+&lt;li&gt;Seitsemän tavallista LEDiä, esimerkiksi 3 tai 5 mm:n punaisia LED-valoja.&lt;/li&gt;
+&lt;li&gt;Seitsemän 330 ohmin vastusta (220–470 ohmia käy yleensä 3,3 voltin logiikalla ja tavallisilla merkkivalo-LEDeillä).&lt;/li&gt;
+&lt;li&gt;Yksi hetkellinen painike (normally open).&lt;/li&gt;
+&lt;li&gt;Koekytkentälevy ja hyppylankoja.&lt;/li&gt;
+&lt;li&gt;USB-C-datakaapeli ja tietokone.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Juotostaitoa ei tarvita, jos käytät koekytkentälevyä ja kehityskortissa on valmiiksi juotetut pinnit. Jos kortin pinnit ovat juottamattomat, ne on ensin asennettava.&lt;/p&gt;
+
+&lt;h2&gt;Asenna MicroPython&lt;/h2&gt;
+&lt;ol&gt;
+&lt;li&gt;Lataa MicroPythonin virallinen ESP32-C3-firmware. ESP32_GENERIC_C3-kuva on tarkoitettu useimmille vähintään 4 Mt flash-muistilla varustetuille ESP32-C3-korteille; tarkista oman korttisi muistimäärä ja piiriversio.&lt;/li&gt;
+&lt;li&gt;Avaa Thonny ja liitä kortti tietokoneeseen USB-C-datakaapelilla. Pelkkä latauskaapeli ei välttämättä välitä dataa.&lt;/li&gt;
+&lt;li&gt;Valitse Thonnyn asetuksista MicroPython (ESP32) ja asenna ladattu firmware oikeaan sarjaporttiin. Jos automaattinen asennus ei onnistu, käytä MicroPythonin virallisen asennusohjeen mukaista esptool-menettelyä.&lt;/li&gt;
+&lt;li&gt;Avaa Thonnyn Shell ja varmista, että kortti vastaa Python-kehotteeseen. Kokeile esimerkiksi komentoa &lt;code&gt;print("Hei ESP32-C3")&lt;/code&gt;.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;MicroPythonin ESP32-C3-firmware ja asennusohje löytyvät lähdeluettelosta. Älä käytä toisen ESP32-mallin firmwarea vain siksi, että liitin tai kortin koko näyttää samalta.&lt;/p&gt;
+
+&lt;h2&gt;Kytke seitsemän LEDiä ja painike&lt;/h2&gt;
+&lt;p&gt;Aseta LEDit noppakuvion mukaisesti. Merkitään niiden sijainnit seuraavasti: 0 = vasen yläkulma, 1 = oikea yläkulma, 2 = vasen keskikohta, 3 = keskikohta, 4 = oikea keskikohta, 5 = vasen alakulma ja 6 = oikea alakulma.&lt;/p&gt;
+&lt;p&gt;Kytke LEDien anodi (pitkä jalka) oman vastuksen kautta kehityskortin GPIO-pinniin ja katodi (lyhyt jalka) GND:hen. Käytä tässä esimerkissä GPIO-pinnijärjestystä 0, 1, 3, 4, 5, 6 ja 7. Vastus tulee jokaiselle LEDille erikseen. Älä kytke LEDiä suoraan GPIO-pinniin ilman virranrajoitusvastusta.&lt;/p&gt;
+&lt;p&gt;Kytke painikkeen toinen jalka GPIO10-pinniin ja toinen GND:hen. Ohjelma ottaa käyttöön GPIO10:n sisäisen ylösvetovastuksen, joten erillistä painikevastusta ei tarvita. Painike on tällöin normaalisti HIGH ja painettaessa LOW.&lt;/p&gt;
+&lt;p&gt;ESP32-C3 Super Mini -korttien merkinnät voivat vaihdella. Tarkista juuri oman korttisi pinout ennen kytkentää. Tässä esimerkissä vältämme GPIO2:n, GPIO8:n ja GPIO9:n, koska ne liittyvät käynnistystilan valintaan; GPIO8:ssa on lisäksi usein kortin oma aktiivisena matala sininen LED ja GPIO9 on tavallisesti BOOT-painikkeen yhteydessä.&lt;/p&gt;
+
+&lt;h2&gt;Ohjelma: noppakuvio ja heiton animaatio&lt;/h2&gt;
+&lt;p&gt;Tallenna seuraava ohjelma Thonnyssa tiedostoksi &lt;code&gt;main.py&lt;/code&gt; ja siirrä se ESP32-C3-kortille. MicroPython käynnistää kortin juureen tallennetun main.py-tiedoston automaattisesti virran kytkemisen tai uudelleenkäynnistyksen yhteydessä.&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;from machine import Pin
+from time import sleep_ms
+from random import randint
+
+# LEDien GPIO-pinnit noppakuvion järjestyksessä:
+# vasen ylä, oikea ylä, vasen keski, keski,
+# oikea keski, vasen ala, oikea ala
+led_pins = (0, 1, 3, 4, 5, 6, 7)
+leds = [Pin(pin, Pin.OUT, value=0) for pin in led_pins]
+
+# Painike GPIO10:n ja GND:n välissä
+button = Pin(10, Pin.IN, Pin.PULL_UP)
+
+faces = {
+    1: (3,),
+    2: (0, 6),
+    3: (0, 3, 6),
+    4: (0, 1, 5, 6),
+    5: (0, 1, 3, 5, 6),
+    6: (0, 1, 2, 4, 5, 6),
+}
+
+def show_face(number):
+    for led in leds:
+        led.off()
+    for index in faces[number]:
+        leds[index].on()
+
+def roll_dice():
+    # Lyhyt animaatio ennen lopullista tulosta
+    for _ in range(14):
+        show_face(randint(1, 6))
+        sleep_ms(75)
+
+    result = randint(1, 6)
+    show_face(result)
+
+while True:
+    if button.value() == 0:
+        roll_dice()
+
+        # Odota painikkeen vapauttamista
+        while button.value() == 0:
+            sleep_ms(10)
+
+        # Yksinkertainen kontaktivärinän vaimennus
+        sleep_ms(40)
+    else:
+        sleep_ms(10)
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Kuvioiden järjestys on tärkeä: ohjelman &lt;code&gt;led_pins&lt;/code&gt;-taulukon ensimmäinen alkio vastaa vasenta yläkulmaa, toinen oikeaa yläkulmaa ja niin edelleen. Jos LEDit syttyvät väärässä järjestyksessä, muuta joko kytkentää tai taulukkoa – älä vaihda yksittäisiä kuvioita sattumanvaraisesti.&lt;/p&gt;
+
+&lt;h2&gt;Testaa ensin osissa&lt;/h2&gt;
+&lt;ol&gt;
+&lt;li&gt;Kokeile ensin yhtä LEDiä ja varmista, että se syttyy GPIO-ohjauksella. Lisää loput LEDit vasta tämän jälkeen.&lt;/li&gt;
+&lt;li&gt;Tarkista, että kaikki seitsemän LEDiä syttyvät ja sammuvat oikein. Jos jokin ei toimi, tarkista LEDin napaisuus, vastus ja GPIO-pinni.&lt;/li&gt;
+&lt;li&gt;Kokeile painiketta Thonnyn Shellissä lukemalla GPIO10:n arvo. Sen pitäisi olla 1 vapautettuna ja 0 painettuna.&lt;/li&gt;
+&lt;li&gt;Käynnistä koko ohjelma ja kokeile useita heittoja. Tarkista, että animaatio päättyy aina yhteen lopulliseen kuvioon eikä painikkeen pohjassa pitäminen aiheuta jatkuvaa heittosarjaa.&lt;/li&gt;
+&lt;li&gt;Irrota USB hetkeksi ja käynnistä kortti uudelleen. Varmista, että main.py käynnistyy automaattisesti.&lt;/li&gt;
+&lt;/ol&gt;
+
+&lt;h2&gt;Laajenna noppaa&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;Lisää summeri ja soita lyhyt merkkiääni heiton lopuksi. Tarkista summerin virrantarve; käytä tarvittaessa transistoriohjainta äläkä kuormita GPIO-pinniä suoraan.&lt;/li&gt;
+&lt;li&gt;Lisää toinen painike, jolla voi vaihtaa animaation nopeutta tai valita automaattisen heittotilan.&lt;/li&gt;
+&lt;li&gt;Rakenna kotelo, jossa LEDit ovat noppakuvion mukaisissa rei'issä ja painike on helposti painettavissa.&lt;/li&gt;
+&lt;li&gt;Tee useamman nopan versio, jossa jokaisella nopalla on oma seitsemän LEDin ryhmänsä. Huomioi tällöin GPIO-pinnien määrä ja käytä tarvittaessa LED-ohjainpiiriä tai siirtorekisteriä.&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h2&gt;Vaikeustaso, kustannukset ja turvallisuus&lt;/h2&gt;
+&lt;p&gt;Projekti on aloittelija–keskitasoa. Koekytkennän tekeminen ja ohjelman siirto vievät tyypillisesti 1–3 tuntia, jos MicroPython-ympäristö on uusi. Kehityskortti, LEDit, vastukset, painike ja koekytkentälevy ovat edullisia perusosia; tarkista paikalliset hinnat ennen hankintaa. Kotelon suunnittelu ja 3D-tulostus ovat valinnaisia lisävaiheita.&lt;/p&gt;
+&lt;p&gt;Pysy USB:n tai muun asianmukaisen pienjännitelähteen varassa. ESP32-C3:n GPIO-logiikka on 3,3 volttia eikä pinnejä pidä käsitellä 5 voltin tolerantteina. Älä kytke verkkosähköä koekytkentälevyyn. Jos haluat myöhemmin ohjata verkkovirtalaitetta, käytä tarkoitukseen hyväksyttyä, eristettyä ja koteloitua ohjauslaitetta; verkkosähköasennukset kuuluvat pätevälle tekijälle.&lt;/p&gt;
+
+&lt;h2&gt;Hyödylliset lähteet&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href="https://www.opensourceforu.com/2026/12/creating-cutting-edge-iot-devices-with-the-esp32-c3-super-mini-board/"&gt;Open Source For You: Creating Cutting-Edge IoT Devices With The ESP32 C3 Super Mini Board&lt;/a&gt; – Ankur Kumarin 18.12.2026 julkaisema käytännön artikkeli, jossa esitellään MicroPythonin asennus, LED-ohjaus ja useita anturiprojekteja samalla kortilla.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://micropython.org/download/ESP32_GENERIC_C3/"&gt;MicroPython: ESP32-C3 firmware&lt;/a&gt; – virallinen firmware ja asennusohjeet tuetuille ESP32-C3-korteille.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://docs.micropython.org/en/latest/esp32/quickref.html"&gt;MicroPython: ESP32 Quick Reference&lt;/a&gt; – GPIO-pinnien, painikkeiden ja muiden laiteominaisuuksien ohjelmointirajapinta.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://www.sudo.is/docs/esphome/boards/esp32c3supermini/"&gt;ESP32-C3 Super Mini: pinout ja käynnistystilan pinnit&lt;/a&gt; – hyödyllinen tarkistus kortin fyysisille GPIO-merkinnöille ja strapping-pinneille. Varmista aina oman korttiversiosi kytkentäkaavio.&lt;/li&gt;
+&lt;/ul&gt;
+</content:encoded><guid isPermaLink="false">6db29824-fc06-475b-8b16-f2a85bf4bc62</guid><pubDate>Wed, 23 Dec 2026 15:44:58 +0200</pubDate></item>
 </channel>
 </rss>
