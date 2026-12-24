@@ -3031,5 +3031,135 @@ while True:
 &lt;p&gt;&lt;strong&gt;Jatkokehitys:&lt;/strong&gt; suunnittele oma paneeli, jossa on esimerkiksi kahdeksan nuottipainiketta, neljä potentiometriä, kaksi kiertosäädintä ja profiilin valintapainike. Lisää OLED-näyttö vasta, kun perusohjaus toimii; näytöllä voi näyttää aktiivisen MIDI-kanavan ja säädinten nimet. Jos haluat myöhemmin langattoman ohjaimen, selvitä erikseen BLE-MIDI-tuki ja sen yhteensopivuus valitsemasi firmware-version ja vastaanottavan laitteen kanssa.&lt;/p&gt;
 &lt;h2&gt;Hyödylliset lähteet ja projektit&lt;/h2&gt;
 &lt;ul&gt;&lt;li&gt;&lt;a href="https://github.com/ikekou/pico-midi-controller"&gt;Pico MIDI Controller (GitHub)&lt;/a&gt; – avoin yhden painikkeen ja yhden potentiometrin Pico-esimerkki, jossa on debounce, ADC-ylinäytteistys, hysteresis ja CC-viestit. Tämä opas laajentaa idean kahteen painikkeeseen ja kahteen potentiometriin.&lt;/li&gt;&lt;li&gt;&lt;a href="https://docs.circuitpython.org/en/stable/shared-bindings/usb_midi/"&gt;CircuitPython: usb_midi-dokumentaatio&lt;/a&gt; – USB-MIDI-porttien tyypit ja käyttöönotto.&lt;/li&gt;&lt;li&gt;&lt;a href="https://docs.circuitpython.org/projects/midi/en/latest/"&gt;Adafruit MIDI Library&lt;/a&gt; – MIDI-viestiluokat ja esimerkit Control Change-, Note On- ja Note Off -viesteistä.&lt;/li&gt;&lt;li&gt;&lt;a href="https://learn.adafruit.com/grand-central-usb-midi-controller-in-circuitpython/code-usb-midi-in-circuitpython"&gt;Adafruit: USB-MIDI-ohjaimen rakentaminen CircuitPythonilla&lt;/a&gt; – analogisten säätimien lukeminen ja MIDI-viestien lähettäminen käytännössä.&lt;/li&gt;&lt;li&gt;&lt;a href="https://datasheets.raspberrypi.com/picow/pico-w-datasheet.pdf"&gt;Raspberry Pi Pico W -datalehti&lt;/a&gt; – GPIO-pinnit, ADC-kanavat, 3,3 voltin logiikka ja virransyötön rajat.&lt;/li&gt;&lt;li&gt;&lt;a href="https://circuitpython.org/board/raspberry_pi_pico_w/"&gt;CircuitPython Pico W:lle&lt;/a&gt; – firmware ja asennusohje.&lt;/li&gt;&lt;li&gt;&lt;a href="https://circuitpython.org/libraries"&gt;CircuitPython Library Bundle&lt;/a&gt; – laiteohjelmistoversiota vastaava Adafruit-kirjastopaketti.&lt;/li&gt;&lt;/ul&gt;</content:encoded><guid isPermaLink="false">77e2e0c5-8945-4216-8a03-6b455fe4d2b1</guid><pubDate>Thu, 24 Dec 2026 07:39:46 +0200</pubDate></item>
+
+<item><title>Rakenna paristokäyttöinen Matter over Thread -lämpötila- ja kosteusanturi ESP32-C6:lla</title>
+<description>Käytännön opas XIAO ESP32-C6:n ja SHT41-anturin yhdistämiseen Home Assistantiin tai Apple Homeen Matter over Thread -yhteydellä. Mukana kytkentä, I²C-testi, ESP-IDF 5.5 -rakennusohje, käyttöönotto, virransäästö ja projektin rajoitukset.</description>
+<content:encoded>
+&lt;p&gt;Tässä projektissa rakennetaan pieni huoneanturi, joka mittaa lämpötilaa ja suhteellista ilmankosteutta ja välittää arvot kodin automaatiojärjestelmään Matter over Thread -yhteydellä. Laitteessa ei tarvita Wi-Fi-yhteyttä: ESP32-C6 käyttää Thread-radiota ja toimii verkossa vähän virtaa kuluttavana sleepy end device -laitteena. Anturi voidaan liittää Home Assistantiin tai Apple Homeen. Valmis toteutus perustuu harrastajan julkaisemaan TinyENV Sensor -projektiin, jossa on mukana myös akun jännitteen ja varaustason raportointi.&lt;/p&gt;
+
+&lt;p&gt;Tämä täydentää aiempia ESP32- ja Home Assistant -oppaita eri näkökulmasta. Aiemmissa ohjeissa on käsitelty Wi-Fi-pohjaisia mittareita ja langallisia tunnistimia; tässä keskeinen uusi asia on Matterin sovelluskerroksen ja Threadin vähävirtaverkon yhdistäminen. Käyttötapaus sopii esimerkiksi huonekohtaiseen lämpötilaseurantaan, kosteuden trendien tallentamiseen, ilmanvaihdon automaatioon ja mökin olosuhteiden tarkkailuun.&lt;/p&gt;
+
+&lt;h2&gt;1. Mitä rakennetaan?&lt;/h2&gt;
+&lt;p&gt;Laite lukee Sensirion SHT41 -anturia kahden minuutin välein ja päivittää Matterin lämpötila-, kosteus- ja akkuklusterit. Thread-yhteys välittää tiedot Thread Border Routerin kautta paikalliseen IP-verkkoon. Home Assistant näkee laitteen Matter-laitteena ja luo siitä lämpötila-, kosteus- ja mahdolliset akkutilan entiteetit.&lt;/p&gt;
+&lt;p&gt;SHT41 on digitaalinen I²C-anturi. Valmistajan ilmoittama tyypillinen lämpötilatarkkuus on 0,2 °C ja suhteellisen kosteuden tyypillinen tarkkuus 1,8 %RH. Anturin oma tehonkulutus on hyvin pieni, mutta koko laitteen kulutusta hallitsevat mikrokontrolleri, radio, jännitesäädin ja ohjelmiston lepotilakäyttäytyminen.&lt;/p&gt;
+
+&lt;h2&gt;2. Tarvikkeet ja vaikeustaso&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;Seeed Studio XIAO ESP32-C6 -kehitysalusta.&lt;/li&gt;
+&lt;li&gt;SHT41-anturin 3,3 voltin breakout-moduuli. Valitse valmis moduuli, jos et halua juottaa paljasta DFN-koteloista anturia.&lt;/li&gt;
+&lt;li&gt;Naaras–uros- tai uros–uros-jumpperijohtoja sekä pieni koekytkentäalusta tai juotettava prototyyppilevy.&lt;/li&gt;
+&lt;li&gt;USB-C-kaapeli, jolla voi siirtää dataa, ei pelkkää latausta.&lt;/li&gt;
+&lt;li&gt;Valinnainen suojattu LiPo-akku ja sille sopiva lataus-/suojapiiri, jos laite halutaan irrottaa USB-virrasta.&lt;/li&gt;
+&lt;li&gt;Kotelo, jossa ilma pääsee vaihtumaan anturin ympärillä mutta elektroniikka on suojassa kosketukselta ja oikosuluilta.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;Vaikeustaso:&lt;/strong&gt; edistynyt aloittelija / keskitaso. I²C-kytkentä on helppo, mutta ESP-IDF:n, Matterin, Thread-verkon ja laitteen käyttöönoton yhdistäminen vaatii ohjelmointiympäristön hallintaa. Ensimmäiseen rakennus- ja käyttöönottoyritykseen kannattaa varata noin 3–6 tuntia, jos ESP-IDF ei ole ennestään tuttu. Osien suuntaa-antava yhteishinta on noin 25–45 euroa ilman Thread Border Routeria; hinta riippuu breakout-moduulista, akusta ja kotelosta.&lt;/p&gt;
+
+&lt;h2&gt;3. Kytke SHT41 XIAO ESP32-C6:een&lt;/h2&gt;
+&lt;p&gt;XIAO ESP32-C6:n laitteisto-I²C käyttää tässä projektissa pinnejä D4 ja D5. Ne vastaavat mikrokontrollerin GPIO22- ja GPIO23-pinnejä. TinyENV-projektin koodissa samat pinnit määritellään nimillä SDA_PIN ja SCL_PIN.&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;&lt;tr&gt;&lt;th&gt;SHT41-moduuli&lt;/th&gt;&lt;th&gt;XIAO ESP32-C6&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;&lt;td&gt;VDD / VIN (3,3 V -käyttö)&lt;/td&gt;&lt;td&gt;3V3&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;GND&lt;/td&gt;&lt;td&gt;GND&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;SDA&lt;/td&gt;&lt;td&gt;D4 / GPIO22&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;SCL&lt;/td&gt;&lt;td&gt;D5 / GPIO23&lt;/td&gt;&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;SHT41:n tavallinen I²C-osoite on 0x44. Paljaan SHT41-piirin käyttöjännitealue on 1,08–3,6 V, joten älä kytke sitä suoraan 5 volttiin. Valmiissa breakout-korteissa voi olla oma jännitteensäädin tai tasonsiirto, joten tarkista juuri oman moduulisi kytkentäohje. Yhdistä aina yhteinen maa.&lt;/p&gt;
+
+&lt;h3&gt;Tarkista I²C ennen Matter-ohjelmiston asentamista&lt;/h3&gt;
+&lt;p&gt;Ennen varsinaisen laiteohjelmiston rakentamista voit varmistaa, että anturi näkyy I²C-väylässä. Lataa seuraava väliaikainen Arduino-tyylinen skanneri XIAO-kortille. Sen pitäisi tulostaa osoite 0x44, jos anturi ja johdotus toimivat.&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;#include &amp;lt;Wire.h&amp;gt;
+
+void setup() {
+  Serial.begin(115200);
+  Wire.begin(22, 23);  // SDA = GPIO22, SCL = GPIO23
+
+  for (uint8_t address = 1; address &amp;lt; 127; ++address) {
+    Wire.beginTransmission(address);
+    if (Wire.endTransmission() == 0) {
+      Serial.printf("I2C-laite loytyi: 0x%02X\n", address);
+    }
+  }
+}
+
+void loop() {}
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Jos 0x44 ei näy, tarkista ensin 3V3-, GND-, SDA- ja SCL-johdot, moduulin käyttöjännite sekä se, ettei SDA ja SCL ole vaihtuneet. Irrota virta ennen kytkentöjen muuttamista.&lt;/p&gt;
+
+&lt;h2&gt;4. Asenna ohjelmointiympäristö&lt;/h2&gt;
+&lt;p&gt;TinyENV Sensor -referenssiprojekti käyttää ESP-IDF 5.5.x -versiota, Arduino-ESP32 3.3.5 -komponenttia ja Espressifin ESP-Matter-komponenttia (versiorajaus ^1.4.0). Se käyttää C++-sovellusta ESP-IDF:n rakennusjärjestelmän sisällä; kyse ei siis ole pelkästä Arduino IDE -sketsistä.&lt;/p&gt;
+&lt;p&gt;Asenna ESP-IDF 5.5 ja sen työkalut Espressifin ohjeiden mukaisesti. Linuxissa ja macOS:ssa perusrunko on:&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;git clone --branch v5.5 --recursive https://github.com/espressif/esp-idf.git ~/esp-idf
+cd ~/esp-idf
+./install.sh esp32c6
+
+# Aktivoi ympäristö jokaisessa uudessa komentotulkissa:
+. ~/esp-idf/export.sh
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Kloonaa sen jälkeen valmis esimerkkiprojekti ja rakenna se:&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;git clone https://github.com/charles-waite/TinyENV_Sensor-Thread.git
+cd TinyENV_Sensor-Thread
+
+idf.py set-target esp32c6
+idf.py fullclean
+idf.py build
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Jos käännös onnistuu, kytke XIAO USB-kaapelilla ja etsi sarjaportti. Flashaa ohjelma ja avaa sarjamonitori:&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;idf.py -p PORTTI erase-flash flash monitor
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Korvaa PORTTI käyttöjärjestelmän laitetunnuksella: macOS:ssa se on usein /dev/cu.usbmodem..., Linuxissa esimerkiksi /dev/ttyACM0 ja Windowsissa COM-portti. Ensimmäinen erase-flash poistaa vanhat Matter- ja Thread-paritustiedot; myöhemmissä päivityksissä tavallinen flash ilman erase-vaihetta säilyttää käyttöönoton tilan.&lt;/p&gt;
+
+&lt;h2&gt;5. Ota Matter over Thread käyttöön&lt;/h2&gt;
+&lt;p&gt;Thread on vähävirtainen IPv6-pohjainen mesh-verkko. Matter määrittelee puolestaan, miten kodin automaatiojärjestelmä löytää laitteen ja lukee sen ominaisuuksia. Thread-laite tarvitsee Thread Border Routerin, joka välittää liikennettä Thread-verkon ja kodin IP-verkon välillä. Se voi olla esimerkiksi Home Assistant Connect ZBT-1/ZBT-2 tai Yellow OpenThread Border Router -lisäosan kanssa, tai yhteensopiva Apple- tai Google-kodin Thread Border Router.&lt;/p&gt;
+&lt;p&gt;Home Assistant -käyttöönotossa varmista ensin, että Home Assistantissa on Matter-integraatio ja toimiva Thread-verkko. Jos käytät Home Assistantin omaa radiota, asenna OpenThread Border Router -lisäosa ja määritä verkko. Jos käytät Apple- tai Google-verkkoa, tuo Thread-verkon tunnistetiedot puhelimen Home Assistant Companion -sovelluksen kautta, jotta puhelin voi lisätä laitteen oikeaan Thread-verkkoon.&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;Käynnistä XIAO ja avaa sarjamonitori 115200 baudilla.&lt;/li&gt;
+&lt;li&gt;Ensimmäisellä käynnistyskerralla ohjelma tulostaa manuaalisen Matter-parituskoodin ja QR-koodin URL-osoitteen.&lt;/li&gt;
+&lt;li&gt;Avaa Home Assistantin mobiilisovellus, valitse Matter-laitteen lisääminen ja skannaa QR-koodi tai syötä manuaalinen koodi.&lt;/li&gt;
+&lt;li&gt;Hyväksy laitteen lisääminen ja odota, että Thread-yhteys muodostuu. Ensimmäisen käynnistyksen jälkeen laite pysyy hetken aktiivisena käyttöönottoa ja vianetsintää varten.&lt;/li&gt;
+&lt;li&gt;Tarkista Home Assistantin laitesivulta lämpötila-, kosteus- ja akkutilan entiteetit. Ensimmäinen mittaus voi näkyä vasta seuraavan näytteenottokierroksen jälkeen.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;Sama referenssiohjelmisto ilmoittaa toimivansa myös Apple Home -ympäristössä. Laitteen BOOT-painikkeen pitäminen painettuna yli viisi sekuntia poistaa sen Matter-käyttöönoton (decommission), minkä jälkeen sen voi lisätä uudelleen. Älä tee tätä normaalina uudelleenkäynnistyksenä.&lt;/p&gt;
+
+&lt;h2&gt;6. Miten ohjelmisto toimii?&lt;/h2&gt;
+&lt;p&gt;Projektin pääohjelma on tiedostossa &lt;code&gt;main/TinyENV_Thread.cpp&lt;/code&gt;. Se alustaa I²C-väylän pinneillä 22 ja 23, käynnistää SHT4x-ajurin, luo Matterin lämpötila- ja kosteusrajapinnat sekä liittää laitteeseen akun Power Source -klusterin. Mukana on myös Threadin sleepy end device -käyttäytyminen ja dynaaminen virranhallinta.&lt;/p&gt;
+&lt;p&gt;Mittausväli on oletuksena 120 sekuntia. Jokaisella kierroksella luetaan SHT41, muunnetaan lämpötila ja kosteus Matterin käyttämiin yksiköihin ja päivitetään attribuutit. Thread-radio ei pidä vastaanotinta jatkuvasti päällä, vaan laite herää säännöllisesti tarkistamaan verkon ja lähettämään mittaustiedot. Tämä vähentää kulutusta, mutta tarkoittaa, ettei mittausarvo päivity reaaliaikaisesti sekunnin tarkkuudella.&lt;/p&gt;
+&lt;p&gt;Jos haluat ymmärtää toteutuksen, aloita näistä tiedostoista: &lt;a href="https://github.com/charles-waite/TinyENV_Sensor-Thread/blob/main/main/TinyENV_Thread.cpp"&gt;pääohjelma ja mittaus-/lepotilalogiikka&lt;/a&gt;, &lt;a href="https://github.com/charles-waite/TinyENV_Sensor-Thread/blob/main/components/MatterEndpoints/MatterTemperatureSensorBattery.cpp"&gt;oma Matter-lämpötila- ja akkupäätepiste&lt;/a&gt; sekä &lt;a href="https://github.com/charles-waite/TinyENV_Sensor-Thread/blob/main/sdkconfig.defaults"&gt;ESP-IDF:n Thread-, Matter- ja virranhallinta-asetukset&lt;/a&gt;.&lt;/p&gt;
+
+&lt;h2&gt;7. Akkukäyttö ja virransäästö&lt;/h2&gt;
+&lt;p&gt;Projektin erikoisuus on akun varaustason raportointi. Referenssitoteutus mittaa akun jännitettä XIAO-kortin A0-tulosta kahden 220 kΩ:n vastuksen muodostaman 1:2-jännitejaon kautta. Ohjelmistossa on lisäksi korttikohtainen kalibrointikerroin. Älä koskaan kytke akkua suoraan A0-pinniin: käytä oikein mitoitettua jännitteenjakoa ja tarkista, että suurin mahdollinen jännite jää ADC:n sallitulle alueelle. Akun lataamiseen tarvitaan kennolle sopiva lataus- ja suojaratkaisu; älä kytke irrallista LiPo-kennoa suoraan USB:n 5 voltin linjaan.&lt;/p&gt;
+&lt;p&gt;SHT41:n oma keskimääräinen virrankulutus on valmistajan mukaan erittäin pieni, mutta koko laitteen kulutus ei ole sama asia kuin anturin kulutus. Referenssiprojektin README ilmoittaa noin 4 mA:n lepotilan kulutuksen käyttöönoton jälkeen. Jos 4 mA olisi jatkuva keskimääräinen kulutus, 2 000 mAh:n akku antaisi ideaalitapauksessa noin 500 tuntia eli 21 päivää. Todellinen käyttöaika jää yleensä tätä lyhyemmäksi, ja se riippuu akun kapasiteetista, lämpötilasta, Thread-verkon kuuluvuudesta, heräämisvälistä ja jännitesäätimen häviöistä.&lt;/p&gt;
+&lt;p&gt;Tärkeä varaus: projektin ylläpitäjän TODO-listalla on edelleen lepotilojen, ICD-ajoituksen ja virrankulutuksen lisäoptimointia. Siksi 4 mA on kyseisen tekijän mittaama vertailuarvo, ei lupaus tietystä akkukestosta. Mittaa oman prototyyppisi keskimääräinen virta vasta käyttöönoton jälkeen, kun laite on liittynyt Thread-verkkoon ja siirtynyt normaaliin lepotilaan. Mittaa myös käynnistys- ja radiopiikkien vaikutus.&lt;/p&gt;
+
+&lt;h2&gt;8. Testaus ja vianetsintä&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Anturia ei löydy:&lt;/strong&gt; I²C-skannerin pitäisi näyttää 0x44. Tarkista 3,3 V, GND ja D4/D5. Tarkista myös, että breakout-kortin pinout vastaa sen omaa dokumentaatiota.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Home Assistant ilmoittaa, että Border Router puuttuu:&lt;/strong&gt; laite ei voi liittyä Thread-verkkoon ilman Thread Border Routeria. Tarkista Home Assistantin Settings → Connectivity → Thread -näkymä ja varmista, että puhelimella on saman verkon tunnistetiedot.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Laite liittyy verkkoon mutta ei näy Home Assistantissa:&lt;/strong&gt; tarkista Matter-integraatio, IPv6-yhteys, paikallisverkon multicast/mDNS ja se, että Thread-verkko on sama kuin puhelimen käyttämä verkko. Pidä verkkorakenne mahdollisimman yksinkertaisena.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Mittaus ei päivity heti:&lt;/strong&gt; oletusväli on kaksi minuuttia. Odota seuraava mittauskierros ja tarkista sarjamonitorista mahdolliset SHT4x-lukuvirheet.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Akkuarvo on väärä:&lt;/strong&gt; tarkista jännitteenjakajan vastukset ja kalibrointikerroin. Älä kopioi 1.0123-kalibrointikerrointa sellaisenaan toiseen korttiin tai eri vastusarvoihin.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Paritus ei onnistu uudelleen:&lt;/strong&gt; poista vanha Matter-laite ohjaimesta ja tee decommission BOOT-painikkeella yli viiden sekunnin painalluksella ennen uutta käyttöönottoa.&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h2&gt;9. Arvio ja jatkokehitys&lt;/h2&gt;
+&lt;p&gt;Projektin vahvuus on, että se näyttää Matter over Thread -laitteen kokonaisuutena: anturin lukeminen, standardoidut Matter-klusterit, Threadin vähävirtainen verkkokäyttäytyminen ja akun tilan raportointi ovat samassa toteutuksessa. Se on hyödyllinen pohja, jos haluat tehdä oman valmistajasta riippumattoman anturin sen sijaan, että rakentaisit automaation Wi-Fi- ja valmistajakohtaisen API:n varaan.&lt;/p&gt;
+&lt;p&gt;Heikkoudet ovat käyttöönoton monimutkaisuus ja virrankulutuksen todentamisen tarve. ESP-IDF:n ja Matterin työkaluketju on selvästi raskaampi kuin tavallinen ESPHome-konfiguraatio. Lisäksi OTA-päivityksiä ei README:n mukaan vielä ole, joten laiteohjelmiston päivitys vaatii USB-liitännän. GitHub-repositorion lyhyt kuvaus on myös ristiriidassa nykyisen README:n ja koodin kanssa: kuvaus mainitsee nRF52840:n ja Zephyrin, mutta projektin README ja lähdekoodi kohdistuvat XIAO ESP32-C6:een ja ESP-IDF 5.5.x:ään. Käytä siksi README:tä ja varsinaisia lähdetiedostoja, älä repositorion lyhyttä kuvaustekstiä.&lt;/p&gt;
+&lt;p&gt;Hyviä jatkokehityskohteita ovat mittausvälin ja Threadin pollausvälin säätäminen, virrankulutuksen mittaus eri asetuksilla, OTA-päivitysten lisääminen sekä hälytysrajat kosteudelle ja lämpötilalle. Voit myös lisätä toisen SHT41-anturin eri I²C-väylään tai käyttää useampaa laitetta eri huoneissa. Jos tarvitset vain Wi-Fi-yhteyden ja nopean prototyypin, ESPHome on helpompi vaihtoehto; jos tavoitteena on Matter-standardi ja Thread-verkko, tämä projekti tarjoaa vaativamman mutta kiinnostavan oppimispolun.&lt;/p&gt;
+
+&lt;h2&gt;10. Hyödylliset lähteet ja projektit&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href="https://github.com/charles-waite/TinyENV_Sensor-Thread"&gt;TinyENV Sensor – Matter over Thread&lt;/a&gt;: tämän oppaan varsinainen ESP32-C6-referenssiprojekti, jossa on lähdekoodi, komponenttilista, build-ohjeet ja käyttöönotto.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://wiki.seeedstudio.com/xiao_esp32c6_getting_started/"&gt;Seeed Studio XIAO ESP32-C6 – Getting Started&lt;/a&gt;: kortin pinout, GPIO- ja antennitiedot sekä käyttöönotto.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://sensirion.com/products/catalog/SHT41"&gt;Sensirion SHT41&lt;/a&gt; ja &lt;a href="https://sensirion.com/media/documents/33FD6951/662A593A/HT_DS_Datasheet_SHT4x.pdf"&gt;SHT4x-datasheet&lt;/a&gt;: anturin käyttöjännite, mittaustarkkuus, I²C ja virrankulutus.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://www.home-assistant.io/integrations/thread/"&gt;Home Assistant: Thread&lt;/a&gt;: Thread Border Routerin käyttöönotto, verkon tunnistetiedot ja Home Assistantin Thread-näkymä.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://www.home-assistant.io/integrations/matter/"&gt;Home Assistant: Matter&lt;/a&gt;: Matter-laitteen lisääminen ja Thread-laitteen paritusvaatimukset.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://documentation.espressif.com/esp-matter/en/latest/esp32/esp-matter-en-master-esp32.pdf"&gt;Espressif ESP-Matter Programming Guide&lt;/a&gt;: Matter-endpointtien ja ESP32-alustojen virallinen dokumentaatio.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/Sensirion/embedded-i2c-sht4x"&gt;Sensirion Embedded I²C SHT4x -ajuri&lt;/a&gt;: valmistajan oma kirjasto SHT40-, SHT41- ja SHT45-antureille.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/thekondor/myLocalWeather"&gt;myLocalWeather&lt;/a&gt;: toinen ESP32-C6-, SHT41- ja Matter over Thread -pohjainen sääasemaesimerkki, joka käyttää Rustia ja rs-matteria.&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;p&gt;&lt;strong&gt;Yhteenveto:&lt;/strong&gt; XIAO ESP32-C6 ja SHT41 muodostavat pienikokoisen lämpötila- ja kosteusanturin, jonka voi liittää Home Assistantiin Matter over Thread -standardilla. Kytkentä on yksinkertainen, mutta Matterin ja Threadin käyttöönotto vaatii Border Routerin ja ESP-IDF-työkaluketjun. Projekti on hyvä oppimis- ja prototyyppipohja; ennen pitkäaikaista akkukäyttöä sen todellinen virrankulutus kannattaa mitata ja lepotilojen toiminta varmistaa.&lt;/p&gt;
+</content:encoded><guid isPermaLink="false">87ab573b-e7aa-4a92-aa40-d2bb9589d818</guid><pubDate>Thu, 24 Dec 2026 15:52:46 +0200</pubDate></item>
 </channel>
 </rss>
