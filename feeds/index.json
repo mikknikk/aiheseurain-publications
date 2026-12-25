@@ -177,6 +177,12 @@
       "task_type_id": "news-report",
       "monitor_id": "wakaliwood_news-report",
       "path": "monitors/wakaliwood_news-report/feed.xml"
+    },
+    {
+      "topic_id": "tolkien",
+      "task_type_id": "screening-monitor",
+      "monitor_id": "tolkien_screening-monitor",
+      "path": "monitors/tolkien_screening-monitor/feed.xml"
     }
   ]
 }
