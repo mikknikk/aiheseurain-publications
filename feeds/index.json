@@ -1,204 +1,204 @@
 {
-    "version": 2,
-    "generated_at": "2026-12-25T22:32:54+00:00",
-    "feeds": [
-        {
-            "topic_id": "avaruus",
-            "task_type_id": "news-report",
-            "path": "avaruus/news-report.xml"
-        },
-        {
-            "topic_id": "euroviisut",
-            "task_type_id": "news-report",
-            "path": "euroviisut/news-report.xml"
-        },
-        {
-            "topic_id": "gurmeet-ram-rahim",
-            "task_type_id": "news-report",
-            "path": "gurmeet-ram-rahim/news-report.xml"
-        },
-        {
-            "topic_id": "intialaiset-elokuvat",
-            "task_type_id": "news-report",
-            "path": "intialaiset-elokuvat/news-report.xml"
-        },
-        {
-            "topic_id": "intialaiset-elokuvat",
-            "task_type_id": "screening-monitor",
-            "path": "intialaiset-elokuvat/screening-monitor.xml"
-        },
-        {
-            "topic_id": "muumit",
-            "task_type_id": "event-monitor",
-            "path": "muumit/event-monitor.xml"
-        },
-        {
-            "topic_id": "muumit",
-            "task_type_id": "news-report",
-            "path": "muumit/news-report.xml"
-        },
-        {
-            "topic_id": "ohjelmoitava-elektroniikka",
-            "task_type_id": "practical-guide",
-            "path": "ohjelmoitava-elektroniikka/practical-guide.xml"
-        },
-        {
-            "topic_id": "shakkidraamat",
-            "task_type_id": "news-report",
-            "path": "shakkidraamat/news-report.xml"
-        },
-        {
-            "topic_id": "striimauskulttuuri",
-            "task_type_id": "news-report",
-            "path": "striimauskulttuuri/news-report.xml"
-        },
-        {
-            "topic_id": "taylor-swift",
-            "task_type_id": "news-report",
-            "path": "taylor-swift/news-report.xml"
-        },
-        {
-            "topic_id": "tokusatsu",
-            "task_type_id": "news-report",
-            "path": "tokusatsu/news-report.xml"
-        },
-        {
-            "topic_id": "tokusatsu",
-            "task_type_id": "review",
-            "path": "tokusatsu/review.xml"
-        },
-        {
-            "topic_id": "tolkien",
-            "task_type_id": "news-report",
-            "path": "tolkien/news-report.xml"
-        },
-        {
-            "topic_id": "tolkien",
-            "task_type_id": "screening-monitor",
-            "path": "tolkien/screening-monitor.xml"
-        },
-        {
-            "topic_id": "uutiset",
-            "task_type_id": "news-report",
-            "path": "uutiset/news-report.xml"
-        },
-        {
-            "topic_id": "wakaliwood",
-            "task_type_id": "news-report",
-            "path": "wakaliwood/news-report.xml"
-        },
-        {
-            "topic_id": "avaruus",
-            "task_type_id": "news-report",
-            "monitor_id": "avaruus_news-report",
-            "path": "monitors/avaruus_news-report/feed.xml"
-        },
-        {
-            "topic_id": "euroviisut",
-            "task_type_id": "news-report",
-            "monitor_id": "euroviisut_news-report",
-            "path": "monitors/euroviisut_news-report/feed.xml"
-        },
-        {
-            "topic_id": "gurmeet-ram-rahim",
-            "task_type_id": "news-report",
-            "monitor_id": "gurmeet-ram-rahim_news-report",
-            "path": "monitors/gurmeet-ram-rahim_news-report/feed.xml"
-        },
-        {
-            "topic_id": "intialaiset-elokuvat",
-            "task_type_id": "news-report",
-            "monitor_id": "intialaiset-elokuvat_news-report_intialaiset-elokuvantekijat",
-            "path": "monitors/intialaiset-elokuvat_news-report_intialaiset-elokuvantekijat/feed.xml"
-        },
-        {
-            "topic_id": "intialaiset-elokuvat",
-            "task_type_id": "screening-monitor",
-            "monitor_id": "intialaiset-elokuvat_screening-monitor",
-            "path": "monitors/intialaiset-elokuvat_screening-monitor/feed.xml"
-        },
-        {
-            "topic_id": "muumit",
-            "task_type_id": "event-monitor",
-            "monitor_id": "muumit_event-monitor",
-            "path": "monitors/muumit_event-monitor/feed.xml"
-        },
-        {
-            "topic_id": "muumit",
-            "task_type_id": "news-report",
-            "monitor_id": "muumit_news-report",
-            "path": "monitors/muumit_news-report/feed.xml"
-        },
-        {
-            "topic_id": "ohjelmoitava-elektroniikka",
-            "task_type_id": "practical-guide",
-            "monitor_id": "ohjelmoitava-elektroniikka_practical-guide",
-            "path": "monitors/ohjelmoitava-elektroniikka_practical-guide/feed.xml"
-        },
-        {
-            "topic_id": "shakkidraamat",
-            "task_type_id": "news-report",
-            "monitor_id": "shakkidraamat_news-report",
-            "path": "monitors/shakkidraamat_news-report/feed.xml"
-        },
-        {
-            "topic_id": "striimauskulttuuri",
-            "task_type_id": "news-report",
-            "monitor_id": "striimauskulttuuri_news-report_striimaajat-ja-aiheet",
-            "path": "monitors/striimauskulttuuri_news-report_striimaajat-ja-aiheet/feed.xml"
-        },
-        {
-            "topic_id": "taylor-swift",
-            "task_type_id": "news-report",
-            "monitor_id": "taylor-swift_news-report",
-            "path": "monitors/taylor-swift_news-report/feed.xml"
-        },
-        {
-            "topic_id": "tokusatsu",
-            "task_type_id": "news-report",
-            "monitor_id": "tokusatsu_news-report",
-            "path": "monitors/tokusatsu_news-report/feed.xml"
-        },
-        {
-            "topic_id": "tokusatsu",
-            "task_type_id": "review",
-            "monitor_id": "tokusatsu_review",
-            "path": "monitors/tokusatsu_review/feed.xml"
-        },
-        {
-            "topic_id": "tolkien",
-            "task_type_id": "news-report",
-            "monitor_id": "tolkien_news-report",
-            "path": "monitors/tolkien_news-report/feed.xml"
-        },
-        {
-            "topic_id": "uutiset",
-            "task_type_id": "news-report",
-            "monitor_id": "uutiset_news-report",
-            "path": "monitors/uutiset_news-report/feed.xml"
-        },
-        {
-            "topic_id": "wakaliwood",
-            "task_type_id": "news-report",
-            "monitor_id": "wakaliwood_news-report",
-            "path": "monitors/wakaliwood_news-report/feed.xml"
-        },
-        {
-            "topic_id": "tolkien",
-            "task_type_id": "screening-monitor",
-            "monitor_id": "tolkien_screening-monitor",
-            "path": "monitors/tolkien_screening-monitor/feed.xml"
-        },
-        {
-            "topic_id": "tolkien",
-            "task_type_id": "event-monitor",
-            "path": "tolkien/event-monitor.xml"
-        },
-        {
-            "topic_id": "tolkien",
-            "task_type_id": "event-monitor",
-            "monitor_id": "tolkien_event-monitor",
-            "path": "monitors/tolkien_event-monitor/feed.xml"
-        }
-    ]
+  "version": 2,
+  "generated_at": "2026-12-26T00:33:04+02:00",
+  "feeds": [
+    {
+      "topic_id": "avaruus",
+      "task_type_id": "news-report",
+      "path": "avaruus/news-report.xml"
+    },
+    {
+      "topic_id": "euroviisut",
+      "task_type_id": "news-report",
+      "path": "euroviisut/news-report.xml"
+    },
+    {
+      "topic_id": "gurmeet-ram-rahim",
+      "task_type_id": "news-report",
+      "path": "gurmeet-ram-rahim/news-report.xml"
+    },
+    {
+      "topic_id": "intialaiset-elokuvat",
+      "task_type_id": "news-report",
+      "path": "intialaiset-elokuvat/news-report.xml"
+    },
+    {
+      "topic_id": "intialaiset-elokuvat",
+      "task_type_id": "screening-monitor",
+      "path": "intialaiset-elokuvat/screening-monitor.xml"
+    },
+    {
+      "topic_id": "muumit",
+      "task_type_id": "event-monitor",
+      "path": "muumit/event-monitor.xml"
+    },
+    {
+      "topic_id": "muumit",
+      "task_type_id": "news-report",
+      "path": "muumit/news-report.xml"
+    },
+    {
+      "topic_id": "ohjelmoitava-elektroniikka",
+      "task_type_id": "practical-guide",
+      "path": "ohjelmoitava-elektroniikka/practical-guide.xml"
+    },
+    {
+      "topic_id": "shakkidraamat",
+      "task_type_id": "news-report",
+      "path": "shakkidraamat/news-report.xml"
+    },
+    {
+      "topic_id": "striimauskulttuuri",
+      "task_type_id": "news-report",
+      "path": "striimauskulttuuri/news-report.xml"
+    },
+    {
+      "topic_id": "taylor-swift",
+      "task_type_id": "news-report",
+      "path": "taylor-swift/news-report.xml"
+    },
+    {
+      "topic_id": "tokusatsu",
+      "task_type_id": "news-report",
+      "path": "tokusatsu/news-report.xml"
+    },
+    {
+      "topic_id": "tokusatsu",
+      "task_type_id": "review",
+      "path": "tokusatsu/review.xml"
+    },
+    {
+      "topic_id": "tolkien",
+      "task_type_id": "event-monitor",
+      "path": "tolkien/event-monitor.xml"
+    },
+    {
+      "topic_id": "tolkien",
+      "task_type_id": "news-report",
+      "path": "tolkien/news-report.xml"
+    },
+    {
+      "topic_id": "tolkien",
+      "task_type_id": "screening-monitor",
+      "path": "tolkien/screening-monitor.xml"
+    },
+    {
+      "topic_id": "uutiset",
+      "task_type_id": "news-report",
+      "path": "uutiset/news-report.xml"
+    },
+    {
+      "topic_id": "wakaliwood",
+      "task_type_id": "news-report",
+      "path": "wakaliwood/news-report.xml"
+    },
+    {
+      "topic_id": "avaruus",
+      "task_type_id": "news-report",
+      "monitor_id": "avaruus_news-report",
+      "path": "monitors/avaruus_news-report/feed.xml"
+    },
+    {
+      "topic_id": "euroviisut",
+      "task_type_id": "news-report",
+      "monitor_id": "euroviisut_news-report",
+      "path": "monitors/euroviisut_news-report/feed.xml"
+    },
+    {
+      "topic_id": "gurmeet-ram-rahim",
+      "task_type_id": "news-report",
+      "monitor_id": "gurmeet-ram-rahim_news-report",
+      "path": "monitors/gurmeet-ram-rahim_news-report/feed.xml"
+    },
+    {
+      "topic_id": "intialaiset-elokuvat",
+      "task_type_id": "news-report",
+      "monitor_id": "intialaiset-elokuvat_news-report_intialaiset-elokuvantekijat",
+      "path": "monitors/intialaiset-elokuvat_news-report_intialaiset-elokuvantekijat/feed.xml"
+    },
+    {
+      "topic_id": "intialaiset-elokuvat",
+      "task_type_id": "screening-monitor",
+      "monitor_id": "intialaiset-elokuvat_screening-monitor",
+      "path": "monitors/intialaiset-elokuvat_screening-monitor/feed.xml"
+    },
+    {
+      "topic_id": "muumit",
+      "task_type_id": "event-monitor",
+      "monitor_id": "muumit_event-monitor",
+      "path": "monitors/muumit_event-monitor/feed.xml"
+    },
+    {
+      "topic_id": "muumit",
+      "task_type_id": "news-report",
+      "monitor_id": "muumit_news-report",
+      "path": "monitors/muumit_news-report/feed.xml"
+    },
+    {
+      "topic_id": "ohjelmoitava-elektroniikka",
+      "task_type_id": "practical-guide",
+      "monitor_id": "ohjelmoitava-elektroniikka_practical-guide",
+      "path": "monitors/ohjelmoitava-elektroniikka_practical-guide/feed.xml"
+    },
+    {
+      "topic_id": "shakkidraamat",
+      "task_type_id": "news-report",
+      "monitor_id": "shakkidraamat_news-report",
+      "path": "monitors/shakkidraamat_news-report/feed.xml"
+    },
+    {
+      "topic_id": "striimauskulttuuri",
+      "task_type_id": "news-report",
+      "monitor_id": "striimauskulttuuri_news-report_striimaajat-ja-aiheet",
+      "path": "monitors/striimauskulttuuri_news-report_striimaajat-ja-aiheet/feed.xml"
+    },
+    {
+      "topic_id": "taylor-swift",
+      "task_type_id": "news-report",
+      "monitor_id": "taylor-swift_news-report",
+      "path": "monitors/taylor-swift_news-report/feed.xml"
+    },
+    {
+      "topic_id": "tokusatsu",
+      "task_type_id": "news-report",
+      "monitor_id": "tokusatsu_news-report",
+      "path": "monitors/tokusatsu_news-report/feed.xml"
+    },
+    {
+      "topic_id": "tokusatsu",
+      "task_type_id": "review",
+      "monitor_id": "tokusatsu_review",
+      "path": "monitors/tokusatsu_review/feed.xml"
+    },
+    {
+      "topic_id": "tolkien",
+      "task_type_id": "news-report",
+      "monitor_id": "tolkien_news-report",
+      "path": "monitors/tolkien_news-report/feed.xml"
+    },
+    {
+      "topic_id": "uutiset",
+      "task_type_id": "news-report",
+      "monitor_id": "uutiset_news-report",
+      "path": "monitors/uutiset_news-report/feed.xml"
+    },
+    {
+      "topic_id": "wakaliwood",
+      "task_type_id": "news-report",
+      "monitor_id": "wakaliwood_news-report",
+      "path": "monitors/wakaliwood_news-report/feed.xml"
+    },
+    {
+      "topic_id": "tolkien",
+      "task_type_id": "screening-monitor",
+      "monitor_id": "tolkien_screening-monitor",
+      "path": "monitors/tolkien_screening-monitor/feed.xml"
+    },
+    {
+      "topic_id": "tolkien",
+      "task_type_id": "event-monitor",
+      "monitor_id": "tolkien_event-monitor",
+      "path": "monitors/tolkien_event-monitor/feed.xml"
+    }
+  ]
 }
