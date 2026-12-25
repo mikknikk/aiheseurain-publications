@@ -1,0 +1,25 @@
+name: Migrate publication monitor IDs
+on:
+  push:
+    branches: [main]
+    paths: [.github/scripts/migrate_monitor_ids.py, .github/workflows/migrate-monitor-ids.yml]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  migrate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - run: python3 .github/scripts/migrate_monitor_ids.py
+      - name: Commit migration
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -u
+          if ! git diff --cached --quiet; then
+            git commit -m "Backfill publication monitor IDs"
+            git push origin HEAD:main
+          fi
