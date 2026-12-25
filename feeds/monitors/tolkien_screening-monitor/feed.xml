@@ -1,10 +1,39 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+<?xml version='1.0' encoding='utf-8'?>
+<rss xmlns:content="http://purl.org/rss/1.0/modules/content/" version="2.0">
   <channel>
-    <title>Aiheseurain: tolkien-screening-monitor</title>
+    <title>Aiheseurain: tolkien — screening-monitor — tolkien_screening-monitor</title>
     <link>https://mikknikk.github.io/aiheseurain/</link>
-    <description>Tolkien-aiheisten elokuvien näytösvahti.</description>
+    <description>Aiheseuraimen tolkien-aiheen screening-monitor-julkaisut.</description>
     <language>fi</language>
-    <category domain="monitor">tolkien_screening-monitor</category>
-  </channel>
+    <category domain="task_type">screening-monitor</category>
+  
+<item><title>Taru Sormusten Herrasta – Extended Marathon: kymmenen näytöstä Suomessa</title>
+<description>Kinoon.fi:n listauksen mukaan 4.12.2026 järjestettiin Extended Marathon -maraton kymmenessä Finnkinon teatterissa. Näytösajat ovat kolmannen osapuolen lähdetietoa.</description>
+<content:encoded>
+&lt;p&gt;Finnkino esitti Taru Sormusten Herrasta -trilogian pidennetyt versiot kattavana maratonina. Virallisen elokuvasivun mukaan kokonaisuuden kesto oli 12 tuntia 5 minuuttia. Kinoon.fi:n näytöslistaus ilmoittaa kymmenen näytöstä 4. joulukuuta 2026 klo 23.05. Yksittäisiä näytösaikoja ei saatu vahvistettua teatterin omalta ohjelmistosivulta, joten ajat ja salit on merkitty kolmannen osapuolen lähteeseen perustuviksi.&lt;/p&gt;
+&lt;h2&gt;Taru Sormusten Herrasta – Extended Marathon&lt;/h2&gt;
+&lt;h3&gt;Pääkaupunkiseutu&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Helsinki:&lt;/strong&gt; 4.12.2026 klo 23.05 – Finnkino Tennispalatsi, iSense. &lt;em&gt;Mennyt näytös.&lt;/em&gt; &lt;a href="https://kinoon.fi/en/showtimes/the-lord-of-the-rings-extended-marathon?scope=FIN%3A1111"&gt;Näytöstiedot (Kinoon.fi)&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Vantaa:&lt;/strong&gt; 4.12.2026 klo 23.05 – Finnkino Flamingo, Sali 1. &lt;em&gt;Mennyt näytös.&lt;/em&gt; &lt;a href="https://kinoon.fi/en/showtimes/the-lord-of-the-rings-extended-marathon?scope=FIN%3A1111"&gt;Näytöstiedot (Kinoon.fi)&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Jyväskylä&lt;/h3&gt;
+&lt;ul&gt;&lt;li&gt;&lt;strong&gt;Jyväskylä:&lt;/strong&gt; 4.12.2026 klo 23.05 – Finnkino Fantasia, Sali 1. &lt;em&gt;Mennyt näytös.&lt;/em&gt; &lt;a href="https://kinoon.fi/en/showtimes/the-lord-of-the-rings-extended-marathon?scope=FIN%3A1111"&gt;Näytöstiedot (Kinoon.fi)&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;
+&lt;h3&gt;Kuopio&lt;/h3&gt;
+&lt;ul&gt;&lt;li&gt;&lt;strong&gt;Kuopio:&lt;/strong&gt; 4.12.2026 klo 23.05 – Finnkino Scala, Sali 1. &lt;em&gt;Mennyt näytös.&lt;/em&gt; &lt;a href="https://kinoon.fi/en/showtimes/the-lord-of-the-rings-extended-marathon?scope=FIN%3A1111"&gt;Näytöstiedot (Kinoon.fi)&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;
+&lt;h3&gt;Lahti&lt;/h3&gt;
+&lt;ul&gt;&lt;li&gt;&lt;strong&gt;Lahti:&lt;/strong&gt; 4.12.2026 klo 23.05 – Finnkino Kuvapalatsi, Sali 1. &lt;em&gt;Mennyt näytös.&lt;/em&gt; &lt;a href="https://kinoon.fi/en/showtimes/the-lord-of-the-rings-extended-marathon?scope=FIN%3A1111"&gt;Näytöstiedot (Kinoon.fi)&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;
+&lt;h3&gt;Lappeenranta&lt;/h3&gt;
+&lt;ul&gt;&lt;li&gt;&lt;strong&gt;Lappeenranta:&lt;/strong&gt; 4.12.2026 klo 23.05 – Finnkino Strand, Sali 1. &lt;em&gt;Mennyt näytös.&lt;/em&gt; &lt;a href="https://kinoon.fi/en/showtimes/the-lord-of-the-rings-extended-marathon?scope=FIN%3A1111"&gt;Näytöstiedot (Kinoon.fi)&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;
+&lt;h3&gt;Oulu&lt;/h3&gt;
+&lt;ul&gt;&lt;li&gt;&lt;strong&gt;Oulu:&lt;/strong&gt; 4.12.2026 klo 23.05 – Finnkino Plaza, LUXE. &lt;em&gt;Mennyt näytös.&lt;/em&gt; &lt;a href="https://kinoon.fi/en/showtimes/the-lord-of-the-rings-extended-marathon?scope=FIN%3A1111"&gt;Näytöstiedot (Kinoon.fi)&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;
+&lt;h3&gt;Pori&lt;/h3&gt;
+&lt;ul&gt;&lt;li&gt;&lt;strong&gt;Pori:&lt;/strong&gt; 4.12.2026 klo 23.05 – Finnkino Promenadi, Sali 1. &lt;em&gt;Mennyt näytös.&lt;/em&gt; &lt;a href="https://kinoon.fi/en/showtimes/the-lord-of-the-rings-extended-marathon?scope=FIN%3A1111"&gt;Näytöstiedot (Kinoon.fi)&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;
+&lt;h3&gt;Tampere&lt;/h3&gt;
+&lt;ul&gt;&lt;li&gt;&lt;strong&gt;Tampere:&lt;/strong&gt; 4.12.2026 klo 23.05 – Finnkino Plevna, iSense. &lt;em&gt;Mennyt näytös.&lt;/em&gt; &lt;a href="https://kinoon.fi/en/showtimes/the-lord-of-the-rings-extended-marathon?scope=FIN%3A1111"&gt;Näytöstiedot (Kinoon.fi)&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;
+&lt;h3&gt;Turku&lt;/h3&gt;
+&lt;ul&gt;&lt;li&gt;&lt;strong&gt;Turku:&lt;/strong&gt; 4.12.2026 klo 23.05 – Finnkino Kinopalatsi, iSense. &lt;em&gt;Mennyt näytös.&lt;/em&gt; &lt;a href="https://kinoon.fi/en/showtimes/the-lord-of-the-rings-extended-marathon?scope=FIN%3A1111"&gt;Näytöstiedot (Kinoon.fi)&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;
+&lt;p&gt;Lähteet: &lt;a href="https://www.finnkino.fi/elokuvat/taru-sormusten-herrasta-extended-marathon/HO00000299/"&gt;Finnkinon virallinen elokuvasivu&lt;/a&gt; (maratonin kuvaus ja kesto) sekä &lt;a href="https://kinoon.fi/en/showtimes/the-lord-of-the-rings-extended-marathon?scope=FIN%3A1111"&gt;Kinoon.fi&lt;/a&gt; (näytösajat ja salit).&lt;/p&gt;
+</content:encoded><category domain="monitor">tolkien_screening-monitor</category><guid isPermaLink="false">59b67027-99ff-49d6-99a7-dec92f597db8</guid><pubDate>Sat, 26 Dec 2026 01:04:38 +0200</pubDate></item>
+</channel>
 </rss>

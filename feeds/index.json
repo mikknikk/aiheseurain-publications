@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "generated_at": "2026-12-26T01:01:51+02:00",
+  "generated_at": "2026-12-26T01:04:50+02:00",
   "feeds": [
     {
       "topic_id": "avaruus",
@@ -183,6 +183,12 @@
       "path": "monitors/tolkien_news-report/feed.xml"
     },
     {
+      "topic_id": "tolkien",
+      "task_type_id": "screening-monitor",
+      "monitor_id": "tolkien_screening-monitor",
+      "path": "monitors/tolkien_screening-monitor/feed.xml"
+    },
+    {
       "topic_id": "uutiset",
       "task_type_id": "news-report",
       "monitor_id": "uutiset_news-report",
@@ -193,12 +199,6 @@
       "task_type_id": "news-report",
       "monitor_id": "wakaliwood_news-report",
       "path": "monitors/wakaliwood_news-report/feed.xml"
-    },
-    {
-      "topic_id": "tolkien",
-      "task_type_id": "screening-monitor",
-      "monitor_id": "tolkien_screening-monitor",
-      "path": "monitors/tolkien_screening-monitor/feed.xml"
     }
   ]
 }
