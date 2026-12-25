@@ -1,6 +1,9 @@
 name: Deploy to server
 
 on:
+  workflow_run:
+    workflows: [Migrate publication monitor IDs]
+    types: [completed]
   push:
     branches:
       - main
@@ -16,6 +19,7 @@ concurrency:
 
 jobs:
   deploy:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     name: Deploy root directories
     runs-on: ubuntu-latest
 
