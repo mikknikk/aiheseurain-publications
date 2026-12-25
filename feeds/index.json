@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "generated_at": "2026-12-26T00:14:32+02:00",
+  "generated_at": "2026-12-25T22:15:51.299Z",
   "feeds": [
     {
       "topic_id": "avaruus",
@@ -177,6 +177,12 @@
       "task_type_id": "news-report",
       "monitor_id": "wakaliwood_news-report",
       "path": "monitors/wakaliwood_news-report/feed.xml"
+    },
+    {
+      "topic_id": "tolkien",
+      "task_type_id": "screening-monitor",
+      "monitor_id": "tolkien_screening-monitor",
+      "path": "monitors/tolkien_screening-monitor/feed.xml"
     }
   ]
 }
