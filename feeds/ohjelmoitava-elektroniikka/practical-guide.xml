@@ -3353,5 +3353,126 @@ with serial.Serial(sys.argv[1], 115200, timeout=1) as port:
 
 &lt;p&gt;&lt;strong&gt;Yhteenveto:&lt;/strong&gt; ESP32:n TWAI-ohjain tarjoaa helpon tavan rakentaa passiivinen CAN-monitori, kun sen rinnalle lisätään sopiva transceiver. Listen-only-tila ja transceiverin TXD-pinnin fyysinen esto pitävät laitteen tarkkailijana. Aloita penkkitestillä, käytä autossa galvaanisesti erotettua laitteistoa ja muista, että raakakehysten tulkitseminen vaatii erillistä ajoneuvokohtaista tietoa.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">35985f79-1d05-4afe-bbfd-65618edb1764</guid><pubDate>Fri, 25 Dec 2026 06:55:04 +0200</pubDate></item>
+
+<item><title>Laajenna Thread-verkon kantamaa ESP32-C6:lla – rakenna Home Assistantiin liitettävä lisäreititin</title>
+<description>Seeed XIAO ESP32-C6:sta voi rakentaa pienen, USB-virtalähteellä toimivan Thread Border Routerin, joka liittyy Home Assistantin nykyiseen Thread-verkkoon Wi-Fi-verkon kautta TREL-tekniikalla. Opas käy läpi laitteiston, ESP-IDF 5.5.5 -ympäristön, avoimen lähdekoodin asennusprojektin, käyttöönoton, testauksen ja tietoturvan.</description>
+<content:encoded>&lt;p&gt;Jos kodin Thread-laitteet toimivat huonosti kauempana Home Assistantin nykyisestä Thread Border Routerista, ongelma ei välttämättä ratkea lisäämällä Wi-Fi-tukiasemia. Thread on oma pienitehoinen IPv6-mesh-verkkonsa: Wi-Fi-laitteet eivät automaattisesti vahvista Thread-yhteyttä, eivätkä paristokäyttöiset Thread-anturit tavallisesti välitä muiden laitteiden liikennettä. Yksi ratkaisu on lisätä samaan Thread-verkkoon toinen Border Router lähemmäs katvealueella olevaa laitetta.&lt;/p&gt;
+
+&lt;p&gt;Tässä projektissa rakennetaan tällainen lisäreititin Seeed Studio XIAO ESP32-C6 -kehitysalustasta. Laite liittyy Home Assistantin olemassa olevaan Thread-verkkoon paikallisen Wi-Fi-verkon kautta käyttäen TREL-yhteyttä (Thread Radio Encapsulation Link). Se ei korvaa alkuperäistä Border Routeria eikä muodosta tarkoituksella erillistä Thread-verkkoa. Projekti perustuu harrastajan julkaisemaan avoimeen toteutukseen, joka käyttää Espressifin ESP-IDF:n OpenThread Border Router -esimerkkiä.&lt;/p&gt;
+
+&lt;h2&gt;1. Mitä rakennetaan ja kenelle se sopii?&lt;/h2&gt;
+&lt;p&gt;Lopputulos on pieni, USB-C-virtalähteellä toimiva laite, jossa ESP32-C6 käyttää omaa IEEE 802.15.4 -radiotaan Thread-liikenteeseen ja Wi-Fi-yhteyttä paikalliseen IP-verkkoon. TREL välittää Thread-verkon liikennettä IP-verkon yli toiselle Border Routerille. Näin lisäreititin voi olla fyysisesti lähellä esimerkiksi autotallin, piharakennuksen tai talon toisen kerroksen Thread-antureita, vaikka Home Assistantin päälaitteisto olisi muualla.&lt;/p&gt;
+
+&lt;p&gt;Projekti sopii keskitason harrastajalle, joka osaa käyttää komentoriviä, asentaa kehitystyökalut ja flashata mikrokontrollerin. Juottamista ei tarvita, jos käytät valmista XIAO-kehitysalustaa. Alkuperäisen toteutuksen tekijä arvioi materiaalikustannukseksi noin 5 dollaria ja työajaksi noin 2–3 tuntia; Suomen hankintahintaan vaikuttavat toimituskulut, kaapeli ja virtalähde. Nämä ovat projektin tekijän arvioita, eivät riippumattomasti varmennettuja hintoja tai työaikoja.&lt;/p&gt;
+
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Vaikeustaso:&lt;/strong&gt; keskitaso.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Arvioitu aika:&lt;/strong&gt; 2–3 tuntia, jos ESP-IDF-ympäristöä ei tarvitse selvittää vianetsinnällä.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Arvioitu lisäkustannus:&lt;/strong&gt; noin 5–15 euroa kehitysalustasta ja mahdollisista toimituskuluista riippuen; USB-C-datakaapeli ja USB-virtalähde tarvitaan lisäksi, jos niitä ei jo ole.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Tarvittavat taidot:&lt;/strong&gt; komentorivi, Git, sarjaportin tunnistaminen ja Home Assistantin Thread-asetusten käyttö.&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h2&gt;2. Tarvikkeet ja verkon ennakkoehdot&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;Seeed Studio XIAO ESP32-C6 -kehitysalusta.&lt;/li&gt;
+&lt;li&gt;USB-C-kaapeli, joka siirtää myös dataa, ei pelkkää virtaa.&lt;/li&gt;
+&lt;li&gt;USB-virtalähde lopulliseen sijoituspaikkaan.&lt;/li&gt;
+&lt;li&gt;macOS- tai Linux-tietokone, jolla rakennat laiteohjelmiston ja flashaat levyn.&lt;/li&gt;
+&lt;li&gt;Toimiva Home Assistant -asennus ja jo käytössä oleva Thread Border Router sekä Thread-verkko.&lt;/li&gt;
+&lt;li&gt;2,4 GHz:n Wi-Fi-verkko, joka on samassa lähiverkossa kuin Home Assistant. IPv6:n ja mDNS/DNS-SD-multicastin on päästävä kulkemaan laitteiden välillä.&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;p&gt;XIAO ESP32-C6 sisältää kaksi RISC-V-prosessoria, 2,4 GHz:n Wi-Fi 6 -yhteyden, Bluetooth LE:n ja IEEE 802.15.4 -radion, jota Thread käyttää. Seeedin teknisissä tiedoissa on 4 Mt flash-muistia. Käytä tässä oppaassa juuri XIAO ESP32-C6:lle tehtyä projektia ja sen määrittelemää ESP-IDF-versiota; älä sekoita siihen toisen ESP32-C6-projektin asetuksia, sillä eri esimerkit voivat vaatia erilaisen flash-koon tai konfiguraation.&lt;/p&gt;
+
+&lt;p&gt;Tarkista Home Assistantista ensin, että Thread-integraatio näkyy kohdassa Asetukset → Yhteydet → Thread (joissakin versioissa Thread löytyy Asetukset → Laitteet ja palvelut -näkymästä). Valitse käytössä oleva verkko ensisijaiseksi verkoksi ja varmista, että Home Assistant tuntee sen tunnistetiedot. Jos Thread-integraatio ei näy, lisää se Home Assistantin integraatioista. Älä aloita rakentamista, jos nykyinen Thread-verkko ei toimi normaalisti.&lt;/p&gt;
+
+&lt;h2&gt;3. Hanki laiteohjelmiston lähdekoodi&lt;/h2&gt;
+&lt;p&gt;Tässä käytettävä esimerkkiprojekti on GitHubissa osoitteessa &lt;a href="https://github.com/mlaaker/ESP32-C6-Thread-border-router"&gt;mlaaker/ESP32-C6-Thread-border-router&lt;/a&gt;. Sen README sisältää asennusohjeen, ja repositorio sisältää myös &lt;code&gt;install.sh&lt;/code&gt;-asennusskriptin sekä laitteelle menevän provisionointiohjelman. Repositorio on pieni yhteisöprojekti, ei Home Assistantin tai Seeedin virallisesti tukema tuote. Sen lähdekoodi on julkaistu CC0-lisenssillä.&lt;/p&gt;
+
+&lt;pre&gt;&lt;code&gt;git clone https://github.com/mlaaker/ESP32-C6-Thread-border-router.git
+cd ESP32-C6-Thread-border-router&lt;/code&gt;&lt;/pre&gt;
+
+&lt;p&gt;Tarkista ennen flashausta projektin README ja lähdekoodin viimeisimmät muutokset. Älä suorita tuntemattomasta lähteestä ladattua asennusskriptiä tarkistamatta, mitä se tekee. Tässä toteutuksessa skripti rakentaa ESP-IDF-projektin, kirjoittaa laiteasetuksia, flashaa ESP32-C6:n ja välittää Thread-verkon operatiivisen tietueen laitteelle.&lt;/p&gt;
+
+&lt;h2&gt;4. Asenna ESP-IDF 5.5.5&lt;/h2&gt;
+&lt;p&gt;Tämä projektiversio on kirjoitettu ESP-IDF 5.5.x -sarjalle ja sen asennusskripti tarkistaa, että käytössä on versio 5.5.5 tai muu 5.5-sarjan versio. Älä käytä satunnaisesti uusinta ESP-IDF-versiota, sillä projektin konfiguraatio ja riippuvuudet voivat muuttua. macOS:ssa projektin README neuvoo käyttämään Espressif Installation Manageria Homebrew'n kautta:&lt;/p&gt;
+
+&lt;pre&gt;&lt;code&gt;brew install cmake dfu-util
+brew tap espressif/eim
+brew install eim
+eim install -i v5.5.5&lt;/code&gt;&lt;/pre&gt;
+
+&lt;p&gt;Linuxissa asenna vastaavat rakennustyökalut ja ESP-IDF Espressifin virallisen Installation Manager -ohjeen mukaisesti. Asennuksen jälkeen varmista, että ESP-IDF 5.5.5:n Python-ympäristö ja työkalut ovat käytettävissä. Projektin &lt;code&gt;install.sh&lt;/code&gt; etsii oletusasennuksen automaattisesti käyttäjän &lt;code&gt;~/.espressif&lt;/code&gt;-hakemistosta.&lt;/p&gt;
+
+&lt;h2&gt;5. Hae Home Assistantin Thread-verkon tunnisteet&lt;/h2&gt;
+&lt;p&gt;Projektin laiteohjelmisto tarvitsee saman operatiivisen Thread-verkon tietueen kuin Home Assistantin ensisijainen verkko. Home Assistantin Thread-näkymässä avaa ensisijaisen verkon tiedot ja kopioi kohta &lt;em&gt;Active operational dataset TLVs&lt;/em&gt;. Se on pitkä heksadesimaalinen merkkijono, joka sisältää muun muassa verkkoavaimen.&lt;/p&gt;
+
+&lt;p&gt;Käsittele tätä tietuetta kuten salasanaa. Älä liitä sitä keskustelupalstalle, julkiseen GitHubiin, kuvakaappaukseen tai muuhun lokiin. Älä myöskään tallenna sitä projektin lähdekoodiin tai versionhallintaan. Projektin asennusskripti jättää &lt;code&gt;THREAD_DATASET&lt;/code&gt;-asetuksen oletusarvoisesti tyhjäksi ja kysyy tietueen ajon aikana. Suosi tätä toimintatapaa. Tietue tallennetaan lopulta laitteen muistiin, jotta laite voi liittyä verkkoon uudelleen käynnistyksen jälkeen.&lt;/p&gt;
+
+&lt;h2&gt;6. Määritä asennusskripti&lt;/h2&gt;
+&lt;p&gt;Avaa projektin juuresta tiedosto &lt;code&gt;install.sh&lt;/code&gt; tekstieditorissa ja muuta vain tiedoston alussa olevaa YOUR SETTINGS -osiota:&lt;/p&gt;
+
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;WIFI_SSID&lt;/code&gt;: oman 2,4 GHz:n Wi-Fi-verkon nimi.&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;WIFI_PASSWORD&lt;/code&gt;: jätä tyhjäksi, jolloin skripti kysyy salasanan ajon aikana eikä kirjoita sitä asetustiedostoon.&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;BORDER_ROUTER_NAME&lt;/code&gt;: selkeä nimi, jolla lisäreititin tunnistetaan Home Assistantissa, esimerkiksi &lt;code&gt;Garage Thread Router&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;MDNS_HOSTNAME&lt;/code&gt;: pieniä kirjaimia, numeroita ja väliviivoja sisältävä nimi, esimerkiksi &lt;code&gt;garage-otbr&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;THREAD_DATASET&lt;/code&gt;: jätä tyhjäksi, jotta skripti pyytää Home Assistantista kopioidun tietueen ajon aikana.&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;SERIAL_PORT&lt;/code&gt;: jätä tyhjäksi, jos XIAO on ainoa liitetty sarjaporttilaite; muussa tapauksessa määritä oikea portti käsin.&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;p&gt;Skriptin oletusasetukset sisältävät esimerkkiverkon nimen. Muuta se ennen ajamista. Jos koneessa on useita ESP-kehitysalustoja tai muita sarjaporttilaitteita, tunnista oikea portti irrottamalla XIAO, listaamalla portit, liittämällä XIAO uudelleen ja vertaamalla listaa. macOS:ssa portti on usein muotoa &lt;code&gt;/dev/cu.usbmodem...&lt;/code&gt; ja Linuxissa esimerkiksi &lt;code&gt;/dev/ttyACM0&lt;/code&gt;.&lt;/p&gt;
+
+&lt;h2&gt;7. Rakenna, flashaa ja liitä verkkoon&lt;/h2&gt;
+&lt;p&gt;Liitä XIAO tietokoneeseen datakaapelilla. Aja projektin juurihakemistossa:&lt;/p&gt;
+
+&lt;pre&gt;&lt;code&gt;./install.sh&lt;/code&gt;&lt;/pre&gt;
+
+&lt;p&gt;Skripti suorittaa oletuksena kaikki vaiheet: rakentaa laiteohjelmiston, flashaa sen valittuun ESP32-C6-laitteeseen ja välittää Thread-verkon tietueen laitteelle. Ensimmäinen käännös voi kestää muutaman minuutin. Jos skripti ei ole suoritettava, voit antaa sille suoritusoikeuden komennolla &lt;code&gt;chmod +x install.sh&lt;/code&gt; ja yrittää uudelleen.&lt;/p&gt;
+
+&lt;p&gt;Asennuksen lopussa ohjelma odottaa, että laite liittyy Thread-verkkoon. Onnistuneessa tulosteessa odotetaan esimerkiksi seuraavia tietoja:&lt;/p&gt;
+
+&lt;pre&gt;&lt;code&gt;Role           : router
+Router links   : 1  (TREL peers on this network: 1)
+
+Success. It should appear in HA → Settings → Devices &amp; services → Thread within a few minutes.&lt;/code&gt;&lt;/pre&gt;
+
+&lt;p&gt;Tärkein ero onnistuneen ja epäonnistuneen liittymisen välillä on laitteen rooli ja yhteys toiseen reitittimeen. &lt;code&gt;router&lt;/code&gt; ja vähintään yksi saman verkon reititinyhteys osoittavat, että laite on liittynyt mesh-verkkoon. Jos laite ilmoittaa olevansa &lt;code&gt;leader&lt;/code&gt; ja reititinyhteyksiä on nolla, se on todennäköisesti muodostanut erillisen Thread-verkon eikä liittynyt Home Assistantin verkkoon.&lt;/p&gt;
+
+&lt;h2&gt;8. Tarkista Home Assistant ja sijoita laite&lt;/h2&gt;
+&lt;p&gt;Avaa Home Assistantin Thread-näkymä ja varmista, että uusi reititin näkyy samalla verkolla kuin alkuperäinen Border Router. Tarkista, ettei se ole muodostanut erillistä verkkoa. Projektin toteutus mainostaa itseään mDNS/DNS-SD:n avulla, joten verkon on sallittava tarvittavat paikalliset palveluilmoitukset. Home Assistantin Thread-integraatio voi näyttää myös kolmannen osapuolen Border Routereita, vaikka kaikkia niiden asetuksia ei voi hallita Home Assistantin omalla OpenThread REST -rajapinnalla.&lt;/p&gt;
+
+&lt;p&gt;Kun liittyminen on varmistettu, irrota laite tietokoneesta ja kytke se USB-virtalähteeseen lähelle Thread-laitteita, joiden yhteyttä haluat parantaa. Laite liittyy uudelleen Wi-Fi- ja Thread-verkkoihin käynnistyksen jälkeen. Jos haluat siirtää jo verkossa olevan paristokäyttöisen anturin käyttämään lähempää reititintä, se ei välttämättä vaihda reittiä heti. Projektin ohje neuvoo irrottamaan anturin pariston noin kymmeneksi sekunniksi ja asentamaan sen takaisin. Tarkista sen jälkeen yhteys Home Assistantin Matter Serverin Thread-verkkokartasta, jos kyseinen laite näkyy siellä.&lt;/p&gt;
+
+&lt;h2&gt;9. Vianetsintä&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Laite ilmoittaa roolin leader ja nolla reititinyhteyttä.&lt;/strong&gt; Se on muodostanut oman Thread-partitionin. Tarkista, että Wi-Fi ja Home Assistant ovat samassa aliverkossa tai että VLAN-reititys sallii IPv6:n ja mDNS:n. Varmista myös, että kopioit Home Assistantissa ensisijaiseksi merkityn verkon tietueen.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Laite ei saa IP-osoitetta.&lt;/strong&gt; Tarkista Wi-Fi-verkon nimi ja salasana, 2,4 GHz:n verkon saatavuus sekä signaalin voimakkuus. XIAO ESP32-C6 ei liity 5 GHz:n Wi-Fi-verkkoon.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Sarjaporttia ei löydy.&lt;/strong&gt; Kokeile toista USB-C-kaapelia. Osa kaapeleista välittää vain virtaa. Tarkista myös käyttöjärjestelmän porttilista ja oikeudet laitteen käyttöön.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Home Assistant ei löydä laitetta.&lt;/strong&gt; Tarkista mDNS/DNS-SD-multicast, IPv6, palomuurisäännöt ja mahdolliset tukiaseman multicast-suodatukset. Eri VLANeissa oleva Home Assistant ja ESP32-C6 voivat vaatia erikseen määritellyn multicast- ja IPv6-reitityksen.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Vanha nimi näkyy vielä verkossa.&lt;/strong&gt; mDNS-välimuistit voivat säilyttää vanhan nimen jonkin aikaa. Projektin mukaan välimuistin vanheneminen voi kestää noin tunnin.&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;p&gt;Projektin sarjaporttityökalu sisältää myös erilliset komennot rakentamiseen, flashaukseen ja tilan tarkistamiseen. Voit ajaa esimerkiksi &lt;code&gt;./install.sh status&lt;/code&gt; tarkistaaksesi laitteen roolin ja yhteydet muuttamatta asetuksia. Sarjaportin avaaminen käynnistää laitteen uudelleen, joten tilatarkistus voi aiheuttaa lyhyen katkon.&lt;/p&gt;
+
+&lt;h2&gt;10. Rajoitukset, turvallisuus ja vaihtoehdot&lt;/h2&gt;
+&lt;p&gt;ESP32-C6 käyttää Wi-Fiä ja Threadia samalla 2,4 GHz:n radiokokonaisuudella. Tämä on edullinen ja kompakti yhden sirun ratkaisu, mutta radioaikaa jaetaan kahden yhteystavan kesken. Se voi rajoittaa suorituskykyä ruuhkaisessa ympäristössä. Projektin tekijä suosittelee sijoittamaan laitteen paikkaan, jossa sekä Wi-Fi- että Thread-yhteys ovat riittävän hyvät.&lt;/p&gt;
+
+&lt;p&gt;Thread-verkon Active Operational Dataset sisältää verkkoavaimen ja muita luottamuksellisia tietoja. Älä jaa sitä. Projektin asennusskripti välittää tietueen provisionointiohjelmalle komentoriviargumenttina, joten monen käyttäjän koneella paikallinen toinen käyttäjä voi teoriassa nähdä sen prosessitiedoissa ajon aikana. Suorita käyttöönotto omalla luotetulla koneella, älä tallenna tietuetta jaettuun tiedostoon äläkä lisää sitä versionhallintaan. Laite tallentaa tietueen omaan muistiinsa, joten suojaa myös fyysinen laite ja hävitä sen asetukset, jos luovutat sen toiselle käyttäjälle. Projektin ohjeen mukainen tyhjennys on &lt;code&gt;idf.py -p &amp;lt;portti&amp;gt; erase-flash&lt;/code&gt;.&lt;/p&gt;
+
+&lt;p&gt;Jos haluat tehdä Border Routerin itse ilman valmista asennusskriptiä, voit käyttää Espressifin virallista &lt;a href="https://openthread.io/codelabs/esp-openthread-hardware"&gt;OpenThread-laitteistocodelabia&lt;/a&gt; ja Espressifin &lt;a href="https://github.com/espressif/esp-thread-br"&gt;ESP Thread Border Router SDK:ta&lt;/a&gt;. Virallinen esimerkki on laajempi ja voi käyttää erillistä radioapuprosessoria. Jos taas haluat valmiimman ja paremmin tuetun ratkaisun, Home Assistantin virallinen OpenThread Border Router -sovellus ja yhteensopiva USB-radio ovat ylläpidon kannalta turvallisempi lähtökohta.&lt;/p&gt;
+
+&lt;h2&gt;11. Jatkokehitys ja hyödylliset lähteet&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href="https://github.com/mlaaker/ESP32-C6-Thread-border-router"&gt;ESP32-C6 Thread Border Router – GitHub&lt;/a&gt; – projektin lähdekoodi, asennusskripti, vianetsintä ja CC0-lisenssi. Tämä on varsinaisen toteutuksen ensisijainen lähde.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://www.home-assistant.io/integrations/thread/"&gt;Home Assistant: Thread-integraatio&lt;/a&gt; – ensisijaisen verkon valinta, tunnistetietojen hallinta ja kolmannen osapuolen reitittimien käyttöönotto.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://www.home-assistant.io/connectivity/thread/"&gt;Home Assistant: Thread-verkot ja Border Routerit&lt;/a&gt; – Threadin, Matterin ja Border Routerin roolit sekä yhteensopivuuden rajoitukset.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://wiki.seeedstudio.com/xiao_esp32c6_getting_started/"&gt;Seeed Studio: XIAO ESP32-C6 Getting Started&lt;/a&gt; – levyn tekniset tiedot, liitännät ja käyttöönotto.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://docs.espressif.com/projects/idf-im-ui/en/latest/"&gt;Espressif Installation Manager&lt;/a&gt; – ESP-IDF-kehitysympäristön asentaminen ja versioiden hallinta.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://openthread.io/guides/border-router"&gt;OpenThread: Border Router&lt;/a&gt; – Border Routerin tehtävät, mDNS-palveluhaku ja Thread-verkon yhdistäminen Wi-Fi- tai Ethernet-verkkoon.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://community.home-assistant.io/t/diy-standalone-thread-border-router-using-esp32-c6-and-esp-idf/995171"&gt;Home Assistant Community: DIY Standalone Thread Border Router using ESP32-C6&lt;/a&gt; – vaihtoehtoinen manuaalinen toteutus ESP-IDF:n &lt;code&gt;ot_br&lt;/code&gt;-esimerkistä. Huomioi sen erillinen laitteisto- ja flash-kokovaatimus.&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;p&gt;&lt;strong&gt;Yhteenveto:&lt;/strong&gt; XIAO ESP32-C6 on edullinen tapa kokeilla, miten useampi Border Router voi laajentaa samaa Thread-mesh-verkkoa. Projektin tärkein etu on se, että lisäreititin voi olla lähellä katvealueen antureita ja yhdistyä Home Assistantin verkkoon tavallisen Wi-Fi-lähiverkon kautta. Onnistuminen riippuu kuitenkin IPv6:n, mDNS:n ja oikean Thread-verkon tietueen toimivuudesta. Aloita yhdellä laitteella, varmista että se liittyy samaan verkkoon, ja arvioi vasta sen jälkeen, paraneeko ongelmalaitteiden yhteys käytännössä.&lt;/p&gt;</content:encoded><guid isPermaLink="false">2fd4fb8f-039a-42fa-be99-b64a9b7e24b3</guid><pubDate>Fri, 25 Dec 2026 07:41:40 +0200</pubDate></item>
 </channel>
 </rss>
