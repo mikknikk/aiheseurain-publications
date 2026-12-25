@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "generated_at": "2026-12-26T01:00:09+02:00",
+  "generated_at": "2026-12-26T01:01:51+02:00",
   "feeds": [
     {
       "topic_id": "avaruus",
@@ -172,6 +172,12 @@
     },
     {
       "topic_id": "tolkien",
+      "task_type_id": "event-monitor",
+      "monitor_id": "tolkien_event-monitor",
+      "path": "monitors/tolkien_event-monitor/feed.xml"
+    },
+    {
+      "topic_id": "tolkien",
       "task_type_id": "news-report",
       "monitor_id": "tolkien_news-report",
       "path": "monitors/tolkien_news-report/feed.xml"
@@ -193,12 +199,6 @@
       "task_type_id": "screening-monitor",
       "monitor_id": "tolkien_screening-monitor",
       "path": "monitors/tolkien_screening-monitor/feed.xml"
-    },
-    {
-      "topic_id": "tolkien",
-      "task_type_id": "event-monitor",
-      "monitor_id": "tolkien_event-monitor",
-      "path": "monitors/tolkien_event-monitor/feed.xml"
     }
   ]
 }

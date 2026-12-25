@@ -1,10 +1,28 @@
 <?xml version='1.0' encoding='utf-8'?>
 <rss xmlns:content="http://purl.org/rss/1.0/modules/content/" version="2.0">
   <channel>
-    <title>Aiheseurain: tolkien-event-monitor</title>
+    <title>Aiheseurain: tolkien — event-monitor — tolkien_event-monitor</title>
     <link>https://mikknikk.github.io/aiheseurain/</link>
-    <description>Tolkien-tapahtumien syöte.</description>
+    <description>Aiheseuraimen tolkien-aiheen event-monitor-julkaisut.</description>
     <language>fi</language>
-    <category domain="monitor">tolkien_event-monitor</category>
-  </channel>
+    <category domain="task_type">event-monitor</category>
+  
+<item><title>Suomen Tolkien-seuran vuoden 2027 miitit ja Tolkien-aiheinen luento</title>
+<description>Suomen Tolkien-seura on julkaissut kolmen vuoden 2027 miittinsä ajankohdat ja paikat. Lisäksi Helsingissä järjestetään tammikuussa Tolkienin ja Topeliuksen kirjallisia yhteyksiä käsittelevä maksuton luento.</description>
+<content:encoded>
+&lt;h2&gt;Suomen Tolkien-seuran kolme miittiä vuonna 2027&lt;/h2&gt;
+&lt;p&gt;Suomen Tolkien-seura Kontu ry on ilmoittanut verkkosivuillaan kolmen vuoden 2027 miitin päivämäärät ja tapahtumapaikat. Miitteihin voivat osallistua myös seuran ulkopuoliset Tolkienista kiinnostuneet; viikonloppumiittien osallistumismaksu on jäsenille hieman edullisempi. Seuran mukaan vuosijuhlamiitti on vuoden muodollisin tapaaminen, johon kuuluvat muun muassa vuosijuhla ja yhdistyksen vuosikokous. Kevätmiitti on viikonlopun mittainen tapaaminen, ja kesän The Miitti on vuoden suurin tapahtuma, jossa on tavallisesti muita miittejä enemmän järjestettyä ohjelmaa.&lt;/p&gt;
+&lt;h3&gt;Vuosijuhlamiitti 1.–4. tammikuuta 2027 – Kärkölä&lt;/h3&gt;
+&lt;p&gt;Vuoden ensimmäinen miitti järjestetään Kalliopirtin leirikeskuksessa (Kalliopirtintie 20, 16610 Kärkölä). Tapaaminen ajoittuu lähelle sekä seuran perustamisen että J. R. R. Tolkienin syntymän vuosipäivää, 3. tammikuuta. Vuosijuhlan ohjelmaan kuuluu seuran kuvauksen mukaan muun muassa yhteinen ruokailu, hallituksen edustajan puhe ja maljannosto; miitin yhteydessä pidetään myös vuosikokous.&lt;/p&gt;
+&lt;h3&gt;Kevätmiitti 9.–11. huhtikuuta 2027 – Kärkölä&lt;/h3&gt;
+&lt;p&gt;Kevätmiitti järjestetään samassa Kalliopirtin leirikeskuksessa Kärkölässä. Seuran tapahtumakuvauksen mukaan kevätmiitti on tavallisesti leirikeskuksessa järjestettävä viikonlopun mittainen tapaaminen.&lt;/p&gt;
+&lt;h3&gt;The Miitti 22.–25. heinäkuuta 2027 – Hartola&lt;/h3&gt;
+&lt;p&gt;Seuran kesän päätapaaminen järjestetään Kompelonlahden leirikeskuksessa (Kauhtueentie 322, 19600 Hartola). The Miitti on seuran vuoden suurin tapahtuma. Siinä on yleensä muita miittejä enemmän järjestettyä ohjelmaa, ja tapahtuman yhteydessä pidetään seuran vaalikokous, jossa valitaan seuraavan toimikauden hallitus.&lt;/p&gt;
+&lt;p&gt;Miittien ajankohdat ja paikat: &lt;a href="https://suomentolkienseura.fi/tapahtumat/tulevat-miitit/"&gt;Suomen Tolkien-seuran tulevat miitit&lt;/a&gt;. Seuran yleinen &lt;a href="https://suomentolkienseura.fi/tapahtumat/"&gt;tapahtumakuvaus&lt;/a&gt; kertoo tapaamisten luonteesta ja osallistumisesta.&lt;/p&gt;
+&lt;h2&gt;Tolkienin ja Topeliuksen kirjallisia yhteyksiä käsittelevä luento Helsingissä 10. tammikuuta&lt;/h2&gt;
+&lt;p&gt;Dosentti Pekka Kauppala pitää sunnuntaina 10. tammikuuta 2027 kello 16–17 Töölön kirjastossa (Topeliuksenkatu 6, Helsinki) luennon &lt;em&gt;Kiehtoiko Topeliuksen ’Välskärin kertomuksia’ salaisesti J. R. R. Tolkienia?&lt;/em&gt; Tilaisuuden järjestää Topelius-seura, ja se on avoin kaikille sekä maksuton.&lt;/p&gt;
+&lt;p&gt;Helsingin kaupungin tapahtumakuvauksen mukaan luento tarkastelee Tolkienin kiinnostusta Suomen kulttuuriperintöön sekä vertailuja, joita on tehty Zachris Topeliuksen kolmiosaisen &lt;em&gt;Välskärin kertomuksia&lt;/em&gt; -teoksen ja Tolkienin tuotannon välillä. Esitelmässä käsitellään myös sitä, miksi mahdollinen kirjallinen vaikutussuhde ei ole saanut Tolkienilta suoraa dokumentoitua vahvistusta.&lt;/p&gt;
+&lt;p&gt;&lt;a href="https://tapahtumat.hel.fi/fi/events/helsinki:agrdyobhry"&gt;Tapahtuman tiedot Helsingin kaupungin tapahtumakalenterissa&lt;/a&gt;.&lt;/p&gt;
+</content:encoded><category domain="monitor">tolkien_event-monitor</category><guid isPermaLink="false">ba33b528-84e9-4db5-8815-da63c5c338f1</guid><pubDate>Sat, 26 Dec 2026 01:01:39 +0200</pubDate></item>
+</channel>
 </rss>
