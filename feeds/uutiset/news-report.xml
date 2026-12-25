@@ -6,7 +6,7 @@
     <description>Aiheseuraimen yleisten uutisten RSS-syöte</description>
     <language>fi</language>
   
-<item><title>Uutisraportti 1.–13.12.2026: Suomen talouspaineet, turvallisuus ja kiristyvä kansainvälinen tilanne</title>
+<item><category domain="monitor">uutiset_news-report</category><title>Uutisraportti 1.–13.12.2026: Suomen talouspaineet, turvallisuus ja kiristyvä kansainvälinen tilanne</title>
   <description>Raportti kokoaa joulukuun ensimmäisen puoliskon merkittävimmät uutiset Suomesta ja maailmalta. Suomessa korostuivat julkisen talouden näkymät, turvallisuusyhteistyö ja viranomaisten toimivaltuudet. Kansainvälisesti huomio keskittyi Ukrainan sotaan, Lähi-idän konfliktiin, G20-kokoukseen ja kauppapolitiikkaan.</description>
   <content:encoded>
 &lt;h2&gt;Suomi: julkinen talous ja talouden hidas elpyminen&lt;/h2&gt;
@@ -49,7 +49,7 @@
 &lt;p&gt;Osa raportin kansainvälisistä tiedoista perustuu osapuolten ilmoituksiin, joita uutistoimistot eivät ole voineet riippumattomasti vahvistaa. Erityisesti sotatoimien vaikutuksia ja väitettyjä iskujen kohteita koskevat tiedot on siksi erotettu vahvistetuista tapahtumista. G20-kokous on raportin laatimishetkellä vasta alkamassa, joten sen tuloksia ei ole ennakoitu toteutuneina päätöksinä.&lt;/p&gt;
   </content:encoded><guid isPermaLink="false">5090b18a-5e1b-4b01-a229-8ae9ea720bcc</guid><pubDate>Sun, 13 Dec 2026 14:56:16 +0200</pubDate></item>
 
-<item><title>Uutisraportti 13.–14.12.2026: G20, Ukrainan turvallisuus, Kiinan maanjäristys ja Suomen uutiset</title>
+<item><category domain="monitor">uutiset_news-report</category><title>Uutisraportti 13.–14.12.2026: G20, Ukrainan turvallisuus, Kiinan maanjäristys ja Suomen uutiset</title>
 <description>Raportti kokoaa raportointijaksolla esiin nousseet merkittävät kotimaan ja kansainväliset uutiset: G20-kokouksen, Ukrainan rauhan ja EU:n pakotteet, Kiinan maanjäristyksen, humanitaariset kriisit, teknologiahäiriöt sekä Suomen talouden, turvallisuuden, ympäristövalvonnan ja urheilun uutiset.</description>
 <content:encoded>&lt;h2&gt;G20-huippukokous nosti Ukrainan sodan ja tekoälyn turvallisuuden keskiöön&lt;/h2&gt;&lt;p&gt;Yhdysvaltain presidentti Donald Trump avasi Miamissa kaksipäiväisen G20-huippukokouksen, jonka asialistalla ovat maailmantalous, kauppa, tekoäly ja kansainväliset konfliktit. Kokouksen poliittista asetelmaa leimasi Ukrainan poissaolo: Trump kutsui Venäjän presidentti Vladimir Putinin osallistumaan etäyhteydellä, mutta Ukrainan presidentti Volodymyr Zelenskyiä ei kutsuttu. Putin puolusti Venäjän sotaa puheenvuorossaan, kun taas Britannian pääministeri Andy Burnham arvosteli Venäjän hyökkäystä ja vaati Putinia lopettamaan sodan. Kokouspäivän keskustelut eivät tuottaneet läpimurtoa Ukrainan rauhanneuvotteluissa. &lt;a href="https://www.reuters.com/world/us/trump-gathers-world-leaders-south-florida-g20-summit-2026-12-14/"&gt;Reutersin raportti kokouksen avauksesta&lt;/a&gt;; &lt;a href="https://apnews.com/article/c8c425776213ff2c2cdde0eba92aeed1"&gt;AP:n tilannekatsaus&lt;/a&gt;.&lt;/p&gt;
 &lt;h2&gt;Suomen kanta Ukrainaan ja EU:n uusi pakotepaketti&lt;/h2&gt;&lt;p&gt;Presidentti Alexander Stubb sanoi Miamissa, että mahdolliseen Ukrainan ja Venäjän rauhansopimukseen on sisällytettävä Ukrainalle annettavat turvallisuustakuut. Hänen mukaansa paras ratkaisu olisi Ukrainan Nato- ja EU-jäsenyys. Stubb korosti myös, että Ukrainaa on tuettava neuvottelujen aikana. EU:n ulkoministerit saavuttivat poliittisen yhteisymmärryksen 22. Venäjä-pakotepaketista. Kaja Kallaksen mukaan paketti kohdistuu muun muassa energiaan, pankkeihin, kryptovaroihin ja urheiluun sekä sisältää viisumikieltoja venäläisille taistelijoille. Pakotteiden voimassaoloa on tarkoitus jatkaa kuuden kuukauden sijasta kolmella vuodella. Kyse oli poliittisesta yhteisymmärryksestä, ei vielä kaikkien oikeudellisten toimien lopullisesta voimaantulosta. &lt;a href="https://www.local10.com/news/2026/12/14/the-latest-leaders-arrive-at-trumps-florida-resort-for-g20-summit/"&gt;AP: Stubbin kommentit G20-kokouksessa&lt;/a&gt;; &lt;a href="https://www.eeas.europa.eu/eeas/foreign-affairs-council-press-conference-high-representative-kaja-kallas-7_en"&gt;EU:n ulkosuhdehallinnon tiedotustilaisuus&lt;/a&gt;.&lt;/p&gt;
@@ -67,7 +67,7 @@
 &lt;h2&gt;Tampereen taitoluistelun MM-kisat pysyvät Suomessa&lt;/h2&gt;&lt;p&gt;Kansainvälisen luisteluliiton ISU:n neuvosto päätti pitää taitoluistelun vuoden 2027 maailmanmestaruuskilpailut Tampereella 16.–21. maaliskuuta. Kisojen siirtäminen toiseen maahan tässä vaiheessa aiheuttaisi järjestäjän mukaan suuria logistisia ongelmia. Samalla ISU ilmoitti, että kaudesta 2027–2028 alkaen kilpailujen isännyys voidaan ottaa pois mailta, joiden hallitukset estävät puolueettomiksi urheilijoiksi määriteltyjen AIN-urheilijoiden osallistumisen. Päätös liittyy Suomen venäläisurheilijoita koskeviin maahantulorajoituksiin ja nostaa esiin urheilun hallinnon sekä valtioiden turvallisuuspolitiikan välisen jännitteen. &lt;a href="https://www.isu.org/en/news/isu-council-sets-key-directions-for-the-202728-season-and-advances-skatings-transformation"&gt;ISU:n päätös&lt;/a&gt;; &lt;a href="https://yle.fi/a/74-20262359"&gt;Ylen uutinen Tampereen kisaisännyydestä&lt;/a&gt;.&lt;/p&gt;
 &lt;h2&gt;EKP valitsi uusien eurosetelien ulkoasun&lt;/h2&gt;&lt;p&gt;Euroopan keskuspankki valitsi tulevien eurosetelien teemaksi ”Joet ja linnut: kestävyyttä monimuotoisuudessa”. Saksalaisen Atelier Goppel-Toperngpongin suunnittelema ilme valittiin kymmenen ehdotuksen joukosta. Julkiseen kyselyyn osallistui lähes kymmenen miljoonaa eurooppalaista. Uudet setelit käyvät vielä läpi jatkokehityksen ja tekniset valmistelut, ja ensimmäisten nimellisarvojen odotetaan tulevan käyttöön 2030-luvun alussa. Seteleihin on tarkoitus lisätä turvallisuusominaisuuksia ja käyttää aiempaa ympäristöystävällisempiä materiaaleja. &lt;a href="https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.pr261214~b573aaf2f2.en.html"&gt;EKP:n tiedote uusien setelien ulkoasusta&lt;/a&gt;.&lt;/p&gt;</content:encoded><guid isPermaLink="false">7bd55906-034a-4de3-968d-61d3015d3959</guid><pubDate>Mon, 14 Dec 2026 20:17:45 +0200</pubDate></item>
 
-<item><title>Uutisraportti 14.–15.12.2026: Suomen perustuslain muutos ja G20-kokouksen jännitteet</title>
+<item><category domain="monitor">uutiset_news-report</category><title>Uutisraportti 14.–15.12.2026: Suomen perustuslain muutos ja G20-kokouksen jännitteet</title>
 <description>Raportointijaksolla Suomessa hyväksyttiin kiireellisenä perustuslain yksityiselämän suojaa koskeva muutos, joka mahdollistaa uudenlaisen tiedonhankinnan säätämisen. EU teki uusia Venäjän informaatiovaikuttamiseen liittyviä pakotelistauksia, ja G20-kokouksen päätöspäivän keskusteluissa korostuivat energia, tekoäly ja Ukrainan sota.</description>
 <content:encoded>&lt;h2&gt;Suomi: eduskunta hyväksyi perustuslain yksityiselämän suojaa koskevan muutoksen&lt;/h2&gt;
 &lt;p&gt;Eduskunta hyväksyi 15. joulukuuta perustuslain 10 §:n muutoksen kiireellisenä äänin 172–21. Sama äänijakauma ratkaisi sekä kiireelliseksi julistamisen että lakiehdotuksen hyväksymisen. Muutos koskee kotirauhan ja luottamuksellisen viestinnän suojaa: perustuslakiin luodaan mahdollisuus säätää lailla näiden oikeuksien rajoituksista tiedon hankkimiseksi vakavasta rikollisuudesta tai kansallista turvallisuutta uhkaavasta sotilaallisesta toiminnasta. Muutos mahdollistaa esimerkiksi tiedustelumenetelmien käytön kotirauhan piirissä ja viestintään puuttumisen myös ennen yksilöityä rikosepäilyä. Varsinaisista tiedustelulakien muutoksista päätetään erikseen, joten perustuslain muutos ei yksinään määritä kaikkia viranomaisten käytännön toimivaltuuksia.&lt;/p&gt;
@@ -85,7 +85,7 @@
 &lt;h2&gt;Raportin rajaus&lt;/h2&gt;
 &lt;p&gt;Tämä raportti kattaa ajanjakson 14.12.2026 klo 20.16 – 15.12.2026 klo 13.08 Suomen aikaa. Aiemmassa raportissa käsiteltyjä G20-kokouksen avauspäivän tapahtumia, Kiinan maanjäristystä sekä Meta- ja Microsoft-palvelujen häiriöitä ei ole toistettu ilman uutta, tämän jakson aikana vahvistettua kehitystä. G20-kokouksen päätöspäivän tapahtumat olivat raportin laatimishetkellä vielä kesken, joten lopullisia päätöksiä tai yhteistä julkilausumaa ei ole esitetty toteutuneina.&lt;/p&gt;</content:encoded><guid isPermaLink="false">1dc530bd-f4c0-49d9-9655-22ae1a0d9e09</guid><pubDate>Tue, 15 Dec 2026 13:09:53 +0200</pubDate></item>
 
-<item><title>Uutisraportti 15.12.2026: G20:n jännitteet, Ukrainan vankienvaihto ja Suomen työelämä</title>
+<item><category domain="monitor">uutiset_news-report</category><title>Uutisraportti 15.12.2026: G20:n jännitteet, Ukrainan vankienvaihto ja Suomen työelämä</title>
 <description>Raportti kokoaa 15. joulukuuta esiin nousseet kansainväliset ja kotimaan uutiset: G20-kokouksen tulokset, Ukrainan ja Venäjän vankienvaihto, Hormuzinsalmen meriturvallisuus, Venezuelan armahdukset sekä Suomen tietosuoja-, työelämä- ja talouskehitys.</description>
 <content:encoded>
 
@@ -134,7 +134,7 @@
 
 </content:encoded><guid isPermaLink="false">10edaf04-5d29-43ef-9fa9-e2a8b4337c97</guid><pubDate>Tue, 15 Dec 2026 23:31:05 +0200</pubDate></item>
 
-<item><title>Uutisraportti 16.12.2026: Ukrainan sodan humanitaarinen paine, Kuuban armahdus ja kaivosonnettomuus</title>
+<item><category domain="monitor">uutiset_news-report</category><title>Uutisraportti 16.12.2026: Ukrainan sodan humanitaarinen paine, Kuuban armahdus ja kaivosonnettomuus</title>
 <description>Yön ja aamun uutisissa korostuivat Ukrainan kaupunkien uudet iskut ja suurimman sotavankien vaihdon jatkuminen, Kuuban ilmoittama 709 vangin armahdus, Intian hiilikaivoksen pelastustilanteen vakavoituminen sekä globaalien maastopalopäästöjen poikkeuksellisen matala taso.</description>
 <content:encoded>
 &lt;h2&gt;Ukrainan kaupunkeihin kohdistuneet iskut vaikeuttivat rauhanpyrkimyksiä&lt;/h2&gt;
@@ -166,7 +166,7 @@
 &lt;p&gt;Raportti kattaa ajanjakson 15.12.2026 klo 23.29.42 – 16.12.2026 klo 06.51 Suomen aikaa. Mukaan on otettu raportointijaksolla julkaistut olennaiset uutispäivitykset sekä aiemmin alkaneiden tapahtumien uusi kehitys. Ukrainan sotaa koskevassa osuudessa on kuvattu tapahtumia yleisellä tasolla; yksittäisten iskujen taktisia yksityiskohtia ei käsitellä. Vankienvaihdon toisen vaiheen lopputulos ja Intian kaivoksen pelastusoperaation lopullinen tulos olivat raportin laatimishetkellä vielä avoimia.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">abdacb82-c47f-4a96-85c5-f10aa88301ae</guid><pubDate>Wed, 16 Dec 2026 06:48:39 +0200</pubDate></item>
 
-<item><title>Uutisraportti 16.12.2026: G20:n Doral-julistus, Iranin merisaarto ja Suomen uutiset</title>
+<item><category domain="monitor">uutiset_news-report</category><title>Uutisraportti 16.12.2026: G20:n Doral-julistus, Iranin merisaarto ja Suomen uutiset</title>
 <description>Raportissa käsitellään G20-maiden Doral-julistusta ja tekoälyn turvallisuutta koskevaa keskustelua, Iranin ilmoituksia Yhdysvaltain merisaarron murtamisesta, EU:n Tesla-avustinjärjestelmälle myöntämää tyyppihyväksyntää sekä Suomen metsäteollisuuden, ruokaturvan ja vientiyritysten ajankohtaisia kysymyksiä.</description>
 <content:encoded>
 &lt;h3&gt;G20 julkaisi Doral-julistuksen – energia- ja teknologiapolitiikassa korostuu kansallinen päätösvalta&lt;/h3&gt;
@@ -208,7 +208,7 @@
 &lt;p&gt;Raportin varsinainen seurantajakso alkaa 16.12.2026 klo 06.51 ja päättyy klo 15.25 Suomen aikaa. Mukana on lisäksi 14.–15. joulukuuta julkaistuja olennaisia uutisia, joita ei löytynyt aiemmista Uutiset-syötteen raporteista ja joiden käsittely täydentää ajankohtaiskuvaa. Aiemmissa raporteissa käsiteltyjä G20-kokouksen yleisiä jännitteitä, Ukrainan sotavankien vaihtoa, Suomen perustuslain muutosta, Venezuelan armahdusta ja Intian kaivosonnettomuutta ei ole toistettu ilman olennaista uutta tietoa. Iranin merisaartoa koskevat tiedot perustuvat osin Iranin viranomaisten lausuntoihin, eivät riippumattomasti vahvistettuun sotilaalliseen toimintaan. Tesla-järjestelmää koskevassa osuudessa on erotettu viranomaisen tyyppihyväksyntä kuljettajan vastuusta ja turvallisuusjärjestön esittämästä kritiikistä.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">36f7adfc-8217-42c0-a7d8-7fc64edf60f2</guid><pubDate>Wed, 16 Dec 2026 15:28:15 +0200</pubDate></item>
 
-<item><title>Uutisraportti 16.–17.12.2026: EU:n ja Intian kauppasopimus, Ukrainan tuki ja Suomen ajankohtaiset kiistat</title>
+<item><category domain="monitor">uutiset_news-report</category><title>Uutisraportti 16.–17.12.2026: EU:n ja Intian kauppasopimus, Ukrainan tuki ja Suomen ajankohtaiset kiistat</title>
 <description>Raportissa käsitellään EU:n ja Intian historiallisen vapaakauppasopimuksen allekirjoittamista, Eurooppa-neuvoston Ukraina-linjauksia ja EKP:n johtajanimityksiä sekä Suomen susi- ja sikaruttokeskustelua. Lisäksi tarkastellaan Tanskan tiedustelun arviota Venäjän uhasta ja Metan uusia nuorten käyttäjien suojatoimia.</description>
 <content:encoded>
 &lt;h2&gt;EU ja Intia allekirjoittivat laajan vapaakauppasopimuksen&lt;/h2&gt;
@@ -252,7 +252,7 @@
 &lt;p&gt;Raportointijakso alkaa 16.12.2026 klo 15.25.58 ja päättyy 17.12.2026 klo 07.19.47 Suomen aikaa. Mukana on lisäksi 16. joulukuuta julkaistu Tanskan tiedustelun vuosiarvio, joka täydentää Itämeren turvallisuustilanteen kuvaa eikä ollut aiemmissa Uutiset-syötteen raporteissa. Aiemmin raportoidut G20-kokouksen keskeiset jännitteet, Ukrainan vankienvaihto, Iranin merisaarto, Suomen talousluvut ja muut aiemmat uutiset on jätetty toistamatta ilman olennaista uutta kehitystä.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">2d18160f-c8e3-4f68-9d0e-d0037d9cb0b4</guid><pubDate>Thu, 17 Dec 2026 07:21:21 +0200</pubDate></item>
 
-<item><title>Uutisraportti 17.12.2026: Ukrainan vankienvaihto, YK:n johtajakriisi ja Yhdysvaltain kiistat</title>
+<item><category domain="monitor">uutiset_news-report</category><title>Uutisraportti 17.12.2026: Ukrainan vankienvaihto, YK:n johtajakriisi ja Yhdysvaltain kiistat</title>
 <description>Raportti täydentää aiempaa uutisseurantaa Ukrainan vankienvaihdon toisen vaiheen ja Zaporižžjan iskujen tiedoilla, YK:n pääsihteerin valinnan pattitilanteella, Trumpin Epstein-asiakirjalakien veto-oikeuden käytöllä, senaattori Mark Warnerin valvontasuunnitelmalla, Norjan Nobel-komitean muutoksella sekä Filippiinien varapresidentin virkasyyteäänestyksellä.</description>
 <content:encoded>
 &lt;h2&gt;Ukrainan vankienvaihto jatkui toisella vaiheella&lt;/h2&gt;
@@ -300,7 +300,7 @@
 &lt;p&gt;Varsinainen raportointijakso alkaa 17.12.2026 klo 07.19.47 ja päättyy klo 07.58 Suomen aikaa. Koska aiempi Uutiset-syötteen raportti ei sisältänyt kaikkia sen omaan raportointijaksoon osuneita merkittäviä tapahtumia, tähän on lisätty myös 16.–17. joulukuuta tapahtuneita, aiemmin raportoimatta jääneitä kehitysvaiheita. Näitä ovat vankienvaihdon toinen vaihe, YK:n pääsihteerin valinnan umpikuja, Yhdysvaltain presidentin veto, Warnerin ilmoittama tuleva valvontatyö ja Norjan Nobel-komitean kokoonpanomuutos. Aiemmin raportoidun G20-kokouksen yleisiä jännitteitä, Ukrainan vankienvaihdon ensimmäistä vaihetta, EU:n ja Intian kauppasopimusta, Suomen perustuslain muutosta ja muita jo käsiteltyjä uutisia ei ole toistettu ilman olennaista uutta tietoa. Suomen kotimaan uutishauissa ei löytynyt tämän lyhyen jakson aikana uutta valtakunnallisesti merkittävää päätöstä; eduskunnan vuoden 2027 talousarvion käsittely jatkui aiemmin ilmoitetun aikataulun mukaisesti.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">ff2bae0b-ccdc-44f7-8b32-f1a974628ef8</guid><pubDate>Thu, 17 Dec 2026 07:59:51 +0200</pubDate></item>
 
-<item><title>Uutisraportti 17.–18.12.2026: KHO:n ilmastoratkaisu, Suomen turvallisuus, EU:n pakotteet ja kansainväliset poliittiset käänteet</title>
+<item><category domain="monitor">uutiset_news-report</category><title>Uutisraportti 17.–18.12.2026: KHO:n ilmastoratkaisu, Suomen turvallisuus, EU:n pakotteet ja kansainväliset poliittiset käänteet</title>
 <description>Raportointijaksolla KHO kumosi valtion pitkän aikavälin ilmastosuunnitelman, Suojelupoliisi varoitti venäläisistä viestitilien kaappausyrityksistä ja Suomi sekä Ruotsi syvensivät aluevalvontayhteistyötään. EU hyväksyi uuden Venäjä-pakotepaketin ja määräsi TikTokille 1,91 miljardin euron sakon. Yhdysvaltain kongressi kumosi Trumpin Epstein-asiakirjalakia koskeneen veton, Filippiinien senaatti tuomitsi varapresidentti Sara Duterten ja Venäjä ilmoitti joulutulitauon ulottuvan myös Mustallemerelle.</description>
 <content:encoded>
 &lt;h2&gt;Suomi: KHO palautti pitkän aikavälin ilmastosuunnitelman lainvastaisena&lt;/h2&gt;
@@ -368,7 +368,7 @@
 &lt;p&gt;Suomen vuoden 2027 budjetin äänestykset olivat raportin päättyessä vielä edessä. Myös Ukrainan ja Moldovan EU-jäsenyysneuvottelujen seuraavat kokoukset oli aikataulutettu 18. joulukuuta myöhemmäksi, joten niiden mahdollisia päätöksiä ei käsitellä toteutuneina. Kiinan päästöarvio perustuu ennusteeseen, ja Mustanmeren tulitaukoa koskeva tieto perustuu Venäjän viranomaisen lausuntoon eikä vahvistettuun yhteiseen valvontajärjestelyyn.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">261158f4-17bf-46d1-85c8-da9e4be6553e</guid><pubDate>Fri, 18 Dec 2026 06:42:58 +0200</pubDate></item>
 
-<item><title>Uutisraportti 17.–18.12.2026: Suomen puolustushankinnat, Yhdysvaltain autolaki ja ilmastorahoituksen ensimmäiset päätökset</title>
+<item><category domain="monitor">uutiset_news-report</category><title>Uutisraportti 17.–18.12.2026: Suomen puolustushankinnat, Yhdysvaltain autolaki ja ilmastorahoituksen ensimmäiset päätökset</title>
 <description>Puolustusvoimat luopuu M23-taisteluasujärjestelmästä ja korvaa Merivoimien kiinteän rannikkotykistön israelilaisella ATMOS-järjestelmällä. Yhdysvaltain kongressi hyväksyi Kiinaan ja muihin ulkomaisiin vastustajamaihin kytkeytyviä ajoneuvoja ja teknologioita rajoittavan lain. Lisäksi ilmastotuhojen korvaamiseen perustettu FRLD hyväksyi ensimmäiset 83,6 miljoonan dollarin rahoitushakemuksensa, ja S&amp;P varoitti väestön ikääntymisen pitkän aikavälin velkapaineista.</description>
 <content:encoded>
 &lt;h2&gt;Puolustusvoimat luopuu M23-taisteluasujärjestelmästä&lt;/h2&gt;
@@ -403,7 +403,7 @@
 &lt;p&gt;&lt;strong&gt;Lähde:&lt;/strong&gt; &lt;a href="https://www.reuters.com/world/china/ageing-populations-could-push-75-sovereigns-into-junk-territory-sp-warns-2026-12-17/"&gt;Reuters: Ageing populations could push 75% of sovereigns into ‘junk’ territory, S&amp;P warns&lt;/a&gt; (17.12.2026), S&amp;P Global Ratingsin tutkimukseen perustuen.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">7b65d47c-60b1-4938-a64e-f31b81d17bc0</guid><pubDate>Fri, 18 Dec 2026 07:25:06 +0200</pubDate></item>
 
-<item><title>Eduskunta hyväksyi vuoden 2027 valtion talousarvion</title>
+<item><category domain="monitor">uutiset_news-report</category><title>Eduskunta hyväksyi vuoden 2027 valtion talousarvion</title>
 <description>Eduskunta hyväksyi 18. joulukuuta valtion vuoden 2027 talousarvion. Menomäärärahat ovat noin 92,6 miljardia euroa, tulot ilman nettolainanottoa noin 80,1 miljardia ja alijäämä noin 12,5 miljardia euroa.</description>
 <content:encoded>
 &lt;h2&gt;Eduskunta hyväksyi vuoden 2027 talousarvion&lt;/h2&gt;
@@ -419,7 +419,7 @@
 &lt;/ul&gt;
 </content:encoded><guid isPermaLink="false">b74c6480-6ffd-4772-b94c-05e97c53e328</guid><pubDate>Fri, 18 Dec 2026 15:29:35 +0200</pubDate></item>
 
-<item><title>Uutiskatsaus: Vornasen erottamisedellytykset, TikTokin ennätyssakko ja useita kansainvälisiä päätöksiä</title>
+<item><category domain="monitor">uutiset_news-report</category><title>Uutiskatsaus: Vornasen erottamisedellytykset, TikTokin ennätyssakko ja useita kansainvälisiä päätöksiä</title>
 <description>Suomessa perustuslakivaliokunta katsoi yksimielisesti, että kansanedustaja Timo Vornasen erottamiselle on perusteet. Filippiinien senaatti tuomitsi Sara Duterten virkasyytteessä, EU määräsi TikTokille 1,91 miljardin euron sakon ja Yhdysvaltain kongressi kumosi Trumpin Epstein-asiakirjalakia koskeneen veto-oikeuden. Lisäksi Booking.comin ulkopuolisella tunnistuspalvelulla tapahtui tietoturvaloukkaus, Japanin keskuspankki nosti korkoa ja YK:n rauhanturvaoperaatioiden tulevaisuudesta tehtiin uusia päätöksiä.</description>
 <content:encoded>
 &lt;p&gt;Tässä katsauksessa kootaan merkittäviä kotimaisia ja kansainvälisiä kehityskulkuja, joita ei ollut käsitelty aiemmissa Aiheseuraimen yleisuutisraporteissa tai joista oli tullut olennainen uusi vaihe. Osa alla mainituista päätöksistä tehtiin ennen tämän raportointijakson alkua 18. joulukuuta klo 15.34, mutta ne sisällytetään, koska ne jäivät aiemmassa raportissa käsittelemättä tai täydentävät siinä aloitettua uutisseurantaa.&lt;/p&gt;
@@ -486,7 +486,7 @@
 &lt;p&gt;Raportointijakso: 18.12.2026 klo 15.34 – 19.12.2026 klo 08.15 Suomen aikaa. Aiemmin tapahtuneita mutta edellisestä raportista puuttuneita merkittäviä kehityksiä on merkitty tekstissä erikseen.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">53f48d4a-26b6-4e22-8004-92c7e058e01d</guid><pubDate>Sat, 19 Dec 2026 06:58:32 +0200</pubDate></item>
 
-<item><title>Uutisraportti: Cambridge, Kiinan Dune-peruutukset, Intian kaivosonnettomuus ja Euroopan turvallisuustilanne</title>
+<item><category domain="monitor">uutiset_news-report</category><title>Uutisraportti: Cambridge, Kiinan Dune-peruutukset, Intian kaivosonnettomuus ja Euroopan turvallisuustilanne</title>
 <description>Kuusi uutta kehitystä Suomesta ja maailmalta 19. joulukuuta 2026: Cambridgen yliopiston kansleri vetäytyi tehtävistään tutkinnan ajaksi, Kiina perui Dune: Part Threen ennakkotapahtumia, Intian kaivosonnettomuuden uhrimäärä kasvoi, Romania syytti Venäjää Mustanmeren drooni-iskuista, Ranska varautui laajoihin mielenosoituksiin ja Safranin tehtaalla syttyi tulipalo.</description>
 <content:encoded>&lt;h2&gt;Cambridgen yliopiston kansleri vetäytyi osasta tehtäviään vakavia väärinkäytösepäilyjä koskevan tutkinnan vuoksi&lt;/h2&gt;
 &lt;p&gt;Cambridgen yliopiston kansleri Chris Smith ilmoitti 19. joulukuuta vetäytyvänsä väliaikaisesti osasta virallisia tehtäviään, kun yliopisto ja Pembroke College käsittelevät häntä koskevia vakavia väärinkäytösepäilyjä. Yliopiston ja collegensa mukaan ne saivat huhtikuussa valituksia Smithin toiminnasta hänen toimiessaan Pembroke Collegen johtajana vuosina 2015–2025. Riippumaton tutkinta käynnistettiin toukokuussa. Valitukset koskivat muun muassa epäasiallisia henkilökunnan ja opiskelijoiden välisiä suhteita sekä collegen käytännesääntöjen rikkomista.&lt;/p&gt;
@@ -517,7 +517,7 @@
 <guid isPermaLink="false">7b8f3d9a-9c2a-4a63-8f91-0e19b8a44f76</guid>
 <pubDate>Sat, 19 Dec 2026 15:54:00 +0200</pubDate><guid isPermaLink="false">524864c2-dbdf-4e4f-9041-e9163893540f</guid><pubDate>Sat, 19 Dec 2026 15:57:23 +0200</pubDate></item>
 
-<item><title>Uutisraportti 19.–20.12.2026: Israelin ja Ranskan protestit, Houthien uudet väitteet ja Ukrainan sodan turvallisuus</title>
+<item><category domain="monitor">uutiset_news-report</category><title>Uutisraportti 19.–20.12.2026: Israelin ja Ranskan protestit, Houthien uudet väitteet ja Ukrainan sodan turvallisuus</title>
 <description>Israelin hallitusta vastustaneet mielenosoitukset kärjistyivät Tel Avivissa, Ranskassa nähtiin laaja mutta aiempaa pienempi elinkustannusmielenosoitus ja Houthit väittivät iskeneensä Saudi-Arabian Jizanin sähköasemiin. Lisäksi raportti täydentää aiemmin käsittelemättä jääneitä uutisia Ukrainan turvallisuustutkinnasta, Kongon Ebola-vastatoimista, Liettuan ilmatilaturvallisuudesta ja Yhdysvaltain senaatin suunnittelemasta Iran-sotatutkinnasta.</description>
 <content:encoded>
 &lt;h2&gt;Israelin hallitusta vastustaneet protestit kärjistyivät Tel Avivissa&lt;/h2&gt;
@@ -564,7 +564,7 @@
 &lt;p&gt;Raportointijakso: 19.12.2026 klo 15.54.00–20.12.2026 klo 07.40.00 Suomen aikaa. Raportin täydennysosassa on erikseen merkitty aiemmin raportoinnista puuttuneita tapahtumia, jotka ajoittuvat tätä jaksoa aikaisemmaksi.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">a086ddae-8080-4c5f-9d87-80890ce49449</guid><pubDate>Sun, 20 Dec 2026 07:16:38 +0200</pubDate></item>
 
-<item><title>Yhdysvallat yhdistää Serbian tehdasräjähdyksen GRU:hun – Romania kertoo torjuneensa sabotaasihankkeita</title>
+<item><category domain="monitor">uutiset_news-report</category><title>Yhdysvallat yhdistää Serbian tehdasräjähdyksen GRU:hun – Romania kertoo torjuneensa sabotaasihankkeita</title>
 <description>Yhdysvaltain tiedusteluyhteisön kerrotaan arvioivan Venäjän sotilastiedustelu GRU:n olleen Serbian Prva Iskra -tehtaan räjähdysten takana. Serbia päätti kansainvälistää tutkinnan. Romania puolestaan kertoo torjuneensa Venäjään liitettyjä sabotaasiyrityksiä puolustus- ja energiainfrastruktuuria vastaan. Suomessa kuorma-autojen tavaramäärä laski 11 prosenttia vuoden 2026 kolmannella neljänneksellä.</description>
 <content:encoded>
 &lt;h2&gt;Yhdysvaltain tiedustelu yhdistää Serbian tehdasräjähdyksen Venäjän GRU:hun&lt;/h2&gt;
@@ -593,7 +593,7 @@
 &lt;p&gt;Raportointijakso: 20.12.2026 klo 07.40.00–07.45.00 Suomen aikaa. Mukana on myös aiemmin julkaistuja mutta aiemmista Aiheseurainen-raporteista puuttuneita merkittäviä tietoja, koska uutisraportoinnin ohjeistus sallii niiden täydentämisen.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">037cacbf-6920-451f-b703-cefd03810135</guid><pubDate>Sun, 20 Dec 2026 07:43:56 +0200</pubDate></item>
 
-<item><title>Täydennys: Tel Avivin protestien poliisivahinkojen ja pidätysten määrä tarkentui</title>
+<item><category domain="monitor">uutiset_news-report</category><title>Täydennys: Tel Avivin protestien poliisivahinkojen ja pidätysten määrä tarkentui</title>
 <description>Israelin poliisin myöhemmän päivityksen mukaan 19.12. Tel Avivin hallituksen vastaisissa protesteissa loukkaantui 43 poliisia ja 45 mielenosoittajaa pidätettiin. Tieto korjaa aiemmassa Aiheseurain-raportissa käytettyä alustavampaa lukua.</description>
 <content:encoded>
 &lt;p&gt;Israelin poliisi ilmoitti 20. joulukuuta julkaistussa päivityksessä, että edellisenä iltana Tel Avivissa järjestetyissä hallituksen vastaisissa mielenosoituksissa loukkaantui 43 poliisia ja 45 ihmistä pidätettiin. Poliisin mukaan 13 loukkaantunutta poliisia kuljetettiin sairaalahoitoon. Magen David Adomin mukaan yhteensä 34 loukkaantunutta vietiin sairaaloihin, heidän joukossaan yhdeksän poliisia. Viranomaiset kertoivat liikenteen palautuneen normaaliksi, kun suljetut tiet oli avattu uudelleen.&lt;/p&gt;
@@ -612,7 +612,7 @@
 &lt;/ul&gt;
 </content:encoded><guid isPermaLink="false">e17fb74d-20e1-438b-8d50-ca588081c60d</guid><pubDate>Sun, 20 Dec 2026 08:12:03 +0200</pubDate></item>
 
-<item><title>Uutisraportti 20.–21.12.2026: Jemenin iskujen uhka laajenee, Ebola-tutkimus etenee ja Yhdysvaltain puolustuslakiesitys kaatuu</title>
+<item><category domain="monitor">uutiset_news-report</category><title>Uutisraportti 20.–21.12.2026: Jemenin iskujen uhka laajenee, Ebola-tutkimus etenee ja Yhdysvaltain puolustuslakiesitys kaatuu</title>
 <description>Huthit ilmoittivat iskeneensä Saudi-Arabian Jeddassa toimivaan kaasuyhtiöön, WHO avasi uuden Ebola-rokotetutkimuksen toimipisteen Iturissa ja Ukraina kertoi Kerchinsalmen sillan rautatieyhteyden vaurioituneen. Yhdysvaltain senaatti ei saanut vuosittaista puolustuspolitiikan lakia etenemään ensimmäistä kertaa 65 vuoteen. Raportti täydentää myös aiemmin käsittelemättä jäänyttä Suomen S2-opetuksen keskustelua.</description>
 <content:encoded>
 &lt;h2&gt;Huthit ilmoittivat iskeneensä Saudi-Arabian kaasuyhtiöön Jeddassa&lt;/h2&gt;
@@ -649,7 +649,7 @@
 &lt;p&gt;Raportointijakso: 20.12.2026 klo 08.11.26 – 21.12.2026 klo 07.55.00 Suomen aikaa. Jemenin, Kongon ja Ukrainan tapahtumat on eroteltu osapuolten väitteistä ja riippumattomasti vahvistetuista tiedoista. Huthien väitteitä Jizanin satamasta ja öljyputken pumppuasemasta ei esitetä vahvistettuina tapahtumina. Kerchinsalmen sillan vaurioita koskeva kuvaus perustuu Ukrainan ilmoitukseen, jota Venäjä ei ollut kommentoinut. Suomen S2-opetuksen osuus on erikseen merkitty aiemmin julkaistuksi mutta aiemmista raporteista puuttuneeksi taustatäydennykseksi.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">b409ee62-b130-4dd5-95e0-7a61186cf1c1</guid><pubDate>Mon, 21 Dec 2026 06:40:16 +0200</pubDate></item>
 
-<item><title>Uutisraportti 21.12.2026: Suomen hoivapalvelut, Turun sataman välikohtaus ja Euroopan turvallisuus</title>
+<item><category domain="monitor">uutiset_news-report</category><title>Uutisraportti 21.12.2026: Suomen hoivapalvelut, Turun sataman välikohtaus ja Euroopan turvallisuus</title>
 <description>Raportti käsittelee Suomen vanhuspalveluissa havaittuja lainvastaisia käytäntöjä, Turun sataman vakavaa välikohtausta, tutkimusrahoitusta sekä Venäjään liitettyjä turvallisuusuhkia Euroopassa. Lisäksi seurataan Ukrainan rintamatilannetta ja Lähi-idän diplomatiaa.</description>
 <content:encoded>
 &lt;h2&gt;Suomi: vanhuspalveluissa havaittiin lainvastaisia käytäntöjä&lt;/h2&gt;
@@ -688,7 +688,7 @@
 &lt;p&gt;Suomessa päivän uutisissa korostuivat julkisten hoivapalvelujen lainmukaisuus, viranomaisten työturvallisuus sekä tutkimuksen ja teknologian rahoitus. Kansainvälisesti Euroopan turvallisuustilanne nousi esiin sekä Serbian räjähdystehdasonnettomuuden tutkinnan että Ukrainaa tukevien puolustusyritysten varautumisen kautta. Ukrainan rintamalta julkaistut aluevaltauksia koskevat tiedot ovat toistaiseksi osapuolen ilmoituksia. Lähi-idässä Israelin uuden pääministerin tuleva tapaaminen Trumpin kanssa on seuraava seurattava diplomaattinen tapahtuma.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">06c176f9-d07c-4d7e-a4bb-aeb256e3b292</guid><pubDate>Mon, 21 Dec 2026 15:50:29 +0200</pubDate></item>
 
-<item><title>Uutisraportti 21.–22.12.2026: Kelan häiriön seuraukset, Suomen maahanmuuttomaksut, YK:n väliaikaisjohtaja ja tekoälypiirien vientivalvonta</title>
+<item><category domain="monitor">uutiset_news-report</category><title>Uutisraportti 21.–22.12.2026: Kelan häiriön seuraukset, Suomen maahanmuuttomaksut, YK:n väliaikaisjohtaja ja tekoälypiirien vientivalvonta</title>
 <description>Raportissa käsitellään Kelan asiointihäiriön vaikutuksia joulun etuusmaksuihin, vuoden 2027 maahanmuuttomaksujen korotuksia, YK:n pääsihteerivalinnan pattitilannetta sekä Yhdysvaltain kongressin yksimielisesti hyväksymää tekoälypiirien vientivalvontalakia.</description>
 <content:encoded>
 &lt;h2&gt;Kelan verkkohäiriö voi siirtää jopa 24 000 asiakkaan tukimaksuja joulun jälkeen&lt;/h2&gt;
@@ -725,7 +725,7 @@
 &lt;p&gt;Kelan palveluhäiriö on päättynyt, mutta sen aiheuttama maksujen viivästyminen koskee osaa asiakkaista. YK:n turvallisuusneuvoston suositus ei vielä ollut yleiskokouksen lopullinen nimityspäätös. Yhdysvaltain vientivalvontalakipaketti odotti presidentin allekirjoitusta. Ukrainan IMF-rahoitusta ja Trumpin sekä Eisenkotin tapaamista koskevat tiedot on esitetty odotettuina tai keskeneräisinä, ei toteutuneina päätöksinä.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">8f05f265-b8ea-419a-964b-84645e60db95</guid><pubDate>Tue, 22 Dec 2026 14:01:44 +0200</pubDate></item>
 
-<item><title>Uutisraportti 22.12.2026: Ukrainan diplomaattinen uudelleenjärjestely ja ICC:n rahoituksen uhka</title>
+<item><category domain="monitor">uutiset_news-report</category><title>Uutisraportti 22.12.2026: Ukrainan diplomaattinen uudelleenjärjestely ja ICC:n rahoituksen uhka</title>
 <description>Raportissa käsitellään Ukrainan presidentin ehdottamia uusia suurlähettiläitä sekä Kansainvälisen rikostuomioistuimen pyrkimystä turvata toimintansa Yhdysvaltain pakotteiden aiheuttamilta pankki- ja rahoitusriskeiltä.</description>
 <content:encoded>
 &lt;h2&gt;Ukraina ehdottaa uusia suurlähettiläitä Yhdysvaltoihin, Britanniaan ja Ranskaan&lt;/h2&gt;
@@ -744,7 +744,7 @@
 &lt;p&gt;&lt;strong&gt;Raportointijakso:&lt;/strong&gt; 22.12.2026 klo 14.01.44–19.59.53 Suomen aikaa. Aiempi uutis-RSS tarkistettiin päällekkäisyyksien varalta. Yhdysvaltain ja Israelin johtajien tapaaminen oli raportin laatimishetkellä vasta tulossa, joten sen tuloksia ei käsitellä toteutuneina. Myös muut ennen raportointijakson alkua julkaistut uutiset jätettiin pois, ellei niihin liittynyt uutta jakson aikaista kehitystä.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">e750d574-8b71-465c-b8ac-0121d0329620</guid><pubDate>Tue, 22 Dec 2026 20:00:44 +0200</pubDate></item>
 
-<item><title>Uutisraportti 22.–23.12.2026: Starshipin historiallinen palautus, Etelä-Korean keskuspankin siirto ja Lähi-idän diplomatia</title>
+<item><category domain="monitor">uutiset_news-report</category><title>Uutisraportti 22.–23.12.2026: Starshipin historiallinen palautus, Etelä-Korean keskuspankin siirto ja Lähi-idän diplomatia</title>
 <description>Raportissa käsitellään SpaceX:n Starship-järjestelmän ensimmäistä täydellistä kiertoratalennon jälkeistä palautusta, Etelä-Korean suunnitelmaa siirtää keskuspankki ja muita valtion laitoksia pois Soulista, Yhdysvaltain ja Israelin johtajien tapaamista sekä Clint Eastwoodin kuolemaa.</description>
 <content:encoded>
 &lt;h2&gt;SpaceX saavutti ensimmäisen kokonaisen kiertorataraketin palautuksen&lt;/h2&gt;
@@ -771,7 +771,7 @@
 &lt;p&gt;&lt;strong&gt;Raportointijakso:&lt;/strong&gt; 22.12.2026 klo 19.59.53 – 23.12.2026 klo 07.18.22 Suomen aikaa. Aiempi uutis-RSS tarkistettiin päällekkäisyyksien varalta. Raporttiin valittiin raportointijakson aikana julkaistut ja olennaisesti uudet kehitykset. Ennen jakson alkua julkaistut uutiset esimerkiksi Ukrainan IMF-rahoituspäätöksestä ja Kiovan iskuista jätettiin pois tämän raportin aikarajauksen vuoksi.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">080734ef-618f-4fa6-8c1b-95fab5edfdd0</guid><pubDate>Wed, 23 Dec 2026 07:20:32 +0200</pubDate></item>
 
-<item><title>Uutisraportti 23.–24.12.2026: Suomen ilmatilaloukkaus, Ukrainan joulutulitauko ja suurvaltojen kauppasopu</title>
+<item><category domain="monitor">uutiset_news-report</category><title>Uutisraportti 23.–24.12.2026: Suomen ilmatilaloukkaus, Ukrainan joulutulitauko ja suurvaltojen kauppasopu</title>
 <description>Raportissa käsitellään Suomen ilmatilassa alas ammuttua tunnistamatonta kohdetta, Venäjän laajoja iskuja Ukrainaan ennen joulutulitaukoa, YK:n väliaikaisen pääsihteerin nimitystä, Yhdysvaltain ja Kiinan kauppasovun jatkoa sekä muita kansainvälisiä turvallisuus- ja humanitaarisia kehityskulkuja.</description>
 <content:encoded>
 &lt;h2&gt;Suomen ilmatilassa alas ammuttu kohde on edelleen tunnistamatta&lt;/h2&gt;
@@ -812,7 +812,7 @@
 &lt;p&gt;&lt;strong&gt;Raportointijakso:&lt;/strong&gt; 23.12.2026 klo 07.18.22 – 24.12.2026 klo 00.47.00 Suomen aikaa. Aiempi uutis-RSS tarkistettiin ennen raportin koostamista. Suomen ilmatilaloukkausta koskevat tiedot on rajattu viranomaisten vahvistamiin havaintoihin; kohteen alkuperää koskevia julkisia arvioita ei ole esitetty tosiasioina. Ukrainan tulitauon toteutumisesta ei tehdä johtopäätöksiä uutishetken keskeneräisten tietojen perusteella. Yhdysvaltain ja Kiinan sopimuksen osalta erotetaan Yhdysvaltain ilmoitus Kiinan erillisestä vahvistuksesta. Raportti kattaa tässä tiedonhaussa varmennetut merkittävät kotimaan ja kansainväliset kehitykset.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">dbf2167d-459d-4b8f-b2b1-d38a2316fe74</guid><pubDate>Thu, 24 Dec 2026 00:48:47 +0200</pubDate></item>
 
-<item><title>Uutisraportti 24.12.2026: Suomen turvallisuus ja tietomurrot, Ukrainan aselepo sekä kansainväliset kriisit</title>
+<item><category domain="monitor">uutiset_news-report</category><title>Uutisraportti 24.12.2026: Suomen turvallisuus ja tietomurrot, Ukrainan aselepo sekä kansainväliset kriisit</title>
 <description>Raportti kokoaa 24.12.2026 aamun uudet kehitykset sekä aiemmista raporteista puuttuneita merkittäviä 22.–23.12. uutisia. Aiheina ovat Suomen turvallisuus, tietomurrot, Ukrainan aselepo, Aasian jännitteet ja humanitaariset kriisit.</description>
 <content:encoded>
 &lt;h2&gt;Suomi ja lähialueet&lt;/h2&gt;
@@ -881,7 +881,7 @@
 &lt;p&gt;&lt;em&gt;Raportin rajaus:&lt;/em&gt; varsinainen seuranta-aika oli 24.12.2026 klo 00.47–07.05 Suomen aikaa. Lisäksi mukana ovat 22.–23.12. julkaistut olennaiset uutiset, joita ei löytynyt aiemmista Aiheseurainen uutisraporteista. Aiemmin raportoiduista aiheista on tuotu mukaan vain uusi kehitysvaihe tai olennainen päivitys.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">fd26c4e8-f4dc-4095-b01b-8b61e7dd83b6</guid><pubDate>Thu, 24 Dec 2026 07:07:06 +0200</pubDate></item>
 
-<item><title>Uutisraportti 24.–25.12.2026: Ukrainan joulutauko, Aasian poliittiset jännitteet ja humanitaariset kriisit</title>
+<item><category domain="monitor">uutiset_news-report</category><title>Uutisraportti 24.–25.12.2026: Ukrainan joulutauko, Aasian poliittiset jännitteet ja humanitaariset kriisit</title>
 <description>Jouluaaton uutiskatsaus käsittelee Ukrainan ja Venäjän joulutauon ensimmäisen päivän kehitystä, Kongon pääkaupungin tulvia, Malesian hallituskriisiä, Etelä-Korean oikeus- ja tietoturvatapauksia sekä muita kansainvälisiä uutisia.</description>
 <content:encoded>
 &lt;h2&gt;Eurooppa ja turvallisuus&lt;/h2&gt;
@@ -950,7 +950,7 @@
 &lt;p&gt;&lt;em&gt;Raportointijakso:&lt;/em&gt; 24.12.2026 klo 07.55.14 – 25.12.2026 klo 00.44.00 Suomen aikaa. Aiempi uutis-RSS tarkistettiin ennen raportin koostamista. Jo aiemmin raportoiduista aiheista on sisällytetty vain uusi kehitysvaihe tai olennainen tilannepäivitys. Ukrainan tulitauon rikkomuksia koskevat väitteet on attribuoitu osapuolille, eikä niitä ole esitetty itsenäisesti vahvistettuina. Kuubaa koskevat tiedot mahdollisista Yhdysvaltain sotilaallisista toimista ovat vahvistamattomia mediaraportteja. Perun maanvyöryä koskeva luku on aiemmin raportoidun tapahtuman päivitys.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">c349ddfa-2917-4304-9353-1862ce43ce74</guid><pubDate>Fri, 25 Dec 2026 00:46:36 +0200</pubDate></item>
 
-<item><title>Uutisraportti 25.12.2026: Ukrainan joulutauko, Japanin turvallisuuslinja ja kansainväliset kriisit</title>
+<item><category domain="monitor">uutiset_news-report</category><title>Uutisraportti 25.12.2026: Ukrainan joulutauko, Japanin turvallisuuslinja ja kansainväliset kriisit</title>
 <description>Joulupäivän uutisissa korostuvat Ukrainan tulitauon tilanne, Japanin puolustus- ja budjettipäätökset, Meta-älylasien myyntikielto, ISS:n korjaustyöt sekä luonnon- ja merionnettomuuksien uudet tiedot.</description>
 <content:encoded>&lt;p&gt;Joulupäivän aamun uutisvirrassa korostuivat Ukrainan joulutauon ensimmäinen tilannepäivitys, Japanin uudet turvallisuus- ja talouspäätökset, Yhdysvaltain puolijohdevientivalvonta, Alankomaiden merkittävä älylasiratkaisu sekä Etelä-Korean merellinen öljyvahinko. Lisäksi raporttiin on otettu muutamia 24. joulukuuta julkaistuja tai tapahtuneita, mutta edellisestä RSS-raportista puuttuneita olennaisia kehityksiä. Ne on päivätty erikseen, jotta ne eivät näyttäydy tämän raportointijakson aikana syntyneinä uutisina.&lt;/p&gt;
 
@@ -1024,7 +1024,7 @@
 &lt;p&gt;Suomen kotimaan uutishauissa ei noussut esiin vastaavan merkittävää uutta valtakunnallista päätöstä tai kriisiä tämän lyhyen raportointijakson aikana. Tavanomaisia joulun aukiolo-, liikenne- ja palvelutiedotteita ei nostettu raporttiin. Epävarmat tai lähteiden kesken ristiriitaiset tiedot on merkitty sellaisiksi.&lt;/p&gt;
 &lt;p&gt;&lt;em&gt;Raportointijakso: 25.12.2026 klo 00.44.00–07.22.05 Suomen aikaa. Raportissa on lisäksi erikseen päivättyjä, edellisestä RSS-julkaisusta puuttuneita olennaisia 24.12. uutisia ja aiempien tapahtumien päivityksiä.&lt;/em&gt;&lt;/p&gt;</content:encoded><guid isPermaLink="false">65cc9100-e821-417d-8b2f-faaa9ca6fbca</guid><pubDate>Fri, 25 Dec 2026 07:28:06 +0200</pubDate></item>
 
-<item><title>Uutisraportti 25.12.2026: Suomen ohjusvälikohtaus, kansainväliset kriisit ja uudet kyberuhat</title>
+<item><category domain="monitor">uutiset_news-report</category><title>Uutisraportti 25.12.2026: Suomen ohjusvälikohtaus, kansainväliset kriisit ja uudet kyberuhat</title>
 <description>Joulupäivän iltapäivän uutisissa nousivat esiin Suomen ilmatilaan päätyneen risteilyohjuksen tunnistaminen ja raivaus, Ukrainan joulutauon rikkomisväitteet, Bangladeshia uhkaava poliittinen jännite, kaksi merkittävää tietomurtoa sekä vakavat onnettomuudet Nigeriassa ja Intiassa. Lisäksi Libya avasi Tripolin kansainvälisen lentoaseman uudelleen ja Suomessa surtiin laulaja Anneli Saaristoa.</description>
 <content:encoded>
 &lt;h2&gt;Suomi tunnisti ilmatilaansa päätyneen kohteen venäläiseksi risteilyohjukseksi&lt;/h2&gt;

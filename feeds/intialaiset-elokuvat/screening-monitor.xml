@@ -6,7 +6,7 @@
     <description>Intialaisten elokuvien näytökset Suomessa</description>
     <language>fi</language>
   
-<item><title>Ramayana: Rise of a Legend – viimeisimmät Suomen näytökset marras–joulukuussa 2026</title>
+<item><category domain="monitor">intialaiset-elokuvat_screening-monitor</category><title>Ramayana: Rise of a Legend – viimeisimmät Suomen näytökset marras–joulukuussa 2026</title>
 <description>Kinoon.fi:n koontitiedoista löytyi 23 aiemmin raportoimatonta näytöstä 17.11.–2.12.2026 Helsingissä, Espoossa, Tampereella, Turussa ja Oulussa. Tulevia intialaisia elokuvanäytöksiä ei löytynyt tarkistetuista ohjelmistoista.</description>
 <content:encoded>
 
@@ -59,7 +59,7 @@
 
 </content:encoded><guid isPermaLink="false">8ebc915c-fb49-497e-8c7e-45fe5ffbe139</guid><pubDate>Wed, 16 Dec 2026 00:05:09 +0200</pubDate></item>
 
-<item><title>Ramayana: Rise of a Legend – yksi aiemmin raportoimaton näytös Helsingissä</title>
+<item><category domain="monitor">intialaiset-elokuvat_screening-monitor</category><title>Ramayana: Rise of a Legend – yksi aiemmin raportoimaton näytös Helsingissä</title>
 <description>Kinoon.fi:n ohjelmistotiedoista löytyi vielä yksi aiemmasta RSS-raportista puuttunut näytös: 3.12.2026 klo 13.50 Kinopalatsi Helsingissä. Näytös on mennyt, eikä sen kielitietoja tai lippulinkkiä voitu enää varmentaa.</description>
 <content:encoded>
 &lt;h2&gt;Ramayana: Rise of a Legend (2026)&lt;/h2&gt;
@@ -77,7 +77,7 @@
 &lt;/ul&gt;
 </content:encoded><guid isPermaLink="false">c6cfe634-cc7e-4d60-90d6-9b567b66b790</guid><pubDate>Thu, 17 Dec 2026 07:51:54 +0200</pubDate></item>
 
-<item><title>Ramayana: Rise of a Legend – näytös Kuopiossa 18.12.2026</title>
+<item><category domain="monitor">intialaiset-elokuvat_screening-monitor</category><title>Ramayana: Rise of a Legend – näytös Kuopiossa 18.12.2026</title>
 <description>Finnkinon ohjelmistosta löytyi uusi näytös: Ramayana: Rise of a Legend perjantaina 18.12. klo 19.00 Scala Kuopiossa. Elokuva esitetään hindiksi englanninkielisin tekstityksin.</description>
 <content:encoded>
 &lt;h2&gt;Ramayana: Rise of a Legend (2026)&lt;/h2&gt;
@@ -94,7 +94,7 @@
 &lt;/ul&gt;
 </content:encoded><guid isPermaLink="false">48c7a015-e1eb-4ab1-85d8-e1234f72ae8c</guid><pubDate>Fri, 18 Dec 2026 06:35:53 +0200</pubDate></item>
 
-<item><title>Intialaisten elokuvien näytökset Suomessa – tilanne 18.12.2026</title>
+<item><category domain="monitor">intialaiset-elokuvat_screening-monitor</category><title>Intialaisten elokuvien näytökset Suomessa – tilanne 18.12.2026</title>
 <description>Koosteessa on yksi tuleva näytös Kuopiossa ja neljä aiemmin raportoimatonta mennyttä näytöstä Vantaalla ja Turussa. Mukana ovat Ramayana: Rise of a Legend, Scene ja Saapasrasvaa (Boot Polish).</description>
 <content:encoded>
 &lt;p&gt;Tarkistus kattaa koko Suomen julkiset elokuvateatteri-, kerho- ja erikoisnäytökset. Löytyi yksi yhä tuleva näytös sekä neljä aiemmin raportoimatonta mennyttä näytöstä noin kuuden viikon ajalta. Aiemmassa näytösfeedissä jo ilmoitettuja 17.11.–2.12. Ramayana-näytöksiä ei toisteta tässä.&lt;/p&gt;
@@ -129,7 +129,7 @@
 &lt;p&gt;&lt;em&gt;Rajaus:&lt;/em&gt; Ramayana-näytös Kuopiossa on Finnkinon virallisen ohjelmiston mukaan edelleen tänään klo 19.00. Vantaan 7.11. ja 9.11. näytökset sekä Turun 16.11. näytös löytyivät vasta jälkikäteen; Vantaan 13.11. lisänäytös perustuu levittäjän julkaisuun. Kielitietoja ei ole päätelty niissä näytöksissä, joissa lähde ei ilmoittanut niitä. Haku kattoi myös pienemmät teatterit ja tapahtumajärjestäjät; muita vahvistettuja tulevia intialaisia elokuvanäytöksiä ei löytynyt.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">2e1e8a80-11ed-4bc9-850b-b169f8d8639c</guid><pubDate>Fri, 18 Dec 2026 07:50:27 +0200</pubDate></item>
 
-<item><title>Athimanoharam – näytös Vantaalla 27.12.2026</title>
+<item><category domain="monitor">intialaiset-elokuvat_screening-monitor</category><title>Athimanoharam – näytös Vantaalla 27.12.2026</title>
 <description>Kino Myyrissä esitetään sunnuntaina 27.12. klo 19.30 Mohanlalin tähdittämä malajalamilainen elokuva Athimanoharam. Näytöksen puhekieli on malajalam ja tekstitys englanniksi.</description>
 <content:encoded>
 &lt;h2&gt;Athimanoharam (അതിമനോഹരം, 2026)&lt;/h2&gt;
@@ -148,7 +148,7 @@
 &lt;/ul&gt;
 </content:encoded><guid isPermaLink="false">81bba99d-4b18-4562-a78d-826dc0b82c21</guid><pubDate>Sat, 19 Dec 2026 06:49:52 +0200</pubDate></item>
 
-<item><title>Intialaisten elokuvien näytökset Suomessa – tilanne 20.12.2026</title>
+<item><category domain="monitor">intialaiset-elokuvat_screening-monitor</category><title>Intialaisten elokuvien näytökset Suomessa – tilanne 20.12.2026</title>
 <description>Suomessa on tällä hetkellä yksi vahvistettu tuleva intialaisen elokuvan näytös: malajalamilainen Athimanoharam esitetään Kino Myyrissä Vantaalla 27. joulukuuta klo 19.30. Uusia aiemmin ilmoittamatta jääneitä menneitä näytöksiä ei löytynyt.</description>
 <content:encoded>
 &lt;p&gt;Koko Suomen elokuvateatterien, tapahtumajärjestäjien ja kolmansien osapuolten näytöstietojen tarkistuksessa löytyi yksi edelleen tuleva intialaisen elokuvan näytös. Aiemmin ilmoitetut menneet näytökset poistetaan tulevien näytösten luettelosta, eikä uusia aiemmin raportoimattomia menneitä näytöksiä löytynyt.&lt;/p&gt;
@@ -172,7 +172,7 @@
 &lt;/ul&gt;
 </content:encoded><guid isPermaLink="false">8905fa5b-d4f8-4dea-b5ea-574ed7da7074</guid><pubDate>Sun, 20 Dec 2026 07:35:06 +0200</pubDate></item>
 
-<item><title>Intialaisten elokuvien näytökset Suomessa – KINGin näytökset Helsingissä ja Athimanoharam Vantaalla</title>
+<item><category domain="monitor">intialaiset-elokuvat_screening-monitor</category><title>Intialaisten elokuvien näytökset Suomessa – KINGin näytökset Helsingissä ja Athimanoharam Vantaalla</title>
 <description>Ajantasaisessa ohjelmistotarkistuksessa on kaksi tulevaa intialaista elokuvaa: KING esitetään Kinopalatsissa Helsingissä 25. ja 31. joulukuuta, ja Athimanoharam Kino Myyrissä Vantaalla 27. joulukuuta. KINGin näytösajat perustuvat kolmannen osapuolen ohjelmistotietoihin.</description>
 <content:encoded>
 &lt;p&gt;Koko Suomen julkisia elokuvateatteri- ja tapahtumanäytöksiä koskevassa tarkistuksessa löytyi kaksi tulevaa intialaista elokuvaa. Aiemmin ilmoitettu Athimanoharam säilyy ajantasaisessa listassa. Uutena ohjelmistotietona löytyi Shah Rukh Khanin tähdittämän KING-elokuvan kaksi näytöstä Helsingissä.&lt;/p&gt;
@@ -203,7 +203,7 @@
 &lt;/ul&gt;
 </content:encoded><guid isPermaLink="false">d1247c1d-1895-4962-8bbd-95746883ac33</guid><pubDate>Tue, 22 Dec 2026 13:53:44 +0200</pubDate></item>
 
-<item><title>Intialaisten elokuvien näytökset Suomessa – KINGin laajentunut ohjelmisto ja Athimanoharam</title>
+<item><category domain="monitor">intialaiset-elokuvat_screening-monitor</category><title>Intialaisten elokuvien näytökset Suomessa – KINGin laajentunut ohjelmisto ja Athimanoharam</title>
 <description>Kinoafishan ohjelmistotieto listaa KINGille päivittäisiä näytöksiä Kinopalatsissa Helsingissä 25.12.–7.1. Kino Myyri vahvistaa Athimanoharamin näytöksen Vantaalla 27.12.</description>
 <content:encoded>&lt;p&gt;Ajantasaisessa ohjelmistotarkistuksessa löytyi kaksi tulevaa intialaista elokuvaa. KINGin ohjelmistoon on tullut aiemmin ilmoitettujen 25.12. ja 31.12. näytösten lisäksi päivittäisiä näytöksiä 26.–30.12. sekä 1.–7.1. Kino Myyrin aiemmin ilmoittama Athimanoharam-näytös säilyy tulevana.&lt;/p&gt;
 &lt;h2&gt;KING (2026)&lt;/h2&gt;
@@ -226,7 +226,7 @@
 &lt;li&gt;&lt;a href="https://www.themoviedb.org/movie/1504729"&gt;TMDB: Athimanoharam&lt;/a&gt; – elokuvan tunniste.&lt;/li&gt;
 &lt;/ul&gt;</content:encoded><guid isPermaLink="false">7f404594-9f4c-4cc0-b713-a35c1a8705bd</guid><pubDate>Tue, 22 Dec 2026 15:23:31 +0200</pubDate></item>
 
-<item><title>Intialaisten elokuvien näytökset Suomessa – KINGin salitieto tarkentui</title>
+<item><category domain="monitor">intialaiset-elokuvat_screening-monitor</category><title>Intialaisten elokuvien näytökset Suomessa – KINGin salitieto tarkentui</title>
 <description>Suomessa on edelleen kolme vahvistettua KING-näytöstä Helsingissä ja yksi Athimanoharam-näytös Vantaalla. KINGin 26.12. näytökselle löytyi nyt salitieto Sali 9 sekä suora lipunmyyntitunniste; muita uusia näytöksiä ei löytynyt.</description>
 <content:encoded>
 &lt;p&gt;Koko Suomen julkisten elokuvateatteri-, tapahtuma- ja erikoisnäytösten tarkistuksessa ei löytynyt uusia intialaisten elokuvien näytösaikoja aiempaan feediin nähden. Aiemmin ilmoitettujen näytösten tietoihin löytyi kuitenkin olennainen tarkennus: KINGin 26. joulukuuta Helsingissä järjestettävälle näytökselle löytyivät sali ja Finnkinon yksittäinen lipunmyyntitunniste. Alla on ajantasainen luettelo edelleen vahvistetuista tulevista näytöksistä.&lt;/p&gt;
@@ -265,7 +265,7 @@
 &lt;/ul&gt;
 </content:encoded><guid isPermaLink="false">7f2d15df-fe07-4725-ba2d-92c4d1123bae</guid><pubDate>Wed, 23 Dec 2026 20:04:14 +0200</pubDate></item>
 
-<item><title>KING – aiemmin kadonneiden näytösaikojen palautuminen 27.12.2026–7.1.2027</title>
+<item><category domain="monitor">intialaiset-elokuvat_screening-monitor</category><title>KING – aiemmin kadonneiden näytösaikojen palautuminen 27.12.2026–7.1.2027</title>
 <description>Kinoafishan ajantasaisessa ohjelmistossa näkyvät jälleen KINGin aiemmin listauksesta kadonneet päivittäiset näytökset 27.–30.12.2026 ja 1.–7.1.2027 Finnkino Kinopalatsissa Helsingissä. Tieto perustuu kolmannen osapuolen ohjelmistoon; näytöksiä ei tulkita peruutetuiksi.</description>
 <content:encoded>
 &lt;h2&gt;KING (2026)&lt;/h2&gt;

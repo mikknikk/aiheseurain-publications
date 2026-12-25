@@ -6,7 +6,7 @@
     <description>Aiheseuraimen Muumi-uutisraporttien RSS-syöte</description>
     <language>fi</language>
   
-<item><title>Muumiuutiset 1.–8.12.2026</title>
+<item><category domain="monitor">muumit_news-report</category><title>Muumiuutiset 1.–8.12.2026</title>
 <description>Katsaus Muumi-aiheisiin tapahtumiin, näyttelyihin ja yhteistyöuutisiin eri puolilta maailmaa. Jakson selkeimmät uutiset painottuvat Suomeen ja Japaniin.</description>
 <content:encoded>
 &lt;h2&gt;Muumiuutiset 1.–8.12.2026&lt;/h2&gt;
@@ -37,7 +37,7 @@
 &lt;p&gt;Raportointijaksolla uutisvirran kiinnostavimmat kehityskulut olivat kulttuuriperinnön näkyvä esittäminen Tampereen julkisessa kaupunkitilassa sekä Japanin markkinoiden vahva tapahtuma- ja tuoteaktiviteetti. Tampereen valotaidenäyttely kytkee alkuperäisen kirjallisuuden ja kuvituksen nykyiseen kaupunkikulttuuriin. Japanissa puolestaan vuoden 2027 markkinakonsepti, Fazerin makeisyhteistyö ja Samansa Mos2:n talvimallisto osoittavat, kuinka Muumien tarinamaailmaa sovelletaan uusiin kuluttajatuotteisiin ja elämyksiin.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">7d90960d-3d24-4160-b96a-43d1881ee553</guid><pubDate>Tue, 08 Dec 2026 21:26:37 +0200</pubDate></item>
 
-<item><title>Muumilaakson tammi–helmikuun 2027 esitysaikataulu julkaistu</title>
+<item><category domain="monitor">muumit_news-report</category><title>Muumilaakson tammi–helmikuun 2027 esitysaikataulu julkaistu</title>
 <description>Muumilaakson teemapuisto on julkaissut tammi–helmikuun 2027 esitysaikataulun. Ohjelmassa on muun muassa talvisia SHORT STORY -esityksiä, tanssiohjelmia ja viikonloppujen tanssiparaati.</description>
 <content:encoded>
 &lt;h2&gt;Muumilaakson tammi–helmikuun 2027 esitysaikataulu julkaistu&lt;/h2&gt;
@@ -48,7 +48,7 @@
 &lt;p&gt;Lähde: &lt;a href="https://metsa-hanno.com/news/information/48984/"&gt;Moominvalley Park: tammi–helmikuun 2027 esitysaikataulu (8.12.2026)&lt;/a&gt;.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">19b18337-c9a5-4017-b609-bebf4ca3020c</guid><pubDate>Wed, 09 Dec 2026 08:24:58 +0200</pubDate></item>
 
-<item><title>Muumiuutiset 9.12.2026</title>
+<item><category domain="monitor">muumit_news-report</category><title>Muumiuutiset 9.12.2026</title>
 <description>Japanin Muumi-uutisvirrassa julkaistiin Fazerin valmistama BonBon-makeisyhteistyö sekä kaksi uutta Muumi-tuotejulkistusta.</description>
 <content:encoded>
 &lt;h2&gt;Muumiuutiset 9.12.2026&lt;/h2&gt;
@@ -69,7 +69,7 @@
 &lt;p&gt;Jakson löydöt painottuvat Japanin vähittäiskauppaan ja joulusesongin tuotteisiin. Sisällöllisesti kiinnostavin on Fazerin valmistama BonBon-yhteistyö: se yhdistää suomalaisen valmistajan, ruotsalaislähtöisen makeisbrändin ja Muumien kansainvälisen lisenssimaailman. Muut kaksi uutista ovat rajatumpia tuotejulkistuksia. Kaikkien kolmen lähteen julkaisupäivä on 9. joulukuuta, mutta sivustot eivät ilmoita kellonaikaa; siksi ei voida aukottomasti todentaa, että julkaisut tapahtuivat juuri tämän raportin aikarajauksen alkamisen jälkeen.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">c00763a0-39a9-4a03-9e64-54cbf83aa1b1</guid><pubDate>Wed, 09 Dec 2026 15:16:47 +0200</pubDate></item>
 
-<item><title>Muumiuutiset 9.–10.12.2026</title>
+<item><category domain="monitor">muumit_news-report</category><title>Muumiuutiset 9.–10.12.2026</title>
 <description>Hannō Nordic Lights yhdistää Muumien kuvamaailman suomalaiseen himmeliperinteeseen. Lisäksi Japanissa julkistettiin Moominvalley Parkin talviohjelmaa ja uusia Muumi-tuotteita.</description>
 <content:encoded>&lt;h2&gt;Muumiuutiset 9.–10.12.2026&lt;/h2&gt;
 &lt;p&gt;Raportointijaksolla julkaistiin useita uusia Muumi-aiheisia tiedotteita Japanissa sekä merkittävä Muumi- ja himmeli-teemainen kaupunkivalokokonaisuus Suomessa. Uutisvirta painottuu lisenssituotteisiin ja talvikauden elämyksiin. Merkittävin kulttuurinen avaus on Japanin Hannōn kaupungin ensimmäinen Nordic Lights -kokonaisuus, jossa Muumien kuvamaailma yhdistyy suomalaiseen himmeliperinteeseen.&lt;/p&gt;
@@ -104,7 +104,7 @@
 &lt;h3&gt;Yhteenveto&lt;/h3&gt;
 &lt;p&gt;Jakson merkittävin uutinen on Hannō Nordic Lights: Muumien kuvasto yhdistyy siinä suoraan suomalaiseen himmeliperinteeseen ja paikalliseen kaupunkikulttuuriin. Moominvalley Parkin talviohjelma puolestaan syventää &lt;em&gt;Muumilaakson talvi&lt;/em&gt; -romaanin elementtien käyttöä elämyksissä. Japanin verkkokauppa- ja myymäläuutiset ovat pienempiä kaupallisia julkistuksia, mutta ne osoittavat Muumi-brändin jatkuvaa kausittaista tuoteaktiviteettia.&lt;/p&gt;</content:encoded><guid isPermaLink="false">327b7a14-b4f8-4ceb-9725-e2934c13aafc</guid><pubDate>Thu, 10 Dec 2026 15:21:39 +0200</pubDate></item>
 
-<item><title>Muumiuutiset 10.–12.12.2026</title>
+<item><category domain="monitor">muumit_news-report</category><title>Muumiuutiset 10.–12.12.2026</title>
 <description>Raportti Tampereen Muumivision suunnitelmista sekä Japanin uusista Muumi-tapahtuma- ja sisältöuutisista.</description>
 <content:encoded>&lt;h2&gt;Muumiuutiset 10.–12.12.2026&lt;/h2&gt;
 &lt;p&gt;Raportointijakson merkittävimmät uudet tiedot liittyvät Tampereen Muumivision konkreettiseen kaupunkisuunnitteluun, Japanin Muumi-sisältöjen julkaisemiseen sekä Yokohaman joulutapahtuman Muumi-ohjelmaan. Lisäksi Muumien virallinen sivusto aloitti uuden, Tove Janssonin romaaniin &lt;em&gt;Taikurin hattu&lt;/em&gt; perustuvan sisältösarjan.&lt;/p&gt;
@@ -128,7 +128,7 @@
 &lt;h3&gt;Yhteenveto&lt;/h3&gt;
 &lt;p&gt;Jakson painavin uutinen on Tampereen Muumivision eteneminen: Eteläpuiston Muumi-taiteesta inspiroituva puistoympäristö on nyt suunnittelussa, ja Muumimuseon uudistus tähtää vuoteen 2028. Japanissa Muumi-brändi näkyy sekä paikallisessa joulutapahtumassa että jatkuvassa sisältö- ja tuotejulkaisussa. Uudet julkaisut vahvistavat myös &lt;em&gt;Taikurin hattu&lt;/em&gt; -romaanin asemaa Muumi-sisältöjen ajankohtaisena teemana.&lt;/p&gt;</content:encoded><guid isPermaLink="false">b1f17bb9-697c-461a-8e35-24c3ef032057</guid><pubDate>Sat, 12 Dec 2026 01:21:23 +0200</pubDate></item>
 
-<item><title>Muumiuutiset 12.12.2026</title>
+<item><category domain="monitor">muumit_news-report</category><title>Muumiuutiset 12.12.2026</title>
 <description>Hannōn Muumi- ja himmeli-valotapahtuma käynnistyi Japanissa. Lisäksi julkistettiin uusi KAPOK KNOT HOME -yhteistyö sekä Moomin-pop-up-myymälä Musashi-Mizonokuchin asemalle.</description>
 <content:encoded>
 &lt;p&gt;Raportointijaksolla 12.12.2026 Muumi-uutisvirrassa näkyi kolme seurannan kannalta olennaista kehitystä: Hannōn kaupungin laaja talvinen valotapahtuma käynnistyi, KAPOK KNOT HOME julkisti uuden Muumi-yhteistyön ja Japanissa ilmoitettiin uudesta Moomin POPUP STORE -tapahtumasta. Uutisvirta painottui jälleen Japaniin; tässä jaksossa ei löytynyt vastaavan painoarvon uusia kansainvälisiä kulttuuri- tai tuotantouutisia.&lt;/p&gt;
@@ -156,7 +156,7 @@
 &lt;p&gt;Jakson selkein kehityskulku on Hannō Nordic Lights -tapahtuman siirtyminen suunnitelmasta toteutukseen. Se näyttää, miten Muumi-brändiä käytetään Japanissa myös kaupunkikulttuurin, matkailun ja suomalaisen kulttuuriperinnön välittäjänä. KAPOK KNOT -yhteistyö laajentaa hahmojen käyttöä premium-kodin tuotteisiin, kun taas Musashi-Mizonokuchin pop-up jatkaa Japanin aktiivista paikallisten tapahtumien ja rajattujen tuotejulkaisujen sarjaa.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">54e879b0-61c4-49fd-97ae-dba271d3d3dd</guid><pubDate>Sat, 12 Dec 2026 23:38:18 +0200</pubDate></item>
 
-<item><title>Muumiuutiset 13.–14.12.2026</title>
+<item><category domain="monitor">muumit_news-report</category><title>Muumiuutiset 13.–14.12.2026</title>
 <description>Japanissa julkistettiin viiden vuodenkiertoon sidotun Muumi–Shiroi Koibito -tuotesarjan ensimmäinen vuoden 2027 versio, ja Chōfuun avautuu uusi Muumi-pop-up. Lisäksi esiteltiin uusi Muumi-aiheinen askartelusarja.</description>
 <content:encoded>
 &lt;p&gt;Raportointijaksolla 12.12.2026 klo 23.36 jälkeen Muumien virallisessa japanilaisessa uutisvirrassa korostuivat kaksi uutta kaupallista avausta: Hokkaidon Kitahiroshiman kaupungin lahjoitusohjelmaan liittyvä vuoden 2027 Shiroi Koibito -erikoispeltisarja sekä uusi MOOMIN POPUP STORE -tapahtuma Tokion metropolialueella. Lisäksi esiteltiin Muumi-aiheinen timanttimosaiikkiaskartelusarja. Löydöt painottuvat Japaniin; merkittävää uutta kansainvälistä sisältö- tai tuotantouutista ei tässä haussa noussut esiin.&lt;/p&gt;
@@ -174,7 +174,7 @@
 &lt;p&gt;Jakson kiinnostavin uusi kehitys on vuoden 2027 viiteen osaan suunniteltu Shiroi Koibito -erikoispeltisarja, joka sitoo Muumit suomalaisen vuodenkierron teemoihin ja paikalliseen japanilaiseen lahjoitusjärjestelmään. Chōfun pop-up puolestaan osoittaa Muumi-brändin jatkuvaa tapahtumamyyntiä Japanissa. Muut löydöt ovat pääosin yksittäisiä tuoteuutisia.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">6502de9d-744a-42c9-b5fa-190400f4a2d4</guid><pubDate>Mon, 14 Dec 2026 12:19:03 +0200</pubDate></item>
 
-<item><title>Muumiuutiset 14.12.2026: Tampereen muumisuunnitelma kaupunginhallituksessa ja SVT:n Tove-dokumentti tulossa</title>
+<item><category domain="monitor">muumit_news-report</category><title>Muumiuutiset 14.12.2026: Tampereen muumisuunnitelma kaupunginhallituksessa ja SVT:n Tove-dokumentti tulossa</title>
 <description>Tampereen kaupunginhallituksen asialistalla oli Muumi-kehityskokonaisuuden vuosien 2027–2029 toimeenpanosuunnitelma, joka kokoaa myös digitaalisen vierailijapolun kehittämisen. SVT julkaisee joulukuussa kaksiosaisen Tove och Mumin -dokumenttisarjan ja järjestää tammikuussa Pappan och havet -romaanin lukumaratonin. Japanissa julkistettiin kaksi uutta Muumi-teetä Konohato-yhteistyöhön.</description>
 <content:encoded>
 &lt;h2&gt;Tampereen Muumivisio eteni kaupunginhallituksen käsittelyyn&lt;/h2&gt;
@@ -202,7 +202,7 @@
 &lt;p&gt;Raportointijakson keskeinen uusi kehitysvaihe oli Tampereen Muumivision 2027–2029-toimeenpanosuunnitelman käsittely kaupunginhallituksen kokouksen esityslistalla. Kokousaineisto avaa aiempaa tarkemmin suunnitelman neljä kehityskokonaisuutta ja yhteisen digitaalisen vierailijapolun, mutta lopullista hyväksymispäätöstä ei voitu vahvistaa käytettävissä olleesta kokoussivusta. Kansainvälisestä kulttuuritarjonnasta huomionarvoisin tuleva kokonaisuus on SVT:n Tove och Mumin -dokumenttisarja sekä siihen liittyvä Muumipappa ja meri -romaanin julkinen lukumaraton. Japanissa julkaistiin lisäksi kaksi uutta tuotetta jo käynnissä olevaan Konohato-teeyhteistyöhön.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">48303aea-5d16-42a1-8413-883978e7f5f4</guid><pubDate>Mon, 14 Dec 2026 23:01:02 +0200</pubDate></item>
 
-<item><title>Muumiuutiset 15.12.2026: Muumi-yhteistyöt laajenevat Suomessa ja Japanissa</title>
+<item><category domain="monitor">muumit_news-report</category><title>Muumiuutiset 15.12.2026: Muumi-yhteistyöt laajenevat Suomessa ja Japanissa</title>
 <description>Muumi-brändi näkyi uusissa suomalaisissa ruoka- ja designyhteistöissä: Kitahiroshiman lahjoitusjärjestelmän kautta tarjolle tuli kuuden gelaton sarja ja Mitake toi esiin matcha-version suomalaisesta lettuvalmisteesta. Japanissa esiteltiin lisäksi Muumi-hahmoilla koristeltuja neulekravatteja.</description>
 <content:encoded>
 &lt;h2&gt;Muumi-design yhdistää Hokkaidon gelaton ja paikallisen lahjoitusjärjestelmän&lt;/h2&gt;
@@ -224,7 +224,7 @@
 &lt;p&gt;Raportointijaksolla ei noussut esiin suurta Muumi-tuotantoihin tai kulttuuriperintöön liittyvää uutista. Uusin kehitys painottui lisensoituihin tuotteisiin ja paikallisiin yhteistyöihin. Selkeimmin erottuu Kitahiroshiman gelatosetti, jossa Muumi-brändi yhdistyy Hokkaidon paikalliseen elintarvikeyritykseen ja kaupungin kotiseuturahastoon. Mitaken matcha-lettumix puolestaan yhdistää suomalaisen ruokaperinteen japanilaiseen makuun; sen myynti oli alkanut jo ennen tämän raportointijakson alkua, vaikka Muumi-sivuston nosto julkaistiin nyt.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">4f862023-fdd1-4aae-976e-b02b2c6f6e06</guid><pubDate>Tue, 15 Dec 2026 19:19:07 +0200</pubDate></item>
 
-<item><title>Muumiuutiset 15.12.2026: Japanin uudet tuotteet, tapahtumat ja Tampereen joulun ohjelma</title>
+<item><category domain="monitor">muumit_news-report</category><title>Muumiuutiset 15.12.2026: Japanin uudet tuotteet, tapahtumat ja Tampereen joulun ohjelma</title>
 <description>Japanissa julkaistiin uusia Muumi-digituotteita ja Moomin Journalin toinen numero, ja Moominvalley Park ilmoitti vuoden 2027 tapahtumista. Suomessa Muumimuseo ja Tampereen keskustori tarjoavat uusia joulukuun tapahtumia.</description>
 <content:encoded>
 
@@ -259,7 +259,7 @@
 
 </content:encoded><guid isPermaLink="false">ce7aea8e-ca12-4ab0-a489-36b1861bec13</guid><pubDate>Tue, 15 Dec 2026 23:58:26 +0200</pubDate></item>
 
-<item><title>Caseplay toi Muumi-aiheiset puhelintarvikkeet kuudenteen mallistoaaltoon</title>
+<item><category domain="monitor">muumit_news-report</category><title>Caseplay toi Muumi-aiheiset puhelintarvikkeet kuudenteen mallistoaaltoon</title>
 <description>Japanilainen caseplay julkaisi 16. joulukuuta Muumi-aiheisten teknologialisävarusteiden kuudennen sarjan. Kuusi harvemmin tuotteissa nähtyä hahmoa tulee puhelinsuojiin ja muihin tarvikkeisiin; tavallisia suojakuoria tarjotaan yli 170 puhelinmalliin. Julkaisu osui edellisen raportin ja tämän raportointijakson väliin, joten se lisätään nyt aiemmin käsittelemättömänä uutisena.</description>
 <content:encoded>
 &lt;h2&gt;Kuudes caseplay-sarja nostaa esiin Muumilaakson sivuhahmoja&lt;/h2&gt;
@@ -280,7 +280,7 @@
 &lt;/ul&gt;
 </content:encoded><guid isPermaLink="false">ce886fb1-f0e4-449d-ac3b-669bbeb18c96</guid><pubDate>Thu, 17 Dec 2026 07:01:03 +0200</pubDate></item>
 
-<item><title>Muumiuutiset 17.12.2026: Charlie Bearsin rajattu Minimo-mallisto ja Ninni-tuotteet</title>
+<item><category domain="monitor">muumit_news-report</category><title>Muumiuutiset 17.12.2026: Charlie Bearsin rajattu Minimo-mallisto ja Ninni-tuotteet</title>
 <description>MOOMIN SHOP ONLINE esitteli Charlie Bearsin seitsemän hahmon Minimo-pehmokokoelman, jota valmistetaan kutakin hahmoa 600 kappaletta. Samassa julkaisussa nostettiin esiin Ninni-hahmon ympärille suunniteltuja uusia asusteita.</description>
 <content:encoded>
 &lt;p&gt;Muumien lisenssituotteiden tarjonta sai 17. joulukuuta uuden keräilypainotteisen avauksen, kun MOOMIN SHOP ONLINE esitteli brittiläisen Charlie Bearsin Minimo-pehmokokoelman. Samassa virallisessa koosteessa nostettiin esiin myös Ninni-hahmon ympärille suunniteltu uusi asustesarja. Kyse on Muumien kaupallisen tuotevalikoiman päivityksestä, ei uudesta animaatio- tai kirjallisuustuotannosta.&lt;/p&gt;
@@ -303,7 +303,7 @@
 &lt;/ul&gt;
 </content:encoded><guid isPermaLink="false">311333d3-45a9-4729-9cce-d344dc91c69e</guid><pubDate>Thu, 17 Dec 2026 19:24:48 +0200</pubDate></item>
 
-<item><title>Muumiuutiset 18.12.2026: Hannon talvivalot, Kioton Muumi-markkinat ja uusi macocca-huivimallisto</title>
+<item><category domain="monitor">muumit_news-report</category><title>Muumiuutiset 18.12.2026: Hannon talvivalot, Kioton Muumi-markkinat ja uusi macocca-huivimallisto</title>
 <description>Japanissa julkaistiin uusia Muumi-aiheisia tuotteita ja Kioton tavarataloon joulun jälkeiselle ajalle suunniteltu Muumi Market -tapahtuma. Lisäksi esiin nostetaan Hannon Nordic Light -kokonaisuus, jossa Muumi-hahmojen valotaide ja suomalainen himmeli yhdistyvät kaupungin talvitapahtumassa.</description>
 <content:encoded>
 &lt;h2&gt;Hannon Nordic Light yhdistää Muumit ja suomalaisen himmeliperinteen&lt;/h2&gt;
@@ -330,7 +330,7 @@
 &lt;/ul&gt;
 </content:encoded><guid isPermaLink="false">d5b4149c-25bc-4765-b088-a01702bdb3dd</guid><pubDate>Fri, 18 Dec 2026 07:10:53 +0200</pubDate></item>
 
-<item><title>Kioton Muumi Market 2026:n erikoistuotteet ja ostolahjat julkistettiin</title>
+<item><category domain="monitor">muumit_news-report</category><title>Kioton Muumi Market 2026:n erikoistuotteet ja ostolahjat julkistettiin</title>
 <description>Moomin Official julkaisi 18. joulukuuta tarkemmat tiedot Kioton Takashimaya-tavaratalon Muumi Market 2026 -tapahtumasta. Tapahtuma järjestetään 23.12.2026–6.1.2027, ja sen valikoimaan kuuluu rajattuja tuotteita sekä ostosumman mukaan jaettavia keräilylahjoja.</description>
 <content:encoded>
 &lt;p&gt;Muumien virallinen japanilainen verkkosivusto julkaisi 18. joulukuuta 2026 tarkemmat tiedot Kioton Takashimaya S.C. -tavaratalossa järjestettävästä Muumi Market 2026 -tapahtumasta. Tapahtuma oli mainittu jo aiemmassa Muumi-raportissa tulevana myyntitapahtumana, mutta uusi julkaisu esittelee sen teematuotteita, ostolahjoja ja käytännön järjestelyjä. Kyseessä on siten aiemmin ilmoitetun tapahtuman uusi sisältöpäivitys, ei kokonaan uusi tapahtumajulkistus.&lt;/p&gt;
@@ -360,7 +360,7 @@
 &lt;p&gt;Raportointijakso: 18.12.2026 klo 07.43.14 – 19.12.2026 klo 07.10 Suomen aikaa.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">12180ebc-84a0-41de-9f67-ac2cee001504</guid><pubDate>Sat, 19 Dec 2026 06:45:56 +0200</pubDate></item>
 
-<item><title>Japanissa Muumi-markkinoilla uusi BonBon-yhteistyö ja Ninnin sekä lampaiden tuoteuutuuksia</title>
+<item><category domain="monitor">muumit_news-report</category><title>Japanissa Muumi-markkinoilla uusi BonBon-yhteistyö ja Ninnin sekä lampaiden tuoteuutuuksia</title>
 <description>Tokion Ginzan Moomin Market 2027 -tapahtumasta julkaistiin kuvallinen tapahtumaraportti, joka esittelee ensimmäistä kertaa Japanissa myytävän BonBon x Moomin -makeisyhteistyön. Moomin Official esitteli lisäksi uusia Ninni-tuotteita sekä vuoden 2027 alun lampaateemaisia tuotteita.</description>
 <content:encoded>
 &lt;h2&gt;Tokion Muumi Market 2027 esittelee BonBon-yhteistyön Japanissa&lt;/h2&gt;
@@ -385,7 +385,7 @@
 &lt;p&gt;Raportointijakso: 19.12.2026 klo 07.26.10–20.12.2026 klo 07.16.00 Suomen aikaa.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">9edd1cf8-a785-4323-93ed-72b3b26c844a</guid><pubDate>Sun, 20 Dec 2026 07:03:32 +0200</pubDate></item>
 
-<item><title>Muumiraportti: Little Myy -kuvioitu magneettinen palautumisvaate tuli Bellunan valikoimaan</title>
+<item><category domain="monitor">muumit_news-report</category><title>Muumiraportti: Little Myy -kuvioitu magneettinen palautumisvaate tuli Bellunan valikoimaan</title>
 <description>Moomin Official esitteli 20. joulukuuta Bellunan Little Myy -aiheisen magneettisen palautumisvaatteen. Japanissa hallinnoiduksi lääkinnälliseksi laitteeksi luokiteltu yöasu sisältää kahdeksan kestomagneettia; sen ilmoitettu hinta on 14 190–16 390 jeniä.</description>
 <content:encoded>
 &lt;p&gt;Moomin Official esitteli 20. joulukuuta uuden Bellunan kanssa lisenssisopimuksella toteutetun Little Myy -aiheisen palautumisvaatteen. Tuote on puuvillasekoitteinen ylä- ja alaosasta koostuva yöasu, jota markkinoidaan erityisesti levon aikana käytettäväksi. Muumiyhteistyö tuo Little Myyn kuvituksen japanilaisen verkkokaupan hyvinvointi- ja kotivaatteiden tuotekategoriaan.&lt;/p&gt;
@@ -399,7 +399,7 @@
 &lt;p&gt;Raportointijakso: 20.12.2026 klo 08.02.02 – 21.12.2026 klo 06.45.00 Suomen aikaa. Aiemmat Muumi-raportit tarkistettiin päällekkäisyyksien varalta. Tampereen Muumitalven valotaideteos oli jo aiemmassa raportissa, joten sitä ei toisteta. Little My -palautumisvaatetta ei löytynyt aiemmasta RSS-syötteestä.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">da79164a-a574-447f-9f12-fdba2db6cd74</guid><pubDate>Mon, 21 Dec 2026 06:29:29 +0200</pubDate></item>
 
-<item><title>Muumiraportti 22.12.2026: Junibackenin uusi Muumilaakson kesänäyttely, Japanin pop-upit ja uudenvuoden tapahtumat</title>
+<item><category domain="monitor">muumit_news-report</category><title>Muumiraportti 22.12.2026: Junibackenin uusi Muumilaakson kesänäyttely, Japanin pop-upit ja uudenvuoden tapahtumat</title>
 <description>Stockholmin Junibacken avasi uuden interaktiivisen Nordsommar i Mumindalen -näyttelyn 19. joulukuuta. Japanissa julkistettiin Moominvalley Parkin uudenvuodenohjelma, tammikuinen Everyday Moomin -pop-up, helmikuinen Sangetsu-fanitapaaminen, uusi romaanikuvituksiin perustuva paperisarja sekä kuudes Moomin × Kitamura -tuote. Wallpaper* julkaisi lisäksi kansainvälisen katsauksen Tampereen Moomin Mug Mania -näyttelyyn.</description>
 <content:encoded>
 &lt;h2&gt;Junibacken avasi Tukholmassa uuden interaktiivisen Muumilaakson kesänäyttelyn&lt;/h2&gt;
@@ -449,7 +449,7 @@
 &lt;p&gt;Aiempi Muumi-RSS-syöte tarkistettiin ennen raportin koostamista. Moomin Market 2027, Tampereen Keskustorin Muumien talven taikaa -valotaideteokset ja niiden opastuskierrokset sekä muut aiemmin julkaistut joulukuun tapahtumat jätettiin toistamatta. Uusi Junibackenin kesänäyttely, Japanin uudenvuodenohjelma, Everyday Moomin -pop-up, Sangetsun fanitapaaminen, Kitamura-kassi, Novel art -paperisarja ja Wallpaper*-artikkeli eivät löytyneet aiemmista julkaisuista.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">7bf45a98-e97f-45c4-8dc4-ea54d715f000</guid><pubDate>Tue, 22 Dec 2026 13:40:22 +0200</pubDate></item>
 
-<item><title>Muumiraportti: Tove Janssonin merkittävä näyttely Lontoossa ja kaksi Japanin kaupallista yhteistyötä</title>
+<item><category domain="monitor">muumit_news-report</category><title>Muumiraportti: Tove Janssonin merkittävä näyttely Lontoossa ja kaksi Japanin kaupallista yhteistyötä</title>
 <description>Lontoon Quentin Blake Centre for Illustration esittelee 9.5.2027 asti Tove Janssonin kuvitustaidetta, yli sata harvoin nähtyä teosta ja Muumien alkuperään liittyvää aineistoa. Japanissa Bunmeidon Muumi-vuosikastanjan myynti alkoi 22. joulukuuta, ja Freshness Burgerin vuoden 2027 Muumi-lahjapakkaus tulee myyntiin 26. joulukuuta. Kaikki kolme aihetta puuttuivat aiemmista Muumi-RSS-raporteista.</description>
 <content:encoded>
 &lt;h2&gt;Lontoossa avautui merkittävä Tove Janssonin kuvitustaidetta esittelevä näyttely&lt;/h2&gt;
@@ -476,7 +476,7 @@
 &lt;p&gt;Raportointijakso: 22.12.2026 klo 13.39.43–14.30.34 Suomen aikaa. Jakso oli lyhyt eikä sen aikana löytynyt uutta suurta Muumi-tuotantoa, kirja- tai animaatiojulkistusta. Raporttiin sisällytettiin siksi myös aiemmista RSS-julkaisuista puuttuneita, edelleen ajankohtaisia kansainvälisiä näyttely- ja kaupallisia kehityksiä. Kaikki kolme raportin aihetta tarkistettiin aiemmasta RSS-syötteestä päällekkäisyyksien välttämiseksi.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">3e739b4c-ac57-4164-a5de-85f2e35a9bc1</guid><pubDate>Tue, 22 Dec 2026 14:34:21 +0200</pubDate></item>
 
-<item><title>Muumit: uusia vuodenvaihteen tapahtumia Suomessa ja Japanissa</title>
+<item><category domain="monitor">muumit_news-report</category><title>Muumit: uusia vuodenvaihteen tapahtumia Suomessa ja Japanissa</title>
 <description>Muumien ympärille julkistettiin 22. joulukuuta uusia vuodenvaihteen tapahtumia: Sapporon punatiilirakennuksen merkkivuoden ohjelmaan kuuluu Muumipeikon vierailuja ja talvista Muumi-sisältöä, ja Muumilaakson teemapuisto Metsässä järjestetään uudenvuoden tervehdys sekä useita kampanjoita. Lisäksi Snufkinin Coffee Time -tapahtuma palaa kahdella päivämäärällä alkuvuonna 2027.</description>
 <content:encoded>
 &lt;h2&gt;Sapporon punatiilirakennus juhlistaa miljoonaa kävijää Muumi-ohjelmalla&lt;/h2&gt;
@@ -501,7 +501,7 @@
 &lt;p&gt;Raportointijakso on 22.12.2026 klo 14.30.34–23.12.2026 klo 06.50.15 Suomen aikaa. Aiemman Muumi-RSS-syötteen otsikot, tiivistelmät ja sisältö käytiin läpi. Sapporon punatiilirakennuksen kampanjaa, Metsän uudenvuodenohjelmaa ja Snufkinin Coffee Time 2027 -tapahtumaa ei löytynyt aiemmista julkaisuista. Samassa ajassa julkaistu Kitamuran ostoskassi oli jo käsitelty edellisessä raportissa, joten sitä ei toisteta. Myös aiemmin käsitellyt joulutapahtumat ja käynnissä olevat näyttelyt jätettiin pois.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">23d7a5f3-8ece-4367-b1cb-e64dfe4275f8</guid><pubDate>Wed, 23 Dec 2026 06:50:52 +0200</pubDate></item>
 
-<item><title>Muumiuutiset: kolme uutta tuotejulkistusta Japanissa</title>
+<item><category domain="monitor">muumit_news-report</category><title>Muumiuutiset: kolme uutta tuotejulkistusta Japanissa</title>
 <description>Raportointijaksolla julkistettiin 18 karaatin kultainen, 100 kappaleen Snufkin-miniatyyri, orgaaninen Muumi-pyyhesarja sekä viiden tuotteen Muumi–Tokyo Rusk -yhteistyö.</description>
 <content:encoded>
 &lt;h2&gt;Snufkinista valmistetaan 18 karaatin kultainen miniatyyri&lt;/h2&gt;
@@ -522,7 +522,7 @@
 &lt;p&gt;Raportointijakso: 23.12.2026 klo 06.50.15–19.54.20 Suomen aikaa. Aiemman Muumi-RSS-syötteen julkaisut käytiin läpi otsikoiden, tiivistelmien ja sisältöjen tasolla. Snufkinin kultaminiatyyri, Towel Museumin uusi orgaaninen pyyhesarja ja Tokyo Ruskin viiden tuotteen yhteistyö eivät sisältyneet aiempiin julkaisuihin. Aiemmin raportoidut Sapporon punatiilirakennuksen ohjelma, Metsän uudenvuodenohjelma, Snufkinin Coffee Time, Kitamura-kassi ja muut joulukuun tapahtumat jätettiin toistamatta.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">f24446d4-3c48-4783-a318-48eb25e28f44</guid><pubDate>Wed, 23 Dec 2026 19:54:58 +0200</pubDate></item>
 
-<item><title>Muumiuutiset: Oslon arkistonäyttely ja Leppävirran uusi jääveistosteema</title>
+<item><category domain="monitor">muumit_news-report</category><title>Muumiuutiset: Oslon arkistonäyttely ja Leppävirran uusi jääveistosteema</title>
 <description>Oslossa esitellään Tove Janssonin ja Tuulikki Pietilän yhteistä taiteilijaelämää. Leppävirran Muumi-jääluola avaa joulupäivänä uuden Muumipapan muistelmiin perustuvan näyttelyn.</description>
 <content:encoded>
 &lt;h2&gt;Oslossa Tove Janssonin ja Tuulikki Pietilän arkistoaineistoa&lt;/h2&gt;
@@ -539,7 +539,7 @@
 &lt;p&gt;Lähde: &lt;a href="https://www.travelers-company.com/topicsinfo/topics-2026/moominsummer"&gt;TRAVELER’S COMPANY: Moominsummer Limited Set&lt;/a&gt;.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">903f9c9c-2a2a-4212-b686-1739a5ddc761</guid><pubDate>Thu, 24 Dec 2026 01:11:09 +0200</pubDate></item>
 
-<item><title>Muumiuutiset 24.12.2026: TWEMCO-flippikello, Megumi-vaipat ja uusia tuote-esittelyjä</title>
+<item><category domain="monitor">muumit_news-report</category><title>Muumiuutiset 24.12.2026: TWEMCO-flippikello, Megumi-vaipat ja uusia tuote-esittelyjä</title>
 <description>TWEMCO ja Muumit julkaisivat 84 kuvapaneelin flippikellon, Megumi Premium -vaipat saivat kymmenen Muumi-kuvitusta ja Bellemaison avasi Muumitalo-huonekalujen ennakkotilaukset uudelleen. Lisäksi julkaistiin vuoden 2026 myyntimenestyslista ja täsmennettiin Muumilaakson teemapuiston vuodenvaihteen aukioloaikoja.</description>
 <content:encoded>&lt;p&gt;Muumien virallisella japanilaisella sivustolla julkaistiin 24. joulukuuta useita uusia tuote- ja kampanjatietoja. Huomionarvoisimmat ovat TWEMCO-yhteistyönä syntynyt Muumi-flippikello sekä Megumi Premium -vaippojen Muumi-kuvitus. Lisäksi esiteltiin Dakota-merkin nahkatuotteita, Muumitalo-aiheisten huonekalujen uusi ennakkotilausmahdollisuus ja MOOMIN SHOP ONLINEn vuoden 2026 myyntimenestyksiä kokoava katsaus. Aiemmissa raporteissa jo käsiteltyjä Snufkinin kultaminiatyyriä ja Towel Museumin pyyhesarjaa ei toisteta tässä.&lt;/p&gt;
 
@@ -568,7 +568,7 @@
 &lt;h2&gt;Yhteenveto&lt;/h2&gt;
 &lt;p&gt;Jouluaaton uudet Muumi-julkistukset painottuvat Japanin lisenssituotteisiin ja vähittäiskaupan kampanjoihin. TWEMCO-kellon 84 vaihtuvaa kuvapaneelia muodostavat poikkeuksellisen tuoteyhteistyön, kun taas Megumi Premium -vaipat laajentavat Muumi-kuvituksen vauvanhoitotuotteisiin. Dakota- ja Bellemaison-esittelyssä huomionarvoisin uusi tieto on Muumitalo-huonekalujen ennakkotilausten avautuminen uudelleen. Vuoden myyntimenestyslista puolestaan antaa suuntaa siitä, millaiset keräily- ja käyttötuotteet ovat kiinnostaneet Muumi-kaupan asiakkaita.&lt;/p&gt;</content:encoded><guid isPermaLink="false">ca102352-de59-4ae1-ac2c-4d32b7cbc31f</guid><pubDate>Thu, 24 Dec 2026 07:43:44 +0200</pubDate></item>
 
-<item><title>Muumiuutiset 25.12.2026: Mörön mahdollinen luontoinspiraatio ja vuodenvaihteen aukioloajat</title>
+<item><category domain="monitor">muumit_news-report</category><title>Muumiuutiset 25.12.2026: Mörön mahdollinen luontoinspiraatio ja vuodenvaihteen aukioloajat</title>
 <description>Uusi Muumi-blogikirjoitus pohtii kuuran ja Mörön yhteyttä. Metsä täsmensi Muumilaakson teemapuiston tammikuun aukioloaikoja.</description>
 <content:encoded>&lt;p&gt;Raportointijaksolla julkaistiin uusi Muumien tulkintaa käsittelevä kirjoitus, jossa pohditaan Mörön ja kuuran yhteyttä. Lisäksi Muumilaakson teemapuisto täsmensi vuodenvaihteen aukioloaikojaan 5.–14. tammikuuta. Jouluaaton tuoteuutisia ei toisteta, sillä ne sisältyivät jo edelliseen raporttiin.&lt;/p&gt;
 &lt;h2&gt;Kuuran leviämisestä saattoi syntyä ajatus Mörön jäljestä&lt;/h2&gt;
@@ -580,7 +580,7 @@
 &lt;h2&gt;Yhteenveto&lt;/h2&gt;
 &lt;p&gt;Jakson uudet löydökset ovat luonteeltaan kulttuurinen tulkinta ja matkailupalvelun käytännön päivitys. Muumien virallinen blogi tarjoaa kiinnostavan, mutta selvästi hypoteettisen näkökulman Mörön hahmon mahdolliseen luontoinspiraatioon. Metsän aukiolotiedote puolestaan täydentää aiempaa vuodenvaihteen tapahtuma- ja palvelutietoa. Aiemmassa raportissa jo käsiteltyjä 24. joulukuuta julkaistuja tuoteuutisia ei ole toistettu.&lt;/p&gt;</content:encoded><guid isPermaLink="false">6d02c18d-aded-4a89-b9b4-efea346133d7</guid><pubDate>Fri, 25 Dec 2026 06:59:29 +0200</pubDate></item>
 
-<item><title>Muumilaakson teemapuiston joulupäivän erikoisillallinen tuo Muumin ja Niiskuneidin Letura Loungeen</title>
+<item><category domain="monitor">muumit_news-report</category><title>Muumilaakson teemapuiston joulupäivän erikoisillallinen tuo Muumin ja Niiskuneidin Letura Loungeen</title>
 <description>Japanin Hannon Moominvalley Park järjestää 25. joulukuuta rajatun joulupäivän lounas- ja illallistapahtuman. Akira Sekiyan suunnitteleman menun yhteydessä Muumi ja Niiskuneiti tapaavat vieraita, ja illallisvieraat voivat seurata järven ilotulitusta terassilta.</description>
 <content:encoded>&lt;p&gt;Japanin Saitaman prefektuurissa Hannon kaupungissa sijaitseva Moominvalley Park järjestää joulupäivänä 25. joulukuuta erikoistapahtuman nimeltä &lt;em&gt;Moominvalley Christmas 2026 – Kippis!!! at Lettula Lounge&lt;/em&gt;. Tapahtuma on osa puiston joulukautta, mutta tavallisesta puistopäivästä poiketen kyseessä on rajatun osallistujamäärän pöytävarauksellinen lounas ja illallinen.&lt;/p&gt;
 &lt;p&gt;Menun on suunnitellut puiston keittiöpäällikkö Akira Sekiya, joka on aiemmin työskennellyt Prince-hotellien keittiöissä. Teemaan kuuluvat esimerkiksi lohiannos, sieniravioli, ankkaa sisältävä lounaspääruoka ja naudanlihaa sisältävä illallispääruoka sekä jouluiseksi suunniteltu jälkiruokalautanen. Muumi ja Niiskuneiti vierailevat tapahtumassa, jossa vieraat voivat ottaa valokuvia ja tanssia hahmojen kanssa. Illallisvieraat voivat lisäksi katsella noin viiden minuutin mittaisen Muumilaakson järven ilotulituksen Lettula Loungen terassilta; terassilla ei ole erillisiä istumapaikkoja ilotulituksen katseluun.&lt;/p&gt;

@@ -6,7 +6,7 @@
     <description>Aiheseuraimen tokusatsuarvostelujen RSS-syöte</description>
     <language>fi</language>
   
-<item><title>GARO (2005) – synkkä tokusatsu-fantasia, jonka vahvuus on hirviöissä ja toiminnassa</title>
+<item><category domain="monitor">tokusatsu_review</category><title>GARO (2005) – synkkä tokusatsu-fantasia, jonka vahvuus on hirviöissä ja toiminnassa</title>
 <description>Keita Amemiyan luoma GARO yhdistää kauhun, fantasiaelementit ja puvustetun toiminnan omaleimaiseksi aikuisyleisölle suunnatuksi tokusatsuksi. Sen vahvuuksia ovat visuaalinen maailma ja taistelujen fyysinen tuntu, mutta episodimainen rakenne ja epätasainen kerronta rajoittavat kokonaisuutta.</description>
 <content:encoded>
 &lt;h2&gt;Arvostelun kohde ja lähtökohdat&lt;/h2&gt;
@@ -37,7 +37,7 @@
 &lt;/ul&gt;
 </content:encoded><guid isPermaLink="false">aa9d9159-59ac-4ad8-8218-c4c8e0e4ca6f</guid><pubDate>Sun, 13 Dec 2026 17:46:14 +0200</pubDate></item>
 
-<item><title>Godzilla Minus One (2023) – vaikuttava kaiju-elokuva, jonka ihmisdraama on sekä vahvuus että heikkous</title>
+<item><category domain="monitor">tokusatsu_review</category><title>Godzilla Minus One (2023) – vaikuttava kaiju-elokuva, jonka ihmisdraama on sekä vahvuus että heikkous</title>
 <description>Takashi Yamazakin Godzilla Minus One yhdistää sodanjälkeisen Japanin trauman, tehokkaan hirviökauhun ja poikkeuksellisen vakuuttavan digitaalisen efektityön. Elokuvan tunnevoima ja Godzillan uhka ovat vahvoja, mutta melodramaattinen henkilödraama ja historian valikoiva käsittely jättävät kokonaisuuteen ristiriitoja.</description>
 <content:encoded>
 &lt;p&gt;&lt;em&gt;Godzilla Minus One&lt;/em&gt; (ゴジラ-1.0, 2023) on Takashi Yamazakin ohjaama, käsikirjoittama ja visuaalisista tehosteista vastaama japanilainen kaiju-elokuva. Se sijoittuu toisen maailmansodan jälkeiseen Japaniin, jossa sodasta selvinneet yrittävät rakentaa elämäänsä uudelleen, kun Godzilla ilmestyy jälleen. Elokuva ei tyydy tekemään hirviöstä pelkkää tuhonäytöksen vetonaulaa: sen keskeinen kysymys on, miten ihmiset voivat jatkaa elämää yhteiskunnassa, joka on jo valmiiksi menettänyt lähes kaiken.&lt;/p&gt;
@@ -76,7 +76,7 @@
 &lt;/ul&gt;
 </content:encoded><guid isPermaLink="false">7d97c78e-1a70-4050-b4dc-232fb58a8dbc</guid><pubDate>Mon, 14 Dec 2026 22:38:16 +0200</pubDate></item>
 
-<item><title>Shin Ultraman (2022) – uskollinen kunnianosoitus, joka ei aivan löydä omaa rytmiään</title>
+<item><category domain="monitor">tokusatsu_review</category><title>Shin Ultraman (2022) – uskollinen kunnianosoitus, joka ei aivan löydä omaa rytmiään</title>
 <description>Shinji Higuchin ja Hideaki Annon Shin Ultraman päivittää vuoden 1966 sankarin moderniksi kaiju-spektaakkeliksi. Sen visuaalinen mielikuvitus, lajityyppirakkaus ja omaperäinen episodimaisuus viehättävät, mutta tiivis rakenne, runsas selittävä dialogi ja epätasainen henkilödraama rajoittavat kokonaisuutta. Arvio perustuu lähdeaineistoon, ei omakohtaiseen katseluun.</description>
 <content:encoded>
 &lt;p&gt;&lt;em&gt;Shin Ultraman&lt;/em&gt; (2022) on ennen kaikkea rakkauskirje alkuperäiselle &lt;em&gt;Ultraman&lt;/em&gt;-sarjalle – ja samalla yritys selvittää, miltä sen perusidea näyttää nykyelokuvan mittakaavassa. Shinji Higuchin ohjaama ja Hideaki Annon käsikirjoittama elokuva tuo jättiläishirviöt, avaruusolennot ja hopeisen sankarin nyky-Japaniin. Lähteisiin perustuvan tarkastelun perusteella se on kekseliäs ja energinen tokusatsu-elokuva, jonka suurin vahvuus on lajityypin tunnistaminen, mutta jonka tarinallinen rytmi jää epätasaiseksi.&lt;/p&gt;
@@ -110,7 +110,7 @@
 &lt;/ul&gt;
 </content:encoded><guid isPermaLink="false">ec6a7dbe-74df-428f-8b78-a2e86fa2099a</guid><pubDate>Tue, 15 Dec 2026 13:49:26 +0200</pubDate></item>
 
-<item><title>Kamen Rider Black Sun (2022) – rohkea poliittinen uudelleentulkinta, joka hukkuu välillä omaan painoonsa</title>
+<item><category domain="monitor">tokusatsu_review</category><title>Kamen Rider Black Sun (2022) – rohkea poliittinen uudelleentulkinta, joka hukkuu välillä omaan painoonsa</title>
 <description>Toein kymmenenosainen Kamen Rider -uudelleentulkinta muuttaa sankaritarinan synkäksi yhteiskunnalliseksi draamaksi. Sen vahvuuksia ovat kunnianhimoinen allegoria, vahva pääkaksikko ja omaleimainen tokusatsu-ilme; heikkouksia ovat rönsyilevä rakenne ja ylipitkä kerronta. Arvosana 3,5/5.</description>
 <content:encoded>
 
@@ -161,7 +161,7 @@
 
 </content:encoded><guid isPermaLink="false">1afa0075-122e-4c8c-8010-4296e1709d96</guid><pubDate>Tue, 15 Dec 2026 23:38:47 +0200</pubDate></item>
 
-<item><title>Godzilla Minus Zero (2026) – näyttävä mutta ylipitkä jatko-osa, jonka ihmisdraama ei yllä edeltäjän tasolle</title>
+<item><category domain="monitor">tokusatsu_review</category><title>Godzilla Minus Zero (2026) – näyttävä mutta ylipitkä jatko-osa, jonka ihmisdraama ei yllä edeltäjän tasolle</title>
 <description>Takashi Yamazakin jatko-osa kasvattaa kaijutoiminnan mittakaavaa ja hyödyntää IMAX-kuvaa vakuuttavasti. Sen vahvuuksia ovat hirviöiden visuaalinen toteutus ja sodanjälkeisen selviytymisen teemat, mutta pitkä valmistelu ja epätasaiseksi jäävä perhedraama heikentävät kokonaisuuden tiiviyttä. Arvosana 3,5/5.</description>
 <content:encoded>
 &lt;p&gt;&lt;em&gt;Godzilla Minus Zero&lt;/em&gt; on Takashi Yamazakin jatkoa vuoden 2023 elokuvalle &lt;em&gt;Godzilla Minus One&lt;/em&gt;. Se sijoittuu vuoteen 1949, kaksi vuotta edellisen elokuvan tapahtumien jälkeen, ja seuraa sodanjälkeisessä Japanissa yhä uudelleenrakentavan Shikishiman perheen elämää uuden hirviöuhan keskellä. Yamazaki vastaa jälleen ohjauksesta, käsikirjoituksesta ja visuaalisista tehosteista. Elokuva on 135-minuuttinen ja ensimmäinen japanilainen tuotanto, joka on kuvattu Filmed For IMAX -ohjelman mukaisesti.&lt;/p&gt;
@@ -201,7 +201,7 @@
 &lt;/ul&gt;
 </content:encoded><guid isPermaLink="false">d8406195-a725-402e-a0e2-ec9b126fb215</guid><pubDate>Wed, 16 Dec 2026 06:53:45 +0200</pubDate></item>
 
-<item><title>Super Space Sheriff Gavan Infinity VS Raiya – onnistunut väliluku, joka palvelee ennen kaikkea sarjan faneja</title>
+<item><category domain="monitor">tokusatsu_review</category><title>Super Space Sheriff Gavan Infinity VS Raiya – onnistunut väliluku, joka palvelee ennen kaikkea sarjan faneja</title>
 <description>Hirofumi Fukuzawan 69-minuuttinen V-Cinext-elokuva täydentää Gavan Infinityn televisiosarjan loppua ja rakentaa siltaa Omega Hornin suuntaan. Sen vahvuuksia ovat Reijin ja Kumun oikeuskäsitysten vastakkainasettelu sekä energinen toiminta, mutta itsenäisenä elokuvana se jää riippuvaiseksi sarjan aiemmista tapahtumista ja jättää osan sivuhahmoista vähälle käytölle. Arvosana 3,5/5.</description>
 <content:encoded>
 &lt;p&gt;&lt;em&gt;Super Space Sheriff Gavan Infinity VS Raiya&lt;/em&gt; on ennen kaikkea jälkikirjoitus televisiosarjalle – ja juuri siinä sen arvo on. Se palaa Reiji Dokin eli Gavan Infinityn tarinaan sarjan päätöksen jälkeen, selvittää osan Death Gavanin lankeemukseen liittyvästä historiasta ja kuljettaa PROJECT R.E.D. -kokonaisuutta kohti seuraavaa vaihetta. Noin 69-minuuttinen V-Cinext-elokuva sai Japanissa rajoitetun teatterilevityksen 11. joulukuuta 2026. Tämä arvostelu perustuu viralliseen aineistoon ja julkaistuihin katsoja-arvioihin, ei omaan katselukokemukseen; siksi en esitä yksittäisiä kohtauksia henkilökohtaisina havaintoina.&lt;/p&gt;
@@ -235,7 +235,7 @@
 &lt;/ul&gt;
 </content:encoded><guid isPermaLink="false">3b439669-081c-476a-8898-59e611586eb3</guid><pubDate>Wed, 16 Dec 2026 19:23:46 +0200</pubDate></item>
 
-<item><title>Agito: Chonoryoku Senso (2026) – kiinnostava Hikawa-keskeinen jatko-osa, jonka teemat jäävät toimintajuonen varjoon</title>
+<item><category domain="monitor">tokusatsu_review</category><title>Agito: Chonoryoku Senso (2026) – kiinnostava Hikawa-keskeinen jatko-osa, jonka teemat jäävät toimintajuonen varjoon</title>
 <description>Ryuta Tasakin 25-vuotisjuhlaleffa palauttaa Kamen Rider Agiton hahmot ja nostaa tavallisen poliisin Makoto Hikawan tarinan keskiöön. Lähtöidea on vahva, mutta käsikirjoituksen kiire, ohut vastakkainasettelu ja epätasainen tehostetoteutus rajoittavat kokonaisuutta. Arvosana 3/5.</description>
 <content:encoded>
 &lt;p&gt;&lt;em&gt;Agito: Chonoryoku Senso&lt;/em&gt; (アギト－超能力戦争－, 2026) on 25 vuotta alkuperäisen &lt;em&gt;Kamen Rider Agito&lt;/em&gt; -televisiosarjan jälkeen sijoittuva jatkoelokuva. Sen kiinnostavin ratkaisu on nostaa keskiöön Makoto Hikawa, tavallinen poliisi, joka ei itse omista yliluonnollisia voimia. Kun ihmiset alkavat herätä erilaisiin kykyihin ja osa käyttää niitä väkivaltaan, Hikawan on puolustettava muita ilman samaa luontaista etua. Ajatus sopii Agiton maailmaan erinomaisesti. Elokuva ei kuitenkaan näytä pystyvän kehittämään tätä lähtökohtaa yhtä pitkälle kuin se lupaa.&lt;/p&gt;
@@ -283,7 +283,7 @@
 &lt;/ul&gt;
 </content:encoded><guid isPermaLink="false">754e5601-602f-455f-90f0-290532c6fc17</guid><pubDate>Thu, 17 Dec 2026 07:30:18 +0200</pubDate></item>
 
-<item><title>Ultraman: Rising (2024) – lämmin kaiju-perhetarina, jonka toiminta jää välillä sivujuonten varjoon</title>
+<item><category domain="monitor">tokusatsu_review</category><title>Ultraman: Rising (2024) – lämmin kaiju-perhetarina, jonka toiminta jää välillä sivujuonten varjoon</title>
 <description>Shannon Tindlen ja John Aoshiman CG-animaatio uudistaa Ultramanin perheyleisölle sopivaksi tarinaksi, jossa sankarin suurin haaste on vihollisen kaijun kasvattaminen. ILM:n animaatio, hahmosuunnittelu ja perhesuhteiden teema ovat vahvoja, mutta rinnakkaisjuonet hajottavat rytmiä. Lähdepohjainen arvio: 3,5/5 tähteä.</description>
 <content:encoded>
 &lt;p&gt;&lt;em&gt;Ultraman: Rising&lt;/em&gt; (2024) tekee rohkean mutta luontevan tempun: se muuttaa jättiläishirviöitä vastaan taistelevan sankarin tarinan vanhemmuuskertomukseksi. Baseballtähti Ken Sato palaa Los Angelesista Tokioon ottaakseen isänsä Ultraman-tehtävän vastaan. Pian hän joutuu huolehtimaan vastustajansa jälkeläisestä, tulisesta ja noin kymmenenmetriseksi kasvavasta kaiju-vauvasta. Elokuvan kiinnostavin kysymys ei ole, miten Ultraman voittaa seuraavan hirviön, vaan pystyykö itsekeskeinen urheilutähti kasvamaan vastuulliseksi aikuiseksi ja suojelemaan olentoa, jonka hänet on opetettu näkemään vihollisena.&lt;/p&gt;
@@ -325,7 +325,7 @@
 &lt;/ul&gt;
 </content:encoded><guid isPermaLink="false">b6e2ee35-242e-4ed3-b958-9f99116a0f4c</guid><pubDate>Thu, 17 Dec 2026 08:08:48 +0200</pubDate></item>
 
-<item><title>Ultraman Arc (2024–2025) – lämminhenkinen sarja, jonka episodit ovat vahvempia kuin suuri juonikaari</title>
+<item><category domain="monitor">tokusatsu_review</category><title>Ultraman Arc (2024–2025) – lämminhenkinen sarja, jonka episodit ovat vahvempia kuin suuri juonikaari</title>
 <description>Takanori Tsujimoton ohjaama Ultraman Arc palauttaa Ultra-sarjaan mielikuvitusta, arjen kaijututkimusta ja yhteisöllistä sankaruutta. Sen vahvuuksia ovat SKIP-ryhmän kemia, yksittäisten hirviötarinoiden monipuolisuus ja lämmin sävy; heikkoutena on pääjuonen hajanaisuus ja osin vajaaksi jäävä hahmokehitys. Lähdepohjainen arvio, ei omakohtaisen katselun tulos: 3,5/5 tähteä.</description>
 <content:encoded>
 &lt;p&gt;&lt;em&gt;Ultraman Arc&lt;/em&gt; (ウルトラマンアーク, 2024–2025) lähtee liikkeelle kiinnostavasta ajatuksesta: jättiläishirviöt eivät ole vain voitettavia vihollisia, vaan myös ilmiöitä, joita voidaan tutkia, ymmärtää ja joiden aiheuttamilta vaaroilta ihmisiä voidaan suojella ennakolta. Sarjan keskushahmo Yuma Hize työskentelee SKIP-organisaatiossa, joka tutkii kaiju-ilmiöitä ja auttaa paikallisyhteisöjä. Kun Yuma yhdistyy valon olentoon Rutioniin, hänestä tulee Ultraman Arc. Sankaruus ei kuitenkaan irtoa hänen arkisesta työstään tai suhteistaan työtovereihin.&lt;/p&gt;
@@ -363,7 +363,7 @@
 &lt;/ul&gt;
 </content:encoded><guid isPermaLink="false">6414c84c-3601-4a2f-b509-1166cab03aad</guid><pubDate>Fri, 18 Dec 2026 07:03:16 +0200</pubDate></item>
 
-<item><title>Kamen Rider BLACK SUN – kunnianhimoinen ja raju uudelleentulkinta, jonka yhteiskunnallinen tarina jää visuaalisen toteutuksen varjoon</title>
+<item><category domain="monitor">tokusatsu_review</category><title>Kamen Rider BLACK SUN – kunnianhimoinen ja raju uudelleentulkinta, jonka yhteiskunnallinen tarina jää visuaalisen toteutuksen varjoon</title>
 <description>Kazuya Shiraishin kymmenenosainen Kamen Rider BLACK SUN uudistaa vuoden 1987 sarjan aikuiseksi, väkivaltaiseksi poliittiseksi allegoriaksi. Hirviöpuvustus, muodonmuutosten VFX ja fyysinen toiminta ovat sen vahvinta antia, mutta runsaat teemat, aikatasojen vaihtelu ja henkilösuhteiden ohut käsittely tekevät kokonaisuudesta epätasaisen. Lähdepohjainen arvio: 3,5/5 tähteä.</description>
 <content:encoded>
 &lt;p&gt;&lt;em&gt;Kamen Rider BLACK SUN&lt;/em&gt; (仮面ライダーBLACK SUN, 2022) on poikkeuksellisen kunnianhimoinen yritys päivittää vuoden 1987 &lt;em&gt;Kamen Rider BLACK&lt;/em&gt; nykyhetkeen. Kymmenenosainen sarja ei tyydy tekemään vanhasta sankarista synkempää versiota, vaan rakentaa hänen ympärilleen vaihtoehtoisen Japanin, jossa ihmisten ja muodonmuutokseen kykenevien kaijin-olentojen rinnakkaiseloa hallitsevat syrjintä, poliittinen opportunismi ja väkivalta. Lopputulos on kiinnostava ja paikoin vaikuttava, mutta sen yhteiskunnalliset tavoitteet ovat suuremmat kuin käsikirjoituksen kyky sitoa ne johdonmukaiseksi henkilötarinaksi.&lt;/p&gt;
@@ -409,7 +409,7 @@
 &lt;/ul&gt;
 </content:encoded><guid isPermaLink="false">a5cb0c1c-3668-4721-bfb4-2184bf29f8a4</guid><pubDate>Fri, 18 Dec 2026 07:35:45 +0200</pubDate></item>
 
-<item><title>Super Space Sheriff Gavan Infinity: The Day the Sun Cried (2026) – tunteikas sankaridraama, jonka lyhyt kesto jättää ryhmän sivuun</title>
+<item><category domain="monitor">tokusatsu_review</category><title>Super Space Sheriff Gavan Infinity: The Day the Sun Cried (2026) – tunteikas sankaridraama, jonka lyhyt kesto jättää ryhmän sivuun</title>
 <description>Hirofumi Fukuzawan 33-minuuttinen Gavan Infinity -elokuva löytää vahvan emotionaalisen ytimen Reijin ja langenneen esikuvan kohtaamisesta. Se hyödyntää lyhyen kestonsa tehokkaasti, mutta sivuhahmot jäävät vähälle ja tarina nojaa tuttuun sankaridraaman kaavaan. Lähdepohjainen arvio: 3,5/5 tähteä.</description>
 <content:encoded>
 &lt;p&gt;&lt;em&gt;Super Space Sheriff Gavan Infinity: The Day the Sun Cried&lt;/em&gt; (映画 超宇宙刑事ギャバン インフィニティ 太陽が泣いた日, 2026) on 33-minuuttinen tokusatsu-elokuva, joka esitettiin osana Toein kesän 2026 kahden elokuvan pakettia. Se ei yritä rakentaa Gavan Infinityn maailmaa uudelleen alusta, vaan keskittää huomionsa päähenkilö Reiji Dokiin ja tämän entiseen esikuvaan, joka on muuttunut Gavan Killeriksi. Ratkaisu tekee elokuvasta ennen kaikkea tunnepitoisen sankaridraaman, jonka mittakaava on suuri mutta henkilötarina tarkoituksella rajattu.&lt;/p&gt;
@@ -447,7 +447,7 @@
 &lt;/ul&gt;
 </content:encoded><guid isPermaLink="false">69b18d8d-a55e-4f43-8666-6578e64668c1</guid><pubDate>Fri, 18 Dec 2026 19:57:50 +0200</pubDate></item>
 
-<item><title>Kamen Rider Zeztz (2025–2026) – kunnianhimoinen unimaailman agenttiseikkailu, jonka rakenne ei aina kanna</title>
+<item><category domain="monitor">tokusatsu_review</category><title>Kamen Rider Zeztz (2025–2026) – kunnianhimoinen unimaailman agenttiseikkailu, jonka rakenne ei aina kanna</title>
 <description>50-osainen Kamen Rider Zeztz erottuu vahvalla visuaalisella ilmeellä, kekseliäällä unimaailmakonseptilla ja tavallista yhtenäisemmällä salaliittokuviolla. Keskisarjan suuri käänne ja toimiva loppuratkaisu eivät kuitenkaan poista hahmokehityksen epätasaisuutta ja tarinan logiikkaongelmia. Lähdepohjainen kokonaisarvio: 3,5/5 tähteä.</description>
 <content:encoded>
 &lt;p&gt;&lt;strong&gt;Huomio lukijalle:&lt;/strong&gt; Arvostelu käsittelee koko sarjan rakennetta ja sisältää juonipaljastuksia etenkin keskivaiheen suuresta käänteestä ja loppuratkaisusta. Arvio perustuu virallisiin sarjatietoihin, jaksojen kuvauksiin ja useisiin sarjan päätyttyä julkaistuihin arvosteluihin. Sarjaa ei ole tässä yhteydessä katsottu kokonaisuudessaan, joten kyseessä on lähdepohjainen kriittinen arvio, ei omakohtaisen katselukokemuksen esittely.&lt;/p&gt;
@@ -495,7 +495,7 @@
 &lt;/ul&gt;
 </content:encoded><guid isPermaLink="false">80fe5370-d306-4117-af68-da8427ba5bdb</guid><pubDate>Sat, 19 Dec 2026 07:09:46 +0200</pubDate></item>
 
-<item><title>Ultraman Arc (2024–2025) – lämminhenkinen kaijusarja, jonka mielikuvitus kantaa pitkälle</title>
+<item><category domain="monitor">tokusatsu_review</category><title>Ultraman Arc (2024–2025) – lämminhenkinen kaijusarja, jonka mielikuvitus kantaa pitkälle</title>
 <description>Tsuburayan Ultraman Arc rakentaa kevyen mutta tunteikkaan sarjan mielikuvituksen, yhteisöllisen kaijututkimuksen ja kekseliään toiminnan ympärille. Sen episodit ja hahmoryhmä ovat vahvoja, vaikka pääkonfliktin logiikka ja sankarin omaperäisyys eivät aina vakuuta. Lähdepohjainen arvio: 4/5 tähteä.</description>
 <content:encoded>
 &lt;p&gt;&lt;em&gt;Ultraman Arc&lt;/em&gt; (2024–2025) lähestyy jättiläishirviöiden torjuntaa hieman tavallista lempeämmästä suunnasta. Sen sankari Yuma Hize ei aloita sotilaana vaan nuorena kaiju-tutkijana, joka työskentelee Scientific Kaiju Investigation and Prevention -yksikössä eli SKIPissä. Tehtävä ei ole ainoastaan tuhota hirviöitä, vaan ymmärtää niitä, ehkäistä vahinkoja ja auttaa ihmisiä selviytymään. Kun Yuma yhdistyy valon olentoon Rutioniin ja muuttuu Ultraman Arciksi, hänen lapsuudesta asti vaalimansa mielikuvitus muuttuu konkreettiseksi voimaksi. Lähtökohta antaa sarjalle sekä tutun sankariseikkailun että oman temaattisen painotuksen.&lt;/p&gt;
@@ -532,7 +532,7 @@
 &lt;/ul&gt;
 </content:encoded><guid isPermaLink="false">da585c90-aaee-449e-877e-d12b74bdb157</guid><pubDate>Sat, 19 Dec 2026 19:56:10 +0200</pubDate></item>
 
-<item><title>Kamen Rider Gavv (2024–2025) – karkkivärinen ulkoasu kätkee vahvan ja synkän ihmisdraaman</title>
+<item><category domain="monitor">tokusatsu_review</category><title>Kamen Rider Gavv (2024–2025) – karkkivärinen ulkoasu kätkee vahvan ja synkän ihmisdraaman</title>
 <description>Junko Komuran käsikirjoittama Kamen Rider Gavv yhdistää omaperäisen makeisteeman, ihmisten hyväksikäyttöä käsittelevän synkän asetelman ja kekseliään fyysisen toiminnan. Sarjan vahvuuksia ovat päähenkilön johdonmukainen kehitys ja visuaalisesti vaihtelevat taistelut, mutta vihollishahmojen käsittely ja loppukauden rytmitys jäävät epätasaisiksi. Lähdepohjainen arvio: 4/5 tähteä.</description>
 <content:encoded>
 &lt;p&gt;&lt;em&gt;Kamen Rider Gavv&lt;/em&gt; (仮面ライダーガヴ, 2024–2025) rakentaa harvinaisen tehokkaan ristiriidan jo lähtöasetelmaansa: sen sankarin voimat syntyvät makeisista, mutta tarinan keskiössä on ihmisten järjestelmällinen sieppaaminen, hyväksikäyttö ja muuttaminen kulutustavaraksi. Iloinen karkkikuvasto ei ole vain lastenohjelmalle sopiva koriste, vaan vastapaino varsin synkälle maailmalle. Sarjan kiinnostavin saavutus onkin siinä, miten nämä kaksi puolta tukevat toisiaan.&lt;/p&gt;
@@ -575,7 +575,7 @@
 &lt;/ul&gt;
 </content:encoded><guid isPermaLink="false">76e71c86-f8a0-4481-9d13-bdffaed54803</guid><pubDate>Sun, 20 Dec 2026 07:25:20 +0200</pubDate></item>
 
-<item><title>Kamen Rider Kuuga (2000–2001) – maanläheinen sankaritarina, joka uudisti televisiotokusatsun</title>
+<item><category domain="monitor">tokusatsu_review</category><title>Kamen Rider Kuuga (2000–2001) – maanläheinen sankaritarina, joka uudisti televisiotokusatsun</title>
 <description>Heisei-kauden ensimmäinen Kamen Rider -sarja yhdistää poliisidraaman, hirviöuhan ja idealistisen sankarikuvan poikkeuksellisen kunnianhimoiseksi kokonaisuudeksi. Sen vahvuuksia ovat ihmishahmot ja uhkan yhteiskunnalliset seuraukset, heikkouksia pitkän sarjan toisteisuus ja paikoin vanhentuneet tehosteet. Lähdepohjainen arvio: 4/5 tähteä.</description>
 <content:encoded>
 &lt;p&gt;&lt;em&gt;Kamen Rider Kuuga&lt;/em&gt; (仮面ライダークウガ, 2000–2001) on historiallisesti merkittävä sarja, mutta sen arvo ei perustu vain siihen, että se käynnisti Kamen Rider -franchisen Heisei-kauden televisiokauden. Sarja yrittää kuvitella, millainen yhteiskunnan reaktio olisi, jos tappavat hirviöt ilmestyisivät todelliseen nyky-Japaniin. Tämän vuoksi sen keskiössä eivät ole ainoastaan sankarin muodonmuutokset ja taistelut, vaan myös poliisit, tutkijat, lääkärit ja tavalliset ihmiset, joiden elämään väkivalta vaikuttaa.&lt;/p&gt;
@@ -613,7 +613,7 @@
 &lt;/ul&gt;
 </content:encoded><guid isPermaLink="false">1cb1db62-c808-488a-8238-d0a1a81a70bb</guid><pubDate>Sun, 20 Dec 2026 07:54:49 +0200</pubDate></item>
 
-<item><title>Kamen Rider Zeztz (2025–2026) – rohkea unimaailma, jonka kunnianhimo karkaa ajoittain käsistä</title>
+<item><category domain="monitor">tokusatsu_review</category><title>Kamen Rider Zeztz (2025–2026) – rohkea unimaailma, jonka kunnianhimo karkaa ajoittain käsistä</title>
 <description>Yuya Takahashin käsikirjoittama Kamen Rider Zeztz rakentaa näyttävän vakooja- ja unimaailmakonseptin, jonka visuaalinen ilme ja päähenkilö Baku Yorozu ovat sarjan vahvuuksia. Kokonaisuutta heikentävät vaikeaselkoiseksi käyvä juoni, sivuhahmojen epätasainen käsittely ja loppupuolen hajanaisuus. Lähdepohjainen arvio: 3,5/5 tähteä.</description>
 <content:encoded>
 &lt;p&gt;&lt;em&gt;Kamen Rider Zeztz&lt;/em&gt; (仮面ライダーゼッツ, 2025–2026) ottaa lähtökohdakseen ajatuksen, että unet eivät ole vain ihmisen sisäisiä kokemuksia vaan taistelukenttä, jonka tapahtumat voivat levitä todellisuuteen. Tavallinen nuori mies Baku Yorozu muuttuu nukkuessaan itsevarmaksi agentiksi ja joutuu pysäyttämään Nightmare-olentoja, jotka pyrkivät tekemään painajaisista todellisia. Konsepti antaa sarjalle selkeän visuaalisen ja temaattisen identiteetin, mutta samalla se asettaa käsikirjoitukselle poikkeuksellisen vaikean tehtävän: katsojan on ymmärrettävä, milloin ollaan unessa, milloin todellisuudessa ja millä säännöillä näiden maailmojen välinen raja toimii.&lt;/p&gt;
@@ -647,7 +647,7 @@
 &lt;/ul&gt;
 </content:encoded><guid isPermaLink="false">719080c3-3f98-426a-a38f-2742c5c60eb5</guid><pubDate>Sun, 20 Dec 2026 19:20:58 +0200</pubDate></item>
 
-<item><title>Kamen Rider Build (2017–2018) – vahva scifi-mysteeri ja erinomainen sankariduo, jonka loppupuoli venyy</title>
+<item><category domain="monitor">tokusatsu_review</category><title>Kamen Rider Build (2017–2018) – vahva scifi-mysteeri ja erinomainen sankariduo, jonka loppupuoli venyy</title>
 <description>Shogo Muton käsikirjoittama 49-osainen Kamen Rider Build yhdistää tieteisfiktion, salaliittomysteerin ja poliittisen konfliktin poikkeuksellisen vetäväksi Heisei-kauden Rider-sarjaksi. Sento Kiryu ja Banjou Ryuga kantavat tarinaa vahvalla kemiallaan, mutta laajeneva juoni, Evolt-vihollisen ylivoima ja loppupuolen venyminen heikentävät kokonaisuutta. Arvosana 4/5.</description>
 <content:encoded>
 &lt;p&gt;&lt;em&gt;Kamen Rider Build&lt;/em&gt; on yksi Heisei-kauden kunnianhimoisimmista Kamen Rider -sarjoista: se aloittaa muistinsa menettäneen tiedemies-sankarin arvoituksena, kasvaa kolmen valtiollisen blokin väliseksi poliittiseksi konfliktiksi ja päätyy vähitellen koko maailmaa uhkaavaksi tieteisfantasiaksi. Sarjan paras puoli on sen kahden päähenkilön välinen dynamiikka. Sen suurin ongelma on, ettei 49 jakson mittainen tarina aina tiedä, milloin sen pitäisi lopettaa uusien käänteiden ja uhkakuvien lisääminen.&lt;/p&gt;
@@ -695,7 +695,7 @@
 &lt;/ul&gt;
 </content:encoded><guid isPermaLink="false">42abe95b-7c6b-44af-9651-c9b05497a5ab</guid><pubDate>Mon, 21 Dec 2026 06:48:49 +0200</pubDate></item>
 
-<item><title>Kamen Rider Geats (2022–2023) – kekseliäs selviytymispeli, jonka tarina paisuu loppua kohti</title>
+<item><category domain="monitor">tokusatsu_review</category><title>Kamen Rider Geats (2022–2023) – kekseliäs selviytymispeli, jonka tarina paisuu loppua kohti</title>
 <description>Kamen Rider Geats rakentaa vahvan tokusatsu-sarjan toiveita toteuttavan selviytymiskilpailun, karismaattisen päähenkilön ja moniulotteisen Rider-ryhmän varaan. Sen omaperäinen konsepti ja henkilöhahmot kantavat pitkälle, mutta kasvava hahmomäärä ja hajautuvat juonikaaret heikentävät loppupuolen kokonaisuutta. Arvosana 3,5/5.</description>
 <content:encoded>
 &lt;p&gt;&lt;em&gt;Kamen Rider Geats&lt;/em&gt; (仮面ライダーギーツ, 2022–2023) on Reiwa-kauden Kamen Rider -sarja, joka muuttaa supersankaritaistelun televisioiduksi selviytymispeliksi. Sen Desire Grand Prix -kilpailussa Riderit suojelevat kaupunkia Jyamato-olennoilta ja kilpailevat samalla oikeudesta toteuttaa oma ihannemaailmansa. Asetelma antaa sarjalle heti tavallista vahvemman draamallisen moottorin: jokaisella kilpailijalla on henkilökohtainen syy voittaa, mutta toiveiden ristiriidat tekevät yhteistyöstä epävarmaa. Geatsin paras idea onkin se, että sankaruus, itsekkyys ja selviytyminen joutuvat jatkuvasti samaan pelilautaan.&lt;/p&gt;
@@ -733,7 +733,7 @@
 &lt;/ul&gt;
 </content:encoded><guid isPermaLink="false">1c32cf6b-fa40-496b-961d-691d194c41c9</guid><pubDate>Mon, 21 Dec 2026 20:04:23 +0200</pubDate></item>
 
-<item><title>Shin Kamen Rider (2023) – vilpitön mutta rosoinen uudelleentulkinta, joka löytää sankarin ihmisyydestä</title>
+<item><category domain="monitor">tokusatsu_review</category><title>Shin Kamen Rider (2023) – vilpitön mutta rosoinen uudelleentulkinta, joka löytää sankarin ihmisyydestä</title>
 <description>Hideaki Annon Shin Kamen Rider yhdistää alkuperäissarjan naiiviin sankari-ihanteeseen väkivaltaisen, kokeellisen ja paikoin sekavan elokuvakerronnan. Sen vahvuuksia ovat Takeshi Hongon moraalinen ristiriita, Rurikon aktiivinen rooli ja Annon tunnistettava visuaalinen ote; heikkouksia ovat kiireinen rytmi, episodimaiset viholliset ja epätasaiset digitaaliset tehosteet. Arvosana 3,5/5.</description>
 <content:encoded>
 &lt;p&gt;&lt;em&gt;Shin Kamen Rider&lt;/em&gt; (シン・仮面ライダー, 2023) on Hideaki Annon käsikirjoittama ja ohjaama uudelleentulkinta Shotaro Ishinomorin luomasta supersankarisarjasta. Se ei yritä tehdä Kamen Riderista hillittyä tai realistista supersankarielokuvaa, vaan palaa alkuperäisen sarjan vilpittömään, hieman lapsenomaisen idealistiseen sankarikäsitykseen ja törmäyttää sen Annon levottomaan elokuvakieleen. Lopputulos on ristiriitainen mutta persoonallinen: elokuva on ajoittain kömpelö, jopa hämmentävä, mutta sen ytimessä on aidosti kiinnostava kysymys siitä, miten ihminen voi säilyttää myötätuntonsa, kun hänet on muutettu väkivallan välineeksi.&lt;/p&gt;
@@ -774,7 +774,7 @@
 &lt;/ul&gt;
 </content:encoded><guid isPermaLink="false">93b5bd3f-a674-4123-a54f-4d64f5864de4</guid><pubDate>Tue, 22 Dec 2026 14:12:14 +0200</pubDate></item>
 
-<item><title>Ultraman Omega (2025–2026) – vahva ystävyystarina, jonka kunnianhimo kasvaa vasta loppusuoralla</title>
+<item><category domain="monitor">tokusatsu_review</category><title>Ultraman Omega (2025–2026) – vahva ystävyystarina, jonka kunnianhimo kasvaa vasta loppusuoralla</title>
 <description>Tsuburayan 25-jaksoinen Ultraman Omega uudistaa tuttua kaiju-kaavaa sijoittamalla sankarin maailmaan, jossa jättiläishirviöitä ei ole aiemmin tunnettu. Soraton ja Kosein suhde sekä loppupuolen moraalinen ratkaisu kantavat sarjaa, mutta episodimainen rakenne, sivuhahmojen ohut käsittely ja epätasainen toimintatoteutus jättävät sen potentiaalia käyttämättä. Arvosana 3,5/5.</description>
 <content:encoded>
 &lt;p&gt;&lt;em&gt;Ultraman Omega&lt;/em&gt; lähtee liikkeelle yhdestä koko Ultra-sarjan kiinnostavimmista asetelmista pitkään aikaan: mitä tapahtuu, kun Ultraman saapuu maailmaan, jossa kukaan ei vielä tiedä, mitä kaiju tarkoittaa? Tsuburaya Productionsin 25-jaksoinen sarja (2025–2026) tekee tästä kysymyksestä sekä maailmanrakennuksen että päähenkilön identiteetin lähtökohdan. Muistinsa menettänyt avaruusolento Omega ottaa nimekseen Sorato Okida ja ystävystyy varastotyöntekijä Kosei Hoshimin kanssa. Yhdessä biologi Ayumu Ichidon kanssa he yrittävät ymmärtää uusia hirviöitä ja samalla sitä, kuka Sorato oikeastaan on.&lt;/p&gt;
@@ -838,7 +838,7 @@
 &lt;/ul&gt;
 </content:encoded><guid isPermaLink="false">fe864e24-aed8-41bd-ad57-edb9c053b3a2</guid><pubDate>Wed, 23 Dec 2026 06:25:30 +0200</pubDate></item>
 
-<item><title>Super Space Sheriff Gavan Infinity (TV-sarja, 2026) – rohkea multiversumipoliisisarja jää keskeneräiseksi</title>
+<item><category domain="monitor">tokusatsu_review</category><title>Super Space Sheriff Gavan Infinity (TV-sarja, 2026) – rohkea multiversumipoliisisarja jää keskeneräiseksi</title>
 <description>PROJECT R.E.D. -kokonaisuuden 23-jaksoinen avaus tuo Gavanin nimen uuteen multiversumiin. Erottuva Emorgear-konsepti, sankariryhmän erilaiset voimat ja energinen toiminta ovat vahvuuksia, mutta hajanaiset episodit ja avoimeksi jäävä päätös tekevät sarjasta enemmän lupaavan prologin kuin ehjän kokonaisuuden. Lähdepohjainen arvio, ei omakohtaista katselua. Arvosana 3/5.</description>
 <content:encoded>
 &lt;p&gt;&lt;em&gt;Super Space Sheriff Gavan Infinity&lt;/em&gt; on Toein vuonna 2026 käynnistämän PROJECT R.E.D. -tokusatsukokonaisuuden ensimmäinen televisiosarja. Aiemmat Gavan Infinity -arvostelut käsittelevät erillisiä V-Cinext-elokuvia; tässä arvioidaan nimenomaan 23-jaksoista televisiosarjaa. Se esitettiin Japanissa 15. helmikuuta – 19. heinäkuuta 2026, ja siinä on 23 jaksoa. Kyse ei ole vuoden 1982 &lt;em&gt;Space Sheriff Gavanin&lt;/em&gt; suorasta jatko-osasta, vaan uudesta tulkinnasta, joka käyttää Gavan-nimeä ja Metal Hero -perinnettä moniversumitarinan lähtökohtana.&lt;/p&gt;
@@ -881,7 +881,7 @@
 &lt;/ul&gt;
 </content:encoded><guid isPermaLink="false">d38fa531-279e-4246-9fb4-b2f6b1240161</guid><pubDate>Wed, 23 Dec 2026 07:34:36 +0200</pubDate></item>
 
-<item><title>Fest Godzilla II: Shinjuku Burning (2025) – komea tokusatsu-näyte, joka jää pitkän elokuvan alkusoitoksi</title>
+<item><category domain="monitor">tokusatsu_review</category><title>Fest Godzilla II: Shinjuku Burning (2025) – komea tokusatsu-näyte, joka jää pitkän elokuvan alkusoitoksi</title>
 <description>Kazuhiro Nakagawan noin kahdeksanminuuttinen Godzilla-shortti yhdistää Millennium-puvun, pienoismallit ja Shinjukun todelliset maisemat vaikuttavaksi yhden otoksen illuusioksi. Tekninen kunnianhimo on selvä, mutta tarina jää lähinnä seuraavan osan pohjustukseksi. Lähdepohjainen arvio, ei omakohtaista katselua. Arvosana 3/5.</description>
 <content:encoded>
 &lt;p&gt;&lt;em&gt;Fest Godzilla II: Shinjuku Burning&lt;/em&gt; (2025) käynnistää Toho-yhtiön Godzilla Fest -lyhytelokuvasarjan uuden vaiheen. Kazuhiro Nakagawan kirjoittama ja ohjaama noin kahdeksan minuutin tokusatsu-elokuva siirtää hirviön Tokion Shinjukun Kabukichōn kaduille ja rakentaa hyökkäyksen pitkän, yhden jatkuvan otoksen vaikutelmaa tavoittelevan kohtauksen varaan. Lähtökohta on yksinkertainen: Godzillan ruumiinlämpö kohoaa taistelun aikana, ja hirviö muuttuu vähitellen Burning-muotoon juuri ennen uuden uhan ilmaantumista.&lt;/p&gt;
@@ -910,7 +910,7 @@
 &lt;/ul&gt;
 </content:encoded><guid isPermaLink="false">4bdf3146-f3f1-4806-a7e8-8fc54304ba3f</guid><pubDate>Thu, 24 Dec 2026 00:57:58 +0200</pubDate></item>
 
-<item><title>Kamen Rider MY-TH (2026–) – eläinaiheinen sankarimysteeri kasvaa synkäksi valtapeliksi</title>
+<item><category domain="monitor">tokusatsu_review</category><title>Kamen Rider MY-TH (2026–) – eläinaiheinen sankarimysteeri kasvaa synkäksi valtapeliksi</title>
 <description>Toein Kamen Rider MY-TH yhdistää hiiri–kissa-asetelman, Zodiac Alliancen sisäisen valtapelin ja henkilökohtaisen suojelusuhteen. Ensimmäiset 15 jaksoa ovat lupaavia, vaikka runsas hahmokaarti ja tehosteiden epätasaisuus kuormittavat kokonaisuutta. Lähdepohjainen väliarvio, 4/5 tähteä.</description>
 <content:encoded>&lt;p&gt;&lt;em&gt;Kamen Rider MY-TH&lt;/em&gt; on Toein vuonna 2026 käynnistämä uusi Kamen Rider -televisiosarja, jonka ensimmäiset 15 jaksoa rakentavat tavallista persoonallisemman asetelman: päähenkilö Sora Otosumi on Mizukin perheen palveluksessa työskentelevä mestari, joka muuttuu Kamen Rider MY-THiksi suojellakseen nuorta Yuna Mizukia. Samaan aikaan sata vuotta uinunut Zodiac Alliance herää taistelemaan samoja Fukashigi-hirviöitä vastaan. Sarjan kiinnostavin kysymys ei ole vain se, kuka voittaa seuraavan hirviön, vaan se, kenen ehdoilla ihmisiä suojellaan ja milloin sankarillinen järjestö muuttuu itse uhaksi.&lt;/p&gt;
 
@@ -950,7 +950,7 @@
 &lt;li&gt;&lt;a href="https://owl0079.blogspot.com/2026/12/myth-15.html"&gt;Owl’s Kamen Rider blog: jakson 15 arvio&lt;/a&gt; – lähitaistelun, hännän ja lyhyiden aseiden koreografian yksityiskohtia.&lt;/li&gt;
 &lt;/ul&gt;</content:encoded><guid isPermaLink="false">39735f54-8143-4d50-b0e0-83909136e7ae</guid><pubDate>Thu, 24 Dec 2026 07:24:35 +0200</pubDate></item>
 
-<item><title>Kamen Rider W – 1. jakso ”W:n etsintä / Kaksi etsivää yhdessä”: omaperäinen etsiväasetelma käynnistää uudenlaisen sankaritarinan</title>
+<item><category domain="monitor">tokusatsu_review</category><title>Kamen Rider W – 1. jakso ”W:n etsintä / Kaksi etsivää yhdessä”: omaperäinen etsiväasetelma käynnistää uudenlaisen sankaritarinan</title>
 <description>Lähdepohjainen arvostelu Kamen Rider W:n avausjaksosta. Kahden erilaisen päähenkilön yhteinen sankari-identiteetti ja tuulivoimainen Fuuto luovat vahvan lähtökohdan, mutta pilotti joutuu esittelemään paljon kerralla. Arvosana 4/5. Arvostelu koskee vain ensimmäistä jaksoa, ei koko 49-jaksoista sarjaa.</description>
 <content:encoded>
 &lt;p&gt;&lt;strong&gt;Arvostelun rajaus:&lt;/strong&gt; tämä on nimenomaan &lt;em&gt;Kamen Rider W&lt;/em&gt; -televisiosarjan ensimmäisen jakson, ”W:n etsintä / Kaksi etsivää yhdessä” (”W no Kensaku / Tantei wa Futari de Hitori”), arvio. Se ei ole koko sarjan arvostelu. En pystynyt katsomaan jakson videotallennetta tässä ympäristössä, joten kyseessä on lähdepohjainen arvio, joka perustuu Toein viralliseen jaksokuvaukseen ja sarjaoppaaseen, Japanin televisioarkiston perustietoihin sekä jakson rakenteesta saatavilla olevaan dokumentaatioon. En esitä seuraavia havaintoja henkilökohtaisena katselukokemuksena.&lt;/p&gt;
@@ -979,7 +979,7 @@
 &lt;p&gt;&lt;strong&gt;Lähteet ja lisäkatsottavaa:&lt;/strong&gt; Toein virallinen &lt;a href="https://www.kamen-rider-official.com/series/double/episodes/773/"&gt;ensimmäisen jakson kuvaus&lt;/a&gt;; Toein &lt;a href="https://www.kamen-rider-official.com/columns/wiki/1337/"&gt;Kamen Rider W -sarjaopas ja tuotantotiedot&lt;/a&gt;; Japanin Broadcast Programming Centerin &lt;a href="https://www.bpcj.or.jp/program/detail/208020/"&gt;ohjelma-arkiston esittely&lt;/a&gt;; Toei Tokusatsu YouTube Officialin &lt;a href="https://www.youtube.com/watch?v=z1vDPzXtiCc"&gt;virallinen ensimmäinen jakso&lt;/a&gt; (julkinen videotallenne); &lt;a href="https://thetv.jp/program/0000005061/1/"&gt;The Television -jakso-opas&lt;/a&gt;.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">e461004a-f4e7-4620-ae85-26464355a038</guid><pubDate>Thu, 24 Dec 2026 08:05:53 +0200</pubDate></item>
 
-<item><title>Ultraman Blazar (2023–2024) – omaperäinen hirviösarja, jonka vahva joukkuehenki ei aivan pelasta kiireistä loppukaarta</title>
+<item><category domain="monitor">tokusatsu_review</category><title>Ultraman Blazar (2023–2024) – omaperäinen hirviösarja, jonka vahva joukkuehenki ei aivan pelasta kiireistä loppukaarta</title>
 <description>Tsuburayan Ultraman Blazar uudistaa tuttua kaiju-sankarisarjaa villillä päähenkilöllä, vahvalla SKaRD-joukkueella ja kommunikaatiota korostavalla teemalla. Episodit ja hirviöiden kirjo ovat sarjan vahvuuksia, mutta V99-pääjuonen loppuratkaisu jää osalle katsojista liian kiireiseksi. Lähdepohjainen arvio, 4/5 tähteä.</description>
 <content:encoded>
 &lt;p&gt;&lt;em&gt;Ultraman Blazar&lt;/em&gt; (2023–2024) yrittää tehdä pitkään jatkuneesta Ultraman-kaavasta jälleen hieman arvaamattoman. Sen sankari ei ole tavanomainen ihmiskunnan puolesta puhuva, helposti lähestyttävä jättiläinen, vaan villi ja lähes sanaton olento, jonka kanssa puolustusjoukkojen komentaja Gento Hiruma joutuu opettelemaan yhteistyötä. Sarjan paras idea onkin heti sen ytimessä: maailman pelastaminen ei onnistu pelkällä voimalla, jos osapuolet eivät ymmärrä toisiaan.&lt;/p&gt;
@@ -1012,7 +1012,7 @@
 &lt;/ul&gt;
 </content:encoded><guid isPermaLink="false">5ebc377f-bac3-4b5c-81a0-edf1fd50a169</guid><pubDate>Fri, 25 Dec 2026 06:37:28 +0200</pubDate></item>
 
-<item><title>Godzilla Minus Zero (2026) – suurempi hirviöspektaakkeli, hajanaisempi ihmisdraama</title>
+<item><category domain="monitor">tokusatsu_review</category><title>Godzilla Minus Zero (2026) – suurempi hirviöspektaakkeli, hajanaisempi ihmisdraama</title>
 <description>Takashi Yamazakin jatko-osa kasvattaa kaiju-toiminnan mittakaavaa ja laajentaa sodanjälkeisen Japanin moraalisia kysymyksiä. Näyttävä Ghidorah–Godzilla-asetelma ja perheen merkitystä korostava teema ovat vahvuuksia, mutta runsas henkilögalleria ja pitkät melodramaattiset jaksot heikentävät kokonaisuuden fokusta. Lähdepohjainen arvio: 3,5/5 tähteä.</description>
 <content:encoded>&lt;p&gt;&lt;em&gt;Godzilla Minus Zero&lt;/em&gt; (2026) jatkaa Takashi Yamazakin &lt;em&gt;Godzilla Minus One&lt;/em&gt; -elokuvan tarinaa, mutta ei tyydy vain toistamaan edeltäjänsä onnistunutta kaavaa. Se kasvattaa uhkan mittakaavaa, tuo Godzillalle vastavoimaksi Ghidorahin ja laajentaa sodanjälkeisen Japanin jälleenrakennusta käsittelevän kertomuksen perhedraamaksi, poliittiseksi jännitteeksi ja suureksi hirviöelokuvaksi. Lopputulos on kunnianhimoinen ja visuaalisesti vakuuttava, mutta edeltäjäänsä hajanaisempi.&lt;/p&gt;
 

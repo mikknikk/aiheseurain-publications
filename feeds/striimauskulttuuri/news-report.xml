@@ -6,7 +6,7 @@
     <description>Aiheseuraimen striimauskulttuurin uutisraporttien RSS-syöte</description>
     <language>fi</language>
   
-<item><title>Striimauskulttuurin uutiset 1.–14.12.2026: Twitchin johtajavaihdos, Kai Cenatin Amazon-sopimus ja yhteisöjen uudet tapahtumat</title>
+<item><category domain="monitor">striimauskulttuuri_news-report_striimaajat-ja-aiheet</category><title>Striimauskulttuurin uutiset 1.–14.12.2026: Twitchin johtajavaihdos, Kai Cenatin Amazon-sopimus ja yhteisöjen uudet tapahtumat</title>
 <description>Raportti käsittelee Twitchin johtajavaihdosta ja uusia yhteisöominaisuuksia, Kai Cenatin monivuotista Amazon-sopimusta, Ludwigin ja Anna Cramlingin hyväntekeväisyyslähetyksiä, Botezin sisarusten pokeritapahtumaa sekä Jet Lag: The Gamen uutta kautta.</description>
 <content:encoded>
 &lt;h2&gt;Twitchin johtajavaihdos käynnistää uuden vaiheen&lt;/h2&gt;
@@ -41,7 +41,7 @@
 &lt;p&gt;Raportointijaksolla korostuivat kolme laajempaa kehityssuuntaa: suurten striimaajien liiketoiminnan laajeneminen perinteisen livealustan ulkopuolelle, yleisön osallistumisen kaupallistaminen uusilla yhteisöominaisuuksilla sekä hyväntekeväisyys- ja erikoistapahtumien asema striimaajien yhteisöjen kokoajina. Profiilin seuratuista nimistä uusia, lähteillä varmennettavia uutiskokonaisuuksia löytyi erityisesti Ludwigista, Anna Cramlingista, Botezin sisaruksista sekä Jet Lag: The Gamen tekijöistä. Muiden profiilissa mainittujen henkilöiden osalta tässä raportointijaksossa ei löytynyt vastaavan tasoisia, riittävästi varmennettuja uusia uutistapahtumia. Henkilökohtaisen kanava-aktiivisuuden puuttumista hakutuloksista ei tulkita todisteeksi siitä, ettei henkilö olisi striimannut.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">c3aa71cf-1427-454f-9ea2-43a7e2c56763</guid><pubDate>Mon, 14 Dec 2026 21:06:53 +0200</pubDate></item>
 
-<item><title>Striimauskulttuurin uutiset 14.–15.12.2026: Jynxzin ja Hikaru Nakamuran shakkivideo leviää laajalle</title>
+<item><category domain="monitor">striimauskulttuuri_news-report_striimaajat-ja-aiheet</category><title>Striimauskulttuurin uutiset 14.–15.12.2026: Jynxzin ja Hikaru Nakamuran shakkivideo leviää laajalle</title>
 <description>Jynxzi Liven julkaisema video Hikaru Nakamuran kanssa pelatusta aikarajoitetusta shakkikohtaamisesta nousi nopeasti kanavan katsotuimmaksi tuoreeksi julkaisuksi. Tapaus osoittaa, kuinka striimaajien yleisöt ja sisältöaiheet voivat levitä peligenrejen välillä.</description>
 <content:encoded>
 &lt;h2&gt;Jynxzin ja Hikaru Nakamuran shakkikohtaaminen tavoitti laajan yleisön&lt;/h2&gt;
@@ -51,7 +51,7 @@
 &lt;p&gt;Kohtaaminen jatkaa aiempaa shakin ja viihdestriimauksen risteämistä, jossa tunnetut pelaajat esiintyvät muiden lajien sisällöntuottajien kanssa ja peli toimii yhteistyön sekä yleisöjen välisenä siltana. Profiilin kannalta olennainen yhteys on Hikaru Nakamuraan ja shakkisisältöön; Jynxzi ei kuulu profiilin nimettyihin seurattaviin, mutta yhteistyö liittyy suoraan listattuun kiinnostuksenkohteeseen.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">25bd7838-03de-4d1c-9425-c3cfd3b2b035</guid><pubDate>Tue, 15 Dec 2026 13:32:23 +0200</pubDate></item>
 
-<item><title>Striimauskulttuurin uutiset 15.12.2026: Kickin kiista, Twitchin uusi ansaintatesti ja Jlexisin yleisöhuippu</title>
+<item><category domain="monitor">striimauskulttuuri_news-report_striimaajat-ja-aiheet</category><title>Striimauskulttuurin uutiset 15.12.2026: Kickin kiista, Twitchin uusi ansaintatesti ja Jlexisin yleisöhuippu</title>
 <description>Raportti käsittelee Thaimaassa tutkittavaa Kick-lähetystä, Twitchin Stream Recaps -sisältöjen maksullista kokeilua sekä Jlexisin suurta Kick-yleisöä.</description>
 <content:encoded>
 
@@ -76,7 +76,7 @@
 
 </content:encoded><guid isPermaLink="false">0b051bf5-8f06-49b8-91fb-23689285c699</guid><pubDate>Tue, 15 Dec 2026 23:33:53 +0200</pubDate></item>
 
-<item><title>Striimauskulttuurin uutiset 16.12.2026: QTCinderellan hoivapakettistriimi</title>
+<item><category domain="monitor">striimauskulttuuri_news-report_striimaajat-ja-aiheet</category><title>Striimauskulttuurin uutiset 16.12.2026: QTCinderellan hoivapakettistriimi</title>
 <description>Profiilin seuratuista striimaajista QTCinderella järjesti raportointijaksolla lähetyksen, jonka otsikkona oli hoivakotien hoivapakettien tekeminen. Muita vastaavan tasoisia uusia uutistapahtumia tai alustamuutoksia ei löytynyt.</description>
 <content:encoded>
 &lt;h2&gt;QTCinderella teki lähetyksen hoivakotien hoivapakettien valmistamisesta&lt;/h2&gt;
@@ -92,7 +92,7 @@
 &lt;p&gt;Raportti kattaa ajanjakson 15.12.2026 klo 23.33.01 – 16.12.2026 klo 06.57 Suomen aikaa. QTCinderellan lähetys ajoittuu tähän jaksoon. Aiemmissa raporteissa käsiteltyjä Twitchin joulukuun ominaisuuksia, Ludwigin Fast53-tapahtumaa, Anna Cramlingin hyväntekeväisyyslähetystä ja Botezin sisarusten pokeritapahtumaa ei toisteta, koska niistä ei löytynyt tämän jakson aikana olennaista uutta kehitystä.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">11f23d06-0472-4491-b197-1ef91044c85e</guid><pubDate>Wed, 16 Dec 2026 06:51:02 +0200</pubDate></item>
 
-<item><title>Striimauskulttuurin uutiset 16.12.2026: Ludwigin viraali tietovisa ja xQc:n tekoälyllä rakentamat pelit</title>
+<item><category domain="monitor">striimauskulttuuri_news-report_striimaajat-ja-aiheet</category><title>Striimauskulttuurin uutiset 16.12.2026: Ludwigin viraali tietovisa ja xQc:n tekoälyllä rakentamat pelit</title>
 <description>Raportti käsittelee Ludwigin striimaajayhteisöllä tekemän tietovisa-Shortsin poikkeuksellista katselumenestystä sekä xQc:n Codex-avusteista pelinkehitystä ja Pongmaster-pelin esittelyä.</description>
 <content:encoded>
 &lt;h2&gt;Ludwigin striimaajayhteisöllä tekemä tietovisa-Shorts nousi poikkeukselliseen katseluvauhtiin&lt;/h2&gt;
@@ -110,7 +110,7 @@
 &lt;p&gt;Profiilin muiden nimettyjen seurattavien sekä Twitchin, YouTube Liven ja Kickin alustakehityksen kohdennetussa tarkistuksessa ei löytynyt tämän jakson ajalle muuta vastaavan olennaista, luotettavasti varmennettua uutta tapahtumaa. Alustojen virallisissa tiedotteissa ei näkynyt jakson aikana uutta merkittävää sääntö- tai ominaisuusmuutosta.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">40401e47-8ad1-4b39-a171-96b639729f65</guid><pubDate>Wed, 16 Dec 2026 19:16:53 +0200</pubDate></item>
 
-<item><title>Striimauskulttuurin uutiset 16.–17.12.2026: Draken Kick-erikoislähetys ja lyhyempien striimien yleistyminen</title>
+<item><category domain="monitor">striimauskulttuuri_news-report_striimaajat-ja-aiheet</category><title>Striimauskulttuurin uutiset 16.–17.12.2026: Draken Kick-erikoislähetys ja lyhyempien striimien yleistyminen</title>
 <description>Drake kokosi Kickiin jouluisen erikoislähetyksen yhdessä BenDaDonnn:n, Trainwreckstv:n ja Kickin perustajan Ed Cravenin kanssa. Lacy kuvasi samalla striimaajien siirtymistä lyhyempiin, YouTube-sisältöä yhdistäviin lähetyksiin.</description>
 <content:encoded>
 &lt;h2&gt;Draken Kick-erikoislähetys yhdisti striimaajat, musiikin ja Stake-kampanjan&lt;/h2&gt;
@@ -131,7 +131,7 @@
 &lt;p&gt;Raportointijakso: 16.12.2026 klo 19.15.14 – 17.12.2026 klo 07.24.24 Suomen aikaa.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">ee08042c-038b-4d7a-9015-bfa05e4c37ca</guid><pubDate>Thu, 17 Dec 2026 07:25:20 +0200</pubDate></item>
 
-<item><title>Striimauskulttuurin uutiset 16.–17.12.2026: Beast Gamesin kolmas kausi, Anna Cramlingin Euroopan-kiertue ja Jet Lag -jakso</title>
+<item><category domain="monitor">striimauskulttuuri_news-report_striimaajat-ja-aiheet</category><title>Striimauskulttuurin uutiset 16.–17.12.2026: Beast Gamesin kolmas kausi, Anna Cramlingin Euroopan-kiertue ja Jet Lag -jakso</title>
 <description>MrBeastin Beast Games: World Champions käynnistyi Prime Videossa kolmella jaksolla, Anna Cramling aloitti kuuden kaupungin matkavideosarjan ja Jet Lag: The Gamen Italian Hide + Seek -kausi eteni toiseen jaksoonsa. Beast Gamesin toinen jakso toi lisäksi Magnus Carlsenin ja uuden Trap Door Chess -pelimuunnelman laajalle suoratoistoyleisölle.</description>
 <content:encoded>
 &lt;h2&gt;MrBeastin Beast Games: World Champions käynnistyi Prime Videossa&lt;/h2&gt;
@@ -159,7 +159,7 @@
 &lt;p&gt;Raportointijakso: 17.12.2026 klo 07.24.24–08.03.10 Suomen aikaa. Mukana on myös 14.–16. joulukuuta julkaistuja, aiemmasta RSS-syötteestä puuttuneita merkittäviä sisältöjulkaisuja ja niiden kehitysvaiheita. Twitchin joulukuun uudet yhteisöominaisuudet, Kai Cenatin Amazon-sopimus, Ludwigin Fast53, Anna Cramlingin UNICEF-lähetys, Botezin sisarusten pokeritapahtuma, Draken Kick-lähetys ja Lacyyn liittynyt lyhyempien striimien keskustelu oli jo käsitelty, joten niitä ei toisteta.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">3aac6f37-a75b-4962-98ed-702c6a4f8a09</guid><pubDate>Thu, 17 Dec 2026 08:04:17 +0200</pubDate></item>
 
-<item><title>Striimauskulttuurin uutiset 17.–18.12.2026: Speed Chess -kaksoisottelu, MrBeastin creator-verkosto ja Metan uudet monetisointirajat</title>
+<item><category domain="monitor">striimauskulttuuri_news-report_striimaajat-ja-aiheet</category><title>Striimauskulttuurin uutiset 17.–18.12.2026: Speed Chess -kaksoisottelu, MrBeastin creator-verkosto ja Metan uudet monetisointirajat</title>
 <description>Magnus Carlsen ja Nodirbek Abdusattorov voittivat Speed Chess Championship XI:n kierroksen 16 ottelunsa, joita Hikaru Nakamura seurasi omalla lähetyksellään. MrBeastin WatchTime Studios laajentaa Beast Industriesin toimintaa useisiin creator-vetoisiin kanaviin. Meta lisäsi Facebookin monetisointisääntöihin uuden massatuotettua sisältöä koskevan rajoituksen. xQc jatkoi tekoälyavusteisten pelien kehittämistä ja esitteli etenemistä kohti mahdollista Steam-julkaisua.</description>
 <content:encoded>
 &lt;h2&gt;Speed Chess Championship XI: Carlsen ja Abdusattorov voittivat kierroksen 16 ottelunsa&lt;/h2&gt;
@@ -192,7 +192,7 @@
 &lt;p&gt;Alustauutisista Twitchin Mobile Mod View- ja Stream Manager -päivitys oli päivätty 16. joulukuuta eli ennen tämän jakson alkua. TikTok LIVE -ohjesivun seuraajamäärää koskeva sanamuoto on muuttunut, mutta muutoslähteen aikaleima ei osoita varmasti, että kyseessä olisi uusi raportointijakson aikana tehty sääntömuutos; siksi sitä ei käsitellä vahvistettuna uutisena. YouTuben vuoden 2027 Partner Program -kynnysmuutokset julkistettiin jo elokuussa, ennen Aiheseuraimen ensimmäisen raportointijakson alkua.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">b4fa0e10-2abc-4ac1-bb43-1566796cc0ee</guid><pubDate>Fri, 18 Dec 2026 06:51:58 +0200</pubDate></item>
 
-<item><title>Striimauskulttuurin uutiset 18.12.2026: Ethan Kleinin poistettu lähetys ja yksityisyystietojen paljastuminen</title>
+<item><category domain="monitor">striimauskulttuuri_news-report_striimaajat-ja-aiheet</category><title>Striimauskulttuurin uutiset 18.12.2026: Ethan Kleinin poistettu lähetys ja yksityisyystietojen paljastuminen</title>
 <description>Ethan Klein keskeytti ja poisti YouTube-lähetyksensä vastattuaan entisen H3 Podcast -työntekijän Tamara Josephin julkiseen kertomukseen. Lähetyksessä näkyi mahdollisesti Josephin yhteystieto, mutta sen aitoutta ei ole vahvistettu. Tapaus nosti esiin suorien lähetysten yksityisyysriskit ja tekijöiden vastuun.</description>
 <content:encoded>
 &lt;h2&gt;Ethan Kleinin poistettu lähetys nosti esiin suoratoiston yksityisyysriskit&lt;/h2&gt;
@@ -203,7 +203,7 @@
 &lt;p&gt;&lt;strong&gt;Lähteet:&lt;/strong&gt; &lt;a href="https://streamcentric.co/news/ethan-klein-abruptly-ends-and-deletes-youtube-livestream-after-allegedly-leaking-tamara-joseph-s-phone-number"&gt;Stream Centric: lähetyksen keskeytyminen, yhteystiedon näkyminen ja Kleinin selitys (18.12.2026)&lt;/a&gt;; &lt;a href="https://www.aol.com/articles/stop-messaging-mum-ethan-klein-064547000.html"&gt;AOL: Josephin reaktiot ja ei-toivotut yhteydenotot (18.12.2026)&lt;/a&gt;; &lt;a href="https://economictimes.indiatimes.com/world/us/ethan-klein-responds-to-tamara-josephs-42-page-google-doc-says-she-did-this-to-control-me-heres-what-he-said-in-the-now-deleted-livestream-and-how-she-replied/articleshow/136843913.cms"&gt;The Economic Times: Kleinin lähetys ja Josephin vastaus (18.12.2026)&lt;/a&gt;; &lt;a href="https://www.tubefilter.com/2026/12/17/tamara-joseph-ethan-klein-h3h3productions-hila-klein-h3-podcast-affair/"&gt;Tubefilter: Josephin aiempi julkinen kertomus ja H3 Podcastin tausta (17.12.2026)&lt;/a&gt;.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">b7c7d3f2-fb69-47a5-8370-733fe8043151</guid><pubDate>Fri, 18 Dec 2026 19:50:33 +0200</pubDate></item>
 
-<item><title>AMP käynnisti seitsemän päivän joululähetyksen – xQc esitteli AI-avusteisen kauhupelinsä uutta vaihetta</title>
+<item><category domain="monitor">striimauskulttuuri_news-report_striimaajat-ja-aiheet</category><title>AMP käynnisti seitsemän päivän joululähetyksen – xQc esitteli AI-avusteisen kauhupelinsä uutta vaihetta</title>
 <description>Kai Cenatin AMP-ryhmä aloitti 18. joulukuuta viikon mittaisen 7 Days of Christmas -livestreamin, jonka ensimmäisen päivän ohjelmassa rakennetaan puumajaa. xQc julkaisi uuden videon AI-avusteisen kauhupelinsä kehityksestä, ja Twitchin tuleva toimitusjohtaja Stephen Gillett kommentoi katsojien ban- ja unban-pyyntöjä ennen tammikuussa alkavaa kauttaan.</description>
 <content:encoded>
 &lt;h2&gt;Kai Cenatin AMP-ryhmä aloitti viikon mittaisen 7 Days of Christmas -livestreamin&lt;/h2&gt;
@@ -229,7 +229,7 @@
 &lt;p&gt;Raportointijakso: 18.12.2026 klo 19.49.13 – 19.12.2026 klo 08.45 Suomen aikaa.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">a38da800-ee02-4744-96bb-a230ee9ded09</guid><pubDate>Sat, 19 Dec 2026 07:02:53 +0200</pubDate></item>
 
-<item><title>Striimauskulttuurin uutiset 19.12.2026: AMP:n joululähetyksen ensimmäinen tallenne keräsi miljoonayleisön</title>
+<item><category domain="monitor">striimauskulttuuri_news-report_striimaajat-ja-aiheet</category><title>Striimauskulttuurin uutiset 19.12.2026: AMP:n joululähetyksen ensimmäinen tallenne keräsi miljoonayleisön</title>
 <description>Kai Cenatin AMP-ryhmän joulutapahtuman ensimmäinen tallenne keräsi nopeasti noin 3,6 miljoonaa katselukertaa. Julkaisu toi yhteisölähetyksen rakenteluprojektin ja yleisön osallistamisen laajasti näkyville.</description>
 <content:encoded>
 &lt;h2&gt;AMP:n joulutapahtuman ensimmäinen tallenne keräsi nopeasti miljoonia katselukertoja&lt;/h2&gt;
@@ -240,7 +240,7 @@
 &lt;p&gt;&lt;strong&gt;Lähteet:&lt;/strong&gt; &lt;a href="https://trari.com/en/story/kaicenatlive-75861/"&gt;Trari: Kai Cenatin AMP-puumajavideon sisältö ja katselukertojen seuranta (19.12.2026)&lt;/a&gt;; &lt;a href="https://www.youtube.com/watch?v=Cr21bwsfvYg"&gt;Kai Cenat Live: Christmas With AMP – virallinen tapahtumavideo&lt;/a&gt;; &lt;a href="https://timesofindia.indiatimes.com/world/us-streamers/kai-cenat-announces-amps-7-days-of-christmas-livestream-with-duke-dennis-and-all-six-members-reveals-day-1-plan/articleshow/136862793.cms"&gt;The Times of India: AMP:n 7 Days of Christmas -tapahtuman osallistujat ja suunnitelma (19.12.2026)&lt;/a&gt;.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">c45f683a-c902-4757-8d07-42f8dd09aab4</guid><pubDate>Sat, 19 Dec 2026 19:48:57 +0200</pubDate></item>
 
-<item><title>Striimauskulttuurin uutiset: VTuber ChaCha paljasti kasvonsa väitetyn kiristyksen jälkeen – suomalaisen Velcuzin Twitch-esto päättyi</title>
+<item><category domain="monitor">striimauskulttuuri_news-report_striimaajat-ja-aiheet</category><title>Striimauskulttuurin uutiset: VTuber ChaCha paljasti kasvonsa väitetyn kiristyksen jälkeen – suomalaisen Velcuzin Twitch-esto päättyi</title>
 <description>VTuber ChaChaYourVmom julkaisi kasvokuvansa sen jälkeen, kun hän kertoi vanhan tuttavan yrittäneen kiristää häntä lukioaikaisilla kuvilla. Hän pyysi seuraajiaan olemaan yllyttämättä kostotoimiin. Suomalaisen Velcuzin noin kahden vuorokauden Twitch-esto päättyi, ja hän oli lähettänyt sen aikana Kickissä humoristisella otsikolla nimetyn lähetyksen.</description>
 <content:encoded>
 &lt;h2&gt;ChaChaYourVmom paljasti kasvonsa väitetyn kiristysyrityksen jälkeen&lt;/h2&gt;
@@ -261,7 +261,7 @@
 &lt;p&gt;Raportointijakso: 20.12.2026 klo 15.43.21 – 21.12.2026 klo 06.43.27 Suomen aikaa. ChaChan alkuperäinen kasvokuvien julkaisu oli 19.12., mutta hänen jatkoviestinsä ja tapauksen laajempi uutisointi ajoittuivat 20.12. Aiempi striimauskulttuurin RSS-syöte tarkistettiin: siinä ei ollut mainintoja ChaChaYourVmomista tai Velcuzin estosta.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">3ad0ce16-af20-43df-972a-bbac67fa2475</guid><pubDate>Mon, 21 Dec 2026 06:44:34 +0200</pubDate></item>
 
-<item><title>Striimauskulttuurin uutiset: xQc:n AI-koodausstriimit, MrBeastin Colosseum-kohu ja Wirtualin Trackmania-keskustelu</title>
+<item><category domain="monitor">striimauskulttuuri_news-report_striimaajat-ja-aiheet</category><title>Striimauskulttuurin uutiset: xQc:n AI-koodausstriimit, MrBeastin Colosseum-kohu ja Wirtualin Trackmania-keskustelu</title>
 <description>Raportissa käsitellään xQc:n tekoälyavusteisia pelinkehitys- ja musiikkistriimejä, Wirtualin esiin nostamaa Trackmanian huijauksenestouudistusta ja yhteisön reaktioita, MrBeastin Beast Games -tuotannon Colosseum-kuvauksiin liittyvää kiistaa sekä Anna Cramlingin uutta Euroopan-matkavideosarjaa.</description>
 <content:encoded>
 &lt;h2&gt;xQc teki tekoälyavusteisesta pelinkehityksestä suuren live-esityksen&lt;/h2&gt;
@@ -289,7 +289,7 @@
 &lt;p&gt;Jet Lag: The Gamen 20. kauden toinen jakso julkaistiin 16. joulukuuta; kauden Italiaan sijoittuva Hide and Seek -kilpailu jatkuu viikoittain. Jakso on kuitenkin jo käynnissä olevan kauden normaalia jatkoa eikä muodostanut tässä raportissa erillistä uutiskokonaisuutta. Botezin sisarusten joulukuun 16.–20. päivän sisällöissä näkyi uusia shakki- ja pokeriyhteistöitä, mutta haussa ei noussut esiin yhtä laajaa uutta kehitystä kuin edellä käsitellyissä tapauksissa. Wirtualin Trackmania-sisältö ja Nadeon linjaus käsiteltiin yhdessä, koska ne liittyvät suoraan samaan kilpailulliseen kiistaan.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">7909feb5-141f-40dd-ae67-f2a1f2e82e43</guid><pubDate>Mon, 21 Dec 2026 15:58:36 +0200</pubDate></item>
 
-<item><title>Striimauskulttuuri: sWoozie-väitteet kärjistyivät, Lacy käytti Skydiveä shakkistriimissä ja Twitchin tuleva johtaja otti kantaa AI-sisältöön</title>
+<item><category domain="monitor">striimauskulttuuri_news-report_striimaajat-ja-aiheet</category><title>Striimauskulttuuri: sWoozie-väitteet kärjistyivät, Lacy käytti Skydiveä shakkistriimissä ja Twitchin tuleva johtaja otti kantaa AI-sisältöön</title>
 <description>Shira syytti sWooZieta alaikäisenä alkaneesta epäasiallisesta yhteydenpidosta; väitteet ja somekeskustelu levisivät laajalle, ja 22.12. keskustelussa kiersi väite poistetusta vastausvideosta. Lacy käytti Skydiveä Jynxziä vastaan pelatussa shakkistriimissä ja sai Chess.com-tilisulun. Twitchin tuleva toimitusjohtaja Stephen Gillett sanoi vastustavansa alustan täyttymistä heikkolaatuisella AI-sisällöllä.</description>
 <content:encoded>
 &lt;p&gt;Raportointijaksolla 21.12.2026 klo 15.58 – 22.12.2026 klo 14.15 Suomen aikaa striimauskulttuurin näkyvimmät aiheet olivat sisällöntuottajien väliset kiistat ja alustojen suhtautuminen tekoälyyn. Kaksi tapausta keräsi voimakkaan somekeskustelun: YouTube-sisällöntuottaja sWooZieta koskevat vakavat väitteet ja striimaaja Lacyn Skydive-tekoälyn käyttö shakkipelissä. Lisäksi Twitchin tuleva toimitusjohtaja Stephen Gillett esitti julkisesti näkemyksensä AI-sisällön laadusta ja alustan tulevasta suunnasta.&lt;/p&gt;
@@ -317,7 +317,7 @@
 &lt;p&gt;Aiempi striimauskulttuurin RSS-syöte tarkistettiin ennen raportin valintaa. xQc:n Skydive- ja AI-koodausstriimit, Wirtualin Trackmania-keskustelu, MrBeastin Colosseum-kiista ja Anna Cramlingin matkavideosarja oli jo käsitelty aiemmassa raportissa, joten niitä ei toisteta. Lacyä koskeva uusi tapaus on eri tapahtuma kuin aiemmin raportoitu Miami-IRL-kommentointi. Profiilin muiden nimettyjen striimaajien osalta ei löytynyt raportointijaksolla vastaavaa uutta, lähteillä varmennettua uutista. Yksittäisten kanavien kaikkia live-lähetyksiä ei voitu kattavasti tarkistaa; tämä ei tarkoita, etteivätkö ne olisi olleet aktiivisia.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">c1e952bb-cafd-45b1-b7af-f0b7866afeb6</guid><pubDate>Tue, 22 Dec 2026 14:06:48 +0200</pubDate></item>
 
-<item><title>Striimauskulttuuri 22.–23.12.2026: xQc:n tekoälykokeilut herättivät indiepelikiistan ja Lacy suunnittelee AI-moderaattoria</title>
+<item><category domain="monitor">striimauskulttuuri_news-report_striimaajat-ja-aiheet</category><title>Striimauskulttuuri 22.–23.12.2026: xQc:n tekoälykokeilut herättivät indiepelikiistan ja Lacy suunnittelee AI-moderaattoria</title>
 <description>xQc vastasi kritiikkiin tehtyään tekoälyllä samankaltaisen prototyypin ennen julkaisua olevasta indiepelistä ja vertaili kahden mallin luomia pelejä. Lacy puolestaan kertoi suunnitelmastaan käyttää Skydiveä videoeditointiin ja Twitch-chatin moderointiin.</description>
 <content:encoded>
 &lt;p&gt;Raportointijaksolla 22.12.2026 klo 14.06.48 – 23.12.2026 klo 06.21 Suomen aikaa striimauskulttuurin näkyvimmät uudet aiheet liittyivät tekoälyn käyttöön suorissa lähetyksissä. xQc:n AI-avusteinen pelinkehitys synnytti kiistan itsenäisen pelinkehittäjän kanssa, ja striimaaja kokeili samalla julkisesti eri mallien kykyä tuottaa pelattavia prototyyppejä. Lacy kertoi puolestaan suunnitelmistaan automatisoida videoeditointia ja yhteisön moderointia Skydive-työkalulla.&lt;/p&gt;
@@ -341,7 +341,7 @@
 &lt;p&gt;Profiilin nimettyjä striimaajia, kanavia ja kiinnostuksenaiheita käytiin läpi erillisillä hauilla. Raportointijaksolla ei noussut esiin muuta yhtä selvästi uutta ja lähteillä dokumentoitua tapahtumakokonaisuutta, joka olisi syytä nostaa tähän raporttiin. Aiemmin raportoidut aiheet, kuten Twitchin tulevan toimitusjohtajan AI-sisältöä koskevat kommentit ja Lacyn shakkistriimin Skydive-tapaus, jätettiin toistamatta sellaisinaan. Lacyn uusi editointi- ja moderointisuunnitelma on niistä erillinen kehitysaskel.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">ae856eb8-b472-4a12-a073-49b398614c09</guid><pubDate>Wed, 23 Dec 2026 06:21:44 +0200</pubDate></item>
 
-<item><title>Striimauskulttuurin uutiset: GothamChess ylitti 10 miljoonaa tilaajaa, Hikaru haastettiin 12 striimaajan voimin ja MrBeastin Colosseum-kuvaukset herättivät kritiikkiä</title>
+<item><category domain="monitor">striimauskulttuuri_news-report_striimaajat-ja-aiheet</category><title>Striimauskulttuurin uutiset: GothamChess ylitti 10 miljoonaa tilaajaa, Hikaru haastettiin 12 striimaajan voimin ja MrBeastin Colosseum-kuvaukset herättivät kritiikkiä</title>
 <description>Raporttiin koottiin striimaajaprofiilin aiemmin raportoimatta jääneitä kehityksiä: GothamChessin 10 miljoonan tilaajan merkkipaalu, Hikaru Nakamuran 12 striimaajan shakkitapahtuma, Danny Renschin ja QTCinderellan joululähetykset, akaNemsko-streamathonin päätösvaihe sekä MrBeastin Beast Games -kuvaukset Rooman Colosseumilla.</description>
 <content:encoded>
 &lt;p&gt;&lt;strong&gt;Raportointijakso:&lt;/strong&gt; 23.12.2026 klo 06.21.01–07.21.28 Suomen aikaa. Tässä raportissa kootaan profiilin seurattuihin henkilöihin liittyviä aiemmin julkaistuja mutta aiemmista RSS-raporteista puuttuneita kehityksiä. Löydökset on tarkistettu aiempaa julkaisusyötettä vasten päällekkäisyyksien välttämiseksi.&lt;/p&gt;
@@ -377,7 +377,7 @@
 &lt;p&gt;Profiilin nimettyjä henkilöitä, kanavia ja aiheita tarkistettiin vaihtoehtoisilla nimillä ja käyttäjätunnuksilla sekä Twitch-, YouTube-, uutis- ja yhteisölähteistä. Uutisjakson ulkopuolelle jääviä myöhempiä julkaisuja, kuten Jet Lag: The Gamen seuraavaa jaksoa, ei esitetä jo julkaistuina tapahtumina.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">f0af1873-eb23-4449-834c-f3b51d597b23</guid><pubDate>Wed, 23 Dec 2026 07:25:41 +0200</pubDate></item>
 
-<item><title>Striimauskulttuuri 23.–24.12.2026: Kai Cenatin stream sniper -välikohtaus, Lacy–Clix-tapahtuman häiriöt ja klippikulttuurin kiista</title>
+<item><category domain="monitor">striimauskulttuuri_news-report_striimaajat-ja-aiheet</category><title>Striimauskulttuuri 23.–24.12.2026: Kai Cenatin stream sniper -välikohtaus, Lacy–Clix-tapahtuman häiriöt ja klippikulttuurin kiista</title>
 <description>Raportti käsittelee Kai Cenatin häiriköintiä livestreamin aikana, Lacy ja Clixin TapCap-tapahtuman keskeytynyttä tilannetta, Lacy–TimTheTatman-kiistaa klippikulttuurista, MrBeastin tuotantotekniikan mittakaavaa sekä Jet Lag: The Gamen uuden jakson julkaisua.</description>
 <content:encoded>
 &lt;p&gt;&lt;strong&gt;Raportointijakso:&lt;/strong&gt; 23.12.2026 klo 07.21.28–24.12.2026 klo 00.51.49 Suomen aikaa. Raporttiin sisältyy myös ennen jakson alkua tapahtuneita, mutta aiemmissa raporteissa käsittelemättömiä asioita, joista julkaistiin uutta olennaista tietoa raportointijaksolla.&lt;/p&gt;
@@ -407,7 +407,7 @@
 &lt;p&gt;Raportointijakson uudet löydökset painottuivat striimaajien ympärillä syntyviin IRL-häiriöihin, sisällön levityksen kaupallisiin malleihin sekä suurten tuotantojen tekniseen kehitykseen. Aiemmissa raporteissa käsiteltyjä xQc:n indiepelikiistaa ja Lacyn Skydive-suunnitelmia ei toisteta tässä raportissa, koska niihin ei löytynyt tähän jaksoon kuuluvaa olennaista uutta kehitysvaihetta.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">544d7bbb-fa72-4be4-b02f-08502ac31158</guid><pubDate>Thu, 24 Dec 2026 00:52:41 +0200</pubDate></item>
 
-<item><title>Striimauskulttuurin uutiset 24.12.2026: xQc:n AI-pelikiista, Lacyn moderointisuunnitelmat ja Twitchin tulevan johtajan ideat</title>
+<item><category domain="monitor">striimauskulttuuri_news-report_striimaajat-ja-aiheet</category><title>Striimauskulttuurin uutiset 24.12.2026: xQc:n AI-pelikiista, Lacyn moderointisuunnitelmat ja Twitchin tulevan johtajan ideat</title>
 <description>Raportti käsittelee xQc:n tekoälyavusteista indiepelin jäljittelyä koskevaa kiistaa, Lacy:n suunnitelmia automatisoida editointia ja moderointia sekä Stephen Gillettin ajatuksia striimaustulojen lahjoittamisesta ja uusien tekijöiden tukemisesta.</description>
 <content:encoded>&lt;h2&gt;xQc:n AI-koodausstriimi herätti kiistan indiepelin jäljittelystä&lt;/h2&gt;
 &lt;p&gt;Striimaaja xQc joutui 22. joulukuuta arvostelun kohteeksi pelattuaan ensin indiepelin &lt;em&gt;Basement to the Sky&lt;/em&gt; julkista demoa ja rakennettuaan sen jälkeen suorassa lähetyksessä tekoälyavusteisesti samankaltaista rakettienrakennuspeliä. Yksin peliä yli vuoden kehittänyt tekijä kertoi Redditissä olevansa pettynyt ja huolissaan siitä, että suuren striimaajan yleisö voisi tehdä pelistä nopeasti jäljitelmiä ennen alkuperäisen suunniteltua julkaisua vuoden 2027 toisella neljänneksellä. Kehittäjä pyysi xQc:tä mainitsemaan alkuperäisen pelin, jos tämä jatkaisi prototyypin esittelyä. xQc vastasi kritiikkiin vähättelevästi ja sanoi, ettei aio julkaista prototyyppiään. Kiista nostaa esiin striimien uudenlaisen vaikutuksen pelien kehitykseen: tekoälyavusteinen ohjelmointi voi tehdä konseptien jäljittelystä aiempaa nopeampaa ja näkyvämpää. Kyse on kehittäjän ja katsojien esittämästä huolesta, ei näytöstä tekijänoikeusrikkomuksesta. &lt;a href="https://timesofindia.indiatimes.com/world/us-streamers/xqc-under-backlash-after-using-ai-to-copy-an-unreleased-indie-game-on-stream-laughs-off-the-complaint/articleshow/136957015.cms"&gt;Times of Indian raportti ja kehittäjän alkuperäinen Reddit-kirjoitus&lt;/a&gt;.&lt;/p&gt;
@@ -416,7 +416,7 @@
 &lt;h2&gt;Twitchin tuleva toimitusjohtaja pohtii striimaustulojen lahjoittamista ja pientekijöiden tukirahastoa&lt;/h2&gt;
 &lt;p&gt;Twitchin tammikuussa 2027 toimitusjohtajana aloittava Stephen Gillett kertoi 15. joulukuuta omalla lähetyksellään aikovansa lahjoittaa striimaamisesta saamansa tulot hyväntekeväisyyteen ja vaihtaa mahdollisesti lahjoituskohdetta kuukausittain. Hän suhtautui lisäksi myönteisesti katsojan ehdotukseen uusien striimaajien tukirahastosta, jota hän vertasi pääomasijoitusrahastoon. Gillett ei kuitenkaan esittänyt rahastolle budjettia, ehtoja tai aikataulua, eikä kyse ole Twitchin virallisesta ohjelmasta. Ajatus on kiinnostava johtajavaihdoksen alla, koska se nostaa esiin pienempien tekijöiden näkyvyyden ja rahoituksen rakenteelliset haasteet. &lt;a href="https://timesofindia.indiatimes.com/world/us-streamers/before-taking-charge-of-twitch-in-2027-incoming-ceo-stephen-gillett-proposes-donating-his-streaming-earnings-to-charity-and-explores-ways-to-support-smaller-creators/articleshow/136950909.cms"&gt;Times of Indian raportti&lt;/a&gt;.&lt;/p&gt;</content:encoded><guid isPermaLink="false">bc97262a-aac0-4dbf-a9dc-00ace5dd1055</guid><pubDate>Thu, 24 Dec 2026 07:21:38 +0200</pubDate></item>
 
-<item><title>Striimauskulttuuri 24.–25.12.2026: GothamChessin 10 miljoonaa tilaajaa, GeoWizardin uusi seikkailu ja Denimsin H3-kritiikki</title>
+<item><category domain="monitor">striimauskulttuuri_news-report_striimaajat-ja-aiheet</category><title>Striimauskulttuuri 24.–25.12.2026: GothamChessin 10 miljoonaa tilaajaa, GeoWizardin uusi seikkailu ja Denimsin H3-kritiikki</title>
 <description>GothamChess juhlisti kymmenen miljoonan YouTube-tilaajan rajaa, GeoWizard julkaisi uuden Rooman-tien jäljitysvideon ja Denims arvosteli entisen H3-tekijän Lovea tämän suhtautumisesta verkkokohuihin.</description>
 <content:encoded>
 &lt;p&gt;&lt;strong&gt;Raportointijakso:&lt;/strong&gt; 24.12.2026 klo 07.59.41–25.12.2026 klo 06.32.26 Suomen aikaa.&lt;/p&gt;

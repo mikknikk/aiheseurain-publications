@@ -6,7 +6,7 @@
     <description>Aiheseuraimen muumitapahtumien RSS-syöte</description>
     <language>fi</language>
   
-<item><title>Suomen Muumi-tapahtumat: joulukuun 2026 ja vuoden 2027 poiminnat</title>
+<item><category domain="monitor">muumit_event-monitor</category><title>Suomen Muumi-tapahtumat: joulukuun 2026 ja vuoden 2027 poiminnat</title>
   <description>Joulukuussa ja vuodenvaihteessa järjestettäviä Muumi-tapahtumia Tampereella, Hyvinkäällä ja Espoossa sekä vuonna 2027 avautuvia näyttelyitä Kotkassa ja Riihimäellä.</description>
   <content:encoded>
 &lt;h2&gt;Tampereen Muumien Taikatalvi valaisee Keskustoria&lt;/h2&gt;
@@ -36,7 +36,7 @@
 &lt;p&gt;Raporttiin on koottu löydetyt olennaiset, Suomessa järjestettävät Muumi-aiheiset tapahtumat ja näyttelyt, joiden ajankohta tai uusi julkistus liittyy seuranta-ajanjaksoon. Museon säännölliset viikoittaiset opastukset on jätetty yksittäisinä toistuvina merkintöinä pois, mutta erikoisopastukset ja poikkeukselliset ohjelmapäivät on nostettu esiin.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">7e72db91-7d14-4ad7-848b-d6c8f6d6d19a</guid><pubDate>Sun, 13 Dec 2026 00:52:30 +0200</pubDate></item>
 
-<item><title>CUPP x Moomin Café avaa Kemin LumiLinnassa</title>
+<item><category domain="monitor">muumit_event-monitor</category><title>CUPP x Moomin Café avaa Kemin LumiLinnassa</title>
 <description>Kemin LumiLinnassa avautuu 15.12.2026 uusi Muumi-teemainen CUPP x Moomin Café. Avajaisia vietetään klo 18–20, ja sadalle ensimmäiselle ostoksen tehneelle asiakkaalle luvataan Muumi-lahjakassi.</description>
 <content:encoded>
 &lt;p&gt;Kemin LumiLinnaan avautuu tiistaina 15.12.2026 uusi &lt;strong&gt;CUPP x Moomin Café&lt;/strong&gt;. Avajaisia vietetään klo 18–20 osoitteessa Lumilinnankatu 15, 94100 Kemi. Avajaisten kunniaksi 100 ensimmäiselle ostoksen tehneelle asiakkaalle annetaan Muumi-lahjakassi; etu on yksi lahjakassi ostosta kohden.&lt;/p&gt;
@@ -45,7 +45,7 @@
 &lt;p&gt;&lt;a href="https://www.icebreaking.com/fi/tapahtumat/cupp-x-moomin-cafe-avajaiset-kemin-lumilinna/"&gt;Järjestäjän avajaistiedote ja tapahtuman tiedot&lt;/a&gt; · &lt;a href="https://www.kemi.fi/tapahtumat/cupp-x-moomin-cafe-avajaiset-lumilinna/"&gt;Kemin kaupungin tapahtumailmoitus&lt;/a&gt; · &lt;a href="https://cuppxmoomin.com/"&gt;CUPP x Moomin -kahvilakonsepti&lt;/a&gt;&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">24e4e450-f886-4e14-a24c-234f445cf55e</guid><pubDate>Tue, 15 Dec 2026 07:48:35 +0200</pubDate></item>
 
-<item><title>Muumien tapahtumat: uudet pop-upit, talvikauden ohjelmat ja näyttelyt</title>
+<item><category domain="monitor">muumit_event-monitor</category><title>Muumien tapahtumat: uudet pop-upit, talvikauden ohjelmat ja näyttelyt</title>
 <description>Uusia ja ajankohtaisia Muumi-tapahtumia Japanissa, Suomessa ja Lontoossa: pop-up-myymälöitä, festivaaliohjelmaa, talvitapahtumia sekä Tove Janssonin näyttely.</description>
 <content:encoded>
 &lt;p&gt;Muumien tapahtumatarjonta painottuu joulukuussa talvikauden ohjelmiin, myymäläpop-upeihin ja näyttelyihin. Uusimmat julkistukset koskevat erityisesti Japanin joulukuun pop-up-myymälöitä. Lisäksi Suomessa ja Lontoossa on käynnissä tai alkamassa useita Muumi-aiheisia yleisötapahtumia.&lt;/p&gt;
@@ -92,7 +92,7 @@
 &lt;p&gt;Tässä koosteessa nostetaan esiin aiemmassa Muumi-tapahtumafeedissä julkaisemattomia tai sen jälkeen julkistettuja tapahtumia ja tapahtumakokonaisuuksia. Tampereen Muumimuseon aiemmin raportoituja joulukuun tapahtumia, Tampereen Keskustorin valoteoksia, Riihimäen Muumit ja Keräily -näyttelyä sekä Kemin CUPP x Moomin Café -avajaisia ei toisteta. Tapahtumien aukioloajat ja ohjelmat voivat muuttua; tarkista järjestäjän sivu ennen vierailua.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">e6821425-d614-4ef4-9fac-4f05998d53c8</guid><pubDate>Tue, 15 Dec 2026 19:47:22 +0200</pubDate></item>
 
-<item><title>Tampere hyväksyi Muumi-kehityssuunnitelman – Eteläpuistoon suunnitellaan muumitaiteen puistoympäristöä</title>
+<item><category domain="monitor">muumit_event-monitor</category><title>Tampere hyväksyi Muumi-kehityssuunnitelman – Eteläpuistoon suunnitellaan muumitaiteen puistoympäristöä</title>
 <description>Tampereen kaupunginhallitus hyväksyi 14.12.2026 Muumi-kehityskokonaisuuden vuosien 2027–2029 toimeenpanosuunnitelman. Siihen sisältyy Eteläpuiston kaikille avoimen muumitaiteeseen perustuvan puistoympäristön suunnittelu sekä uusia Muumi-sisältöjä ratikkaan ja Valogalleriaan.</description>
 <content:encoded>
 &lt;h2&gt;Eteläpuistoon suunnitellaan kaikille avointa Muumi-puistoympäristöä&lt;/h2&gt;
@@ -110,7 +110,7 @@
 &lt;p&gt;&lt;a href="https://tampere.cloudnc.fi/fi-FI/Toimielimet/Kaupunginhallitus/Kokous_14122026/Muumikehityskokonaisuuden_toimeenpanosuu(535283)"&gt;Kaupunginhallituksen päätös ja perustelut&lt;/a&gt;&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">35e33d5d-de04-4edd-b9a6-3f71d7c61bda</guid><pubDate>Wed, 16 Dec 2026 10:01:24 +0200</pubDate></item>
 
-<item><title>Suomen uudet Muumi-tapahtumat: Salo saa oman Pomppupuiston, museot julkaisevat vuoden 2027 ohjelmaa</title>
+<item><category domain="monitor">muumit_event-monitor</category><title>Suomen uudet Muumi-tapahtumat: Salo saa oman Pomppupuiston, museot julkaisevat vuoden 2027 ohjelmaa</title>
 <description>Uusi Muumi Pomppupuisto järjestetään Salohallissa 22.–24.1.2027. Muumimuseo avaa perjantai-iltapäivisin maksuttoman sisäänpääsyn vuonna 2027 ja jatkaa avoimia opastuksia. Helsingissä Escape to Moominvalley -näyttelyn viimeiset opastukset järjestetään ennen näyttelyn päättymistä 6.1.2027, ja Muumimaailma on ilmoittanut kesän 2027 aukioloaikansa.</description>
 <content:encoded>
 &lt;h2&gt;Muumi Pomppupuisto tulee Saloon 22.–24. tammikuuta&lt;/h2&gt;
@@ -144,7 +144,7 @@
 &lt;p&gt;Tässä raportissa ei toisteta Tampereen Keskustorin Muumien talven taikaa -valaistuksia ja niiden 17., 22. ja 29. joulukuuta järjestettäviä maksuttomia kierroksia, Muumimuseon 17.12. Taaperopäivää, Hyvinkään ja Espoon Muumi Pomppupuisto -tapahtumia, Kemin CUPP x Moomin Café -avajaisia, Kotkan Rohkeus, rakkaus, vapaus! -näyttelyä tai Riihimäen Muumit ja Keräily -näyttelyä. Ne on jo esitelty aiemmassa tapahtumaraportissa. Salon Pomppupuisto on uusi paikkakunta ja erillinen tapahtumatoteutus.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">22e2af01-4cf2-40aa-ab87-59627c7cff12</guid><pubDate>Thu, 17 Dec 2026 07:13:42 +0200</pubDate></item>
 
-<item><title>Uusia Muumi-tapahtumia: Muumi-jääluola avautuu jouluksi ja Pyrstötähteä etsimässä palaa Savoy-teatteriin</title>
+<item><category domain="monitor">muumit_event-monitor</category><title>Uusia Muumi-tapahtumia: Muumi-jääluola avautuu jouluksi ja Pyrstötähteä etsimässä palaa Savoy-teatteriin</title>
 <description>Leppävirran Muumi-jääluola avautuu uudella jääveistosnäyttelyllä 25.12.2026. Lisäksi musiikkiteatteriesitykselle MUUMIT – Pyrstötähteä etsimässä on ilmoitettu uusi esityspäivä Helsingin Savoy-teatterissa 3.4.2027.</description>
 <content:encoded>
 &lt;h2&gt;Muumi-jääluola avautuu joulupäivänä uudella jääveistosnäyttelyllä&lt;/h2&gt;
@@ -160,7 +160,7 @@
 &lt;p&gt;&lt;a href="https://live.sonymusic.fi/artists/muumiperheen-lauluretki/"&gt;Sony Live: esityksen kuvaus ja tulevat keikat&lt;/a&gt; · &lt;a href="https://www.lippu.fi/event/muumit-pyrstotahtea-etsimassa-savoy-teatteri-22544431/"&gt;Lippu.fi: 3.4.2027 Savoy-teatteri, Helsinki&lt;/a&gt; · &lt;a href="https://www.myhelsinki.fi/fi/events/muumit-pyrstotahtea-etsimassa/"&gt;MyHelsinki: tapahtumatiedot&lt;/a&gt;&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">3ca5ecfe-2dbe-4ebe-9a38-c097526d9daa</guid><pubDate>Fri, 18 Dec 2026 06:38:15 +0200</pubDate></item>
 
-<item><title>Muumimuseon viikonloppuopastukset ja Taikatalven maksuttomat kaupunkikierrokset</title>
+<item><category domain="monitor">muumit_event-monitor</category><title>Muumimuseon viikonloppuopastukset ja Taikatalven maksuttomat kaupunkikierrokset</title>
 <description>Tampereen Muumimuseo järjestää suomenkielisiä yleisöopastuksia viikonloppuisin. Seuraavat kierrokset ovat 19. ja 20. joulukuuta, ja sunnuntaivuoroja on julkaistu kesäkuuhun 2027 asti. Lisäksi Keskustorin Taikatalvi-valoteoksiin järjestetään maksuttomat opastukset 22. ja 29. joulukuuta.</description>
 <content:encoded>
 &lt;h2&gt;Muumimuseon viikonloppuopastukset jatkuvat 19. ja 20. joulukuuta&lt;/h2&gt;
@@ -176,7 +176,7 @@
 &lt;p&gt;&lt;a href="https://www.muumimuseo.fi/nayttelyt-ja-tapahtumat/tapahtumat/"&gt;Muumimuseon tapahtumakalenteri&lt;/a&gt; · &lt;a href="https://puistokonsertit.tampere.fi/tapahtuma/?date=12.12.2026&amp;amp;event-id=6b0e9ee33c02c60007f7a0d2&amp;amp;time=16.00+-+22.00"&gt;Tampereen kaupunki: Muumien Taikatalvi -valaistukset&lt;/a&gt;&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">34c9c801-dc15-45fe-af6c-c705a6806f5f</guid><pubDate>Fri, 18 Dec 2026 07:16:39 +0200</pubDate></item>
 
-<item><title>MUUMIMUSIIKKIA – areenakonsertti Espoo Metro Areenalla 9.10.2027</title>
+<item><category domain="monitor">muumit_event-monitor</category><title>MUUMIMUSIIKKIA – areenakonsertti Espoo Metro Areenalla 9.10.2027</title>
 <description>1990-luvun Muumilaakson tarinoita -animaatiosarjan musiikki saa tähän asti suurimman konserttitoteutuksensa Espoossa. Lähes 40-henkinen sinfoniaorkesteri esittää Sumio Shiratorin sävellyksiä uusina sovituksina, mukana myös aiemmin kuulematonta musiikkia. Liput ovat myynnissä Ticketmasterissa.</description>
 <content:encoded>
 &lt;h2&gt;Lähes 40-henkinen orkesteritoteutus vie Muumilaakson musiikin areenalle&lt;/h2&gt;
@@ -188,7 +188,7 @@
 &lt;p&gt;Lähteet: &lt;a href="https://www.metroareena.fi/tapahtuma/muumimusiikkia/"&gt;Espoo Metro Areena: tapahtuman esittely ja ohjelma&lt;/a&gt;; &lt;a href="https://www.ticketmaster.fi/event/muumimusiikkia-tv-sarjasta-muumilaakson-tarinoita-lippuja/1779697242"&gt;Ticketmaster: päivämäärä, alkamisaika ja lipunmyynti&lt;/a&gt;; &lt;a href="https://www.metroareena.fi/yhteystiedot/"&gt;Espoo Metro Areena: osoite ja yhteystiedot&lt;/a&gt;.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">86d923aa-a96f-49bf-bf8b-ffcf00b5356a</guid><pubDate>Fri, 18 Dec 2026 07:54:55 +0200</pubDate></item>
 
-<item><title>Muumimuseoon maksutta perjantai-iltapäivisin vuonna 2027</title>
+<item><category domain="monitor">muumit_event-monitor</category><title>Muumimuseoon maksutta perjantai-iltapäivisin vuonna 2027</title>
 <description>Tampereen Muumimuseo järjestää vuonna 2027 maksuttomia yleisöiltapäiviä perjantaisin klo 15–18. Sarjan ensimmäinen ajankohta on 8. tammikuuta, ja tapahtumakalenteriin on lisätty päivämääriä koko vuodelle. Joillakin poikkeuspäivillä aukioloaika on lyhyempi.</description>
 <content:encoded>
 &lt;p&gt;Tampereen Muumimuseo avaa ovensa maksutta perjantai-iltapäivisin vuonna 2027. Museon viralliseen tapahtumakalenteriin on lisätty toistuva tapahtuma &lt;em&gt;Ilmainen iltapäivä Muumimuseossa&lt;/em&gt;, jonka normaali aika on perjantaisin klo 15.00–18.00. Ensimmäinen ilmoitettu kerta on 8. tammikuuta 2027. Vapaa pääsy koskee kaikkia kävijöitä eikä edellytä erillistä ilmoittautumista.&lt;/p&gt;
@@ -203,7 +203,7 @@
 &lt;/ul&gt;
 </content:encoded><guid isPermaLink="false">c3219858-2faa-461d-afa2-0ea7a2a3251a</guid><pubDate>Sat, 19 Dec 2026 06:52:30 +0200</pubDate></item>
 
-<item><title>Muumi Pomppupuisto kiertää Hyvinkäällä, Espoossa ja Salossa vuodenvaihteessa</title>
+<item><category domain="monitor">muumit_event-monitor</category><title>Muumi Pomppupuisto kiertää Hyvinkäällä, Espoossa ja Salossa vuodenvaihteessa</title>
 <description>Muumi Pomppupuisto järjestää kolme uutta perhetapahtumaa: Hyvinkään Villatehtaalla 28.–30.12.2026, Espoon Hybridiarena Hypellä 2.–6.1.2027 ja Salon Salohallissa 22.–24.1.2027. Sisäpuisto tarjoaa noin 20 pomppulinnaa, liukumäkiä ja seikkailuratoja sekä päivittäiset Muumipeikon tapaamiset.</description>
 <content:encoded>
 &lt;p&gt;Kiertävä Muumi Pomppupuisto tuo vuodenvaihteessa suuren sisätiloihin rakennetun liikunta- ja leikkipuiston kolmeen kaupunkiin. Pomppulaakso Oy:n järjestämä tapahtuma on suunnattu lapsiperheille: tarjolla on noin 20 pomppulinnaa, liukumäkiä ja seikkailuratoja, ja alle nelivuotiaille on oma rauhallisempi alue. Muumipeikko on tavattavissa jokaisena tapahtumapäivänä klo 11.30 ja 15.30. Aikuiset ja alle yksivuotiaat pääsevät järjestäjän ilmoituksen mukaan maksutta; lasten liput ovat maksullisia.&lt;/p&gt;
@@ -239,7 +239,7 @@
 &lt;/ul&gt;
 </content:encoded><guid isPermaLink="false">7f9643fb-26b0-4a25-bfb8-2ed49234c358</guid><pubDate>Sun, 20 Dec 2026 07:37:40 +0200</pubDate></item>
 
-<item><title>Muumitapahtumat Suomessa: Muumilauluja-trio Espoossa ja englanninkieliset opastukset Tampereella</title>
+<item><category domain="monitor">muumit_event-monitor</category><title>Muumitapahtumat Suomessa: Muumilauluja-trio Espoossa ja englanninkieliset opastukset Tampereella</title>
 <description>Uusina tapahtumahavaintoina KAMU WeeGeen perhekonsertti 30.12. sekä Muumimuseon englanninkieliset yleisöopastukset 20. ja 27.12. Molempia tapahtumakokonaisuuksia ei ollut aiemmin julkaistu Muumi-tapahtumasyötteessä.</description>
 <content:encoded>
 &lt;p&gt;Suomen Muumi-tapahtumien seurannassa löytyi kaksi aiemmin julkaisematta jäänyttä yleisötapahtumaa: Espoon KAMU WeeGeessä järjestettävä Muumilauluja-trion konsertti sekä Tampereen Muumimuseon englanninkieliset avoimet opastukset. Molemmat ovat järjestäjien omilla sivuilla vahvistettuja. Ne täydentävät aiemmin raportoituja suomenkielisiä museokierroksia ja muita joulukuun Muumi-tapahtumia, eivätkä ole samoja tapahtumia kuin aiemmissa raporteissa esitellyt MUUMIMUSIIKKIA-areenakonsertti tai Tampereen Keskustorin Taikatalvi-opastukset.&lt;/p&gt;
@@ -267,7 +267,7 @@
 &lt;/ul&gt;
 </content:encoded><guid isPermaLink="false">12558698-e581-4fcd-862a-80c4ebdb367a</guid><pubDate>Sun, 20 Dec 2026 08:08:26 +0200</pubDate></item>
 
-<item><title>Moomin Market 2027:n Ginzan tapahtumasta julkaistiin uusia yksityiskohtia</title>
+<item><category domain="monitor">muumit_event-monitor</category><title>Moomin Market 2027:n Ginzan tapahtumasta julkaistiin uusia yksityiskohtia</title>
 <description>Moomin Market 2027 jatkuu Tokion Matsuya Ginzan tavaratalossa 27.12. asti. Muumien 18.12. julkaisema tapahtumaraportti esittelee Finn Family Moomintroll -teeman, uudet kuvauspisteet, BonBon-makeisyhteistyön sekä avajaispäivän Muumipeikko-tervehdyksen.</description>
 <content:encoded>
 &lt;p&gt;Tokion Matsuya Ginzan tavaratalon 8. kerroksen Event Square -tilassa järjestettävä &lt;em&gt;Moomin Market 2027&lt;/em&gt; on avoinna vielä sunnuntaihin 27. joulukuuta 2026 asti. Tapahtuma on jo esitelty aiemmassa Muumi-tapahtumaraportissa, mutta Muumien virallinen 18. joulukuuta julkaisema tapahtumaraportti toi esiin aiemmin raportoimatta jääneitä ohjelma- ja sisältötietoja. Kyse on siten saman tapahtuman olennaisesta lisätiedosta, ei uudesta tapahtumasta.&lt;/p&gt;
@@ -295,7 +295,7 @@
 &lt;/ul&gt;
 </content:encoded><guid isPermaLink="false">f591d370-3a06-4b71-b36e-5da6d9835619</guid><pubDate>Mon, 21 Dec 2026 07:05:33 +0200</pubDate></item>
 
-<item><title>Uusia Muumi-tapahtumia Japanissa ja uudenvuoden ohjelmaa Muumilaakson teemapuistossa</title>
+<item><category domain="monitor">muumit_event-monitor</category><title>Uusia Muumi-tapahtumia Japanissa ja uudenvuoden ohjelmaa Muumilaakson teemapuistossa</title>
 <description>Muumien viralliset kanavat julkistivat 21.12. uuden interaktiivisen pop-up-myymälän Japanin Otaan sekä faniklubin jäsenille suunnatun työpajan Tokiossa. Moominvalley Parkin vuodenvaihteen ohjelmaan lisättiin 1.–3.1. järjestettävä Muumipeikon tervehdys.</description>
 <content:encoded>
 &lt;p&gt;Muumien virallisiin tapahtumakanaviin tuli 21.–22. joulukuuta useita uusia tapahtumajulkistuksia. Japanissa järjestetään tammikuussa uusi kokemuksellinen pop-up-myymälä ja helmikuussa faniklubin jäsenille suunnattu suunnittelutyöpaja. Lisäksi Moominvalley Parkin uudenvuoden ohjelmaan kuuluu Muumipeikon tervehdys sekä useita sesonkikampanjoita. Tapahtumat ovat uusia julkistuksia, eivät aiemmissa raporteissa esiteltyjen tapahtumien pelkkiä aikataulumuistutuksia.&lt;/p&gt;
@@ -335,7 +335,7 @@
 &lt;/ul&gt;
 </content:encoded><guid isPermaLink="false">331750a8-4334-4e29-ba72-f7f36ff1a1e7</guid><pubDate>Tue, 22 Dec 2026 13:57:09 +0200</pubDate></item>
 
-<item><title>Uusia Muumi-tapahtumia Espoossa ja Helsingissä: Kuusi-esitykset sekä Tove Jansson -gallerian näyttelyt</title>
+<item><category domain="monitor">muumit_event-monitor</category><title>Uusia Muumi-tapahtumia Espoossa ja Helsingissä: Kuusi-esitykset sekä Tove Jansson -gallerian näyttelyt</title>
 <description>Teatteri Hevosenkenkä esittää Tove Janssonin Kuusi-tarinan Espoossa useina ajankohtina joulukuun lopusta tammikuuhun. HAMin Tove Jansson -galleriassa on esillä Taiteilijaperhe Jansson ja helmikuussa avautuu Rakkaudella, Tove.</description>
 <content:encoded>&lt;p&gt;Suomen Muumi-tapahtumien seurannassa löytyi kaksi uutta tapahtumakokonaisuutta: Teatteri Hevosenkengän Tove Janssonin Kuusi-tarinaan perustuva esityssarja Espoossa sekä HAMin Tove Jansson -gallerian näyttelykokonaisuus, jossa nykyinen näyttely vaihtuu helmikuussa 2027 uuteen.&lt;/p&gt;
 
@@ -362,7 +362,7 @@
 &lt;p&gt;HAM sijaitsee osoitteessa Eteläinen Rautatiekatu 8, 00100 Helsinki. Aukioloajat ovat tiistaisin klo 10–17, keskiviikosta perjantaihin klo 11–19 ja lauantaisin sekä sunnuntaisin klo 11–17; maanantaisin museo on suljettu. Pääsylippu maksaa 20 euroa, alennettu lippu 12 euroa, alle 18-vuotiaat ja Museokortin haltijat pääsevät maksutta.&lt;/p&gt;
 &lt;p&gt;&lt;a href="https://www.hamhelsinki.fi/exhibitions/tove-jansson-galleria/"&gt;HAM: Taiteilijaperhe Jansson&lt;/a&gt; · &lt;a href="https://www.hamhelsinki.fi/exhibitions/rakkaudella-tove/"&gt;HAM: Rakkaudella, Tove&lt;/a&gt; · &lt;a href="https://www.hamhelsinki.fi/kavijalle/liput-hinnat/"&gt;HAM: liput ja hinnat&lt;/a&gt; · &lt;a href="https://www.hamhelsinki.fi/kavijalle/aukioloajat/"&gt;HAM: aukioloajat&lt;/a&gt; · &lt;a href="https://museot.fi/nayttelykalenteri/index.php?nayttely_id=42552"&gt;Museot.fi: Taiteilijaperhe Jansson&lt;/a&gt;&lt;/p&gt;</content:encoded><guid isPermaLink="false">3b385cbe-3d7f-4e83-acfb-f3f311f452cb</guid><pubDate>Tue, 22 Dec 2026 15:35:38 +0200</pubDate></item>
 
-<item><title>Muumimuseon sunnuntaiset yleisöopastukset jatkuvat kesäkuuhun 2027</title>
+<item><category domain="monitor">muumit_event-monitor</category><title>Muumimuseon sunnuntaiset yleisöopastukset jatkuvat kesäkuuhun 2027</title>
 <description>Tampereen Muumimuseo on julkaissut uuden sunnuntaisten yleisöopastusten tapahtumasarjan, joka alkaa 27. joulukuuta 2026 ja jatkuu 20. kesäkuuta 2027 asti. Suomenkielinen 45 minuutin opastus sisältyy museon pääsymaksuun eikä vaadi ennakkoilmoittautumista.</description>
 <content:encoded>
 &lt;p&gt;Tampereen Muumimuseon viralliseen tapahtumakalenteriin on lisätty sunnuntaisin klo 14 järjestettävä yleisöopastus, joka alkaa 27. joulukuuta 2026. Kierros kestää 45 minuuttia ja sisältyy museon pääsylippuun. Opastuksella tutustutaan Muumien tarinoihin ja Tove Janssonin elämään. Se järjestetään suomeksi, eikä osallistumista tarvitse ilmoittaa etukäteen: kävijä kertoo tulostaan museon henkilökunnalle saapuessaan. Osallistujamäärää voidaan tarvittaessa rajoittaa, ja joinakin päivinä opastus voidaan suunnata erityisesti lapsille.&lt;/p&gt;
@@ -383,7 +383,7 @@
 &lt;p&gt;Aiempi Muumi-tapahtumien RSS-syöte tarkistettiin tapahtuman nimellä ja vaihtoehtoisilla ilmauksilla. Siitä ei löytynyt tätä sunnuntaisten yleisöopastusten sarjaa. Aiemmin raportoidut Muumien Taikatalvi -valaistukset ja niiden 29.12. opastuskierros, Muumi Pomppupuisto, Riihimäen Muumit ja Keräily -näyttely, Teatteri Hevosenkengän Kuusi-esitykset sekä HAMin Tove Jansson -gallerian näyttelyt jätettiin toistamatta.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">93510508-7748-4c9b-bd05-0c1dba1a2cc5</guid><pubDate>Wed, 23 Dec 2026 06:56:23 +0200</pubDate></item>
 
-<item><title>Uusia Muumi-tapahtumia: maksuttomat perjantai-iltapäivät Tampereella ja Muumi Pomppupuisto Salossa</title>
+<item><category domain="monitor">muumit_event-monitor</category><title>Uusia Muumi-tapahtumia: maksuttomat perjantai-iltapäivät Tampereella ja Muumi Pomppupuisto Salossa</title>
 <description>Muumimuseo tarjoaa maksuttoman sisäänpääsyn perjantai-iltapäivisin vuonna 2027. Muumi Pomppupuisto saapuu Salon Salohalliin 22.–24.1.2027.</description>
 <content:encoded>&lt;p&gt;Muumien tapahtumaseurannassa on kaksi aiemmassa tapahtumasyötteessä julkaisematta ollutta Suomessa järjestettävää tapahtumakokonaisuutta: Tampereen Muumimuseon maksuttomat perjantai-iltapäivät vuonna 2027 sekä Muumi Pomppupuiston tammikuinen vierailu Salossa.&lt;/p&gt;
 
@@ -407,7 +407,7 @@
 &lt;li&gt;&lt;a href="https://www.muumipomppupuisto.fi/"&gt;Muumi Pomppupuisto&lt;/a&gt; – järjestäjän aikataulut, lippuohjeet ja tapahtuman yleiskuvaus.&lt;/li&gt;
 &lt;/ul&gt;</content:encoded><guid isPermaLink="false">c8483799-438c-4fd0-9465-7823a72698f8</guid><pubDate>Thu, 24 Dec 2026 00:28:58 +0200</pubDate></item>
 
-<item><title>Muumilaakson uudenvuoden tapahtumat alkavat 26. joulukuuta</title>
+<item><category domain="monitor">muumit_event-monitor</category><title>Muumilaakson uudenvuoden tapahtumat alkavat 26. joulukuuta</title>
 <description>Muumilaakson teemapuistossa järjestetään vuodenvaihteessa uudenvuoden kampanja, Muumipeikon tervehdystapaamisia, vierailijalahjoja ja teematyöpaja.</description>
 <content:encoded>
 &lt;p&gt;Japanin Saitaman prefektuurissa sijaitseva Moominvalley Park järjestää vuodenvaihteessa uuden &lt;em&gt;Go to metsä for the New Year’s Holidays! Great Deals Campaign&lt;/em&gt; -kokonaisuuden. Teemapuisto ja sen yhteydessä toimiva metsä Village ovat avoinna uudenvuoden ajan, ja kampanja kestää 26.12.2026–4.1.2027. Järjestäjän 22. joulukuuta julkaisema tiedote kokoaa yhteen useita yleisölle suunnattuja uudenvuoden ohjelmia ja etuja.&lt;/p&gt;
@@ -421,7 +421,7 @@
 &lt;p&gt;&lt;a href="https://www.metsa-hanno.com/en/News/information/49247/"&gt;Moominvalley Parkin ja metsä Villagen virallinen tiedote 22.12.2026: uudenvuoden ohjelma ja kampanja&lt;/a&gt;.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">85162b3c-b507-4dcd-88b8-865c7dd883c8</guid><pubDate>Thu, 24 Dec 2026 06:55:44 +0200</pubDate></item>
 
-<item><title>Muumipeikon tapaaminen Arkkitehtuuri- ja designmuseossa 29. joulukuuta</title>
+<item><category domain="monitor">muumit_event-monitor</category><title>Muumipeikon tapaaminen Arkkitehtuuri- ja designmuseossa 29. joulukuuta</title>
 <description>Escape to Moominvalley -näyttelyssä Helsingissä järjestetään tiistaina 29.12. kolme Muumipeikon Meet &amp; Greet -tapaamista. Päivän tapaamisajat ovat 11.30, 13.00 ja 14.30, ja osallistuminen sisältyy museon pääsylippuun.</description>
 <content:encoded>
 &lt;p&gt;Arkkitehtuuri- ja designmuseossa Helsingissä järjestetään tiistaina 29. joulukuuta 2026 Muumipeikon tapaamistilaisuus osana &lt;em&gt;Escape to Moominvalley&lt;/em&gt; -näyttelyä. Museo ilmoittaa hahmon olevan tavattavissa näyttelytilassa kolmena erillisenä ajankohtana: klo 11.30–12.00, 13.00–13.30 ja 14.30–15.00. Vierailijat voivat ottaa valokuvan Muumipeikon kanssa näyttelyn lavastetuissa ympäristöissä, esimerkiksi Muumitalon, kelluvan teatterin tai Muumilaakson sillan edustalla.&lt;/p&gt;
@@ -431,7 +431,7 @@
 &lt;p&gt;Aiempi Muumi-tapahtumien RSS-syöte tarkistettiin tapahtuman nimellä ja näyttelyn nimellä. Siitä löytyi näyttelyn aiempi esittely, mutta ei 29. joulukuuta järjestettävää Muumipeikon tapaamistapahtumaa. Siksi tämä on uusi tapahtumahavainto eikä aiemman näyttelyraportin toisto.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">4c70418b-7e09-4d85-bdde-02d1478412c3</guid><pubDate>Thu, 24 Dec 2026 07:55:48 +0200</pubDate></item>
 
-<item><title>Oulun teatterin Taikatalvi jatkuu 16 esityksellä tammi–maaliskuussa 2027</title>
+<item><category domain="monitor">muumit_event-monitor</category><title>Oulun teatterin Taikatalvi jatkuu 16 esityksellä tammi–maaliskuussa 2027</title>
 <description>Tove Janssonin Muumi-romaaniin perustuva Taikatalvi nähdään Oulun teatterin pienellä näyttämöllä 9.1.–13.3.2027. Nukketeatteriesityksellä on 16 esitysaikaa, mukaan lukien yksi tuoksuton ja savuton näytös.</description>
 <content:encoded>&lt;p&gt;Oulun teatteri jatkaa Tove Janssonin Taikatalvi-tarinan nukketeatterisovitusta 9. tammikuuta–13. maaliskuuta 2027 yhteensä 16 esityksellä. Esitys on uusi tapahtumahavainto Aiheseuraimen Muumi-tapahtumasyötteessä: aiemmista julkaisuista ei löytynyt tätä Oulun esityskautta.&lt;/p&gt;
 &lt;h2&gt;Taikatalvi Oulun teatterin pienellä näyttämöllä&lt;/h2&gt;
@@ -464,7 +464,7 @@
 &lt;li&gt;&lt;a href="https://www.lippu.fi/artist/oulunteatteri/taikatalvi-3878697/"&gt;Lippu.fi: Taikatalvi&lt;/a&gt; – esityskauden ajankohta ja liput alkaen 26 euroa.&lt;/li&gt;
 &lt;/ul&gt;</content:encoded><guid isPermaLink="false">ff98e87b-dc8b-40a6-b299-93c1f43ed8e3</guid><pubDate>Thu, 24 Dec 2026 19:18:19 +0200</pubDate></item>
 
-<item><title>Suomen Muumi-tapahtumat: Muumilaakson vuodenajat Turussa ja Muumimuseon uudistus 2028</title>
+<item><category domain="monitor">muumit_event-monitor</category><title>Suomen Muumi-tapahtumat: Muumilaakson vuodenajat Turussa ja Muumimuseon uudistus 2028</title>
 <description>Turun musiikkijuhlat esittää Muumin päivänä Lauri Porran animoidun musiikkikertomuksen. Tampereen Muumimuseon uusi immersiivinen perusnäyttely on suunnitteilla helmikuulle 2028.</description>
 <content:encoded>&lt;p&gt;Suomen Muumi-tapahtumien tarkistuksessa löytyi kaksi aiemmissa tapahtumaraporteissa esittelemätöntä tulevaa kokonaisuutta: Muumin päivänä Turussa järjestettävä animoitu musiikkikertomus sekä Tampereen Muumimuseon helmikuulle 2028 suunniteltu uusi perusnäyttely. Aiemmin raportoidut näyttelyt, opastukset, teatteriesitykset ja Muumi Pomppupuiston kiertue tarkistettiin, mutta niitä ei toisteta tässä.&lt;/p&gt;
 
@@ -484,7 +484,7 @@
 &lt;p&gt;Aiempien RSS-julkaisujen perusteella seuraavat löydöt eivät ole uusia: Riihimäen &lt;em&gt;Muumit ja Keräily&lt;/em&gt; -näyttely 29.5.–12.9.2027, Savoy-teatterin &lt;em&gt;Muumit – Pyrstötähteä etsimässä&lt;/em&gt; 3.4.2027, Muumimaailman kesän 2027 aukioloajat, Muumimuseon sunnuntaiset yleisöopastukset, maksuttomat perjantai-iltapäivät, Oulun teatterin &lt;em&gt;Taikatalvi&lt;/em&gt;, Muumi Pomppupuiston Hyvinkään, Espoon ja Salon tapahtumat sekä Tampereen Keskustorin Taikatalvi-valoteokset. Niiden nykyisiä tietoja verrattiin järjestäjien ja tapahtumapaikkojen sivuihin, eikä tarkistuksessa löytynyt sellaista uutta olennaista muutosta, joka edellyttäisi erillistä päivitystä.&lt;/p&gt;
 &lt;p&gt;Hakua tehtiin koko Suomen tapahtumakenttään painottaen järjestäjien omia tapahtumakalentereita, museoita, teattereita, musiikkijuhlia, kuntien tapahtumasivuja ja lippupalveluja. Tähän raporttiin nostettiin vain aiemmista julkaisuista puuttuvat, selvästi Muumeihin liittyvät tulevat kokonaisuudet.&lt;/p&gt;</content:encoded><guid isPermaLink="false">d12357f9-550f-43ca-88bf-d1edcd3b15a4</guid><pubDate>Fri, 25 Dec 2026 07:08:30 +0200</pubDate></item>
 
-<item><title>Muumimaailman kesäkausi 2027: aukioloajat julkaistu, päättymispäivässä ristiriita</title>
+<item><category domain="monitor">muumit_event-monitor</category><title>Muumimaailman kesäkausi 2027: aukioloajat julkaistu, päättymispäivässä ristiriita</title>
 <description>Naantalin Muumimaailma ilmoittaa kesäkauden 2027 alkavan 15. kesäkuuta. Viralliset sivut antavat kauden päättymisestä ristiriitaiset päivämäärät, joten viimeinen aukiolopäivä on vielä varmistettava.</description>
 <content:encoded>
 &lt;p&gt;Naantalin Muumimaailman vuoden 2027 kesäkauden aukioloajat ovat tulleet julki. Puiston virallinen &lt;a href="https://www.muumimaailma.fi/aukioloajat/"&gt;aukioloajat-sivu&lt;/a&gt; ilmoittaa kauden kestävän 15. kesäkuuta–20. elokuuta 2027. Myös Visit Naantali esittää saman ajanjakson.&lt;/p&gt;

@@ -6,7 +6,7 @@
     <description>Aiheseuraimen ohjelmoitavan elektroniikan ideaoppaan RSS-syöte</description>
     <language>fi</language>
   
-<item><title>Rakenna oma fyysinen ohjauspaneeli ESP32:lla</title>
+<item><category domain="monitor">ohjelmoitava-elektroniikka_practical-guide</category><title>Rakenna oma fyysinen ohjauspaneeli ESP32:lla</title>
 <description>ESP32-pohjaisesta makropadista voi tehdä ohjelmoitavan näppäimistön, työpöydän pikatoimintopaneelin tai kodin automaation ohjaimen. Opas käy läpi kaksi toteutuspolkua, komponentit, kytkennät, ohjelmiston, testauksen ja laajennukset.</description>
 <content:encoded>
 &lt;h2&gt;Rakenna oma fyysinen ohjauspaneeli ESP32:lla&lt;/h2&gt;
@@ -96,7 +96,7 @@
 &lt;p&gt;Jos haluat oppia elektroniikan ja ohjelmoinnin perusteita, aloita neljän painikkeen koekytkennästä ja lisää näyttö vasta myöhemmin. Jos tavoite on saada nopeasti käyttökelpoinen työpöytäpaneeli, kokeile ensin valmista ESP32 Macropad -firmwarea yhteensopivalla laitteella. Jos taas haluat nimenomaan rakentaa oman näppäimistön, ESP32-C3 BLE MacroPad tarjoaa konkreettisen, dokumentoidun kahdeksan näppäimen mallin. Kaikissa vaihtoehdoissa tärkein suunnitteluperiaate on sama: tee ensin pieni, testattu toiminto ja lisää ominaisuuksia vasta sen jälkeen.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">9e8969b1-7aef-4ca4-8a1c-3e13da72c8f8</guid><pubDate>Thu, 10 Dec 2026 11:27:38 +0200</pubDate></item>
 
-<item><title>Ruukkukasvin kosteuden seuranta Raspberry Pi Pico W:llä</title>
+<item><category domain="monitor">ohjelmoitava-elektroniikka_practical-guide</category><title>Ruukkukasvin kosteuden seuranta Raspberry Pi Pico W:llä</title>
 <description>Rakenna Pico W:llä kasvin maankosteutta mittaava laite, kalibroi anturi ja näytä mittaukset paikallisella verkkosivulla.</description>
 <content:encoded>
 &lt;h2&gt;Kasvata ruukkukasvista älykäs mittauskohde&lt;/h2&gt;
@@ -128,7 +128,7 @@
 &lt;p&gt;Aloita yhdestä ruukusta ilman verkkoyhteyttä. Kalibroi anturi ja seuraa lukemia useita päiviä; lisää verkkosivu vasta, kun mittaus toimii luotettavasti.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">d71e1a6c-3947-499d-b7ff-4e9ad1a52c1f</guid><pubDate>Fri, 11 Dec 2026 22:18:22 +0200</pubDate></item>
 
-<item><title>Rakenna ESP32:lla vähävirtainen e-paperinen kotinäyttö</title>
+<item><category domain="monitor">ohjelmoitava-elektroniikka_practical-guide</category><title>Rakenna ESP32:lla vähävirtainen e-paperinen kotinäyttö</title>
 <description>Koosta työpöydälle tai eteiseen aina näkyvä tilanäyttö, joka näyttää Home Assistantin lämpötilat, säätilan, ovien ja ikkunoiden tilan sekä energiankulutuksen. Opas käy läpi laitteiston, ESPHome-toteutuksen, näytön päivityslogiikan ja virransäästön.</description>
 <content:encoded>
 &lt;h2&gt;Yhdellä vilkaisulla kodin tilanne&lt;/h2&gt;
@@ -225,7 +225,7 @@
 &lt;p&gt;Hyvä ensimmäinen tavoite on näyttää vain kellonaika ja yksi Home Assistantin lämpötila-anturi. Kun yhteys ja näyttöpäivitys toimivat luotettavasti, lisää yksi tietoryhmä kerrallaan. Näin ongelmat on helpompi paikantaa ja lopputuloksesta tulee selkeämpi.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">48e8e861-5192-49c9-b251-613af9322fad</guid><pubDate>Sat, 12 Dec 2026 22:19:48 +0200</pubDate></item>
 
-<item><title>Rakenna ESP32:lla huonekohtainen CO₂-seurantalaite</title>
+<item><category domain="monitor">ohjelmoitava-elektroniikka_practical-guide</category><title>Rakenna ESP32:lla huonekohtainen CO₂-seurantalaite</title>
 <description>Yhdistä ESP32 ja Sensirion SCD41, seuraa huoneen hiilidioksidipitoisuuden muutoksia ESPHome-sensorina ja tuo mittaukset Home Assistantiin. Opas käsittelee kytkennän, käyttöönoton, sijoittelun, kalibroinnin ja mittaustulosten tulkinnan.</description>
 <content:encoded>
 &lt;h2&gt;Seuraa ilmanvaihdon vaikutusta omassa huoneessa&lt;/h2&gt;
@@ -334,7 +334,7 @@ sensor:
 &lt;p&gt;Aloita yhdellä huoneella ja ilman näyttöä. Kun mittaus, Wi-Fi-yhteys ja Home Assistantin historiagraafi toimivat luotettavasti, lisää kotelo, paikallinen merkkivalo tai toinen mittauspiste. Pidä ensimmäinen versio mahdollisimman yksinkertaisena: silloin on helpompi erottaa anturin, kytkennän ja ohjelmiston ongelmat toisistaan.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">7835790b-a075-485e-ba34-8382ca8bc920</guid><pubDate>Mon, 14 Dec 2026 08:58:07 +0200</pubDate></item>
 
-<item><title>Tunnista pihapiirin linnut äänen perusteella Raspberry Pi -kuunteluasemalla</title>
+<item><category domain="monitor">ohjelmoitava-elektroniikka_practical-guide</category><title>Tunnista pihapiirin linnut äänen perusteella Raspberry Pi -kuunteluasemalla</title>
 <description>Raspberry Pi ja USB-mikrofoni muodostavat ympärivuorokautisen kuunteluaseman, joka tunnistaa lintujen ääniä BirdNET-Pi:llä, tallentaa lyhyitä näytteitä ja näyttää lajien esiintymishistorian selaimessa. Opas käy läpi laitteiston, asennuksen, mikrofonin sijoittelun, havaintojen tarkistamisen ja tietosuojan.</description>
 <content:encoded>
 &lt;h2&gt;Kuunteluasema muuttaa äänen havaintodataksi&lt;/h2&gt;
@@ -432,7 +432,7 @@ bash newinstaller.sh&lt;/code&gt;&lt;/pre&gt;
 &lt;p&gt;Hyvä ensimmäinen tavoite on saada yksi mikrofoni toimimaan sisätiloissa ja nähdä ensimmäinen uskottava lintuhavainto. Kun tunnistukset ja tallenteiden tarkistaminen toimivat, siirrä mikrofoni suojattuun ulkopaikkaan ja kerää aineistoa vähintään muutaman viikon ajan. Vasta sen jälkeen kannattaa investoida stereomikrofoniin, PoE-kotelointiin tai aurinkokäyttöön.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">9f252547-f3e5-452d-8585-4fadd17be8e1</guid><pubDate>Mon, 14 Dec 2026 22:56:22 +0200</pubDate></item>
 
-<item><title>Rakenna ESP32-sisäilmamittari: CO2 ja pienhiukkaset Home Assistantiin</title>
+<item><category domain="monitor">ohjelmoitava-elektroniikka_practical-guide</category><title>Rakenna ESP32-sisäilmamittari: CO2 ja pienhiukkaset Home Assistantiin</title>
 <description>Käytännön projekti SCD41-CO2-anturin ja PMS5003-hiukkasanturin liittämiseksi ESP32:een ja ESPHomeen. Mukana kytkentä, YAML-esimerkki, käyttöönotto ja mittausrajoitukset.</description>
 <content:encoded>&lt;p&gt;Tässä oppaassa rakennetaan ESP32-pohjainen sisäilman seurantalaite, joka mittaa oikeaa hiilidioksidipitoisuutta (CO₂) sekä pienhiukkasia. Laite lähettää mittaukset paikalliseen Home Assistantiin ESPHome-ohjelmistolla. Projekti täydentää aiempaa BirdNET-Pi-raporttia: nyt äänen tallentamisen sijaan seurataan huoneilman olosuhteita ja ilmanvaihdon vaikutusta.&lt;/p&gt;
 &lt;h2&gt;Projektin idea: CO₂ ja pienhiukkaset samaan mittariin&lt;/h2&gt;
@@ -543,7 +543,7 @@ sensor:
 &lt;/ul&gt;
 &lt;p&gt;Hyvä ensimmäinen tavoite on saada kaksi mittausta toimimaan luotettavasti ja tarkastella niiden käyttäytymistä viikon ajan. Kun tiedät, miten huoneen käyttö ja ilmanvaihto näkyvät mittauksissa, voit päättää, tarvitaanko näyttöä, historiatallennusta tai automaatiota.&lt;/p&gt;</content:encoded><guid isPermaLink="false">bb58aec1-6ec0-40f1-aff2-2f5ed694b9b1</guid><pubDate>Tue, 15 Dec 2026 14:22:43 +0200</pubDate></item>
 
-<item><title>Rakenna ESP32:lla mmWave-läsnäolotunnistin ja liitä se Home Assistantiin</title>
+<item><category domain="monitor">ohjelmoitava-elektroniikka_practical-guide</category><title>Rakenna ESP32:lla mmWave-läsnäolotunnistin ja liitä se Home Assistantiin</title>
 <description>Ohje HLK-LD2410C-tutkan liittämiseen ESP32:een ja ESPHomeen. Rakennat kamerattoman läsnäolotunnistimen, joka erottaa liikkeen ja paikallaan olevan ihmisen, kalibroit sen huoneeseen ja käytät sitä Home Assistant -automaatioissa.</description>
 <content:encoded>
 
@@ -702,7 +702,7 @@ mode: restart&lt;/code&gt;&lt;/pre&gt;
 
 </content:encoded><guid isPermaLink="false">8d308b4e-4e98-4f7d-8784-5472c4d88450</guid><pubDate>Tue, 15 Dec 2026 23:54:55 +0200</pubDate></item>
 
-<item><title>Mittaa 12 voltin tasavirtakuorman kulutus ESP32:lla ja INA219-anturilla</title>
+<item><category domain="monitor">ohjelmoitava-elektroniikka_practical-guide</category><title>Mittaa 12 voltin tasavirtakuorman kulutus ESP32:lla ja INA219-anturilla</title>
 <description>Rakenna Home Assistantiin liitettävä mittari, joka seuraa 12 V DC -laitteen jännitettä, virtaa, tehoa ja energiankulutusta. Opas sisältää komponentit, korkean puolen virtamittauksen kytkennän, ESPHome-konfiguraation, käyttöönoton, kalibroinnin ja turvallisuusrajat.</description>
 <content:encoded>
 &lt;h2&gt;Projektin idea: näe, mitä 12 voltin laite oikeasti kuluttaa&lt;/h2&gt;
@@ -864,7 +864,7 @@ sensor:
 &lt;p&gt;Rakenna ensin yksi mittauskanava ja mittaa vain yhtä 12 V kuormaa. Varmista yleismittarilla jännite ja vertailumittarilla virta ennen kuin luotat Home Assistantin historiatietoihin. Kun perusmittaus toimii vakaasti, lisää energiaintegraali ja vasta sen jälkeen useampia kuormia tai automaatioita. Näin erotat mittauspiirin, ESPHome-konfiguraation ja Home Assistantin ongelmat toisistaan.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">f2f1580b-cfb0-403c-a13e-672a7c5f7e8d</guid><pubDate>Wed, 16 Dec 2026 06:59:23 +0200</pubDate></item>
 
-<item><title>Rakenna paristokäyttöinen e-paper-sääasema ESP32:lla</title>
+<item><category domain="monitor">ohjelmoitava-elektroniikka_practical-guide</category><title>Rakenna paristokäyttöinen e-paper-sääasema ESP32:lla</title>
 <description>Pieni ESP32-C3 ja 1,54 tuuman kolmivärinen e-paper-näyttö muodostavat sääaseman, joka hakee säätiedot verkosta, päivittää näytön muutaman tunnin välein ja nukkuu päivitysten välissä. Ohje kattaa osat, kytkennät, ohjelmiston, virransäästön ja turvallisen testauksen.</description>
 <content:encoded>
 &lt;h2&gt;Idea: säätaulu, joka ei tarvitse jatkuvasti päällä olevaa näyttöä&lt;/h2&gt;
@@ -961,7 +961,7 @@ sensor:
 &lt;/ul&gt;
 </content:encoded><guid isPermaLink="false">b14beb22-5a04-4917-872b-5b2161a7fe74</guid><pubDate>Thu, 17 Dec 2026 06:58:20 +0200</pubDate></item>
 
-<item><title>Anna kodin valoille tieto siitä, oletko oikeasti paikalla – ESP32 ja 24 GHz:n läsnäolotutka</title>
+<item><category domain="monitor">ohjelmoitava-elektroniikka_practical-guide</category><title>Anna kodin valoille tieto siitä, oletko oikeasti paikalla – ESP32 ja 24 GHz:n läsnäolotutka</title>
 <description>Rakenna ESP32:lla ja HLK-LD2410C-tutkalla Home Assistantiin läsnäoloanturi, joka havaitsee myös paikallaan istuvan ihmisen. Opas käsittelee kytkennät, ESPHome-konfiguraation, tutkan säätämisen, huonekohtaiset rajaukset ja automaation turvallisen testauksen.</description>
 <content:encoded>
 &lt;h2&gt;Miksi läsnäoloanturi on eri asia kuin liiketunnistin?&lt;/h2&gt;
@@ -1110,7 +1110,7 @@ actions:
 &lt;p&gt;Hyvä ensimmäinen tavoite on yksi huone ja yksi valo. Varmista ensin, että anturi tunnistaa paikallaan istumisen ja pysyy hiljaa tyhjässä huoneessa. Lisää vasta sen jälkeen automaatio ja viimeistele kotelointi, kun mittaukset ovat olleet luotettavia.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">3789a87a-72ca-4f37-a342-31beb6cd0797</guid><pubDate>Thu, 17 Dec 2026 07:48:02 +0200</pubDate></item>
 
-<item><title>TinyGo 0.45 ja ESP32-P4: näin arvioit uuden alustan ensimmäiseen projektiin</title>
+<item><category domain="monitor">ohjelmoitava-elektroniikka_practical-guide</category><title>TinyGo 0.45 ja ESP32-P4: näin arvioit uuden alustan ensimmäiseen projektiin</title>
 <description>TinyGo 0.45 tuo alustavan ESP32-P4-tuen ja uusia oheislaitetoimintoja. Käytännön opas auttaa tarkistamaan kehitysympäristön, valitsemaan tuetun kortin ja etenemään pienestä USB-sarjaporttitestistä kohti omaa laiteprojektia.</description>
 <content:encoded>
 &lt;h2&gt;Go-kieli siirtyy yhä lähemmäs mikrokontrolleria&lt;/h2&gt;
@@ -1173,7 +1173,7 @@ actions:
 &lt;p&gt;Jos sinulla on jo ESP32-P4-kortti, aloita tarkistamalla sen tarkka malli TinyGon kohdeluettelosta. Asenna Go 1.26+, TinyGo 0.45.0 ja testaa USB-sarjayhteys. Jos vasta harkitset kortin hankintaa, valitse ensin projektiin tarvittava näyttö ja liitännät ja varmista niiden ajurituki. TinyGo 0.45 avaa kiinnostavan uuden reitin Go-ohjelmointiin mikrokontrollereilla, mutta onnistunut projekti alkaa edelleen laitekohtaisen yhteensopivuuden tarkistamisesta.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">bde70c53-875f-4496-8d52-ea61b8b8997f</guid><pubDate>Thu, 17 Dec 2026 19:20:48 +0200</pubDate></item>
 
-<item><title>Rakenna ESP32:lla langallinen ovi- tai ikkunatunnistin Home Assistantiin</title>
+<item><category domain="monitor">ohjelmoitava-elektroniikka_practical-guide</category><title>Rakenna ESP32:lla langallinen ovi- tai ikkunatunnistin Home Assistantiin</title>
 <description>Yksinkertainen ESP32-kehitysalusta ja magneettinen reed-kytkin riittävät oven tai ikkunan aukiolotiedon välittämiseen Home Assistantiin. Oppaassa käydään läpi kytkentä, ESPHome-laiteohjelmisto, käyttöönotto, testaus ja jatkokehitys.</description>
 <content:encoded>
 &lt;p&gt;Magneettinen ovi- tai ikkunatunnistin on yksi helpoimmista tavoista aloittaa fyysisen ympäristön liittäminen älykotiin. Tässä projektissa ESP32 lukee reed-kytkimen tilan ja välittää sen langattomasti Home Assistantiin. Lopputuloksena saat järjestelmään binäärisen anturin, jonka avulla voit esimerkiksi ilmoittaa avoimesta ikkunasta, estää lämmityksen tehostamisen tai kirjata oven avautumiset.&lt;/p&gt;
@@ -1294,7 +1294,7 @@ binary_sensor:
 &lt;/ul&gt;
 </content:encoded><guid isPermaLink="false">fa16347a-a0e5-44dc-b84d-c8d2a249b3e8</guid><pubDate>Fri, 18 Dec 2026 07:09:29 +0200</pubDate></item>
 
-<item><title>Rakenna Raspberry Pi Picolla USB-makronäppäimistö – neljä painiketta omille pikanäppäimille</title>
+<item><category domain="monitor">ohjelmoitava-elektroniikka_practical-guide</category><title>Rakenna Raspberry Pi Picolla USB-makronäppäimistö – neljä painiketta omille pikanäppäimille</title>
 <description>Raspberry Pi Pico ja CircuitPython riittävät pienen USB-HID-makronäppäimistön rakentamiseen. Neljällä painikkeella voi lähettää tietokoneelle esimerkiksi kopiointi-, liittämis-, kumoamis- ja tallennuskomennot. Oppaassa käydään läpi kytkentä, CircuitPythonin asennus, Adafruit HID -kirjasto, valmis koodiesimerkki, testaus ja laajennukset.</description>
 <content:encoded>
 &lt;p&gt;Raspberry Pi Pico voi toimia tietokoneeseen liitettävänä USB-näppäimistönä. Kun siihen kytketään muutama painike, saat pienen makronäppäimistön, jolla voi lähettää toistuvia näppäinyhdistelmiä ilman erillistä sovellusta tai langatonta yhteyttä. Esimerkiksi videon- ja kuvankäsittelyssä, tekstinkäsittelyssä tai ohjelmoinnissa usein tarvittavat komennot voidaan sijoittaa omille fyysisille painikkeilleen.&lt;/p&gt;
@@ -1422,7 +1422,7 @@ while True:
 &lt;/ul&gt;
 </content:encoded><guid isPermaLink="false">c729d604-f3a7-4a1d-b122-008c25ed4cf7</guid><pubDate>Fri, 18 Dec 2026 07:42:25 +0200</pubDate></item>
 
-<item><title>Rakenna ESP32:lla Wi-Fi-huoneilman mittari BME280-anturilla</title>
+<item><category domain="monitor">ohjelmoitava-elektroniikka_practical-guide</category><title>Rakenna ESP32:lla Wi-Fi-huoneilman mittari BME280-anturilla</title>
 <description>Vaiheittainen MicroPython-projekti yhdistää ESP32-kehitysalustan ja BME280-anturin. Laite mittaa lämpötilaa, suhteellista kosteutta ja ilmanpainetta sekä näyttää tulokset lähiverkon verkkosivulla ilman erillistä näyttöä.</description>
 <content:encoded>
 &lt;p&gt;Tässä projektissa rakennetaan pieni huoneilman mittari, jota voi seurata puhelimen tai tietokoneen selaimella. ESP32 lukee BME280-anturilta lämpötilan, suhteellisen kosteuden ja ilmanpaineen I²C-väylän kautta ja tarjoaa mittaustulokset yksinkertaisella verkkosivulla paikallisessa Wi-Fi-verkossa. Erillistä näyttöä ei tarvita, ja samalla projektissa harjoitellaan mikrokontrollerin anturiliitäntää, MicroPython-ohjelmointia ja kevyen HTTP-palvelimen toteuttamista.&lt;/p&gt;
@@ -1593,7 +1593,7 @@ while True:
 &lt;p&gt;&lt;em&gt;Toteutuksen rajaus:&lt;/em&gt; Ohje käyttää MicroPythonia ja erillistä BME280-ajuritiedostoa. Koodia ei ole ajettu fyysisellä ESP32-kortilla tässä raportissa; se perustuu MicroPythonin dokumentoituun API:in ja ajurin ESP32-esimerkkiin. Tarkista oman kehityskortin pinout, anturilevyn jännitteet ja ajuriversio ennen virran kytkemistä.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">84f0a193-15ed-40aa-ac10-971c9740fc65</guid><pubDate>Sat, 19 Dec 2026 06:44:39 +0200</pubDate></item>
 
-<item><title>Rakenna Raspberry Pi Picolla kolmen säätimen ja neljän painikkeen USB-MIDI-ohjain</title>
+<item><category domain="monitor">ohjelmoitava-elektroniikka_practical-guide</category><title>Rakenna Raspberry Pi Picolla kolmen säätimen ja neljän painikkeen USB-MIDI-ohjain</title>
 <description>Raspberry Pi Pico ja CircuitPython riittävät pienen USB-MIDI-ohjaimen rakentamiseen. Kolme potentiometriä lähettää MIDI CC -säätöviestejä ja neljä painiketta nuottiviestejä suoraan tietokoneen musiikkiohjelmistoon. Ohje sisältää kytkennät, ohjelmakoodin, testauksen ja laajennusideat.</description>
 <content:encoded>
 &lt;p&gt;Tässä projektissa rakennetaan pieni fyysinen ohjain musiikki- ja ääniohjelmistoille. Raspberry Pi Pico näkyy tietokoneelle USB-MIDI-laitteena: kolme kiertonuppia ohjaa ohjelmistosyntetisaattorin tai DAW-ohjelman parametreja ja neljä painiketta lähettää MIDI-nuotteja. Ohjain sopii esimerkiksi suodattimen, äänenvoimakkuuden ja modulaation säätämiseen sekä näytteiden, rumpuäänien tai muiden nuottiin sidottujen toimintojen laukaisemiseen.&lt;/p&gt;
@@ -1745,7 +1745,7 @@ while True:
 &lt;p&gt;Tämä projekti toimii pienjännitteellä ja saa virtansa USB-liitännästä. Älä kytke 5 V -signaaleja Picon 3,3 V:n GPIO- tai ADC-tuloihin. Irrota USB-kaapeli ennen johdotuksen muuttamista. Älä syötä Picoon samanaikaisesti useita ristiriitaisia virtalähteitä ilman, että tunnet kortin virransyötön rakenteen. USB-MIDI-viestit lähetetään vain tietokoneelle kytketyn USB-yhteyden kautta; laite ei itsessään lähetä tietoja internetiin.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">ca2007f7-1c0e-42cb-a691-ad8f1b0f7f21</guid><pubDate>Sat, 19 Dec 2026 07:24:49 +0200</pubDate></item>
 
-<item><title>Rakenna Pico W:llä verkkoselaimessa näkyvä lämpömittari</title>
+<item><category domain="monitor">ohjelmoitava-elektroniikka_practical-guide</category><title>Rakenna Pico W:llä verkkoselaimessa näkyvä lämpömittari</title>
 <description>Raspberry Pi Pico W:n ja DS18B20-anturin avulla voi rakentaa langattoman lämpömittarin, jonka lukema näkyy lähiverkon verkkosivulla. Oppaassa käydään läpi kytkentä, MicroPython-asennus, Wi-Fi-yhteys, valmis palvelinkoodi ja vianetsintä.</description>
 <content:encoded>
 &lt;p&gt;Raspberry Pi Pico W:stä ja DS18B20-lämpötila-anturista voi rakentaa pienen verkkolämpömittarin, jonka lukemaa tarkastellaan puhelimen tai tietokoneen selaimella. Pico W liittyy kodin Wi-Fi-verkkoon ja tarjoaa lähiverkossa yksinkertaisen verkkosivun. Erillistä Raspberry Pi -palvelinta, pilvipalvelua tai ulkoista ohjelmistokirjastoa ei tarvita.&lt;/p&gt;
@@ -1962,7 +1962,7 @@ while True:
 &lt;/ul&gt;
 </content:encoded><guid isPermaLink="false">dfec0d4b-18a2-4c69-9ac5-802f5f460583</guid><pubDate>Sun, 20 Dec 2026 07:01:30 +0200</pubDate></item>
 
-<item><title>Mittaa huoneen valaistus ja tallenna päivän valokäyrä ESP32:lla</title>
+<item><category domain="monitor">ohjelmoitava-elektroniikka_practical-guide</category><title>Mittaa huoneen valaistus ja tallenna päivän valokäyrä ESP32:lla</title>
 <description>Rakenna ESP32-kehitysalustasta ja BH1750-anturista yksinkertainen valaistusloggeri. Laite mittaa ympäristön valaistusvoimakkuutta lukseina ja lähettää mittaukset USB-sarjaportin kautta tietokoneelle, joka tallentaa ne aikaleimattuun CSV-tiedostoon. Näin voit selvittää esimerkiksi työpisteen päivänvalon vaihtelun ja vertailla eri sijoituspaikkoja.</description>
 <content:encoded>
 &lt;p&gt;Tässä projektissa rakennetaan pieni valaistusloggeri, jolla voi mitata huoneen tai työpisteen valaistusvoimakkuutta koko päivän ajan. ESP32 lukee BH1750-digitaalianturia I²C-väylän kautta ja lähettää mittausarvot USB-sarjaporttiin. Tietokoneella suoritettava Python-ohjelma lisää jokaiseen mittaukseen kellonajan ja tallentaa tulokset CSV-tiedostoon, jonka voi avata esimerkiksi LibreOfficessa, Excelissä tai analysoida Pythonilla.&lt;/p&gt;
@@ -2179,7 +2179,7 @@ print("Tiedosto tallennettu:", OUTPUT_FILE)&lt;/code&gt;&lt;/pre&gt;
 &lt;p&gt;Ohjelmakoodit on laadittu ohjeen pohjalta, mutta niitä ei ole tässä raportissa ajettu fyysisellä ESP32- ja BH1750-laitteistolla. Tarkista oman kehityskorttisi pinnit, MicroPython-versio ja anturimoduulin sähköiset ominaisuudet ennen käyttöönottoa.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">4af489f6-1687-4a83-a0dd-9b8d88c12d45</guid><pubDate>Sun, 20 Dec 2026 07:31:12 +0200</pubDate></item>
 
-<item><title>Rakenna Raspberry Pi Picosta 16-kanavainen logiikka-analysaattori – tutki I²C-, SPI- ja UART-liikennettä PulseView’llä</title>
+<item><category domain="monitor">ohjelmoitava-elektroniikka_practical-guide</category><title>Rakenna Raspberry Pi Picosta 16-kanavainen logiikka-analysaattori – tutki I²C-, SPI- ja UART-liikennettä PulseView’llä</title>
 <description>RP2040-pohjaisesta Raspberry Pi Picosta saa avoimen μLA-firmwarella edullisen 16-kanavaisen logiikka-analysaattorin. Ohjeessa asennetaan valmis firmware, kytketään Pico turvallisesti 3,3 voltin I²C-väylään ja puretaan liikenne PulseView’n protokolladekooderilla.</description>
 <content:encoded>
 &lt;p&gt;Mikrokontrolleriprojektin ongelma ei aina ole ohjelmakoodissa. Anturi ei vastaa, SPI-näyttö näyttää satunnaisia pikseleitä tai UART-laitteen viestit katkeilevat, eikä sarjaportin tuloste kerro, mitä johtimissa oikeasti tapahtuu. Tällaisissa tilanteissa logiikka-analysaattori on yksi hyödyllisimmistä vianetsintävälineistä: se tallentaa digitaalisten signaalien tilan ajan funktiona ja näyttää esimerkiksi kellopulssit, databitit ja protokollan tapahtumat.&lt;/p&gt;
@@ -2276,7 +2276,7 @@ print("Tiedosto tallennettu:", OUTPUT_FILE)&lt;/code&gt;&lt;/pre&gt;
 &lt;p&gt;Tässä ohjeessa käytetään valmista μLA-firmwarea ja dokumentoitua PulseView-yhteyttä; omaa mittauskoodia ei tarvitse kirjoittaa. Ohjeen kytkentää ei ole testattu fyysisellä laitteistolla tässä raportissa, joten tarkista oman Pico-korttisi pinout, firmware-julkaisun laiteyhteensopivuus ja tutkittavan piirin jännitetasot ennen virran kytkemistä.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">733610d2-8daa-4578-894a-e5334fc4bfb7</guid><pubDate>Sun, 20 Dec 2026 08:01:17 +0200</pubDate></item>
 
-<item><title>Rakenna LoRa-sääasema Meshtastic-verkkoon</title>
+<item><category domain="monitor">ohjelmoitava-elektroniikka_practical-guide</category><title>Rakenna LoRa-sääasema Meshtastic-verkkoon</title>
 <description>Seeed XIAO ESP32-S3- ja Wio-SX1262-kortista sekä BME280-anturista voi rakentaa pienen sääaseman, joka lähettää lämpötilan, kosteuden ja ilmanpaineen Meshtastic-mesh-verkkoon ilman Wi-Fiä tai matkapuhelinverkkoa.</description>
 <content:encoded>
 &lt;p&gt;Tässä projektissa rakennetaan pieni ympäristömittausasema, joka välittää lämpötilan, suhteellisen kosteuden ja ilmanpaineen LoRa-radiolla Meshtastic-verkkoon. Mittausasema sopii esimerkiksi mökille, kasvihuoneen läheisyyteen tai pihalle, jossa halutaan seurata olosuhteita paikallisesta mesh-verkosta ilman internet-yhteyttä. Vastaanottamiseen tarvitaan vähintään yksi toinen Meshtastic-laite, kuten puhelimeen Bluetoothilla yhdistetty päätelaite.&lt;/p&gt;
@@ -2371,7 +2371,7 @@ print("Tiedosto tallennettu:", OUTPUT_FILE)&lt;/code&gt;&lt;/pre&gt;
 &lt;p&gt;&lt;strong&gt;Huomautus toteutuksen varmistamisesta:&lt;/strong&gt; Tämä opas perustuu valmistajien ja Meshtastic-projektin dokumentaatioon; laitteistoa ei ole fyysisesti koottu ja testattu tämän raportin yhteydessä. Tarkista oman BME280-breakout-korttisi jännitetasot ja vetovastukset sekä Meshtastic-firmwaren ajantasainen sensorituki ennen ulkokäyttöä.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">19a91ff7-a490-47fa-a055-5a38aad26de3</guid><pubDate>Mon, 21 Dec 2026 06:28:11 +0200</pubDate></item>
 
-<item><title>Rakenna Raspberry Pi Picolla kahden pelaajan reaktiopeli</title>
+<item><category domain="monitor">ohjelmoitava-elektroniikka_practical-guide</category><title>Rakenna Raspberry Pi Picolla kahden pelaajan reaktiopeli</title>
 <description>Raspberry Pi Pico, yksi LED ja kaksi painiketta riittävät kahden pelaajan reaktiopeliin. MicroPython-ohjelma arpoo lähtöhetken, tunnistaa varaslähdöt, mittaa reaktioajan mikrosekunteina ja kertoo voittajan Thonny-serial-ikkunassa.</description>
 <content:encoded>
 &lt;p&gt;Raspberry Pi Picosta saa rakennettua yksinkertaisen kahden pelaajan reaktiopelin ilman näyttöä, erillistä ohjainpiiriä tai ulkoisia kirjastoja. Yksi LED toimii lähtömerkkinä, kaksi painiketta pelaajien ohjaimina ja tietokoneen Thonny-ohjelman sarjaportti näyttää tuloksen. Projekti sopii aloittelijalle, mutta tarjoaa myös jatkokehitysmahdollisuuksia esimerkiksi pistelaskuun, äänimerkkeihin ja tulosten tallentamiseen.&lt;/p&gt;
@@ -2513,7 +2513,7 @@ while True:
 &lt;p&gt;&lt;strong&gt;Toteutuksen rajaus:&lt;/strong&gt; Kytkentä ja ohjelma on laadittu Pico- ja MicroPython-dokumentaation perusteella. Laitteistoa ei ole fyysisesti koottu eikä koodia ajettu tämän raportin yhteydessä. Tarkista oman korttisi pinout ja testaa painikkeiden logiikkatasot ennen pitkäaikaista käyttöä.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">6ddad6df-bd18-4d02-bc1c-3e98f271109f</guid><pubDate>Mon, 21 Dec 2026 06:58:17 +0200</pubDate></item>
 
-<item><title>Rakenna ESP32:lla NFC-lukija Home Assistantiin – fyysiset tunnisteet ohjaavat kodin automaatioita</title>
+<item><category domain="monitor">ohjelmoitava-elektroniikka_practical-guide</category><title>Rakenna ESP32:lla NFC-lukija Home Assistantiin – fyysiset tunnisteet ohjaavat kodin automaatioita</title>
 <description>ESP32-kehitysalusta ja PN532-lähilukija muodostavat yksinkertaisen NFC-lukijan, jolla voit käynnistää Home Assistantin valaistus-, musiikki- ja tilanneautomaatioita korteilla tai tarroilla. Opas käy läpi komponentit, I²C-kytkennän, ESPHome-konfiguraation, tunnisteiden rekisteröinnin, automaation, testauksen, vianetsinnän ja turvallisuusrajat.</description>
 <content:encoded>
 &lt;h2&gt;Projektin idea: NFC-tunniste toimii fyysisenä automaatiopainikkeena&lt;/h2&gt;
@@ -2624,7 +2624,7 @@ actions:
 &lt;p&gt;Kun peruslukija toimii, samaan laitteeseen voi lisätä fyysisen tilannevalon, summerin tai useita NFC-antenneja. Pienestä lukijasta muodostuu näin joustava ja helposti laajennettava käyttöliittymä Home Assistantin automaatioille.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">1013a1c3-6fb2-4760-b795-d5049fa39bb8</guid><pubDate>Tue, 22 Dec 2026 13:34:13 +0200</pubDate></item>
 
-<item><title>Opeta ESP32-S3 kuuntelemaan ympäristöä – rakenna paikallinen TinyML-ääniluokitin</title>
+<item><category domain="monitor">ohjelmoitava-elektroniikka_practical-guide</category><title>Opeta ESP32-S3 kuuntelemaan ympäristöä – rakenna paikallinen TinyML-ääniluokitin</title>
 <description>Rakenna XIAO ESP32S3 Sense -kortilla laite, joka tunnistaa esimerkiksi ovikellon, koiran haukun tai muun valitsemasi äänen ilman jatkuvaa pilviyhteyttä. Opas käy läpi mikrofonin testauksen, ääniaineiston keruun, Edge Impulse -mallin koulutuksen, mallin siirtämisen mikrokontrollerille, hälytysten suodatuksen ja yksityisyyden huomioimisen.</description>
 <content:encoded>
 &lt;p&gt;Mikrokontrolleri voi nykyään tehdä muutakin kuin mitata lämpötilaa tai reagoida painikkeeseen. Pienellä ääniluokittelumallilla ESP32-S3 pystyy tunnistamaan ympäristöstä ennalta määriteltyjä äänitapahtumia: esimerkiksi ovikellon, koiran haukun, käsien taputuksen tai tietyn laitteen äänimerkin. Malli suoritetaan itse laitteessa, joten tunnistus ei tarvitse jatkuvaa verkkoyhteyttä eikä ääntä tarvitse lähettää pilvipalveluun jokaisella havaintokerralla.&lt;/p&gt;
@@ -2758,7 +2758,7 @@ actions:
 &lt;p&gt;Hyvä ensimmäinen tavoite on tunnistaa yksi ääni kolmesta luokasta ja näyttää tulos sarjaportissa. Kun tämä toimii aidolla aineistolla ja eri etäisyyksillä, lisää OLED, verkkotapahtumat ja kotelointi yksi ominaisuus kerrallaan. Näin erotat mallin virheet laitteiston ja verkkoyhteyden ongelmista.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">f6439efd-69be-47fe-863d-72fee1232565</guid><pubDate>Tue, 22 Dec 2026 14:30:30 +0200</pubDate></item>
 
-<item><title>Paperinäyttö, joka sammuu kokonaan: rakenna Pico W:llä älykäs e-paperikyltti</title>
+<item><category domain="monitor">ohjelmoitava-elektroniikka_practical-guide</category><title>Paperinäyttö, joka sammuu kokonaan: rakenna Pico W:llä älykäs e-paperikyltti</title>
 <description>Raspberry Pi Pico W:n ja e-paperinäytön ympärille voi rakentaa paristokäyttöisen infonäytön, joka herää ajastetusti, hakee tiedot Wi-Fi-yhteydellä ja katkaisee sen jälkeen virran kokonaan. Tinta-projekti tarjoaa avoimen laitteiston, firmware-esimerkit ja mitattua kenttädataa.</description>
 <content:encoded>
 &lt;p&gt;E-paperinäyttö sopii tilanteisiin, joissa tieto saa pysyä näkyvissä pitkään mutta laitteen ei tarvitse olla jatkuvasti päällä. Esimerkiksi työhuoneen varausnäyttö, sää- ja sisäilmamittaristo, kodin automaation tilataulu tai historiatietoja esittävä näyttö voi päivittyä vain muutaman kerran tunnissa. Tällöin kiinnostava suunnitteluratkaisu on sammuttaa koko laite päivitysten välissä – ei vain jättää mikrokontrolleria lepotilaan.&lt;/p&gt;
@@ -2800,7 +2800,7 @@ actions:
 &lt;p&gt;Projektin lähteet: &lt;a href="https://github.com/c0de111/tinta"&gt;Tinta – firmware, piirilevy ja kotelo (Apache-2.0-ohjelmisto; CERN-OHL-S-2.0-laitteisto)&lt;/a&gt;; &lt;a href="https://github.com/c0de111/tinta/blob/main/firmware/README.md"&gt;Tintan firmware- ja rakennusohje&lt;/a&gt;; &lt;a href="https://github.com/jonbrefe/pico-paper-lib"&gt;Pico Paper Library&lt;/a&gt;.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">44a40045-7e56-40f7-ae91-45d943718808</guid><pubDate>Wed, 23 Dec 2026 06:49:32 +0200</pubDate></item>
 
-<item><title>Rakenna ESP32-C3 Super Minillä seitsemän LEDin elektroninen noppa</title>
+<item><category domain="monitor">ohjelmoitava-elektroniikka_practical-guide</category><title>Rakenna ESP32-C3 Super Minillä seitsemän LEDin elektroninen noppa</title>
 <description>ESP32-C3 Super Mini ja MicroPython riittävät fyysiseen noppaan: seitsemän LEDiä näyttää silmäluvun ja painike käynnistää heiton. Opas käy läpi firmware-asennuksen, kytkennät, toimivan ohjelman ja testauksen.</description>
 <content:encoded>
 &lt;p&gt;Pieni elektroninen noppa on hyvä ensimmäinen projekti, jossa mikrokontrolleri ohjaa useita lähtöjä ja lukee painiketta. ESP32-C3 Super Mini on tähän sopivan pieni kehityskortti, ja MicroPythonilla ohjelman voi kirjoittaa ja siirtää kortille ilman raskasta ohjelmointiympäristöä. Rakennamme seitsemän LEDin noppakuvion: keskimmäinen LED näyttää ykkösen, kulmissa olevat neljä LEDiä muodostavat nelosen ja muut silmäluvut syntyvät näiden yhdistelmistä.&lt;/p&gt;
@@ -2919,7 +2919,7 @@ while True:
 &lt;/ul&gt;
 </content:encoded><guid isPermaLink="false">6db29824-fc06-475b-8b16-f2a85bf4bc62</guid><pubDate>Wed, 23 Dec 2026 15:44:58 +0200</pubDate></item>
 
-<item><title>Kosketuspintainen rumpukone Arduino Leonardolla</title>
+<item><category domain="monitor">ohjelmoitava-elektroniikka_practical-guide</category><title>Kosketuspintainen rumpukone Arduino Leonardolla</title>
 <description>Rakenna kapasitiivisista kosketuspinnoista MIDI-rumpukone ja tutustu vaihtoehtoisiin toteutuksiin.</description>
 <content:encoded>&lt;p&gt;Entä jos rumpukoneen padit olisivatkin metallisia kosketuspintoja? Adafruitin dokumentoimassa projektissa Arduino Leonardo, MPR121-kosketusanturi ja 16 RGB-lediä muodostavat fyysisen sekvensserin, joka ohjaa MIDI-äänilähdettä. Ääni syntyy erillisessä syntetisaattorissa tai tietokoneen ohjelmistossa, ei välttämättä itse ohjaimessa.&lt;/p&gt;
 &lt;h2&gt;Dokumentoitu toteutus&lt;/h2&gt;&lt;p&gt;&lt;a href="https://learn.adafruit.com/capacitive-touch-drum-machine"&gt;Capacitive Touch Drum Machine&lt;/a&gt; sisältää kytkennät, ohjelmakoodin ja käyttöliittymän kuvauksen. Kosketuspinnat tunnistavat kosketuksen kapasitiivisesti, ja LEDit havainnollistavat sekvenssiä. Ohje on vanha, joten kirjastojen ja Arduino IDE:n nykyinen yhteensopivuus on tarkistettava ennen rakentamista.&lt;/p&gt;
@@ -2930,7 +2930,7 @@ while True:
 &lt;h2&gt;Lisälukemista&lt;/h2&gt;&lt;ul&gt;&lt;li&gt;&lt;a href="https://learn.adafruit.com/adafruit-mpr121-12-key-capacitive-touch-sensor-breakout-tutorial/python-circuitpython"&gt;MPR121:n CircuitPython-ohje&lt;/a&gt; tarjoaa vaihtoehtoisen tavan lukea kosketuspintoja Pythonilla.&lt;/li&gt;&lt;li&gt;&lt;a href="https://github.com/todbot/picostepseq"&gt;PicoStepSeq&lt;/a&gt; on erillinen kahdeksan askeleen MIDI-sekvensseri Raspberry Pi Picolle; siinä käytetään mekaanisia kytkimiä ja OLED-näyttöä.&lt;/li&gt;&lt;/ul&gt;
 &lt;p&gt;Vaikeustaso: keskitaso. Ensimmäinen haaste on vanhan ohjelmisto-ohjeen sovittaminen nykyiseen kehitysympäristöön. Kokeile ensin yhtä kosketuspintaa ja MIDI-yhteyttä ennen kotelon rakentamista.&lt;/p&gt;</content:encoded><guid isPermaLink="false">4722a631-97db-418a-a977-0bd4d1b510fb</guid><pubDate>Thu, 24 Dec 2026 01:08:23 +0200</pubDate></item>
 
-<item><title>Rakenna USB-MIDI-ohjain Raspberry Pi Pico W:llä</title>
+<item><category domain="monitor">ohjelmoitava-elektroniikka_practical-guide</category><title>Rakenna USB-MIDI-ohjain Raspberry Pi Pico W:llä</title>
 <description>Raspberry Pi Pico W:stä voi tehdä DAW-ohjelman USB-MIDI-ohjaimen. Opas rakentaa kahden potentiometrin ja kahden painikkeen prototyypin, käsittelee kytkennät, CircuitPythonin, esimerkkikoodin, testauksen ja laajennukset.</description>
 <content:encoded>&lt;p&gt;Fyysiset säätimet ovat monessa musiikkiohjelmassa nopeampia ja luontevampia kuin hiirellä käytettävät virtuaalisäätimet. Pienestä Raspberry Pi Pico W -mikrokontrollerista voi rakentaa USB-MIDI-ohjaimen, joka näkyy tietokoneelle tavallisena MIDI-laitteena. Se ei tuota ääntä itse: se lähettää nuotti- ja säätöviestejä, joita DAW, virtuaalisyntetisaattori tai muu MIDI-yhteensopiva ohjelma käyttää.&lt;/p&gt;
 &lt;p&gt;Tässä oppaassa rakennetaan neljän ohjaimen prototyyppi: kaksi painiketta lähettää nuotteja ja kaksi potentiometriä ohjaa MIDI Control Change -parametreja. Sama rakenne laajenee helposti useampiin painikkeisiin, kiertosäätimiin tai liukusäätimiin. Aiemmassa ideaoppaassa käsiteltiin ESP32-makropadia; tämä on eri käyttötapaus ja hyödyntää Pico W:n USB-MIDI-laitetukea.&lt;/p&gt;
@@ -3032,7 +3032,7 @@ while True:
 &lt;h2&gt;Hyödylliset lähteet ja projektit&lt;/h2&gt;
 &lt;ul&gt;&lt;li&gt;&lt;a href="https://github.com/ikekou/pico-midi-controller"&gt;Pico MIDI Controller (GitHub)&lt;/a&gt; – avoin yhden painikkeen ja yhden potentiometrin Pico-esimerkki, jossa on debounce, ADC-ylinäytteistys, hysteresis ja CC-viestit. Tämä opas laajentaa idean kahteen painikkeeseen ja kahteen potentiometriin.&lt;/li&gt;&lt;li&gt;&lt;a href="https://docs.circuitpython.org/en/stable/shared-bindings/usb_midi/"&gt;CircuitPython: usb_midi-dokumentaatio&lt;/a&gt; – USB-MIDI-porttien tyypit ja käyttöönotto.&lt;/li&gt;&lt;li&gt;&lt;a href="https://docs.circuitpython.org/projects/midi/en/latest/"&gt;Adafruit MIDI Library&lt;/a&gt; – MIDI-viestiluokat ja esimerkit Control Change-, Note On- ja Note Off -viesteistä.&lt;/li&gt;&lt;li&gt;&lt;a href="https://learn.adafruit.com/grand-central-usb-midi-controller-in-circuitpython/code-usb-midi-in-circuitpython"&gt;Adafruit: USB-MIDI-ohjaimen rakentaminen CircuitPythonilla&lt;/a&gt; – analogisten säätimien lukeminen ja MIDI-viestien lähettäminen käytännössä.&lt;/li&gt;&lt;li&gt;&lt;a href="https://datasheets.raspberrypi.com/picow/pico-w-datasheet.pdf"&gt;Raspberry Pi Pico W -datalehti&lt;/a&gt; – GPIO-pinnit, ADC-kanavat, 3,3 voltin logiikka ja virransyötön rajat.&lt;/li&gt;&lt;li&gt;&lt;a href="https://circuitpython.org/board/raspberry_pi_pico_w/"&gt;CircuitPython Pico W:lle&lt;/a&gt; – firmware ja asennusohje.&lt;/li&gt;&lt;li&gt;&lt;a href="https://circuitpython.org/libraries"&gt;CircuitPython Library Bundle&lt;/a&gt; – laiteohjelmistoversiota vastaava Adafruit-kirjastopaketti.&lt;/li&gt;&lt;/ul&gt;</content:encoded><guid isPermaLink="false">77e2e0c5-8945-4216-8a03-6b455fe4d2b1</guid><pubDate>Thu, 24 Dec 2026 07:39:46 +0200</pubDate></item>
 
-<item><title>Rakenna paristokäyttöinen Matter over Thread -lämpötila- ja kosteusanturi ESP32-C6:lla</title>
+<item><category domain="monitor">ohjelmoitava-elektroniikka_practical-guide</category><title>Rakenna paristokäyttöinen Matter over Thread -lämpötila- ja kosteusanturi ESP32-C6:lla</title>
 <description>Käytännön opas XIAO ESP32-C6:n ja SHT41-anturin yhdistämiseen Home Assistantiin tai Apple Homeen Matter over Thread -yhteydellä. Mukana kytkentä, I²C-testi, ESP-IDF 5.5 -rakennusohje, käyttöönotto, virransäästö ja projektin rajoitukset.</description>
 <content:encoded>
 &lt;p&gt;Tässä projektissa rakennetaan pieni huoneanturi, joka mittaa lämpötilaa ja suhteellista ilmankosteutta ja välittää arvot kodin automaatiojärjestelmään Matter over Thread -yhteydellä. Laitteessa ei tarvita Wi-Fi-yhteyttä: ESP32-C6 käyttää Thread-radiota ja toimii verkossa vähän virtaa kuluttavana sleepy end device -laitteena. Anturi voidaan liittää Home Assistantiin tai Apple Homeen. Valmis toteutus perustuu harrastajan julkaisemaan TinyENV Sensor -projektiin, jossa on mukana myös akun jännitteen ja varaustason raportointi.&lt;/p&gt;
@@ -3162,7 +3162,7 @@ idf.py build
 &lt;p&gt;&lt;strong&gt;Yhteenveto:&lt;/strong&gt; XIAO ESP32-C6 ja SHT41 muodostavat pienikokoisen lämpötila- ja kosteusanturin, jonka voi liittää Home Assistantiin Matter over Thread -standardilla. Kytkentä on yksinkertainen, mutta Matterin ja Threadin käyttöönotto vaatii Border Routerin ja ESP-IDF-työkaluketjun. Projekti on hyvä oppimis- ja prototyyppipohja; ennen pitkäaikaista akkukäyttöä sen todellinen virrankulutus kannattaa mitata ja lepotilojen toiminta varmistaa.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">87ab573b-e7aa-4a92-aa40-d2bb9589d818</guid><pubDate>Thu, 24 Dec 2026 15:52:46 +0200</pubDate></item>
 
-<item><title>Rakenna ESP32:lla passiivinen CAN-väyläloggeri – tallenna auton OBD-II-liikenne lähettämättä viestejä</title>
+<item><category domain="monitor">ohjelmoitava-elektroniikka_practical-guide</category><title>Rakenna ESP32:lla passiivinen CAN-väyläloggeri – tallenna auton OBD-II-liikenne lähettämättä viestejä</title>
 <description>ESP32:n sisäinen TWAI-ohjain ja erillinen CAN-lähetinvastaanotin muodostavat edullisen passiivisen CAN-monitorin. Tässä oppaassa rakennetaan listen-only-loggeri, joka tulostaa CAN-kehykset USB-sarjaporttiin ja tallentaa ne tietokoneella CSV-tiedostoon. Mukana on penkkitesti, OBD-II-kytkentä, koodi ja turvallisuusrajaukset.</description>
 <content:encoded>
 &lt;p&gt;CAN-väylä on monen auton, teollisuuslaitteen ja robottijärjestelmän sisäinen viestiverkko. Sen liikenne koostuu lyhyistä kehyksistä, joissa on tunniste ja enintään kahdeksan datatavua perinteisessä Classical CAN -muodossa. Kehyksistä voi selvittää esimerkiksi, mitä ohjausyksiköt lähettävät toisilleen, kuinka usein viestit toistuvat ja miten liikenne muuttuu eri käyttötilanteissa.&lt;/p&gt;
@@ -3354,7 +3354,7 @@ with serial.Serial(sys.argv[1], 115200, timeout=1) as port:
 &lt;p&gt;&lt;strong&gt;Yhteenveto:&lt;/strong&gt; ESP32:n TWAI-ohjain tarjoaa helpon tavan rakentaa passiivinen CAN-monitori, kun sen rinnalle lisätään sopiva transceiver. Listen-only-tila ja transceiverin TXD-pinnin fyysinen esto pitävät laitteen tarkkailijana. Aloita penkkitestillä, käytä autossa galvaanisesti erotettua laitteistoa ja muista, että raakakehysten tulkitseminen vaatii erillistä ajoneuvokohtaista tietoa.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">35985f79-1d05-4afe-bbfd-65618edb1764</guid><pubDate>Fri, 25 Dec 2026 06:55:04 +0200</pubDate></item>
 
-<item><title>Laajenna Thread-verkon kantamaa ESP32-C6:lla – rakenna Home Assistantiin liitettävä lisäreititin</title>
+<item><category domain="monitor">ohjelmoitava-elektroniikka_practical-guide</category><title>Laajenna Thread-verkon kantamaa ESP32-C6:lla – rakenna Home Assistantiin liitettävä lisäreititin</title>
 <description>Seeed XIAO ESP32-C6:sta voi rakentaa pienen, USB-virtalähteellä toimivan Thread Border Routerin, joka liittyy Home Assistantin nykyiseen Thread-verkkoon Wi-Fi-verkon kautta TREL-tekniikalla. Opas käy läpi laitteiston, ESP-IDF 5.5.5 -ympäristön, avoimen lähdekoodin asennusprojektin, käyttöönoton, testauksen ja tietoturvan.</description>
 <content:encoded>&lt;p&gt;Jos kodin Thread-laitteet toimivat huonosti kauempana Home Assistantin nykyisestä Thread Border Routerista, ongelma ei välttämättä ratkea lisäämällä Wi-Fi-tukiasemia. Thread on oma pienitehoinen IPv6-mesh-verkkonsa: Wi-Fi-laitteet eivät automaattisesti vahvista Thread-yhteyttä, eivätkä paristokäyttöiset Thread-anturit tavallisesti välitä muiden laitteiden liikennettä. Yksi ratkaisu on lisätä samaan Thread-verkkoon toinen Border Router lähemmäs katvealueella olevaa laitetta.&lt;/p&gt;
 

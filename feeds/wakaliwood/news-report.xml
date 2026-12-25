@@ -6,7 +6,7 @@
     <description>Aiheseuraimen Wakaliwood-uutisraporttien RSS-syöte</description>
     <language>fi</language>
   
-<item><title>Wakaliwoodin Kibuuka Omumbaale -elokuvateos päätti ensimmäisen Britannian yksityisnäyttelynsä</title>
+<item><category domain="monitor">wakaliwood_news-report</category><title>Wakaliwoodin Kibuuka Omumbaale -elokuvateos päätti ensimmäisen Britannian yksityisnäyttelynsä</title>
 <description>Wakaliga Ugandan Kibuuka Omumbaale -teos oli esillä Lontoon Chisenhale Galleryssa 2.10.–6.12.2026. Näyttelyn viimeinen kuraattorin vetämä kierros järjestettiin 3. joulukuuta. Teos yhdistää Wakaliwoodin toimintaelokuvan, Bugandan historian ja ugandalaisen videojokeriperinteen.</description>
 <content:encoded>
 &lt;h2&gt;Kibuuka Omumbaale toi Wakaliwoodin ensimmäiseen Britannian yksityisnäyttelyyn&lt;/h2&gt;

@@ -6,7 +6,7 @@
     <description>Aiheseuraimen shakkidraamaseurannan RSS-syöte</description>
     <language>fi</language>
   
-<item><title>Shakkimaailman kiistat ja kohut 1.–8.12.2026</title>
+<item><category domain="monitor">shakkidraamat_news-report</category><title>Shakkimaailman kiistat ja kohut 1.–8.12.2026</title>
 <description>Raportissa käsitellään FIDE-presidentti Timur Turlovin ja hänen johtamansa Freedom Holdingin saamaa Yhdysvaltain SEC:n siviilikannetta sekä Chess.comin espanjankielisen MM-lähetyksen kommentointikohua ja siitä seurannutta anteeksipyyntöä.</description>
 <content:encoded>
 &lt;h2&gt;Shakkimaailman kiistat ja kohut 1.–8.12.2026&lt;/h2&gt;
@@ -26,7 +26,7 @@
 &lt;p&gt;Raportointijaksolla shakkimaailman näkyvimmät kiistat liittyivät hallinnon ja rahoituksen luotettavuuteen sekä kansainvälisen huipputason lähetyksen vastuulliseen kommentointiin. Turlovia koskeva SEC:n kanne on vasta oikeudellinen väitekokonaisuus, kun taas lähetyskohussa Chess.com ja kommentaattori reagoivat jo julkiseen arvosteluun anteeksipyynnöllä ja tuomitsemalla stereotyyppisen kommentoinnin.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">a4d2e7ee-1f92-4f04-8430-df1562e4718f</guid><pubDate>Tue, 08 Dec 2026 23:57:48 +0200</pubDate></item>
 
-<item><title>Shakkimaailman kiistat ja kohut – 9.12.2026</title>
+<item><category domain="monitor">shakkidraamat_news-report</category><title>Shakkimaailman kiistat ja kohut – 9.12.2026</title>
 <description>Raportissa seurataan Chess.comin espanjankielisen MM-lähetyksen kommentointikohun jälkiselvittelyä sekä maailmanmestaruusottelun 12. pelin vaikutusta tilanteeseen.</description>
 <content:encoded>
 &lt;h2&gt;Shakkimaailman kiistat ja kohut – 9.12.2026&lt;/h2&gt;
@@ -46,7 +46,7 @@
 &lt;p&gt;Uutta kehitystä nähtiin ennen kaikkea Chess.comin lähetyskohun jälkiselvittelyssä: myös muut lähetyksen kommentaattorit ottivat julkisesti kantaa ja pahoittelivat tapahtunutta. Samalla Sindarov otti maailmanmestaruusottelussa ratkaisevan tuntuisen johtoaseman. Aiemman raportin SEC–Turlov-tapaukseen ei löytynyt tältä jaksolta vastaavaa uutta, luotettavasti vahvistettua kehitystä.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">13e7371b-0d3e-45da-96d8-2d236616a44e</guid><pubDate>Wed, 09 Dec 2026 09:36:28 +0200</pubDate></item>
 
-<item><title>Shakkimaailman kiistat ja kohut – 10.–11.12.2026</title>
+<item><category domain="monitor">shakkidraamat_news-report</category><title>Shakkimaailman kiistat ja kohut – 10.–11.12.2026</title>
 <description>Raportissa käsitellään Chess.comin espanjankielisen kommentaattoriryhmän puolustamista ja anteeksipyyntöä seurannutta kohua sekä Javokhir Sindarovin maailmanmestaruutta ratkaissutta ottelua.</description>
 <content:encoded>
 &lt;h2&gt;Shakkimaailman kiistat ja kohut – 10.–11.12.2026&lt;/h2&gt;
@@ -67,7 +67,7 @@
 &lt;p&gt;Raportointijaksolla Chess.com täsmensi kantaansa espanjankielisen lähetyksensä kommentointikohuun: se puolusti kommentaattoreitaan häirinnältä, korjasi heidän nimiinsä liitettyjä väitteitä ja pyysi samalla anteeksi intialaisyhteisöltä. Maailmanmestaruusottelu puolestaan ratkesi Sindarovin hyväksi 13. pelissä. Aiemmista aiheista ei löytynyt tältä jaksolta muuta yhtä merkittävää, luotettavasti vahvistettua uutta kehitystä.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">570e33b3-0136-4180-a414-432949daf8b1</guid><pubDate>Fri, 11 Dec 2026 08:08:20 +0200</pubDate></item>
 
-<item><title>FIDE ja Wadim Rosensteinin leiri ajautuivat uuteen kiistaan Bangkokin huippukokouksesta</title>
+<item><category domain="monitor">shakkidraamat_news-report</category><title>FIDE ja Wadim Rosensteinin leiri ajautuivat uuteen kiistaan Bangkokin huippukokouksesta</title>
 <description>FIDE varoitti 11.12. jäsenliittojaan Wadim Rosensteinin järjestämästä Bangkokin kokouksesta, jonka ajankohta ja delegaattien matkojen rahoitus herättivät järjestössä huolen äänestysten riippumattomuudesta ennen 27.12. pidettävää ylimääräistä yleiskokousta.</description>
 <content:encoded>
 &lt;h3&gt;FIDE varoitti jäsenliittoja Rosensteinin rahoittamasta Bangkokin kokouksesta&lt;/h3&gt;
@@ -80,7 +80,7 @@
 &lt;p&gt;&lt;strong&gt;Lähteet:&lt;/strong&gt; &lt;a href="https://www.fide.com/statement-by-the-fide-council-2/"&gt;FIDEn neuvoston virallinen kannanotto, 11.12.2026&lt;/a&gt;; &lt;a href="https://doc.fide.com/docs/DOC/2026_FIDE_General_Assembly_Minutes.pdf#page=4"&gt;FIDEn vuoden 2026 yleiskokouksen pöytäkirja, presidentinvaalin tulos&lt;/a&gt;; &lt;a href="https://www.fide.com/invitation-fide-extraordinary-general-assembly-2026/"&gt;FIDEn kutsu ylimääräiseen yleiskokoukseen 27.12.2026&lt;/a&gt;; &lt;a href="https://worldchess.com/news/fide-rosenstein-bangkok-summit-money-in-politics"&gt;World Chessin toimituksellinen kommentti Bangkokin kokouskiistasta, 11.12.2026&lt;/a&gt;.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">d24d543c-ae15-4a18-88ee-15c622717ca6</guid><pubDate>Sat, 12 Dec 2026 08:07:02 +0200</pubDate></item>
 
-<item><title>Shakkimaailman kiistat: Kirill Shevchenko pyysi julkisesti anteeksi</title>
+<item><category domain="monitor">shakkidraamat_news-report</category><title>Shakkimaailman kiistat: Kirill Shevchenko pyysi julkisesti anteeksi</title>
 <description>Kirill Shevchenko julkaisi 16. joulukuuta julkisen anteeksipyynnön vuoden 2024 Espanjan joukkuekilpailun puhelintapauksesta. Lausunto ajoittuu hänen pelikelpoisuutensa palautumiseen ja siihen, että hän työskenteli uuden maailmanmestarin Javokhir Sindarovin joukkueessa.</description>
 <content:encoded>
 &lt;h3&gt;Kirill Shevchenko pyysi julkisesti anteeksi huijaustapaukseen liittynyttä toimintaansa&lt;/h3&gt;
@@ -91,7 +91,7 @@
 &lt;p&gt;&lt;strong&gt;Lähteet:&lt;/strong&gt; &lt;a href="https://chessbase.in/news-bites/kirill-shevchenko-apologizes"&gt;ChessBase India, 16.12.2026&lt;/a&gt;; &lt;a href="https://www.fide.com/fide-announces-final-decision-on-the-case-of-kirill-shevchenko/"&gt;FIDE, lopullinen kurinpitopäätös, 29.8.2025&lt;/a&gt;.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">1d47fe63-f210-47d6-a476-dd63da26b481</guid><pubDate>Wed, 16 Dec 2026 15:22:03 +0200</pubDate></item>
 
-<item><title>Timur Turlov kertoo SEC-sovintoneuvottelujen alkaneen ja torjuu vaatimukset erostaan FIDEstä</title>
+<item><category domain="monitor">shakkidraamat_news-report</category><title>Timur Turlov kertoo SEC-sovintoneuvottelujen alkaneen ja torjuu vaatimukset erostaan FIDEstä</title>
 <description>FIDE-presidentti Timur Turlov sanoo Freedom Holdingin aloittaneen sovintoneuvottelut Yhdysvaltain SEC:n kanssa ja tavoittelevan asian ratkaisemista vuoden 2027 alussa. Hän ei kertonut mahdollisen sovinnon ehdoista ja torjui vaatimukset erota FIDEn johdosta.</description>
 <content:encoded>
 &lt;h2&gt;Freedom Holding aloittanut sovintoneuvottelut SEC:n kanssa&lt;/h2&gt;
@@ -111,7 +111,7 @@
 &lt;p&gt;Turlovin ilmoitus neuvottelujen alkamisesta on uusi kehitysvaihe aiemmin raportoidussa SEC-kanteessa, mutta se ei vielä ratkaise FIDEn rahoitukseen liittyviä huolia. Sovinnon aikataulu, mahdolliset ehdot ja vaikutukset Freedom Holdingin toimintaan ovat avoimia. FIDEn ylimääräinen yleiskokous on määrä pitää 27. joulukuuta 2026; sen asialistalla ovat muun muassa tulevien vuosien budjetit. Kokouksen päätökset ja mahdolliset lisätiedot yhtiöiden rahoitussitoumuksista voivat vaikuttaa siihen, kuinka uskottavina Turlovin vakuutuksia pidetään.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">34d4a5d2-71a5-404b-94ae-74bf51bc3404</guid><pubDate>Fri, 18 Dec 2026 06:39:27 +0200</pubDate></item>
 
-<item><title>Shakkimaailman taustauutinen: Sindarov ja Firouzja vetäytyivät Tata Steel Masters 2027 -turnauksesta</title>
+<item><category domain="monitor">shakkidraamat_news-report</category><title>Shakkimaailman taustauutinen: Sindarov ja Firouzja vetäytyivät Tata Steel Masters 2027 -turnauksesta</title>
 <description>Javokhir Sindarov ja Alireza Firouzja eivät osallistu tammikuun 2027 Tata Steel Masters -turnaukseen. Heidän tilalleen kutsuttiin Wesley So ja Arjun Erigaisi, ja Parham Maghsoodloo täydensi 14 pelaajan osallistujalistan. Järjestäjä ei ilmoittanut vetäytymisten syitä.</description>
 <content:encoded>
 &lt;h2&gt;Maailmanmestari Sindarov jää pois Wijk aan Zeen turnauksesta&lt;/h2&gt;
@@ -129,7 +129,7 @@
 &lt;/ul&gt;
 </content:encoded><guid isPermaLink="false">1e36693d-7011-4b94-abc8-e56f65979056</guid><pubDate>Fri, 18 Dec 2026 07:18:23 +0200</pubDate></item>
 
-<item><title>Ukrainan shakkiliitto vaatii FIDEltä toimia EU:n uusien Venäjä-rajoitusten vuoksi</title>
+<item><category domain="monitor">shakkidraamat_news-report</category><title>Ukrainan shakkiliitto vaatii FIDEltä toimia EU:n uusien Venäjä-rajoitusten vuoksi</title>
 <description>Ukrainan shakkiliitto pyysi 17. joulukuuta Pavel Kolobkovin erottamista FIDEn varapuheenjohtajan tehtävästä ja Viktor Bologanin edustaja-aseman tarkistamista Euroopan shakkiliitossa. Pyyntö liittyy EU:n uusiin urheiluhallinnon rajoituksiin, joiden soveltuminen Sveitsiin sijoittuneisiin järjestöihin on kuitenkin epäselvää.</description>
 <content:encoded>
 &lt;h2&gt;Ukrainan shakkiliitto haastoi FIDEn ja ECU:n arvioimaan venäläisten edustajien asemia&lt;/h2&gt;
@@ -146,7 +146,7 @@
 &lt;/ul&gt;
 </content:encoded><guid isPermaLink="false">27a712f2-458f-4127-a939-aaf6bd374c56</guid><pubDate>Fri, 18 Dec 2026 15:25:46 +0200</pubDate></item>
 
-<item><title>Carlsen kukisti Abdusattorovin draamallisessa Speed Chess -ottelussa – Chess.com vahvisti palvelun DDoS-häiriöt</title>
+<item><category domain="monitor">shakkidraamat_news-report</category><title>Carlsen kukisti Abdusattorovin draamallisessa Speed Chess -ottelussa – Chess.com vahvisti palvelun DDoS-häiriöt</title>
 <description>Magnus Carlsen voitti Nodirbek Abdusattorovin Speed Chess Championshipin puolivälierässä 12,5–10,5. Ottelussa nähtiin useita ratkaisevia virheitä ja tekninen yhteyskatko. Chess.com kertoi samalla palvelun viime viikkojen häiriöiden johtuneen laajoista DDoS-hyökkäyksistä. Lisäksi Carlsen torjui julkisesti spekulaation 50 miljoonan dollarin ottelusta Javokhir Sindarovia vastaan.</description>
 <content:encoded>
 &lt;h2&gt;Carlsen selvitti Abdusattorovin ja eteni Speed Chess Championshipin Lontoon finaalitapahtumaan&lt;/h2&gt;
@@ -170,7 +170,7 @@
 &lt;p&gt;Raportointijakso: 18.12.2026 klo 15.24.26 – 19.12.2026 klo 08.00 Suomen aikaa. Carlsenin 50 miljoonan dollarin ottelua koskeva kiistäminen tapahtui ennen jakson alkua, mutta se sisällytetään, koska merkittävää ja aiemmin raportoimatonta keskustelua ei ollut käsitelty aiemmassa RSS-syötteessä.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">06533a60-9906-4e6f-96c1-f2f090db06f0</guid><pubDate>Sat, 19 Dec 2026 06:54:41 +0200</pubDate></item>
 
-<item><title>Chess.comin marraskuun Fair Play -tilasto: 435 910 suljettua tiliä ja 17 tittelipelaajaa</title>
+<item><category domain="monitor">shakkidraamat_news-report</category><title>Chess.comin marraskuun Fair Play -tilasto: 435 910 suljettua tiliä ja 17 tittelipelaajaa</title>
 <description>Chess.com julkaisi 16. joulukuuta marraskuun Fair Play -tilastot: palvelu kertoo sulkeneensa 435 910 tiliä sääntöjen vastaiseen toimintaan liittyen, joista 17 kuului tittelipelaajille. Yhtiön mukaan 98 prosenttia sulkemisista tehtiin automaattisesti ja marraskuussa pelattiin lähes miljardi peliä. Luvut ovat palvelun omia tilastoja, eivät riippumattomasti varmennettuja tapauskohtaisia päätöksiä.</description>
 <content:encoded>
 &lt;h2&gt;Chess.com julkaisi marraskuun Fair Play -tilastot&lt;/h2&gt;
@@ -187,7 +187,7 @@
 &lt;p&gt;Raportointijakso: 20.12.2026 klo 07.40.00–07.42.00 Suomen aikaa. Mukana on myös 16. joulukuuta julkaistu aiemmin raportoimaton taustatieto, koska uutisraportoinnin ohjeistus sallii merkittävien, ensimmäisen raportointijakson jälkeen tapahtuneiden mutta aiemmin käsittelemättä jääneiden asioiden täydentämisen.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">23169bd2-c315-4335-8563-80d2d5984714</guid><pubDate>Sun, 20 Dec 2026 07:41:42 +0200</pubDate></item>
 
-<item><title>Shakkidraamat: Bibisara Assaubayeva vastasi ulkonäköön kohdistuvaan verkkokritiikkiin – Hikaru piikitteli Evil Gotham -botilla</title>
+<item><category domain="monitor">shakkidraamat_news-report</category><title>Shakkidraamat: Bibisara Assaubayeva vastasi ulkonäköön kohdistuvaan verkkokritiikkiin – Hikaru piikitteli Evil Gotham -botilla</title>
 <description>Bibisara Assaubayeva käsitteli somejulkaisussaan naispelaajiin kohdistuvaa ulkonäön ja saavutusten vertailua, joka kiihtyi hänen ja Gukeshin kumppanin ympärillä. Aiheesta syntyi vilkas keskustelu Redditissä. Lisäksi Hikaru Nakamuran humoristinen Evil Gotham -video nosti esiin Chess.comin uuden botin ja Levy Rozmanin brändin.</description>
 <content:encoded>
 &lt;p&gt;Raportointijakson kiinnostavin shakkimaailman somekeskustelu liittyi suurmestari Bibisara Assaubayevaan. Hän arvosteli julkisessa somekirjoituksessaan tapaa, jolla naisia asetetaan vastakkain ulkonäön, pukeutumisen, puhetavan ja jopa shakkitulosten perusteella. Julkaisu levisi laajempaan keskusteluun 20. joulukuuta, ja Redditissä syntyi sekä kannustavaa että kiistelevää jälkipuintia. Lisäksi Hikaru Nakamura julkaisi humoristisen videon Chess.comin uudesta Evil Gotham -botista otsikolla, joka naljailee suoraan Levy Rozmanin GothamChess-brändille.&lt;/p&gt;
@@ -214,7 +214,7 @@
 &lt;p&gt;Raportointijakso: 20.12.2026 klo 08.09.08 – 21.12.2026 klo 07.25.00 Suomen aikaa. Assaubayevan alkuperäinen somejulkaisu on 19.12., mutta sen laajempi uutisointi ja yhteisökeskustelu ajoittuvat 20.–21.12. ja aihe jäi aiemmista Aiheseuraimen raporteista pois. Aiempi shakkidraamojen RSS-syöte tarkistettiin: siinä ei ollut mainintoja Assaubayevasta, Evil Gothamista tai Trap Door Chessistä.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">15e83f4e-bac4-4a1c-a0b8-c111b82a2a10</guid><pubDate>Mon, 21 Dec 2026 06:37:17 +0200</pubDate></item>
 
-<item><title>Shakkidraamat: Lacy sai Chess.com-tilisulun Skydive-tekoälyn käytöstä – Nihal pudotti Nakamuran Speed Chessistä</title>
+<item><category domain="monitor">shakkidraamat_news-report</category><title>Shakkidraamat: Lacy sai Chess.com-tilisulun Skydive-tekoälyn käytöstä – Nihal pudotti Nakamuran Speed Chessistä</title>
 <description>Twitch-striimaaja Lacy käytti Skydive-tekoälyä shakkipelissä Jynxziä vastaan ja hänen Chess.com-tilinsä suljettiin Fair Play -rikkomuksen vuoksi. Lacy kiisti huijanneensa ja sanoi testanneensa tekoälyä luokittelemattomassa pelissä. Samalla Nihal Sarin pudotti Hikaru Nakamuran Speed Chess Championshipin puolivälierässä ja synnytti vilkkaan yhteisökeskustelun.</description>
 <content:encoded>
 &lt;p&gt;Raportointijaksolla nousi esiin kaksi erilaista shakkimaailman verkkokeskustelua. Twitch-striimaaja Nick ”Lacy” Fosco sai Chess.com-tilinsä suljetuksi sen jälkeen, kun vastustaja Jynxzi huomasi hänen käyttävän OpenAI:n Skydive-työkalun tuottamaa siirtoapua kesken pelin. Lacy kiisti huijanneensa ja sanoi testanneensa tekoälyä ystävällisessä, luokittelemattomassa pelissä. Lisäksi Nihal Sarin voitti Hikaru Nakamuran Speed Chess Championshipin puolivälierässä, mikä päätti Nakamuran pitkän menestysputken turnauksessa ja synnytti keskustelua hänen suoritustasostaan.&lt;/p&gt;
@@ -238,7 +238,7 @@
 &lt;p&gt;Lacyn tapaus on raportointijakson selkein uusi shakkidraama: siinä yhdistyivät tekoälyn käyttö, alustasääntöjen tulkinta, tilisulku ja striimaajien välinen julkinen vastakkainasettelu. Lacyn väite siitä, että kyse oli vain järjestelmän testaamisesta, on hänen oma selityksensä eikä muuta sitä, että Chess.comin julkinen profiili näyttää tilin suljetuksi Fair Play -rikkomuksen vuoksi. Nihalin ja Nakamuran ottelu oli ennen kaikkea merkittävä urheilullinen tapahtuma, jonka ympärillä syntyi yhteisökeskustelua ja hyväntahtoista jälkipuintia.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">a7e5865b-ac14-47d0-931f-5c1ee6d5233a</guid><pubDate>Tue, 22 Dec 2026 13:59:20 +0200</pubDate></item>
 
-<item><title>Shakkidraamat: Niemann voitti Gashimov Memorialin, Nihalin MM-matka yhä viisiepävarmuuden varassa</title>
+<item><category domain="monitor">shakkidraamat_news-report</category><title>Shakkidraamat: Niemann voitti Gashimov Memorialin, Nihalin MM-matka yhä viisiepävarmuuden varassa</title>
 <description>Hans Niemann voitti Vugar Gashimov Memorialin Azerbaidžanissa ja jatkoi vahvaa kauttaan aiempien huijauskiistojen varjossa. Nihal Sarin puolestaan pyysi julkisesti Alankomaiden suurlähetystöä palauttamaan passinsa Schengen-viisumin kanssa, jotta hän voisi matkustaa Istanbulin MM-rapid- ja blitz-kilpailuihin. Molemmat asiat jäivät aiemmista Aiheseuraimen raporteista pois.</description>
 <content:encoded>
 &lt;h2&gt;Hans Niemann voitti Vugar Gashimov Memorialin – menestys pitää vanhan huijauskiistan julkisuudessa&lt;/h2&gt;
@@ -260,7 +260,7 @@
 &lt;p&gt;Raportointijakso: 22.12.2026 klo 19.55.45 – 23.12.2026 klo 06.58.00 Suomen aikaa. Molemmat mukaan otetut aiheet ovat raportointijakson alkua edeltäneitä, mutta ensimmäisen raportointijakson 1.12.2026 jälkeen tapahtuneita ja aiemmista julkaisuista puuttuneita merkittäviä asioita. Ne on sisällytetty uutisraportoinnin ohjeiden sallimana täydentävänä taustana; niiden ei väitetä olevan uusia tapahtumia varsinaisen jakson aikana.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">d1e7d465-768f-4e69-a6f6-db81233bdad9</guid><pubDate>Wed, 23 Dec 2026 06:58:42 +0200</pubDate></item>
 
-<item><title>Shakkidraamat: Nihalin viisiasia ratkesi, AICF:n valtakamppailu jatkuu ja Chennai sai Total Chess -kiertueen avauskilpailun</title>
+<item><category domain="monitor">shakkidraamat_news-report</category><title>Shakkidraamat: Nihalin viisiasia ratkesi, AICF:n valtakamppailu jatkuu ja Chennai sai Total Chess -kiertueen avauskilpailun</title>
 <description>Nihal Sarin kertoi saaneensa uuden viisumin kadonneen passinsa tilalle. Intian shakkiliiton AICF:n hallintokiista on edelleen oikeudellisen arvioinnin alla, ja Chennai isännöi uuden FIDE-kiertueen avausosakilpailua maaliskuussa 2027.</description>
 <content:encoded>
 &lt;p&gt;Raportointijaksolla esiin nousi yksi aiemmin käsitellyn matkustusongelman ratkaisu, uusi julkinen katsaus Intian shakkiliiton hallintokriisiin sekä merkittävä turnausjärjestely Intiassa. Näistä AICF:n sisäinen valtakamppailu on selkein varsinainen hallinnollinen kiista; muut aiheet täydentävät kuvaa shakkimaailman ajankohtaisista tapahtumista.&lt;/p&gt;
@@ -287,7 +287,7 @@
 &lt;p&gt;Raportointijakso: 23.12.2026 klo 06.58.00 – 24.12.2026 klo 00.32.22 Suomen aikaa.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">d89322f5-c623-43c2-b10a-6a9f6b598de2</guid><pubDate>Thu, 24 Dec 2026 00:32:48 +0200</pubDate></item>
 
-<item><title>Shakkidraamat: Nepomniachtchin kommentit jakoivat yhteisön – FIDE tarkensi MM-rapidin myöhäispaikkoja</title>
+<item><category domain="monitor">shakkidraamat_news-report</category><title>Shakkidraamat: Nepomniachtchin kommentit jakoivat yhteisön – FIDE tarkensi MM-rapidin myöhäispaikkoja</title>
 <description>Redditissä kiisteltiin siitä, vihjasiko Nepomniachtchi Ughuzovin voiton jälkeen vilpistä vai kehuiko tätä. FIDEn aiemmin raportoimaton myöhäisrekisteröintilinjaus täydentää Istanbulin MM-rapidin taustaa.</description>
 <content:encoded>&lt;p&gt;Raportointijakson kiinnostavin uusi yhteisökeskustelu syntyi Ian Nepomniachtchin ja 19-vuotiaan azerbaidžanilaisen FIDE-mestarin Ravan Ughuzovin välisestä Chess Club Showdown -blitzottelusta. Redditissä kiisteltiin siitä, vihjasiko Nepomniachtchi vastustajan vilpistä vai kehuiko tämän pelisuunnitelmaa. Keskustelun venäjänkieliset tulkinnat ja alkuperäisen striimin asiayhteys puhuvat vahvasti sen puolesta, ettei kyseessä ollut yksiselitteinen huijaussyytös. Lisäksi löytyi aiemmissa raporteissa käsittelemätön FIDEn myöhäisiä osallistujailmoittautumisia koskeva linjaus ennen Istanbulin MM-rapid- ja blitz-kilpailuja.&lt;/p&gt;
 
@@ -308,7 +308,7 @@
 &lt;p&gt;Aiempi RSS-syöte käytiin läpi otsikoiden, tiivistelmien ja sisältöjen tasolla. FIDEn ja Wadim Rosensteinin Bangkokin huippukokouskiista, Chess.comin Lacy–Jynxzi–Skydive-tapaus, Nihal Sarinin viisiasia, Ukrainan shakkiliiton FIDElle esittämät vaatimukset, Carlsenin ja Abdusattorovin Speed Chess -ottelu sekä Bibisara Assaubayevan verkkokeskustelu olivat jo aiemmissa julkaisuissa. Niihin ei löytynyt raportointijaksolla uutta olennaista päätöstä tai kehitysvaihetta, joten niitä ei toisteta tässä.&lt;/p&gt;
 &lt;p&gt;Raportointijakso: 24.12.2026 klo 21.05.41 – 25.12.2026 klo 07.11.51 Suomen aikaa. Sosiaalisen median osuudessa kuvataan julkista yhteisökeskustelua, ei vahvistettua huijaustapausta. FIDEn myöhäisrekisteröintilinjaus on merkitty erikseen ennen raportointijaksoa julkaistuksi mutta aiemmin raportoimatta jääneeksi taustatiedoksi.&lt;/p&gt;</content:encoded><guid isPermaLink="false">d2fe9849-3600-4909-be90-bb4e8b87a868</guid><pubDate>Fri, 25 Dec 2026 07:12:42 +0200</pubDate></item>
 
-<item><title>FIDE ja Freedom Holding sopivat vähintään 14 miljoonan euron rahoituksesta – Turlovin kaksoisrooli pysyy keskustelun taustalla</title>
+<item><category domain="monitor">shakkidraamat_news-report</category><title>FIDE ja Freedom Holding sopivat vähintään 14 miljoonan euron rahoituksesta – Turlovin kaksoisrooli pysyy keskustelun taustalla</title>
 <description>FIDE ilmoitti 25. joulukuuta Freedom Holdingin kanssa tehdystä vuoden 2027 yhteistyömuistiosta, joka tavoittelee vähintään 14 miljoonan euron rahoitusta. Uutinen täydentää aiempaa keskustelua FIDEn rahoitusriippuvuudesta ja presidentti Timur Turlovin sidoksista yhtiöön.</description>
 <content:encoded>
 &lt;p&gt;FIDE ilmoitti 25. joulukuuta allekirjoittaneensa Freedom Holding Corp.:n kanssa yhteisymmärryspöytäkirjan, joka hahmottelee vähintään 14 miljoonan euron rahoitusta kansainväliselle shakille vuonna 2027. Muistio allekirjoitettiin jo 24. joulukuuta FIDEn presidentin Timur Turlovin ja Freedom Holdingin talousjohtajan Valeriy Kimin välillä. FIDEn mukaan kyse on ehdotetun vuoden 2027 yleisen kumppanuus- ja yhteistyösopimuksen pääehtojen määrittelystä, ei tiedotteen perusteella vielä lopullisesta yhteistyösopimuksesta.&lt;/p&gt;

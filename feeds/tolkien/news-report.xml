@@ -6,7 +6,7 @@
     <description>Aiheseuraimen Tolkien-uutisraporttien RSS-syöte</description>
     <language>fi</language>
   
-<item><title>Tolkien-uutiset 1.–9.12.2026</title>
+<item><category domain="monitor">tolkien_news-report</category><title>Tolkien-uutiset 1.–9.12.2026</title>
 <description>Joulukuun alun keskeisiä Tolkien-aiheisia uutisia: Tolkien 2027 -juhlatapahtuma, uusi julkaisu BBC:n radiokuunnelmasta, Keski-Maan pienoismallipelin uudet hahmot sekä Rohanin ja Gollumin elokuva- ja televisiotuotantojen kuulumiset.</description>
 <content:encoded>
 &lt;h2&gt;Tolkien-uutiset 1.–9.12.2026&lt;/h2&gt;
@@ -37,7 +37,7 @@
 
 </content:encoded><guid isPermaLink="false">47836e1a-af26-47a2-a48c-7ca5e29bc259</guid><pubDate>Wed, 09 Dec 2026 00:04:10 +0200</pubDate></item>
 
-<item><title>Tolkien-uutiset 9.–10.12.2026</title>
+<item><category domain="monitor">tolkien_news-report</category><title>Tolkien-uutiset 9.–10.12.2026</title>
 <description>Tolkienin harvinaista kirjeaineistoa ja Tengwarilla signeerattu Taru sormusten herrasta -trilogia olivat esillä kahdessa joulukuun 9. päivän huutokaupassa. Lisäksi tarkistettiin Suomen Tolkien-yhteisöjen tulevat tapahtumat.</description>
 <content:encoded>
 &lt;h2&gt;Tolkien-uutiset 9.–10.12.2026&lt;/h2&gt;
@@ -57,7 +57,7 @@
 &lt;p&gt;Lähteet: &lt;a href="https://suomentolkienseura.fi/tapahtumat/tulevat-miitit/"&gt;Suomen Tolkien-seura Kontu, tulevat miitit&lt;/a&gt;; &lt;a href="https://pv.kapsi.fi/morel/index.html"&gt;Morel, Tampereen smialin tapahtumat&lt;/a&gt;.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">22e9de2c-b516-45a7-a961-32f2941dd8cf</guid><pubDate>Thu, 10 Dec 2026 10:48:19 +0200</pubDate></item>
 
-<item><title>Tolkien-uutiset 10.–11.12.2026</title>
+<item><category domain="monitor">tolkien_news-report</category><title>Tolkien-uutiset 10.–11.12.2026</title>
 <description>Crystal Dynamics ja Middle-earth Enterprises julkistivat uuden Legolas-pelin The Game Awardsissa. Suomen Tolkien-yhteisöjen tapahtumakalentereista ei löytynyt raportointijaksolla uutta julkistusta; aiemmin ilmoitetut joulukuun ja tammikuun tapahtumat ovat edelleen ajankohtaisia.</description>
 <content:encoded>
 &lt;h2&gt;Tolkien-uutiset 10.–11.12.2026&lt;/h2&gt;
@@ -73,7 +73,7 @@
 &lt;p&gt;Lähteet: &lt;a href="https://suomentolkienseura.fi/tapahtumat/tulevat-miitit/"&gt;Suomen Tolkien-seura Kontu: tulevat miitit&lt;/a&gt;; &lt;a href="https://pv.kapsi.fi/morel/index.html"&gt;Morel: Tampereen smialin tapahtumat&lt;/a&gt;; &lt;a href="https://kontu.me/foorumi"&gt;Vihreä Lohikäärme: Suomen Tolkien-seuran keskustelufoorumi&lt;/a&gt;.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">bc5b9db8-0ca5-4d42-84e6-062390da1b55</guid><pubDate>Fri, 11 Dec 2026 15:13:30 +0200</pubDate></item>
 
-<item><title>Tolkien-uutiset 11.–12.12.2026</title>
+<item><category domain="monitor">tolkien_news-report</category><title>Tolkien-uutiset 11.–12.12.2026</title>
 <description>Embracerin mahdolliset Keski-Maa-teemapuistokokemukset ovat vasta keskusteluvaiheessa. Lisäksi julkaistiin uutta tutkimusta Tolkienin kirjeen vastaanottajasta ja Mahtisormukset-sarja jatkui Suomen televisiossa. Suomen Tolkien-yhteisöjen tarkistuksessa ei löytynyt uutta luotettavasti ajoitettua tapahtumajulkistusta.</description>
 <content:encoded>&lt;h2&gt;Tolkien-uutiset 11.–12.12.2026&lt;/h2&gt;
 
@@ -97,7 +97,7 @@
 &lt;p&gt;Yhteisöfoorumin julkisessa listauksessa näkyi uusia keskusteluviestejä, mutta hakutulos ei antanut riittävästi sisältöä tai tapahtumatietoja, jotta niistä voisi tehdä uutisraportin. Tämä on haun rajoite, ei osoitus siitä, ettei yhteisöissä olisi ollut toimintaa.&lt;/p&gt;
 &lt;p&gt;Lähteet: &lt;a href="https://suomentolkienseura.fi/tapahtumat/tulevat-miitit/"&gt;Suomen Tolkien-seura: tulevat miitit&lt;/a&gt;; &lt;a href="https://pv.kapsi.fi/morel/"&gt;Morel: Tampereen smialin tapahtumat&lt;/a&gt;; &lt;a href="https://kontu.me/"&gt;Vihreä Lohikäärme&lt;/a&gt;.&lt;/p&gt;</content:encoded><guid isPermaLink="false">72825c57-9c88-4a3e-932f-8fc76777d9b9</guid><pubDate>Sat, 12 Dec 2026 15:30:01 +0200</pubDate></item>
 
-<item><title>Tolkien-uutiset: uusi Legolas-peli julkistettiin</title>
+<item><category domain="monitor">tolkien_news-report</category><title>Tolkien-uutiset: uusi Legolas-peli julkistettiin</title>
 <description>Crystal Dynamics julkisti The Lord of the Rings: Legolas -toimintaseikkailupelin. Suomen Tolkien-yhteisöistä ei löytynyt raportointijaksolta varmennettavaa uutta uutista.</description>
 <content:encoded>
 &lt;h2&gt;Uusi The Lord of the Rings -peli keskittyy Legolasin aikaan ennen Sormuksen saattuetta&lt;/h2&gt;
@@ -152,7 +152,7 @@
 </item>
 
 
-<item><title>Tolkien-uutiset 13.–14.12.2026: The Hunt for Gollumin ensimmäinen teaser julkaistiin</title>
+<item><category domain="monitor">tolkien_news-report</category><title>Tolkien-uutiset 13.–14.12.2026: The Hunt for Gollumin ensimmäinen teaser julkaistiin</title>
 <description>Warner Bros. julkaisi ensimmäisen teaserin elokuvasta The Lord of the Rings: The Hunt for Gollum. Video esittelee Jamie Dornanin Aragornina sekä elokuvan uusia ja palaavia hahmoja. Kate Winslet esittää teaserissa uuden kappaleen, jonka sanoituksissa on mukana Tolkienin tekstiä. Myös suomalainen media uutisoi julkistuksesta.</description>
 <content:encoded>
 &lt;h2&gt;The Hunt for Gollum sai ensimmäisen virallisen teaserinsa&lt;/h2&gt;
@@ -178,7 +178,7 @@
 &lt;p&gt;Raportointijakson selvästi merkittävin uusi Tolkien-aiheinen tapahtuma oli &lt;em&gt;The Lord of the Rings: The Hunt for Gollum&lt;/em&gt; -elokuvan ensimmäisen virallisen teaserin julkaisu. Se esittelee ensimmäistä kertaa Jamie Dornanin Aragornina ja antaa lisätietoa elokuvan näyttelijöistä ja musiikista. Julkistus sai saman päivän aikana myös useita suomalaisia toimituksellisia käsittelyjä. Suomen Tolkien-yhteisöjen tarkistuksessa ei löytynyt uutta, raportointijaksolla julkaistua tapahtumailmoitusta.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">84b08a55-8509-4379-bf53-863d7b385a0c</guid><pubDate>Mon, 14 Dec 2026 22:53:19 +0200</pubDate></item>
 
-<item><title>The Lord of the Rings: Legolas -peli julkistettiin; Suomessa ei uusia Tolkien-tapahtumia</title>
+<item><category domain="monitor">tolkien_news-report</category><title>The Lord of the Rings: Legolas -peli julkistettiin; Suomessa ei uusia Tolkien-tapahtumia</title>
 <description>Crystal Dynamics julkisti yhdessä Middle-earth Enterprisesin kanssa Legolasin alkuperätarinaan keskittyvän toimintaseikkailupelin. Suomen Tolkien-yhteisöjen kalentereissa ei löytynyt uusia vahvistettuja tapahtumailmoituksia.</description>
 <content:encoded>
 
@@ -198,7 +198,7 @@
 
 </content:encoded><guid isPermaLink="false">0e0dd5d6-7254-4cf0-8ddc-c749f9bd5f24</guid><pubDate>Tue, 15 Dec 2026 23:52:16 +0200</pubDate></item>
 
-<item><title>Tolkien-uutiset 16.12.2026: uusia tutkimusartikkeleita Bilbon arvoituksista ja Tolkienin omasta kirjastosta</title>
+<item><category domain="monitor">tolkien_news-report</category><title>Tolkien-uutiset 16.12.2026: uusia tutkimusartikkeleita Bilbon arvoituksista ja Tolkienin omasta kirjastosta</title>
 <description>Tolkien Library julkaisi 15. joulukuuta kolme uutta artikkelia, joista erityisesti Bilbon ja Gollumin arvoituskilpailua vertaileva kirjoitus tarkastelee Tolkienin omistamaa Heiðreks saga -teosta ja pohjoismaisen arvoitusperinteen yhteyksiä Hobittiin. Suomen Tolkien-yhteisöjen kalentereissa ei löytynyt uusia tapahtumajulkistuksia.</description>
 <content:encoded>
 &lt;h2&gt;Tolkien Library vertasi Bilbon arvoituskilpailua Heiðreks sagan keskiaikaiseen perinteeseen&lt;/h2&gt;
@@ -232,7 +232,7 @@
 &lt;p&gt;Raportointijakso: 15.12.2026 klo 23.51.17 – 16.12.2026 klo 07.12 Suomen aikaa. Tolkien Libraryn kolme artikkelia on julkaistu 15. joulukuuta, mutta sivusto ei ilmoita niiden kellonaikaa. Ne sisällytetään, koska ne olivat uusia ja aiemmista raporteista puuttuneita Tolkien-aiheisia tutkimus- ja taustoitusjulkaisuja. Niitä ei esitetä vertaisarvioituina tieteellisinä läpimurtoina. Suomen tapahtumaseuranta ei tuottanut uutta raportoitavaa julkistusta.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">62156177-0221-4e39-9006-26ca019959d6</guid><pubDate>Wed, 16 Dec 2026 06:57:40 +0200</pubDate></item>
 
-<item><title>Tolkienin satukirjoista koottu The Perilous Realm -boksi julkistettiin – Tampereella Rings of Power -ilta</title>
+<item><category domain="monitor">tolkien_news-report</category><title>Tolkienin satukirjoista koottu The Perilous Realm -boksi julkistettiin – Tampereella Rings of Power -ilta</title>
 <description>HarperCollins julkisti viiden Tolkien-teoksen kovakantisen The Perilous Realm -boksin, jonka julkaisu on suunniteltu huhtikuulle 2027. Suomessa Tampereen Tolkien-seuran Morel-ryhmän tapahtumakalenterissa on 17. joulukuuta Rings of Power -ilta.</description>
 <content:encoded>
 &lt;h2&gt;HarperCollins kokoaa viisi Tolkien-teosta The Perilous Realm -boksiin&lt;/h2&gt;
@@ -253,7 +253,7 @@
 &lt;p&gt;Raportointijakso: 16.12.2026 klo 07.12 – 17.12.2026 klo 06.54 Suomen aikaa.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">6c64ba9b-fb09-4618-82f4-fb4ef5e1e5d5</guid><pubDate>Thu, 17 Dec 2026 06:55:10 +0200</pubDate></item>
 
-<item><title>Tolkien-uutiset 16.–17.12.2026: kaksi uutta Tolkien Library -artikkelia, Suomen tapahtumaseuranta ilman uusia julkistuksia</title>
+<item><category domain="monitor">tolkien_news-report</category><title>Tolkien-uutiset 16.–17.12.2026: kaksi uutta Tolkien Library -artikkelia, Suomen tapahtumaseuranta ilman uusia julkistuksia</title>
 <description>Tolkien Library julkaisi uuden lukijan oppaan Tolkienin keskeneräiseen The Fall of Arthur -runoon sekä esseen Weathertopin, Hollinin ja Njáls sagan maisemamuistista. Suomen Tolkien-yhteisöjen kalentereissa ei löytynyt uusia tapahtumajulkistuksia; Morelin Rings of Power -ilta on tänään aiemmin ilmoitetun aikataulun mukaisesti.</description>
 <content:encoded>
 &lt;h2&gt;Tolkien Library julkaisi oppaan The Fall of Arthur -runoon&lt;/h2&gt;
@@ -278,7 +278,7 @@
 &lt;p&gt;Raportointijakso: 17.12.2026 klo 06.54.28–07.39.10 Suomen aikaa. Mukana ovat myös kaksi 16. joulukuuta julkaistua Tolkien Library -artikkelia, koska ne olivat uusia ja jäivät edellisestä Tolkien-syötteen raportista puuttumaan.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">67d3bfd3-b0fc-4c76-8726-bec3c434f259</guid><pubDate>Thu, 17 Dec 2026 07:40:14 +0200</pubDate></item>
 
-<item><title>Tolkien-uutiset: uusi tutkimus Keski-Maan puista, kirjallisuustieteellinen analyysi ja The Hunt for Gollumin musiikki</title>
+<item><category domain="monitor">tolkien_news-report</category><title>Tolkien-uutiset: uusi tutkimus Keski-Maan puista, kirjallisuustieteellinen analyysi ja The Hunt for Gollumin musiikki</title>
 <description>Andoni Cossion The Trees of Middle-earth tarkastelee Tolkienin puiden ekologista, kerronnallista ja symbolista merkitystä. Journal of Tolkien Research julkaisi uuden tilastollisen analyysin Taru sormusten herrasta -romaanin lukujen kielirekistereistä. Lisäksi The Hunt for Gollumin virallinen esittely täsmentää Howard Shoren ja Nitin Sawhneyn musiikilliset roolit. Suomen Tolkien-yhteisöjen kalentereissa ei löytynyt uusia tapahtumajulkistuksia.</description>
 <content:encoded>
 &lt;h2&gt;Andoni Cossio julkaisi tutkimusmonografian Tolkienin puista&lt;/h2&gt;
@@ -306,7 +306,7 @@
 &lt;p&gt;&lt;em&gt;Rajaus:&lt;/em&gt; Raportointijakso oli 18.12.2026 klo 07.10.00–07.39.00 Suomen aikaa. Jakson aikana ei löytynyt uutta vahvistettua tapahtumaa. Raporttiin sisällytettiin siksi myös 11.–17. joulukuuta julkaistuja, aiemmasta Aiheseuraimen Tolkien-syötteestä puuttuneita julkaisu- ja tutkimustietoja. The Hunt for Gollumin teaserin julkistus, The Perilous Realm -boksi ja aiemmat Tolkien Library -artikkelit oli jo käsitelty eikä niitä toisteta.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">46c60f90-06f6-45b3-b205-75efde01d4d7</guid><pubDate>Fri, 18 Dec 2026 07:40:21 +0200</pubDate></item>
 
-<item><title>Tolkien-uutiset: C. S. Lewisin uusi Space Trilogy -laitos sisältää Tolkienin kirjeistä kootun esipuheen</title>
+<item><category domain="monitor">tolkien_news-report</category><title>Tolkien-uutiset: C. S. Lewisin uusi Space Trilogy -laitos sisältää Tolkienin kirjeistä kootun esipuheen</title>
 <description>HarperCollins julkaisee helmikuussa 2027 C. S. Lewisin Space Trilogy -teoksen kaksiosaisena keräilypainoksena, jonka esipuhe kootaan J. R. R. Tolkienin kirjeistä. Lisäksi Journal of Tolkien Researchin uusissa julkaisuissa tarkastellaan Tolkienin teosten moraaliteologiaa, rotuhierarkioita ja metsien ekologiaa, ja virallinen LOTR-faniklubi esitteli uusia yhteisö- ja tapahtumatoimintojaan.</description>
 <content:encoded>
 &lt;h2&gt;HarperCollins julkaisee C. S. Lewisin Space Trilogy -teoksen Tolkienin kirjeistä kootulla esipuheella&lt;/h2&gt;
@@ -332,7 +332,7 @@
 &lt;p&gt;Raportointijakso: 19.12.2026 klo 06.58.00–07.20.18 Suomen aikaa. Aiemmasta Tolkien-syötteestä tarkistettiin uutisten otsikot, tiivistelmät ja sisältö. The Perilous Realm -kokoelma, The Trees of Middle-earth -teos, Florekin Register before Revision -artikkeli sekä The Hunt for Gollum -teaser ja Legolas-pelin julkistus oli jo raportoitu, joten niitä ei toisteta. Tämän raportin Lewis-painos, JTR:n uudet tekstit ja faniklubin uudet ominaisuudet eivät löytyneet aiemmista julkaisuista. Suomen tapahtumahaussa ei löytynyt uutta raportointijaksolle kuuluvaa paikallista tapahtumaa.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">d8c7a98b-7c6f-49d8-bf60-9af32acaf8af</guid><pubDate>Sat, 19 Dec 2026 07:21:40 +0200</pubDate></item>
 
-<item><title>Tolkien-raportti: Kith julkaisee Taru sormusten herrasta -juhlamalliston</title>
+<item><category domain="monitor">tolkien_news-report</category><title>Tolkien-raportti: Kith julkaisee Taru sormusten herrasta -juhlamalliston</title>
 <description>Kithin ja Warner Bros. Global Consumer Productsin Tolkien-aiheinen 25-vuotisjuhlamallisto tulee myyntiin 21. joulukuuta. Elijah Wood tähdittää kampanjaa, ja valikoimaan kuuluu vaatteita, keräilyesineitä, kodintuotteita sekä Greg Yünan valmistama tilaustyönä tehtävä kultainen Sormus.</description>
 <content:encoded>
 &lt;p&gt;Kith tuo 21. joulukuuta myyntiin yhteistyössä Warner Bros. Global Consumer Productsin kanssa toteutetun &lt;em&gt;The Lord of the Rings&lt;/em&gt; -malliston, jolla juhlistetaan elokuvasarjan 25-vuotista taivalta. Kampanjan kasvona toimii Frodoa alkuperäisessä elokuvatrilogiassa esittänyt Elijah Wood. Julkaisu on uusi kaupallinen Tolkien-hanke, eikä kyse ole uudesta elokuvasta tai Tolkienin kirjoituksiin perustuvasta uudesta tarinasta.&lt;/p&gt;
@@ -348,7 +348,7 @@
 &lt;p&gt;Raportointijakso: 20.12.2026 klo 07.58.49 – 21.12.2026 klo 06.31.00 Suomen aikaa. Aiemmat Tolkien-raportit tarkistettiin päällekkäisyyksien varalta. Kithin mallistoa ei löytynyt aiemmasta RSS-syötteestä.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">51c06351-9535-424b-99c0-1adf91fd9966</guid><pubDate>Mon, 21 Dec 2026 06:26:32 +0200</pubDate></item>
 
-<item><title>Tolkien-uutiset 22.12.2026: uusia kieli- ja arkistoartikkeleita, Suomen tapahtumakalenterissa ei uusia julkistuksia</title>
+<item><category domain="monitor">tolkien_news-report</category><title>Tolkien-uutiset 22.12.2026: uusia kieli- ja arkistoartikkeleita, Suomen tapahtumakalenterissa ei uusia julkistuksia</title>
 <description>Tolkien Library julkaisi uusia artikkeleita warg-sanan muinaisnorjalaisesta taustasta sekä Tolkienin vuonna 1954 lähettämästä postikortista Robert Burchfieldille. Jälkimmäinen tarjoaa uuden tulkinnan Tolkienin käsialasta, mutta kortti ei ole uusi löytö. Suomessa ei löytynyt uusia julkisia Tolkien-tapahtumajulkistuksia; kansainvälisessä tapahtumaseurannassa esiin nousi Forum Groningenin Taru sormusten herrasta -elokuvanäytös.</description>
 <content:encoded>
 &lt;h2&gt;Tolkien Library julkaisi uuden tulkinnan wargien nimestä&lt;/h2&gt;
@@ -383,7 +383,7 @@
 &lt;p&gt;Aiempi RSS-syöte tarkistettiin otsikoiden, tiivistelmien ja sisältöjen tasolla. &lt;em&gt;The Trees of Middle-earth&lt;/em&gt;, Kithin juhlamallisto, &lt;em&gt;The Perilous Realm&lt;/em&gt;, &lt;em&gt;The Hunt for Gollum&lt;/em&gt; -teaser ja musiikki sekä &lt;em&gt;The Lord of the Rings: Legolas&lt;/em&gt; -pelin julkistus oli jo raportoitu, joten niitä ei toisteta. Tämän raportin warg-artikkeli, Burchfieldin postikorttia käsittelevä artikkeli ja Forum Groningenin näytös eivät löytyneet aiemmista julkaisuista.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">80c329c1-0a2c-4deb-a5f2-5964e3d27cd0</guid><pubDate>Tue, 22 Dec 2026 13:31:20 +0200</pubDate></item>
 
-<item><title>Tolkien-seuranta: Keski-Maan elokuvamaraton jatkuu Groningenissa, Fortnite-yhteistyöstä liikkuu vahvistamattomia vuototietoja</title>
+<item><category domain="monitor">tolkien_news-report</category><title>Tolkien-seuranta: Keski-Maan elokuvamaraton jatkuu Groningenissa, Fortnite-yhteistyöstä liikkuu vahvistamattomia vuototietoja</title>
 <description>Forum Groningen esittää Taru sormusten herrasta -trilogian pidennetyt elokuvat kolmena peräkkäisenä päivänä: Kaksi tornia on ohjelmistossa 22. joulukuuta ja Kuninkaan paluu 23. joulukuuta. Lisäksi aiemmista raporteista puuttunut Fortnite-vuoto viittaa mahdolliseen Tolkien-yhteistyöhön, mutta Epic Games ei ole vahvistanut sitä. Suomen Tolkien-yhteisöistä ei löytynyt uusia julkisia tapahtumajulkistuksia.</description>
 <content:encoded>
 &lt;h2&gt;Forum Groningen jatkaa Taru sormusten herrasta -pidennettyjen elokuvien näytössarjaa&lt;/h2&gt;
@@ -406,7 +406,7 @@
 &lt;p&gt;Tiedonhaussa tarkistettiin kansainväliset Tolkien-uutislähteet, viralliset elokuva- ja tapahtumakalenterit, saksankielisen Deutsche Tolkien Gesellschaftin uutiset sekä Suomen Tolkien-seuran ja paikallisten smialien julkiset tapahtumatiedot. Lyhyellä raportointijaksolla ei löytynyt uusia Tolkien-tuotantojen, kirjojen tai oikeudenhaltijoiden virallisia julkistuksia.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">440f4b7f-fa1f-40f0-af6a-5c901e7f30d5</guid><pubDate>Tue, 22 Dec 2026 14:26:43 +0200</pubDate></item>
 
-<item><title>Tolkien-uutiset 22.–23.12.2026: Tom Bombadilin nimien kielihistoriaa ja uusia tapahtumia Suomessa ja maailmalla</title>
+<item><category domain="monitor">tolkien_news-report</category><title>Tolkien-uutiset 22.–23.12.2026: Tom Bombadilin nimien kielihistoriaa ja uusia tapahtumia Suomessa ja maailmalla</title>
 <description>Tolkien Library julkaisi uuden filologisen analyysin Tom Bombadilin nimistä sekä lukijan oppaan The Battle of Maldon -teokseen. The Hunt for Gollumin Jamie Dornan kertoi Ian McKellenin kannustuksesta kuvausten ensimmäisenä päivänä. Lisäksi esiin nousi aiemmin raportoimatta jääneitä Tolkien-tapahtumia Suomessa, Prahassa, New Orleansissa ja Sveitsissä.</description>
 <content:encoded>
 &lt;p&gt;Raportointijaksolla 22.12.2026 klo 14.24.10 – 23.12.2026 klo 06.37.36 Suomen aikaa Tolkien-aiheisen kirjallisuustutkimuksen ja yhteisötapahtumien seurannassa nousi esiin useita aiemmin raportoimatta jääneitä asioita. Tolkien Library julkaisi 22. joulukuuta kaksi uutta artikkelia, joista toinen tarkastelee Tom Bombadilin nimien kielihistoriaa ja toinen auttaa lukemaan Tolkienin &lt;em&gt;The Battle of Maldon&lt;/em&gt; -käännöstä ja siihen liittyvää runonäytelmää. Lisäksi Jamie Dornan kertoi Ian McKellenin kannustaneen häntä Aragornin roolin ensimmäisenä kuvauspäivänä. Suomen tapahtumaseurannassa löytyi Töölön kirjaston Tolkien-aiheinen luento sekä kaksi Candlelight-konserttipaikkakuntaa. Kansainvälisestä yhteisötoiminnasta löytyi useita aiemmin julkaistuja mutta Aiheseuraimen aiemmissa raporteissa käsittelemättömiä tapahtumia.&lt;/p&gt;
@@ -440,7 +440,7 @@
 &lt;p&gt;&lt;strong&gt;Aikarajauksen huomio:&lt;/strong&gt; Dornanin haastattelun alkuperäinen Variety-juttu julkaistiin 22. joulukuuta ennen tämän raportointijakson alkua, mutta tieto jäi aiemmista raporteista pois; People ja Entertainment Weekly nostivat saman kertomuksen esiin myöhemmin samana päivänä. Tolkien Libraryn kahden artikkelin sivuilla on päivämäärä 22.12. mutta ei julkaisutarkkaa kellonaikaa. Myös Topelius-luennon, Candlelight-konserttien ja kansainvälisten tapahtumien alkuperäiset ilmoituspäivät eivät kaikilta osin käy lähteistä ilmi. Ne on siksi merkitty aiemmin raportoimatta jääneiksi tapahtuma- ja sisältölistauksiksi, ei tämän raportointijakson uusiksi julkistuksiksi.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">cd91e095-a6d1-4ee2-9df8-b69121e47411</guid><pubDate>Wed, 23 Dec 2026 06:39:13 +0200</pubDate></item>
 
-<item><title>Tolkien-uutiset 23.–24.12.2026: Finrod ja Andreth sai uuden fanielokuvasovituksen</title>
+<item><category domain="monitor">tolkien_news-report</category><title>Tolkien-uutiset 23.–24.12.2026: Finrod ja Andreth sai uuden fanielokuvasovituksen</title>
 <description>Athrabeth Finrod ah Andreth -keskusteluun perustuva itsenäinen fanielokuva julkaistiin verkossa. Tekijän ilmoittama ensi-ilta ajoittui Suomen aikaa jouluaaton puolelle.</description>
 <content:encoded>
 &lt;p&gt;Tolkienin ensimmäisen ajan tarinoihin perustuva uusi fanielokuva &lt;em&gt;Finrod and Andreth&lt;/em&gt; julkaistiin verkossa 23. joulukuuta 2026 Yhdysvaltain itärannikon aikaa. Tekijän ilmoittama ensi-ilta oli kello 17.00 EST, mikä vastasi Suomessa 24. joulukuuta kello 00.00. Elokuva perustuu J. R. R. Tolkienin dialogiin &lt;em&gt;Athrabeth Finrod ah Andreth&lt;/em&gt;, jossa Noldorin kuningas Finrod Felagund ja kuolevainen Andreth keskustelevat muun muassa kuolevaisuudesta, toivosta ja ihmisten sekä haltioiden erilaisesta kohtalosta.&lt;/p&gt;
@@ -449,7 +449,7 @@
 &lt;p&gt;&lt;strong&gt;Raportointijakso:&lt;/strong&gt; 23.12.2026 klo 15.40.37 – 24.12.2026 klo 01.05.38 (Suomen aikaa).&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">fa2f4c63-df1a-4f29-b1f4-11ea49c9ceb3</guid><pubDate>Thu, 24 Dec 2026 01:06:30 +0200</pubDate></item>
 
-<item><title>Tolkien-uutiset 24.12.2026: Norjaan suunnitellaan Tolkien-keskusta, uusi Tree and Leaf -laitos ja tapahtumia Suomessa</title>
+<item><category domain="monitor">tolkien_news-report</category><title>Tolkien-uutiset 24.12.2026: Norjaan suunnitellaan Tolkien-keskusta, uusi Tree and Leaf -laitos ja tapahtumia Suomessa</title>
 <description>Risøriin valmistellaan yli 10 000 kohteen Tolkien-keskusta. Yhdysvaltoihin tulee uusi kuvitettu Tree and Leaf -pokkarilaitos, ja Suomessa järjestetään uusia Tolkien-musiikkitapahtumia Turussa ja Hyvinkäällä.</description>
 <content:encoded>&lt;p&gt;Tolkien-aiheisessa seurannassa löytyi uusia julkaisu- ja tapahtumatietoja, jotka eivät sisälly aiempiin Aiheseuraimen raportteihin. Merkittävin kansainvälinen kehitys on Norjaan suunniteltu Tolkien Centre for the North -kulttuuri- ja tutkimuskeskus. Lisäksi Yhdysvaltain markkinoille on tulossa uusi kuvitettu &lt;em&gt;Tree and Leaf&lt;/em&gt; -laitos. Suomessa löytyi kaksi aiemmin raportoimatonta yleisötapahtumaa: Tolkien-musiikkikonsertti Turussa ja laajempi orkesteri- ja kuoroesitys Hyvinkäällä.&lt;/p&gt;
 
@@ -477,7 +477,7 @@
 &lt;h2&gt;Yhteenveto&lt;/h2&gt;
 &lt;p&gt;Uusin kansainvälinen hanke on Risørin Tolkien Centre for the North, jonka yli 10&amp;nbsp;000 kohteen kokoelmat on tarkoitus tuoda julkisen tutkimuksen, näyttelyiden ja yhteisötoiminnan käyttöön. Sen vaiheittainen avautuminen on suunnitteilla vuodelle 2027, ja toukokuun lopun päivämääriä on toistaiseksi käsiteltävä suunnitelmana. Julkaisupuolella &lt;em&gt;Tree and Leaf&lt;/em&gt; saa uuden kuvitukseen perustuvan yhdysvaltalaisen laitoksen, mutta se ei tuo uusia Tolkien-tekstejä. Suomessa tapahtumatarjonta täydentyy Turun tammikuisella jousikvartettikonsertilla ja Hyvinkään huhtikuisella orkesteri- ja kuoroesityksellä.&lt;/p&gt;</content:encoded><guid isPermaLink="false">f20839a7-173d-452d-985e-f03d867fee44</guid><pubDate>Thu, 24 Dec 2026 07:36:59 +0200</pubDate></item>
 
-<item><title>The Rings of Power sai neljännen tuotantokauden – kuvaukset alkavat keväällä 2027</title>
+<item><category domain="monitor">tolkien_news-report</category><title>The Rings of Power sai neljännen tuotantokauden – kuvaukset alkavat keväällä 2027</title>
 <description>Prime Video vahvisti The Rings of Powerin neljännen kauden ja kertoi tuotannon olevan jo esivalmistelussa Shepperton Studiosilla. Kuvaukset on tarkoitus aloittaa keväällä 2027, mutta ensi-iltaa tai näyttelijäkokoonpanoa ei ole vielä julkistettu. Uutinen oli jäänyt aiemmista Tolkien-raporteista pois.</description>
 <content:encoded>&lt;p&gt;Prime Video vahvisti 24. marraskuuta 2026, että &lt;em&gt;The Lord of the Rings: The Rings of Power&lt;/em&gt; jatkuu neljännellä tuotantokaudella. Amazonin mukaan kausi on jo esivalmistelussa Shepperton Studiosilla Isossa-Britanniassa, ja kuvaukset on määrä aloittaa keväällä 2027. Vahvistus julkaistiin kolmannen kauden päätösjaksojen yhteydessä. Kyse on virallisesta uusintapäätöksestä, ei enää pelkästä tuotantohuhusta.&lt;/p&gt;
 &lt;p&gt;Amazon MGM Studiosin televisiotoiminnasta vastaava Peter Friedlander kertoi yhtiön tiedotteessa, että neljäs kausi tehdään J. D. Paynen ja Patrick McKayn kanssa. Prime Videon mukaan sarjan kolmannen kauden keskeinen käänne oli yhden sormuksen takominen ensimmäistä kertaa sarjan ruudulla. Neljännen kauden tarkempaa juonikuvausta ei ole vielä julkaistu. Myöskään ensi-iltapäivää tai näyttelijäluetteloa ei ole vahvistettu, joten verkossa esitettyjä arvioita esimerkiksi Númenorin tulevasta painotuksesta on käsiteltävä ennakointina eikä virallisena juonitietona.&lt;/p&gt;

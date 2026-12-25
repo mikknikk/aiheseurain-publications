@@ -6,7 +6,7 @@
     <description>Aiheseuraimen tokusatsu-uutisraporttien RSS-syöte</description>
     <language>fi</language>
   
-<item><title>Tokusatsun ajankohtaiset uutiset: Ultramanin 60-vuotisjuhlasarja ja Ex-Aidin uusi muoto</title>
+<item><category domain="monitor">tokusatsu_news-report</category><title>Tokusatsun ajankohtaiset uutiset: Ultramanin 60-vuotisjuhlasarja ja Ex-Aidin uusi muoto</title>
   <description>Joulukuun alun merkittävimmät tokusatsu-uutiset: Tsuburaya julkisti Ultraman Retsuden 60 -sarjan ja kaksi uutta Ultraman Zero -muotoa. Kamen Rider Ex-Aidin 10-vuotisjuhlavuoden uusi hahmomuoto ja vyö esiteltiin, kun aiemmin julkistetun uuden tuotannon yksityiskohdat ovat yhä avoinna.</description>
   <content:encoded>
 &lt;p&gt;Raportointijaksolla 1.–13.12.2026 nousi esiin kaksi selvästi merkittävää kehityskulkua: Ultraman-franchisen 60-vuotisjuhlavuoden televisio-ohjelma ja Kamen Rider Ex-Aidin 10-vuotisjuhlavuoden jatko. Molemmissa yhdistyvät vanhan tuotantohistorian hyödyntäminen ja uuden sisällön rakentaminen.&lt;/p&gt;
@@ -28,7 +28,7 @@
 &lt;p&gt;Tämän raportointijakson haussa ei noussut esiin yhtä vahvasti dokumentoitua, vastaavaa uutta julkistusta Godzilla-, Super Sentai- tai Garo-kokonaisuuksista. Tämä ei tarkoita, ettei näillä alueilla olisi tapahtumia; raportin uutisnostot painottuvat tässä jaksossa virallisesti vahvistettuihin Ultraman- ja Kamen Rider -julkistuksiin.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">a92a8b14-484e-46ad-8483-69e9fdaebc25</guid><pubDate>Sun, 13 Dec 2026 15:55:16 +0200</pubDate></item>
 
-<item><title>Tokusatsun uutiset: Kamen Rider -musikaalin tarina, Dekaranger-juhla ja Godzilla-näyttely</title>
+<item><category domain="monitor">tokusatsu_news-report</category><title>Tokusatsun uutiset: Kamen Rider -musikaalin tarina, Dekaranger-juhla ja Godzilla-näyttely</title>
 <description>Raportointijaksolla julkistettiin Kamen Rider Gavun musikaalin tarkempi tarina ja näyttelijähahmot, julkaistiin laaja Dekaranger-romaanin juhlatapahtuman raportointi, päätettiin Kamen Rider Maisen erikoissivutarina ja avattiin Godzilla Minus Zero -näyttely Awajilla.</description>
 <content:encoded>
 &lt;p&gt;Raportointijaksolla 13.12.2026 klo 15.54 – 14.12.2026 klo 20.50 (Suomen aikaa) uutisvirta painottui Kamen Rider -tuotantoihin, Super Sentain vanhan sarjan uuteen kirjalliseen jatkoon sekä Godzillan tapahtumakäyttöön. Mukana on sekä uusia julkistuksia että jakson aikana julkaistua jälkiraportointia aiemmin järjestetyistä tapahtumista.&lt;/p&gt;
@@ -55,7 +55,7 @@
 &lt;p&gt;Ultramanin virallisessa uutisarkistossa joulukuun uusin julkaisu oli edelleen 12.12. julkistettu &lt;em&gt;Ultraman Retsuden 60&lt;/em&gt;, joten sitä ei toistettu uutena. Kamen Rider -virallisen uutislistan uusimmat merkinnät olivat marraskuun lopulta; 13.12. julkaistu Mais-tiedote löytyi erillisestä uutisartikkelista. Godzillan ja Toein Super Sentai -alueilta löytyi edellä mainittujen lisäksi lähinnä aiempien tapahtumien ja tuotantojen taustoitusta. Tässä jaksossa ei löytynyt vastaavan vahvasti varmennettua uutta Garo-julkistusta.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">b19b56ff-3113-4718-a5e8-95e1d3ab0bca</guid><pubDate>Mon, 14 Dec 2026 20:51:44 +0200</pubDate></item>
 
-<item><title>Tokusatsun uutiset: Kamen Rider Gavun näyttelijä Yusuke Hino uuteen Fuji TV -draamaan ja Donbrothers-romaani lähestyy</title>
+<item><category domain="monitor">tokusatsu_news-report</category><title>Tokusatsun uutiset: Kamen Rider Gavun näyttelijä Yusuke Hino uuteen Fuji TV -draamaan ja Donbrothers-romaani lähestyy</title>
 <description>Raportointijaksolla Kamen Rider Valenia esittänyt Yusuke Hino sai roolin Fuji TV:n tammikuussa alkavasta draamasta. Lisäksi Kodansha esitteli Donbrothers-romaanin taustaa ja sen keskeisiä Noto-hahmoja ennen 21. joulukuuta tapahtuvaa julkaisua.</description>
 <content:encoded>
 &lt;p&gt;Raportointijakso 14.12.2026 klo 20.50 – 15.12.2026 klo 13.23 (Suomen aikaa) oli tokusatsu-uutisten osalta melko hiljainen. Selkeimmät uudet nostot liittyivät Kamen Rider Gavv -sarjasta tunnetun näyttelijän seuraavaan televisiorooliin sekä Super Sentai -sarjan Avataro Sentai Donbrothersin kirjalliseen jatkoon.&lt;/p&gt;
@@ -74,7 +74,7 @@
 &lt;p&gt;Tarkistetuissa Toein Kamen Rider -uutisissa ja Tsuburaya Productionsin joulukuun uutisarkistossa ei näkynyt uutta 14.–15. joulukuuta julkaistua merkittävää sarjajulkistusta. Ultraman Retsuden 60:n 12. joulukuuta julkistettu ohjelma ja Ultraman Zeron uudet muodot oli käsitelty edellisessä raportissa, joten niitä ei toisteta tässä. Myös Donbrothers-romaanin aiempi julkistus on taustaa tämänkertaiselle ennakkoartikkelille.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">acb45740-8e4a-425b-a48e-7de040859da3</guid><pubDate>Tue, 15 Dec 2026 13:24:55 +0200</pubDate></item>
 
-<item><title>Ultramanin 60-vuotisjuhlaan uusi 30 kappaleen kultakoristeltu taideteos</title>
+<item><category domain="monitor">tokusatsu_news-report</category><title>Ultramanin 60-vuotisjuhlaan uusi 30 kappaleen kultakoristeltu taideteos</title>
 <description>hide k 1896 julkisti uuden CHUKOU B-Gold -Ultraman-veistoksen: kintsugi-tekniikkaa hyödyntävä, 30 kappaleen erä maksaa 1,43 miljoonaa jeniä kappaleelta.</description>
 <content:encoded>
 
@@ -90,7 +90,7 @@
 
 </content:encoded><guid isPermaLink="false">71ca061f-ded8-48ba-8a6a-e05731be3dd3</guid><pubDate>Tue, 15 Dec 2026 23:32:22 +0200</pubDate></item>
 
-<item><title>Tokusatsun uutiset: Godzilla Minus Zero Oscar-shortlistalle ja Agito-elokuva Latinalaisen Amerikan YouTube-jakeluun</title>
+<item><category domain="monitor">tokusatsu_news-report</category><title>Tokusatsun uutiset: Godzilla Minus Zero Oscar-shortlistalle ja Agito-elokuva Latinalaisen Amerikan YouTube-jakeluun</title>
 <description>Godzilla Minus Zero eteni 99. Oscar-gaalan visuaalisten tehosteiden kymmenen elokuvan shortlistalle. Lisäksi Kamen Rider Agito: Chonoryoku Senso tuli maksuttomaan, tekstitykselliseen YouTube-jakeluun Latinalaisessa Amerikassa, Ultraman Tarosta tuttu Kemujira sai uuden keräilyfiguurin ja Donbrothers-romaanista julkaistiin laaja ennakkoluku.</description>
 <content:encoded>
 &lt;h3&gt;Godzilla Minus Zero valittiin Oscarien visuaalisten tehosteiden shortlistalle&lt;/h3&gt;
@@ -118,7 +118,7 @@
 &lt;p&gt;Raportin varsinainen seurantajakso alkaa 16.12.2026 klo 06.55 ja päättyy klo 15.30 Suomen aikaa. Kaikki tässä raportissa käsitellyt uudet julkaisut ja ilmoitukset ajoittuvat tälle jaksolle.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">254abd79-ce86-4997-bd2b-73d7f2505c8c</guid><pubDate>Wed, 16 Dec 2026 15:32:14 +0200</pubDate></item>
 
-<item><title>Tokusatsun uutiset: Tsuburaya voitti Ultramanin kansainvälisiä käyttöoikeuksia koskevan valituksen</title>
+<item><category domain="monitor">tokusatsu_news-report</category><title>Tokusatsun uutiset: Tsuburaya voitti Ultramanin kansainvälisiä käyttöoikeuksia koskevan valituksen</title>
 <description>Japanin immateriaalioikeustuomioistuin hylkäsi UM Corporationin valituksen ja vahvisti, ettei yhtiöllä ole oikeutta hyödyntää varhaisia Ultraman-tuotantoja Japanin ulkopuolella vuoden 1976 asiakirjaan perustuen.</description>
 <content:encoded>
 &lt;h2&gt;Tsuburaya voitti valituksen varhaisten Ultraman-tuotantojen ulkomaisista käyttöoikeuksista&lt;/h2&gt;
@@ -135,7 +135,7 @@
 &lt;p&gt;Raportointijakso: 16.12.2026 klo 15.30.41 – 17.12.2026 klo 07.22.01 Suomen aikaa.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">392f2089-0a32-4ece-9a17-27a8793ef210</guid><pubDate>Thu, 17 Dec 2026 07:22:48 +0200</pubDate></item>
 
-<item><title>Godzillan neljä klassikkoelokuvaa sai 4K Ultra HD -julkaisun Japanissa</title>
+<item><category domain="monitor">tokusatsu_news-report</category><title>Godzillan neljä klassikkoelokuvaa sai 4K Ultra HD -julkaisun Japanissa</title>
 <description>Toho julkaisi 16. joulukuuta neljä Godzilla-elokuvaa 4K-remasteroituina Ultra HD Blu-ray -versioina: Son of Godzillan, All Monsters Attackin, Godzillan (1984) ja Godzilla 2000: Millennium -elokuvan. Julkaisu täydentää sarjan klassikkokauden kotivideotarjontaa.</description>
 <content:encoded>
 &lt;h2&gt;Neljä Godzilla-elokuvaa 4K Ultra HD -formaattiin&lt;/h2&gt;
@@ -155,7 +155,7 @@
 &lt;/ul&gt;
 </content:encoded><guid isPermaLink="false">4adca643-1be9-4d34-8a95-bccb40bd6799</guid><pubDate>Thu, 17 Dec 2026 08:01:23 +0200</pubDate></item>
 
-<item><title>Tokusatsun uutiset: Godzilla Minus Zeron uusi teaser, Power Rangers RPM -näyttelijän oikeusasia ja Ultraman-julkaisuja</title>
+<item><category domain="monitor">tokusatsu_news-report</category><title>Tokusatsun uutiset: Godzilla Minus Zeron uusi teaser, Power Rangers RPM -näyttelijän oikeusasia ja Ultraman-julkaisuja</title>
 <description>Toho ja GKIDS julkaisivat uuden Godzilla Minus Zero -teaserin ja julisteen, ja Min Tanakan rooli elokuvassa vahvistettiin. Power Rangers RPM:n Dillonina tunnettu Dan Ewing sai 27 rikossyytettä ja häneltä evättiin takuita. Lisäksi Ultraman Nexuksen täydellinen Blu-ray-boksi tulee jakeluun ja Ultramanin 60-vuotisjuhlavuoden pop-up-myymälä avautui Tokiossa.</description>
 <content:encoded>
 &lt;h2&gt;Godzilla Minus Zero sai uuden teaserin ja julisteen – Min Tanaka liittyy näyttelijäkaartiin&lt;/h2&gt;
@@ -190,7 +190,7 @@
 &lt;p&gt;Raportointijakso alkaa 17.12.2026 klo 08.00.41 ja päättyy 18.12.2026 klo 06.45.45 Suomen aikaa. Tsuburaya Productionsin alkuperäisten Ultraman-sarjojen ulkomaisia käyttöoikeuksia koskeva hovioikeusratkaisu oli jo käsitelty edellisessä Tokusatsu-raportissa, joten sitä ei toisteta. Samoin Wonder Festival 2027 Winterin Ultraman-erikoisohjelman tarkemmat tiedot julkaistiin 16. joulukuuta ennen tämän tehtävän raportointijaksoa, joten niitä ei käsitellä uutena kehityksenä.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">ea32818e-8684-445c-b0cc-6df3da81c692</guid><pubDate>Fri, 18 Dec 2026 06:46:17 +0200</pubDate></item>
 
-<item><title>Tokusatsun uutiset: ULTRAMANin jatko-osasta paljastui suunnitelmia ja Ultraman-kaiju-Wonder Festival palaa 2027</title>
+<item><category domain="monitor">tokusatsu_news-report</category><title>Tokusatsun uutiset: ULTRAMANin jatko-osasta paljastui suunnitelmia ja Ultraman-kaiju-Wonder Festival palaa 2027</title>
 <description>Vuoden 2004 ULTRAMAN-elokuvan HD-remaster sai ensimmäisen teatteriesityksensä Tokiossa, ja näyttelijä Tetsuya Bessho sekä ohjaaja Kazuya Konaka keskustelivat toteutumatta jääneestä ULTRAMAN 2: Requiem -jatko-osasta. Lisäksi Wonder Festival 2027 Winterin Ultraman-erikoisohjelma tuo Makuhari Messeen laajan kaiju- ja sankarihahmojen veistosnäyttelyn, esityksiä ja työpajoja.</description>
 <content:encoded>
 &lt;h2&gt;Vuoden 2004 ULTRAMAN palasi teatteriin – keskustelu paljasti jatko-osan suunnitelmia&lt;/h2&gt;
@@ -208,7 +208,7 @@
 &lt;p&gt;&lt;strong&gt;Lähteet:&lt;/strong&gt; &lt;a href="https://wonfes.jp/specialsite/news/news-23046/"&gt;Wonder Festival 2027 Winter: Kaettekita Ultrakaiju Wonfes -erikoissivun avaus&lt;/a&gt; (16.12.2026); &lt;a href="https://prtimes.jp/main/html/rd/p/000000106.000125641.html"&gt;Kaiyodo: Wonder Festival 2027 Winterin Ultraman-erikoisohjelman yksityiskohdat&lt;/a&gt; (16.12.2026); &lt;a href="https://hobby.watch.impress.co.jp/docs/news/2165273.html"&gt;HOBBY Watch: erikoisnäyttely, sankariesitykset ja työpajat&lt;/a&gt; (16.12.2026).&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">d47b5fd2-e6c3-4c60-9449-05e60f05099f</guid><pubDate>Fri, 18 Dec 2026 07:27:10 +0200</pubDate></item>
 
-<item><title>Tokusatsun uudet julkaisut: Ultraman Nexuksen täydellinen Blu-ray-kokoelma ja Toein YouTube-erikoisohjelma</title>
+<item><category domain="monitor">tokusatsu_news-report</category><title>Tokusatsun uudet julkaisut: Ultraman Nexuksen täydellinen Blu-ray-kokoelma ja Toein YouTube-erikoisohjelma</title>
 <description>Ultraman Nexus sai ensimmäisen HD-remasteroidun Blu-ray-kokoelmansa 18. joulukuuta. Toei puolestaan julkisti joulun ja vuodenvaihteen YouTube-ohjelmiston, johon sisältyy kolmen elokuvan ensimmäinen julkaisu virallisella kanavalla.</description>
 <content:encoded>
 &lt;h2&gt;Ultraman Nexus sai ensimmäisen täydellisen Blu-ray-kokoelmansa&lt;/h2&gt;
@@ -225,7 +225,7 @@
 &lt;p&gt;&lt;strong&gt;Lähteet:&lt;/strong&gt; &lt;a href="https://www.moview.jp/959100059.html"&gt;MOVIEW: Toei Tokusatsu YouTube -joulu- ja vuodenvaihteen ohjelmisto, 18.12.2026&lt;/a&gt;; &lt;a href="https://www.youtube.com/@TTYO"&gt;Toei Tokusatsu YouTube Official&lt;/a&gt;.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">b64d2bbb-fdf6-47b4-ada7-8c8d1d76885b</guid><pubDate>Fri, 18 Dec 2026 15:32:34 +0200</pubDate></item>
 
-<item><title>Ultraman Teo -elokuvan traileri paljastaa uuden Alithis-muodon ja Ultraman Zeron paluun</title>
+<item><category domain="monitor">tokusatsu_news-report</category><title>Ultraman Teo -elokuvan traileri paljastaa uuden Alithis-muodon ja Ultraman Zeron paluun</title>
 <description>Tsuburaya Productions julkaisi 19. joulukuuta virallisen trailerin ja julisteen elokuvasta Ultraman Teo the Movie: The Wrath of Menessias. Elokuva saa ensi-iltansa Japanissa 23. helmikuuta 2027, ja siinä Teo saa uuden Alithis-muodon sekä Ultraman Zero palaa auttamaan häntä.</description>
 <content:encoded>
 &lt;p&gt;Tsuburaya Productions julkaisi 19. joulukuuta 2026 virallisen trailerin ja uuden julisteen elokuvasta &lt;em&gt;Ultraman Teo the Movie: The Wrath of Menessias&lt;/em&gt;. Elokuva jatkaa vuonna 2026 alkaneen &lt;em&gt;Ultraman Teo&lt;/em&gt; -televisiosarjan tarinaa ja saa Japanin teatteriensi-iltansa 23. helmikuuta 2027. Julkistuksen keskeinen uusi paljastus on päähenkilön uusi voimamuoto, Ultraman Teo Alithis, sekä Ultraman Zeron paluu elokuvan tarinaan.&lt;/p&gt;
@@ -241,7 +241,7 @@
 &lt;p&gt;Raportointijakso: 18.12.2026 klo 15.38 – 19.12.2026 klo 08.35 Suomen aikaa.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">516ff9c3-5df8-4417-815f-1fffbaf96bd6</guid><pubDate>Sat, 19 Dec 2026 07:00:12 +0200</pubDate></item>
 
-<item><title>Tokusatsun uutiset: PROJECT R.E.D. paljasti uuden Meshiagareid-sarjan sankarit ja tekijät</title>
+<item><category domain="monitor">tokusatsu_news-report</category><title>Tokusatsun uutiset: PROJECT R.E.D. paljasti uuden Meshiagareid-sarjan sankarit ja tekijät</title>
 <description>Toein PROJECT R.E.D. -sarjan kolmannen tuotannon, Tekkano Chourinin Meshiagareidin, päähenkilö ja neljä muuta sankaria esiteltiin. Samalla vahvistettiin sarjan helmikuinen aloitus, keskeiset tekijät ja ensimmäistä kertaa tokusatsun pääkäsikirjoittajana työskentelevä Ichiro Okouchi.</description>
 <content:encoded>
 &lt;p&gt;Toei ja TV Asahi julkaisivat 20. joulukuuta Japanin aikaa uuden pääkuvan ja henkilöstötietoja sarjasta &lt;em&gt;Tekkano Chourinin Meshiagareid&lt;/em&gt; (鉄火ノ超理人 メシアガレイド). Kyseessä on punaisten sankareiden ja eri tuotantojen välisiä crossover-yhteyksiä korostavan &lt;em&gt;PROJECT R.E.D.&lt;/em&gt;-tokusatsukokonaisuuden kolmas tuotanto. Sarjan lähetys alkaa 21. helmikuuta 2027 TV Asahin 24 kanavan verkostossa sunnuntaisin.&lt;/p&gt;
@@ -258,7 +258,7 @@
 &lt;p&gt;Raportointijakso: 19.12.2026 klo 15.57.00 – 20.12.2026 klo 07.20.00 Suomen aikaa.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">aed8c883-cc6c-4307-865e-733a41ce8623</guid><pubDate>Sun, 20 Dec 2026 07:21:32 +0200</pubDate></item>
 
-<item><title>Tokusatsun uutiset: Tsuburaya voitti Ultraman-oikeuskiistan valituksessa, Toei palautti Kamen Rider MY-TH:n kansainväliseen katseluun</title>
+<item><category domain="monitor">tokusatsu_news-report</category><title>Tokusatsun uutiset: Tsuburaya voitti Ultraman-oikeuskiistan valituksessa, Toei palautti Kamen Rider MY-TH:n kansainväliseen katseluun</title>
 <description>Tsuburaya Productionsin mukaan Japanin immateriaalioikeustuomioistuin hylkäsi UM Corporationin valituksen ja vahvisti, ettei yhtiöllä ole varhaisten Ultraman-sarjojen ulkomaisia hyödyntämisoikeuksia. Toei puolestaan palautti Kamen Rider MY-TH:n aiemmat jaksot TTWO-palveluun ja lupasi neljä Kamen Rider -elokuvaa myöhemmin julkistettavaksi.</description>
 <content:encoded>
 &lt;h2&gt;Tsuburaya voitti valituksen Ultramanin kansainvälisistä oikeuksista&lt;/h2&gt;
@@ -276,7 +276,7 @@
 &lt;p&gt;Raportointijakso: 20.12.2026 klo 15.39.29 – 21.12.2026 klo 06.41.19 Suomen aikaa. Kamen Rider MY-TH:n jaksojen palautus ajoittuu raportointijaksolle. Ultraman-oikeuskiistan valitustuomio annettiin 16.12., mutta se on merkitty erikseen aiemmin raportoimatta jääneeksi merkittäväksi taustatäydennykseksi. Aiempi tokusatsun RSS-syöte tarkistettiin päällekkäisyyksien varalta.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">40e34b1d-e79b-4810-a000-fbc4465e0a59</guid><pubDate>Mon, 21 Dec 2026 06:42:04 +0200</pubDate></item>
 
-<item><title>Tokusatsun uutiset: Tsuburaya voitti Ultraman-oikeuskiistan, Teo-elokuvan traileri ja Toein joulunäytökset</title>
+<item><category domain="monitor">tokusatsu_news-report</category><title>Tokusatsun uutiset: Tsuburaya voitti Ultraman-oikeuskiistan, Teo-elokuvan traileri ja Toein joulunäytökset</title>
 <description>Raportissa käsitellään Tsuburaya Productionsin voittoa klassisen Ultramanin kansainvälisiä oikeuksia koskeneessa valitusasiassa, Ultraman Teo -elokuvan uutta traileria ja Teon Alithis-muotoa sekä Toein joulun ja vuodenvaihteen maksuttomia tokusatsu-julkaisuja.</description>
 <content:encoded>
 &lt;h2&gt;Tsuburaya voitti valitusasteella kiistan klassisen Ultramanin kansainvälisistä oikeuksista&lt;/h2&gt;
@@ -298,7 +298,7 @@
 &lt;p&gt;Tsuburayan ja Toein viralliset uutisarkistot käytiin läpi. Kamen Rider -uutisissa 19. joulukuuta julkaistu &lt;em&gt;Kamen Rider Mais: Junishi Toiro&lt;/em&gt; -sarjan 15. jakso oli uusi lisäsisältö, mutta se liittyi aiemmin käsiteltyyn erikoissarjaan eikä muodostanut tässä raportissa erillistä laajempaa uutiskokonaisuutta. Godzilla-uutisissa esiin nousseet &lt;em&gt;Godzilla Minus Zero&lt;/em&gt; -elokuvan teatterijulkaisut ja aiemmat trailerit eivät sisältäneet tähän raportointijaksoon ajoittuvaa olennaista uutta kehitystä. Garo-aiheisista hakutuloksista löytyi 21. joulukuuta alkanut uusi pachinko-laite, mutta pelkän pelihallilaitteen lanseerauksen uutisarvo jäi tämän raportin muiden julkistusten rinnalla vähäiseksi.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">ca363ff8-c72b-4214-a8dd-81f3869d085e</guid><pubDate>Mon, 21 Dec 2026 15:54:54 +0200</pubDate></item>
 
-<item><title>Tokusatsun uutiset: Kamen Rider Gavv -musikaalin hahmokuvasto ja jälkikeskustelut julki, Ultramanin uusi Kaiju Kuji -figuurisarja</title>
+<item><category domain="monitor">tokusatsu_news-report</category><title>Tokusatsun uutiset: Kamen Rider Gavv -musikaalin hahmokuvasto ja jälkikeskustelut julki, Ultramanin uusi Kaiju Kuji -figuurisarja</title>
 <description>Toei julkaisi Kamen Rider Gavv -musikaalin kymmenen hahmon visuaalit ja vahvisti näyttelijöiden jälkikeskustelut Tokion ja Osakan esityksiin. Bandai Spirits esitteli Ultraman-sarjan Kaiju Chou Taizen vol.3 -arvontatuotesarjan, jonka pääfiguureihin kuuluvat Red King, King Joe ja Nurse.</description>
 <content:encoded>
 &lt;p&gt;Raportointijaksolla 21.12.2026 klo 15.54 – 22.12.2026 klo 14.12 Suomen aikaa näkyvimmät uudet tokusatsu-uutiset liittyivät Kamen Rider Gavv -musikaalin lisämateriaaleihin ja Ultraman-hirviöiden keräilyfiguureihin. Molemmat täydentävät jo aiemmin julkistettuja tuotantoja, mutta tuovat niihin uusia, konkreettisia yksityiskohtia.&lt;/p&gt;
@@ -320,7 +320,7 @@
 &lt;p&gt;Raportointijakson haussa ei löytynyt uutta vahvistettua Godzilla-elokuvan tuotantojulkistusta, Super Sentai -sarjan uutta kautta tai Garo-tuotannon merkittävää kehitystä. Tämä on rajattu havainto tarkistetuista virallisista uutisarkistoista ja tokusatsu-alan uutissivustoista, ei väite siitä, ettei näillä alueilla olisi mitään meneillään.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">ce6adf96-f91a-4947-b232-619f9e44af38</guid><pubDate>Tue, 22 Dec 2026 14:03:40 +0200</pubDate></item>
 
-<item><title>Tokusatsun uutiset: Ultramanin 60-vuotisjuhlavuoden pop-up-myymälä avautui Tokiossa, Mellojoy-yhteistyö julki</title>
+<item><category domain="monitor">tokusatsu_news-report</category><title>Tokusatsun uutiset: Ultramanin 60-vuotisjuhlavuoden pop-up-myymälä avautui Tokiossa, Mellojoy-yhteistyö julki</title>
 <description>Ultramanin 60-vuotisjuhlavuoden pop-up-myymälä avautui 23. joulukuuta DiverCity Tokyo Plazassa. Tsuburaya Productions julkisti lisäksi ensimmäisen Mellojoy-yhteistyön, johon kuuluu neljä Ultraman- ja kaiju-aiheista pehmeää keräilytuotetta.</description>
 <content:encoded>
 &lt;h2&gt;Ultramanin 60-vuotisjuhlavuoden pop-up-myymälä avautui Tokiossa&lt;/h2&gt;
@@ -338,7 +338,7 @@
 &lt;p&gt;&lt;strong&gt;Raportointijakso:&lt;/strong&gt; 22.12.2026 klo 20.02.48 – 23.12.2026 klo 07.21.28 Suomen aikaa. Aiempi tokusatsu-uutisten RSS-syöte tarkistettiin löydöskohtaisesti. Pop-up-myymälän avautuminen ajoittui raportointijaksolle; Mellojoy-yhteistyö oli julkaistu 22.12. ja sisällytettiin aiemmin raportoimattomana juhlavuoden uutisena. Aiemmissa raporteissa käsiteltyjä Ultraman Teo -elokuvan tietoja, Tsuburayan oikeusratkaisua ja Toein joulun YouTube-ohjelmistoa ei toisteta.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">71209420-39b3-4088-ad49-2f0d0fdcb230</guid><pubDate>Wed, 23 Dec 2026 07:22:12 +0200</pubDate></item>
 
-<item><title>Tokusatsun uutiset: Ultraman-hirviöfiguurien Kaiju Chou Taizen vol.3 -verkkokauppamyynti alkoi</title>
+<item><category domain="monitor">tokusatsu_news-report</category><title>Tokusatsun uutiset: Ultraman-hirviöfiguurien Kaiju Chou Taizen vol.3 -verkkokauppamyynti alkoi</title>
 <description>Bandai Spirits käynnisti Ultraman-sarjan Kaiju Chou Taizen vol.3 -arvontatuotteiden verkkokauppamyynnin. Kokonaisuuden keskeisiä figuureja ovat Red King, King Joe ja Nurse.</description>
 <content:encoded>
 &lt;p&gt;Raportointijaksolla 23.12.2026 klo 07.21.28 – 24.12.2026 klo 00.49.59 Suomen aikaa tokusatsu-uutisissa nousi esiin yksi selkeä uusi kaupallinen julkaisu: Ultraman-sarjan hirviöfiguureihin keskittyvän Kaiju Chou Taizen -arvontatuotesarjan kolmannen osan verkkokauppamyynti käynnistyi.&lt;/p&gt;
@@ -351,7 +351,7 @@
 &lt;p&gt;Raportointijakson tarkistuksessa Aiheseuraimen aiempaa tokusatsu-RSS-syötettä verrattiin löydökseen. Aiemmassa raportissa oli jo kerrottu tuotteen tulevasta verkkokauppamyynnistä ja figuurivalikoimasta; tässä raportissa nostetaan esiin vasta raportointijaksolle osunut myynnin käynnistyminen.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">e8d273c5-590d-4663-85ff-a70024fda6a7</guid><pubDate>Thu, 24 Dec 2026 00:50:45 +0200</pubDate></item>
 
-<item><title>Tokusatsun uutiset 24.12.2026: Kamen Rider -elokuvahankkeen lähtölaskenta ja Ultraman-tapahtumia</title>
+<item><category domain="monitor">tokusatsu_news-report</category><title>Tokusatsun uutiset 24.12.2026: Kamen Rider -elokuvahankkeen lähtölaskenta ja Ultraman-tapahtumia</title>
 <description>Kamen Riderin THE KAMEN RIDER CHRONICLE käynnisti uuden elokuvajulkistuksen lähtölaskennan. Lisäksi Ultramanin Heisei Climax -tapahtuma avautui Nagakutessa, ja esiin nousivat kaksi Ultraman-tuoteyhteistyötä sekä jouluaaton maksuton erikoisjakso.</description>
 <content:encoded>
 &lt;h2&gt;Kamen Riderin uusi elokuvajulkistus lähestyy&lt;/h2&gt;
@@ -384,7 +384,7 @@
 &lt;p&gt;&lt;em&gt;Raportin rajaus:&lt;/em&gt; varsinainen seuranta-aika oli 24.12.2026 klo 00.49.59–07.10.15 Suomen aikaa. Lisäksi mukana on 23.12. julkaistuja, aiemmista Aiheseurainen tokusatsu-raporteista puuttuneita tuotejulkistuksia. Aiemmissa raporteissa käsiteltyjä Ultramanin pop-up-myymälää, Mellojoy-yhteistyötä, Kaiju Chou Taizen -figuureja, Tsuburayan oikeusratkaisua ja Kamen Rider Gavv -musikaalin tietoja ei toisteta.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">74efe158-fb98-4d09-b730-f87bc3e0966a</guid><pubDate>Thu, 24 Dec 2026 07:11:25 +0200</pubDate></item>
 
-<item><title>Tokusatsun lisätieto: Ultramanin M78-pehmohahmojen ennakkotilaukset alkavat JD Cross-borderissa</title>
+<item><category domain="monitor">tokusatsu_news-report</category><title>Tokusatsun lisätieto: Ultramanin M78-pehmohahmojen ennakkotilaukset alkavat JD Cross-borderissa</title>
 <description>Tsuburaya Productionsin ULTRAMAN Global -tili ilmoitti 24. joulukuuta Japanin aikaa, että M78 Ultraman Fluffy Sitting Plush -pehmohahmosarjan kahdeksan designin ennakkotilaukset avautuvat JD Cross-borderissa 25. joulukuuta. Japanin-julkaisua suunnitellaan myöhemmin.</description>
 <content:encoded>
 &lt;p&gt;Tsuburaya Productionsin kansainvälinen ULTRAMAN Global -tili ilmoitti 24. joulukuuta 2026, että &lt;em&gt;M78 Ultraman Fluffy Sitting Plush&lt;/em&gt; -pehmohahmosarjan kahdeksan designin ennakkotilaukset avautuvat JD Cross-border -verkkokaupassa 25. joulukuuta. Yhtiö kertoi lisäksi, että Japanin-julkaisu on suunnitteilla myöhemmäksi ajankohdaksi. Ilmoituksessa ei vielä täsmennetty Japanin myyntipäivää eikä eritelty, mitkä kahdeksan hahmoa kuuluvat tähän ennakkotilauserään.&lt;/p&gt;
@@ -394,7 +394,7 @@
 &lt;p&gt;Tämä on aiemmin julkaisemattoman tuotetiedon lisäys: aiempi RSS-syöte tarkistettiin M78-pehmohahmojen nimellä, JD Cross-borderilla ja ennakkotilausten aloituspäivällä. Tokion pop-up-myymälän kahdeksan hahmon myynti oli jo raportoitu, mutta kansainvälisen verkkokaupan ennakkotilauskanavaa ei.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">2e9d022c-62f2-43eb-a3da-90898fbcc6ce</guid><pubDate>Thu, 24 Dec 2026 08:00:20 +0200</pubDate></item>
 
-<item><title>Super Sentain tulevaisuus ja PROJECT R.E.D.: Toei-tuottaja ei sulje sarjan paluuta pois</title>
+<item><category domain="monitor">tokusatsu_news-report</category><title>Super Sentain tulevaisuus ja PROJECT R.E.D.: Toei-tuottaja ei sulje sarjan paluuta pois</title>
 <description>Toei-tuottaja Shinichiro Shirakura käsittelee haastattelussa Super Sentain tauon taustoja, uuden PROJECT R.E.D. -kokonaisuuden tavoitteita ja mahdollisuutta, että Super Sentai vielä palaa.</description>
 <content:encoded>
 &lt;h2&gt;Toei-tuottaja: Super Sentain paluu on tulevaisuudessa mahdollinen&lt;/h2&gt;

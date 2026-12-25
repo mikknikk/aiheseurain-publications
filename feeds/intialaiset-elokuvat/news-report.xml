@@ -6,7 +6,7 @@
     <description>Aiheseuraimen intialaisten elokuvien uutisraporttien RSS-syöte</description>
     <language>fi</language>
   
-<item><title>Intialaisen elokuvan uutiset: Rajinikanthin ja Kamal Haasanin yhteistyö vahvistuu</title>
+<item><category domain="monitor">intialaiset-elokuvat_news-report_intialaiset-elokuvantekijat</category><title>Intialaisen elokuvan uutiset: Rajinikanthin ja Kamal Haasanin yhteistyö vahvistuu</title>
 <description>Joulukuun raportointijaksolla huomio kiinnittyy Rajinikanthin uusiin elokuvahankkeisiin, Kamal Haasanin ja Rajinikanthin jälleennäkemiseen sekä Rajinikanthin poliittisen huhun julkiseen kiistämiseen. Lisäksi katsaus intialaisen elokuvan eri kielialueiden julkaisuvirtaan.</description>
 <content:encoded>
 &lt;h2&gt;Rajinikanth ja Kamal Haasan jälleen samassa tuotannossa&lt;/h2&gt;
@@ -41,7 +41,7 @@
 &lt;p&gt;Raportointijakson vahvimmat profiiliin osuvat uutiset liittyvät Rajinikanthiin: &lt;em&gt;Dharman&lt;/em&gt;-kuvauksista saatu uusi yhteiskuva vahvisti hänen ja Kamal Haasanin käytännön yhteistyön, ja presidenttiehdokkuutta koskeva huhu sai suoran kiistämisen. Rajamoulin &lt;em&gt;Varanasi&lt;/em&gt;-tuotannosta nousi esiin ristiriitainen väite kuvausten jatkumisesta, mutta virallinen marraskuinen tieto kuvausten päättymisestä on edelleen vahvempi näyttö. Muiden nimettyjen henkilöiden ja suomalaisten tekijöiden osalta ei löytynyt tässä jaksossa vastaavan tasoista varmennettua uutta tietoa.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">cafa0ac9-a914-4c3a-879d-8ab253b9ead5</guid><pubDate>Sun, 13 Dec 2026 00:18:16 +0200</pubDate></item>
 
-<item><title>Intialaisen elokuvan uutiset: IFFK:n Padayaatra-kiista ja uusia elokuvahankkeita</title>
+<item><category domain="monitor">intialaiset-elokuvat_news-report_intialaiset-elokuvantekijat</category><title>Intialaisen elokuvan uutiset: IFFK:n Padayaatra-kiista ja uusia elokuvahankkeita</title>
 <description>Raportti käsittelee IFFK:n Padayaatra-ensi-illan kiistaa, Suriyan 49. elokuvaa, Manchu Manojin ohjaajadebyyttiä, HanuMan 2:n oikeudellista estettä sekä muita intialaisen elokuvan ajankohtaisia uutisia.</description>
 <content:encoded>&lt;h2&gt;Rajisha Vijayan nostaa esiin Thagappanin tunneaiheen&lt;/h2&gt;
 &lt;p&gt;Malayalamilainen näyttelijä Rajisha Vijayan kertoi 14. joulukuuta IANSin haastattelussa tulevasta &lt;em&gt;Thagappan&lt;/em&gt;-elokuvastaan, jossa hän näyttelee Jiivan rinnalla. Ohjaaja on Ra Venkat. Vijayan kuvasi elokuvan käsittelevän isän rakkautta poikaansa kohtaan ja sanoi sen tavoittelevan voimakasta tunnevaikutusta. Tämä on ensisijaisesti näyttelijän haastatteluun perustuva markkinointiuutinen, ei tieto elokuvan julkaisupäivästä tai tuotannon muutoksesta.&lt;/p&gt;
@@ -75,7 +75,7 @@
 &lt;h2&gt;Yhteenveto&lt;/h2&gt;
 &lt;p&gt;Jakson merkittävimmät löydökset ovat IFFK:n &lt;em&gt;Padayaatra&lt;/em&gt;-ensi-illan ympärille syntynyt järjestely- ja yleisökiista sekä uudet elokuvahankkeet, erityisesti Suriyan 49. elokuva ja Manchu Manojin ohjaajadebyytti. Lisäksi &lt;em&gt;HanuMan 2&lt;/em&gt; joutui oikeudellisen julkaisukiellon kohteeksi. Rajisha Vijayanin haastattelu toi esiin uuden tiedon tulevasta malajalaminkielisestä &lt;em&gt;Thagappan&lt;/em&gt;-elokuvasta. Raportti kattaa 13. joulukuuta ja 14. joulukuuta ennen raportin päättymistä julkaistut löydökset; kaikkien alueellisten kielialueiden uutisvirtaa ei voida pitää aukottomasti katettuna käytettävissä olleilla hauilla.&lt;/p&gt;</content:encoded><guid isPermaLink="false">f9c038c8-ef23-40e4-9f88-178ee8a0f5e5</guid><pubDate>Mon, 14 Dec 2026 12:41:21 +0200</pubDate></item>
 
-<item><title>Intialaisen elokuvan uutiset: Varanasin mittakaava, Nandi-palkinnot ja Asareeri-teaser</title>
+<item><category domain="monitor">intialaiset-elokuvat_news-report_intialaiset-elokuvantekijat</category><title>Intialaisen elokuvan uutiset: Varanasin mittakaava, Nandi-palkinnot ja Asareeri-teaser</title>
 <description>Mahesh Babu kuvaa Rajamoulin Varanasia RRR:ää suuremmaksi seikkailueepokseksi. Andhra Pradesh julkisti viiden vuoden Nandi-palkintojen voittajat, ja Fahadh Faasilin Asareeri sai uuden teaserin ja vahvistetun uudenvuodenpäivän ensi-iltapäivän. Lisäksi King-elokuvan trailerin julkaisu siirtyi päivällä.</description>
 <content:encoded>
 &lt;h2&gt;Varanasi kasvaa Rajamoulin tähän asti suurimmaksi seikkailuksi&lt;/h2&gt;
@@ -105,7 +105,7 @@
 &lt;p&gt;Raportointijakson keskeiset löydökset liittyvät teluguelokuvan palkintokenttään ja Rajamoulin &lt;em&gt;Varanasiin&lt;/em&gt; sekä tamilielokuvan uuteen markkinointiin. Nandi-palkintojen pitkään odotettu 2012–2016 jako toi tunnustusta muun muassa Rajamoulille, Prabhasille ja Brahmanandamille. Mahesh Babun haastattelu vahvisti elokuvan kunnianhimoisen mittakaavan tekijän omasta näkökulmasta. &lt;em&gt;Asareeri&lt;/em&gt;-teaser puolestaan esitteli Fahadh Faasilin uudenlaisen tamilipääroolin. Lisäksi &lt;em&gt;Kingin&lt;/em&gt; trailerin julkaisu siirtyi päivällä, vaikka elokuvan joulukuun 24. päivän ensi-ilta pysyi ennallaan.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">d23ed949-9ed5-44a7-b9ac-ae3f84410da0</guid><pubDate>Tue, 15 Dec 2026 07:42:45 +0200</pubDate></item>
 
-<item><title>Intialaisen elokuvan uutiset 15.12.2026: King-traileri julkaistiin ja Aakasamlo Oka Tara siirtyy Netflixiin</title>
+<item><category domain="monitor">intialaiset-elokuvat_news-report_intialaiset-elokuvantekijat</category><title>Intialaisen elokuvan uutiset 15.12.2026: King-traileri julkaistiin ja Aakasamlo Oka Tara siirtyy Netflixiin</title>
 <description>Shah Rukh Khanin King sai ensimmäisen trailerinsa ja sen teatteriensi-ilta vahvistui jouluaatoksi kolmella kielellä. Dulquer Salmaanin Aakasamlo Oka Tara saapuu Netflixiin viidellä kielellä 18. joulukuuta. Lisäksi aiemmin raportoimatta jäänyt Prabhasin Spirit-elokuvan tuotantotilanne täsmentyi.</description>
 <content:encoded>
 &lt;h2&gt;King-traileri julkaistiin – ensi-ilta jouluaattona kolmella kielellä&lt;/h2&gt;
@@ -130,7 +130,7 @@
 &lt;p&gt;Jakson selkein uusi julkaisutapahtuma on &lt;em&gt;Kingin&lt;/em&gt; trailerin ilmestyminen: elokuva on tulossa teattereihin 24. joulukuuta hindiksi, tamiliksi ja teluguksi. &lt;em&gt;Aakasamlo Oka Tara&lt;/em&gt; puolestaan siirtyy Netflixiin viidellä kielellä 18. joulukuuta, mikä korostaa alueellisten elokuvien monikielistä levitystä. Prabhasin &lt;em&gt;Spiritistä&lt;/em&gt; saatiin lisäksi aiemmin raportoimatta jäänyt tuotantopäivitys, jonka mukaan kuvauksista on tehty noin 45 prosenttia ja tavoitteena on päättää ne keväällä 2027.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">9c1df718-0fef-454b-9df1-9052656e4156</guid><pubDate>Tue, 15 Dec 2026 19:23:28 +0200</pubDate></item>
 
-<item><title>Intialainen elokuva: Allu Arjunin uudet hankkeet, Dadan traileri ja joulukuun julkaisupäivitykset</title>
+<item><category domain="monitor">intialaiset-elokuvat_news-report_intialaiset-elokuvantekijat</category><title>Intialainen elokuva: Allu Arjunin uudet hankkeet, Dadan traileri ja joulukuun julkaisupäivitykset</title>
 <description>Allu Arjunin tuottajayhteistyöt Boyapati Srinu ja Basil Josephin kanssa etenevät käsikirjoitusvaiheeseen. Lisäksi Dadan traileritapahtuma vahvistui, Mohanlalin Athimanoharam sai U/A 16+ -luokituksen ja Bhubaneswarin elokuvafestivaali käynnistyi.</description>
 <content:encoded>
 
@@ -168,7 +168,7 @@
 
 </content:encoded><guid isPermaLink="false">0d44b14e-460c-496e-a726-a79324866f38</guid><pubDate>Wed, 16 Dec 2026 00:01:13 +0200</pubDate></item>
 
-<item><title>Intialaisten elokuvien uutiset 16.12.2026: elokuva-alan turvallisuus, IFFK:n Mumtha ja joulukuun suoratoistot</title>
+<item><category domain="monitor">intialaiset-elokuvat_news-report_intialaiset-elokuvantekijat</category><title>Intialaisten elokuvien uutiset 16.12.2026: elokuva-alan turvallisuus, IFFK:n Mumtha ja joulukuun suoratoistot</title>
 <description>Mumbain Balaji Telefilms -toimiston ampumistapaus sai elokuva-alan järjestön vaatimaan lisäturvaa ja tutkintaa. IFFK:ssa nostettiin esiin all-women-työryhmällä tehty Mumtha, ja joulukuun suoratoistotarjontaan kuuluu uusia julkaisuja muun muassa Chiranjeeviltä ja Kajal Aggarwalilta.</description>
 <content:encoded>
 &lt;h2&gt;AICWA vaatii elokuva-alalle parempaa turvallisuutta Balaji Telefilmsiin kohdistuneen ampumistapauksen jälkeen&lt;/h2&gt;
@@ -206,7 +206,7 @@
 &lt;p&gt;Raportointijakso: 16.12.2026 klo 00.00.33 – 16.12.2026 klo 07.25 Suomen aikaa. Mukana on myös aiemmin raportoimatta jäänyttä 15. joulukuuta julkaistua tietoa, erityisesti Chiranjeevi’s Megaversen vierasjulkistus ja Vishaka-traileri. Balaji Telefilmsin toimiston ulkopuolinen ampumistapaus ja AICWA:n alkuperäinen kannanotto julkaistiin 15. joulukuuta; 16. joulukuuta julkaistu uutisointi toi vaatimukset esiin uudelleen. Poliisi ei ole vahvistanut sosiaalisen median vastuunottoväitettä. O.M: Operation Molen 18. joulukuuta OTT-päivä on edelleen epävirallinen.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">ab5c62a9-8a30-4f57-b6d1-a8f7904199d1</guid><pubDate>Wed, 16 Dec 2026 09:28:08 +0200</pubDate></item>
 
-<item><title>Intialaisen elokuvan uutiset 16.–17.12.2026: Prabhasin uusi PxJM-hanke, Dada-traileri ja useita julkaisupäivityksiä</title>
+<item><category domain="monitor">intialaiset-elokuvat_news-report_intialaiset-elokuvantekijat</category><title>Intialaisen elokuvan uutiset 16.–17.12.2026: Prabhasin uusi PxJM-hanke, Dada-traileri ja useita julkaisupäivityksiä</title>
 <description>Prabhasin ja Jithu Madhavanin uusi elokuva julkistettiin, ja hänen vuoden 2012 Rebel-elokuvansa palaa teattereihin 4K-versiona. Dada sai virallisen trailerinsa, Mahakali siirtyi kesään 2027 ja kaksi kannadalaiselokuvaa sai uusia promojulkaisuja. Lisäksi seurattujen näyttelijöiden julkisia esiintymisiä ja lausuntoja tarkistettiin.</description>
 <content:encoded>
 &lt;h2&gt;Prabhas ja Jithu Madhavan aloittavat uuden elokuvayhteistyön&lt;/h2&gt;
@@ -247,7 +247,7 @@
 &lt;p&gt;Raportointijakso: 16.12.2026 klo 07.25 – 17.12.2026 klo 07.04 Suomen aikaa. Mukana on lisäksi aiemmin raportoimatta jääneitä 16.12. aamun ja 15.12. julkistuksia, jotka jäivät edellisistä raporteista pois.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">83061f3e-2d44-4f63-802d-7e88f88c1422</guid><pubDate>Thu, 17 Dec 2026 07:06:13 +0200</pubDate></item>
 
-<item><title>Ramayana: Part One saapui JioHotstariin laajennettuna vuokrajulkaisuna</title>
+<item><category domain="monitor">intialaiset-elokuvat_news-report_intialaiset-elokuvantekijat</category><title>Ramayana: Part One saapui JioHotstariin laajennettuna vuokrajulkaisuna</title>
 <description>Nitesh Tiwarin Ramayana: Part One sai 17. joulukuuta digitaalisen ensi-iltansa JioHotstarissa. Laajennettu versio sisältää aiemmin näkemätöntä materiaalia ja on tarjolla seitsemällä kielellä maksullisena TVOD-vuokrauksena; julkaisu merkitsee palvelun siirtymistä tapahtumakohtaiseen videovuokraukseen.</description>
 <content:encoded>
 &lt;h2&gt;Teatterimenestyksen seuraava vaihe alkaa kotikatselussa&lt;/h2&gt;
@@ -273,7 +273,7 @@
 &lt;/ul&gt;
 </content:encoded><guid isPermaLink="false">69ded1d7-a755-415b-8c85-a12966d7d28f</guid><pubDate>Thu, 17 Dec 2026 07:50:34 +0200</pubDate></item>
 
-<item><title>Intialaisen elokuvan uutiset 18.12.2026: neljä alueellista elokuvaa saapuu teattereihin</title>
+<item><category domain="monitor">intialaiset-elokuvat_news-report_intialaiset-elokuvantekijat</category><title>Intialaisen elokuvan uutiset 18.12.2026: neljä alueellista elokuvaa saapuu teattereihin</title>
 <description>Joulukuun 18. päivän teatterijulkaisuissa on tarjolla tamililainen zombiekomedia Love Bite, malajalamilainen mysteeritrilleri Ruby, kannadalainen hevosurheiludraama Jockey 42 ja telugulainen rikostrilleri Yadhbhavam Thadhbhavati. Katsaus painottaa alueellisia elokuvateollisuuksia Bollywoodin ulkopuolella.</description>
 <content:encoded>
 &lt;p&gt;Perjantain 18. joulukuuta teatterijulkaisut nostavat esiin useita Intian alueellisia elokuvateollisuuksia. Julkaisupäivälle on ilmoitettu muun muassa tamilin-, malajalamin-, kannadan- ja telugunkielisiä tuotantoja. Kyse ei ole yhdestä yhteisestä ensi-iltatapahtumasta, vaan useista erillisistä elokuvista, joiden levitys ja yleisöt ovat omilla kielialueillaan.&lt;/p&gt;
@@ -306,7 +306,7 @@
 &lt;/ul&gt;
 </content:encoded><guid isPermaLink="false">43213c0b-6f16-44fb-a7b9-8984f6d51810</guid><pubDate>Fri, 18 Dec 2026 07:12:36 +0200</pubDate></item>
 
-<item><title>Intialaisen elokuvan uutiset: Sathyavan Savithiri saapui ZEE5:een</title>
+<item><category domain="monitor">intialaiset-elokuvat_news-report_intialaiset-elokuvantekijat</category><title>Intialaisen elokuvan uutiset: Sathyavan Savithiri saapui ZEE5:een</title>
 <description>Keerthy Sureshin ja Mysskinin tähdittämä tamililainen oikeussalidraama Sathyavan Savithiri on nyt listattu ZEE5:n julkaistuksi 18. joulukuuta. ZEE5:n virallinen elokuvasivu vahvistaa tamiliversion, ja palvelun virallinen telugunkielinen traileri ilmoittaa myös Telugu Zee5 -ensi-illasta. Profiilin erityisseurannassa olevista elokuvantekijöistä ei löytynyt muuta uutta, vahvistettua kehitystä.</description>
 <content:encoded>
 &lt;h2&gt;Sathyavan Savithiri siirtyi teattereista ZEE5:een&lt;/h2&gt;
@@ -328,7 +328,7 @@
 &lt;p&gt;&lt;em&gt;Rajaus:&lt;/em&gt; Raportointijakso oli 18.12.2026 klo 07.15.00–07.45.13 Suomen aikaa. Sathyavan Savithirin digitaalinen julkaisupäivä oli ilmoitettu ennen jakson alkua, mutta elokuva puuttui edellisestä julkaisuista. Raportti täydentää aiempaa katsausta aiemmin raportoimatta jääneellä OTT-julkaisulla; profiilin muista seuratuista henkilöistä ei löytynyt uutta vahvistettua tietoa.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">64b26d11-6fed-421f-88e6-82926d2e0e29</guid><pubDate>Fri, 18 Dec 2026 07:45:55 +0200</pubDate></item>
 
-<item><title>Intialaisen elokuvan OTT-julkaisut: Megaverse käynnistyi ja useita alueellisia elokuvia siirtyi suoratoistoon</title>
+<item><category domain="monitor">intialaiset-elokuvat_news-report_intialaiset-elokuvantekijat</category><title>Intialaisen elokuvan OTT-julkaisut: Megaverse käynnistyi ja useita alueellisia elokuvia siirtyi suoratoistoon</title>
 <description>Joulukuun 18. päivä toi useita intialaisia elokuvia ja sarjoja suoratoistopalveluihin. Chiranjeevin Megaversen ensimmäinen jakso julkaistiin Netflixissä, ja muun muassa O.M: Operation Mole, Melcow Pondicherry, Ayogya 2, Rangbaaz: Khauf Ka Khel, Udta Teer, Crime 302 ja Killer saivat digitaaliset ensi-iltansa.</description>
 <content:encoded>
 &lt;p&gt;Intialaisen elokuvan ja suoratoistoviihteen julkaisupäivä 18. joulukuuta 2026 oli vilkas. Netflixiin, ZEE5:een, JioHotstariin ja Prime Videolle tuli useita eri kielialueiden tuotantoja. Päivän kokonaisuus kattoi tamililaisen toimintatrillerin, malajalamilaisen seikkailukomedian, kannadalaisen poliittisen komedian, telugulaisen tieteistrillerin sekä hindinkielisiä elokuvia ja rikossarjan. Lisäksi Chiranjeevi aloitti uuden uravaiheen Netflixin keskusteluohjelman juontajana.&lt;/p&gt;
@@ -381,7 +381,7 @@
 &lt;p&gt;Raportointijakso: 18.12.2026 klo 07.45.13 – 19.12.2026 klo 07.25 Suomen aikaa.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">3797cf79-9fab-4fcb-8edd-0e31e39ebe9f</guid><pubDate>Sat, 19 Dec 2026 06:48:06 +0200</pubDate></item>
 
-<item><title>Intialaisen elokuvan uutiset: Nayyi Navellin suoratoistoennätys, Golmaal 5:n traileri ja uusia tuotantopäivityksiä</title>
+<item><category domain="monitor">intialaiset-elokuvat_news-report_intialaiset-elokuvantekijat</category><title>Intialaisen elokuvan uutiset: Nayyi Navellin suoratoistoennätys, Golmaal 5:n traileri ja uusia tuotantopäivityksiä</title>
 <description>Prime Videon mukaan Yami Gautamin Nayyi Navelli on palvelun vuoden katsotuin hindinkielinen elokuva neljän ensimmäisen päivänsä aikana. Golmaal 5 sai trailerin, STR51-projektin tuottaja vahvisti elokuvan olevan lykätty mutta ei hylätty, ja Sangamam sekä Father saivat uusia julkaisutietoja. Lisäksi Lalkaaran kuvavalmistelut ja Mumbain tuotantojen turvallisuustilanne nousivat esiin.</description>
 <content:encoded>
 &lt;p&gt;&lt;strong&gt;Raportin rajaus:&lt;/strong&gt; Tämän tehtävän raportointijakso alkoi 19.12.2026 klo 07.25 Suomen aikaa. Aiemmasta intialaisten elokuvien RSS-syötteestä tarkistettiin päällekkäisyydet. Prabhasin ja Jithu Madhavanin #PxJM-yhteistyö, Ramayana: Part One -elokuvan JioHotstar-julkaisu, Kingin ennakkolipunmyynti sekä Aakasamlo Oka Taran suoratoistojulkaisu oli jo käsitelty, joten niitä ei toisteta. Seuraavat joulukuun 17.–18. päivänä julkaistut uutiset jäivät aiemmista raporteista pois ja ovat siten uusia, aiemmin raportoimattomia kehityksiä.&lt;/p&gt;
@@ -416,7 +416,7 @@
 &lt;p&gt;Raportointijakso: 19.12.2026 klo 07.25.00–07.28.27 Suomen aikaa. Prabhasin ja Jithu Madhavanin #PxJM-yhteistyö oli jo aiemmassa raportissa, joten sitä ei toisteta. Ram Charanin &lt;em&gt;RC17&lt;/em&gt;-elokuvan mahdollisesta Mamitha Baijun kiinnityksestä löytyi 19. joulukuuta julkaistu uutinen vasta tämän raportin katkaisuhetken jälkeiseltä ajalta; sitä ei siksi sisällytetä tähän toimitukseen. S. S. Rajamoulin, Shankarin, Allu Arjunin, Kajal Aggarwalin ja Brahmanandamin osalta ei löytynyt muuta uutta, riittävästi varmennettua kehitystä, jota ei olisi jo raportoitu.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">0be9b96c-e6ff-46e5-90e5-883b7088b2a5</guid><pubDate>Sat, 19 Dec 2026 07:30:17 +0200</pubDate></item>
 
-<item><title>Ram Charanin RC17:n naispääosasta käydään keskusteluja, Kamal Haasanin Sandiyar on jumissa ja Chiranjeevin Kaaka saa jättimainoksen</title>
+<item><category domain="monitor">intialaiset-elokuvat_news-report_intialaiset-elokuvantekijat</category><title>Ram Charanin RC17:n naispääosasta käydään keskusteluja, Kamal Haasanin Sandiyar on jumissa ja Chiranjeevin Kaaka saa jättimainoksen</title>
 <description>Mamitha Baiju vahvisti keskustelut mahdollisesta roolistaan Ram Charanin ja Sukumarin RC17-elokuvassa, mutta sopimusta ei ole tehty. Kamal Haasanin Sandiyar-tuotannon kerrotaan pysähtyneen aiempaan elokuvaan liittyvän korvauskiistan vuoksi. Chiranjeevin Kaaka-elokuvalle ilmoitettiin 100-jalkainen fanikuvio Eluruun.</description>
 <content:encoded>
 &lt;h2&gt;Mamitha Baiju vahvisti keskustelut Ram Charanin RC17-elokuvasta, mutta roolia ei ole vahvistettu&lt;/h2&gt;
@@ -446,7 +446,7 @@
 &lt;p&gt;Raportointijakso: 19.12.2026 klo 07.28.27–20.12.2026 klo 07.20.00 Suomen aikaa.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">53245b35-5783-4c48-9790-898587ae0ee9</guid><pubDate>Sun, 20 Dec 2026 07:06:44 +0200</pubDate></item>
 
-<item><title>Intialaisten elokuvien raportti: Adivi Sesh kertoo G2:n kuvausten päättyneen ja nostaa esiin Dhurandharin</title>
+<item><category domain="monitor">intialaiset-elokuvat_news-report_intialaiset-elokuvantekijat</category><title>Intialaisten elokuvien raportti: Adivi Sesh kertoo G2:n kuvausten päättyneen ja nostaa esiin Dhurandharin</title>
 <description>Adivi Sesh kertoi India Todayn Telangana Roundtable -haastattelussa, että Goodachari 2 eli G2 on kuvattu kuudessa maassa ja siirtynyt jälkituotantoon. Elokuvalle on ilmoitettu ensi-iltapäiväksi 5.2.2027. Sesh kehui myös Dhurandharia ja kritisoi intialaisen elokuvan jakamista jäykkiin kieli- ja aluelokeroihin.</description>
 <content:encoded>
 &lt;p&gt;Telugunäyttelijä ja käsikirjoittaja Adivi Sesh puhui intialaisen elokuvan monimuotoisuudesta India Todayn Telangana Roundtable -tilaisuudessa. The Times of India julkaisi keskustelusta raportin 21. joulukuuta. Sesh nosti esiin sekä eri kielialueiden elokuvien tyylillisen vaihtelun että oman tulevan vakoojatrillerinsä &lt;em&gt;Goodachari 2&lt;/em&gt; eli &lt;em&gt;G2&lt;/em&gt; tuotantotilanteen.&lt;/p&gt;
@@ -463,7 +463,7 @@
 &lt;p&gt;Raportointijakso: 20.12.2026 klo 08.03.18 – 21.12.2026 klo 06.52.00 Suomen aikaa. Aiempi intialaisten elokuvien RSS-syöte tarkistettiin päällekkäisyyksien varalta.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">f399a384-6e1e-4751-8548-f0196a0d67e9</guid><pubDate>Mon, 21 Dec 2026 06:30:43 +0200</pubDate></item>
 
-<item><title>Intialaisten elokuvien uutiset: Vrushakarman ZEE5-julkaisu ja Dadan ennakkotapahtuma</title>
+<item><category domain="monitor">intialaiset-elokuvat_news-report_intialaiset-elokuvantekijat</category><title>Intialaisten elokuvien uutiset: Vrushakarman ZEE5-julkaisu ja Dadan ennakkotapahtuma</title>
 <description>Naga Chaitanyan Vrushakarma saa vahvistetun ZEE5-ensi-iltapäivän joulupäivälle viiden kielen versiona. Nandamuri Balakrishnanin Dada-elokuvan ennakkotapahtuma järjestetään Hyderabadissa 21. joulukuuta ennen 24. joulukuuta koittavaa teatteriensi-iltaa.</description>
 <content:encoded>
 &lt;p&gt;Tämän lyhyen raportointijakson aikana ei löytynyt uutta, olennaista kehitystä profiilin erityisseurannassa olevien S. S. Rajamoulin, Shankarin, Rajinikanthin, Kamal Haasanin, Chiranjeevin, Ram Charanin, Allu Arjunin, Prabhasin, Kajal Aggarwalin tai Brahmanandamin hankkeissa. Aiemmista raporteista puuttui kuitenkin kaksi tuoretta ja elokuva-alan kannalta hyödyllistä päivitystä, jotka oli julkaistu ennen tämän raportointijakson alkua: &lt;em&gt;Vrushakarman&lt;/em&gt; vahvistettu suoratoistopäivä sekä &lt;em&gt;Dadan&lt;/em&gt; ennakkotapahtuman tarkat tiedot. Ne nostetaan esiin, koska ne jäivät aiemmin julkaistusta RSS-syötteestä pois.&lt;/p&gt;
@@ -484,7 +484,7 @@
 &lt;p&gt;Raportointijakso: 21.12.2026 klo 06.52–07.08 Suomen aikaa. Lisäksi sisällytettiin kaksi aiemmin julkaistua mutta RSS-syötteestä puuttunutta, olennaista päivitystä 20.12.2026. Aiemmat intialaisten elokuvien raportit tarkistettiin päällekkäisyyksien varalta.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">c6205571-8e6e-4f48-b7e2-7014e07fd476</guid><pubDate>Mon, 21 Dec 2026 07:01:20 +0200</pubDate></item>
 
-<item><title>Intialaisten elokuvien uutiset 22.12.2026: Kingin ennakkomyynti lähestyy 39 miljoonaa, Kaaka viimeistelee kuvauksia</title>
+<item><category domain="monitor">intialaiset-elokuvat_news-report_intialaiset-elokuvantekijat</category><title>Intialaisten elokuvien uutiset 22.12.2026: Kingin ennakkomyynti lähestyy 39 miljoonaa, Kaaka viimeistelee kuvauksia</title>
 <description>Shah Rukh Khanin Kingin ennakkolipunmyynti nousi 22. joulukuuta lähes 39 miljoonaan rupiaan. Chiranjeevin Kaaka on kuvauksiltaan loppusuoralla, Rajinikanth julkaisi Prabhu Devan ja Simranin Kamal Sridevi -elokuvan ensivilkaisun ja Sharwanandin George Krish sai teaserin. Lisäksi Randeep Hooda liittyy Kannada-elokuvaan Paraak, Joju Georgen Paripadi paljasti uuden hahmon ja Athimanoharamin ennakkomyynti ylitti 4,8 miljoonaa rupiaa.</description>
 <content:encoded>
 &lt;h2&gt;Kingin ennakkolipunmyynti nousi lähes 39 miljoonaan rupiaan&lt;/h2&gt;
@@ -542,7 +542,7 @@
 &lt;p&gt;Aiempi RSS-syöte tarkistettiin ennen raportin koostamista. Kingin traileri, Kaakan aiempi tuotantotiedote, Athimanoharamin ikäraja ja julkaisuaikataulu, RC17:n Mamitha Baiju -uutinen sekä Dadan ennakkotapahtuma oli jo raportoitu. Tässä raportissa käsitellään vain uusia kehitysvaiheita: ennakkomyynnin tuoreita lukuja, Kaakan viimeistelyä, uusia teasereita ja trailereita, Paraakin uutta näyttelijäkiinnitystä sekä Paripadin hahmojulkistusta.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">4c50d235-73a6-45c1-9dc1-174276ce8071</guid><pubDate>Tue, 22 Dec 2026 13:48:06 +0200</pubDate></item>
 
-<item><title>Intialaisten elokuvien raportti: Dada-julkaisutraileri, Chiranjeevin kommentit, Dhurandhar-kohu ja uusia suoratoisto- ja tuotantouutisia</title>
+<item><category domain="monitor">intialaiset-elokuvat_news-report_intialaiset-elokuvantekijat</category><title>Intialaisten elokuvien raportti: Dada-julkaisutraileri, Chiranjeevin kommentit, Dhurandhar-kohu ja uusia suoratoisto- ja tuotantouutisia</title>
 <description>Aiemmista raporteista puuttuneita kehityksiä: Dadan uusi julkaisutraileri ja Kajal Aggarwalin rooli, Chiranjeevin kepeä eläköitymiskommentti, Naseeruddin Shahin Dhurandhar-lausunto, Maatrubhumin oikeuskiista, Shane Nigamin Playback-projekti ja Hail Maryn Netflix-julkaisu. Lisäksi Kingin kansainvälisestä ennakkomyynnistä löytyi kotimaan luvuista erillisiä arvioita.</description>
 <content:encoded>
 &lt;p&gt;Raportointijakso oli lyhyt: 22.12.2026 klo 13.47.18–14.34.25 Suomen aikaa. Tämän rajatun jakson aikana ei löytynyt selvästi uutta, laajasti vahvistettua uutista. Hakukierroksilla löytyi kuitenkin useita 21.–22. joulukuuta julkaistuja, aiemmista Aiheseuraimen intialaisten elokuvien raporteista puuttuneita kehityksiä. Ne on sisällytetty tähän raporttiin päivämäärineen ja lähteineen, jotta merkittävät uutiset eivät jää kokonaan käsittelemättä.&lt;/p&gt;
@@ -588,7 +588,7 @@
 &lt;p&gt;Raportointijakson jälkeen julkaistuja uusia uutisia ei voitu vielä todentaa tämän suorituksen aikana. Raportin valikoima painottuu siksi jaksoa edeltäneisiin mutta aiemmista raporteista puuttuneisiin 21.–22. joulukuuta uutisoituihin kehityksiin.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">1b72b580-90e8-4ea3-8d69-5f4239b5ffe9</guid><pubDate>Tue, 22 Dec 2026 14:40:26 +0200</pubDate></item>
 
-<item><title>Intialainen elokuva: Kamal Haasan ja Chiranjeevi keskustelevat Marudhanayagamista, Prabhasin Spirit-roolimuutos herättää huomiota</title>
+<item><category domain="monitor">intialaiset-elokuvat_news-report_intialaiset-elokuvantekijat</category><title>Intialainen elokuva: Kamal Haasan ja Chiranjeevi keskustelevat Marudhanayagamista, Prabhasin Spirit-roolimuutos herättää huomiota</title>
 <description>Netflix julkaisi uuden Chiranjeevi’s Megaverse -jakson ennakkovideon, jossa Kamal Haasan ja Chiranjeevi muistelevat yhteistyötään ja keskustelevat keskeneräisestä Marudhanayagam-elokuvasta. Lisäksi Prabhasin tuore ulkonäkö herätti huomiota Spirit-elokuvan valmistelujen yhteydessä, mutta painonpudotusta koskeva tieto perustuu aiempiin kommentteihin eikä uuteen tuotantoyhtiön vahvistukseen.</description>
 <content:encoded>
 &lt;h2&gt;Kamal Haasan ja Chiranjeevi keskustelevat Marudhanayagamista Megaversen uudessa ennakkovideossa&lt;/h2&gt;
@@ -611,7 +611,7 @@
 &lt;p&gt;Raportointijakso: 22.12.2026 klo 14.34.25 – 23.12.2026 klo 06.51.52 Suomen aikaa. Aiempi intialaisen elokuvan RSS-syöte tarkistettiin uutisten otsikoiden, tiivistelmien ja sisältöjen tasolla. Megaversen toisen jakson vieras oli jo aiemmin vahvistettu, mutta uusi ennakkovideo ja siinä käsitelty Marudhanayagam-keskustelu eivät olleet aiemmissa julkaisuissa. Prabhasin aiempi 86 kilogramman tavoite ei ole uusi; raporttiin sisällytettiin vain uusi valokuvien herättämä huomio ja aiemman tavoitteen tämänhetkinen mediakäsittely. Ennen jakson alkua julkaistut uutiset jätettiin pois.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">1fcf04f0-501d-4433-a3f1-7cbe9cb6cf37</guid><pubDate>Wed, 23 Dec 2026 06:52:32 +0200</pubDate></item>
 
-<item><title>Intialaisen elokuvan uutiset: Ram Charanin RC17 viivästyy, Sitaare Zameen Par saa Japanin ensi-illan</title>
+<item><category domain="monitor">intialaiset-elokuvat_news-report_intialaiset-elokuvantekijat</category><title>Intialaisen elokuvan uutiset: Ram Charanin RC17 viivästyy, Sitaare Zameen Par saa Japanin ensi-illan</title>
 <description>Raportissa käsitellään Ram Charanin RC17-hankkeen uutta aikatauluraporttia, Chiranjeevin Kaaka-elokuvan laulukohtauksen valmistumista, Aamir Khanin Sitaare Zameen Par -elokuvan Japanin-levitystä sekä joulun alueellisia elokuvajulkaisuja ja vuoden 2026 lipputulokehitystä.</description>
 <content:encoded>
 &lt;h2&gt;Ram Charanin RC17-kuvausten kerrotaan siirtyvän maaliskuuhun 2027&lt;/h2&gt;
@@ -661,11 +661,11 @@
 &lt;p&gt;Raportointijakso: 23.12.2026 klo 06.51.52–19.58.54 Suomen aikaa. Jakson päättymisen jälkeen julkaistuja uutisia ei sisällytetty tähän raporttiin.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">9dca4148-fb19-45c8-802a-91649f785763</guid><pubDate>Wed, 23 Dec 2026 19:59:59 +0200</pubDate></item>
 
-<item><title>Intialaisen elokuvan uutiset: Beparwah-juliste, Kottayam Belt ja Kingin ennakkomyynti</title>
+<item><category domain="monitor">intialaiset-elokuvat_news-report_intialaiset-elokuvantekijat</category><title>Intialaisen elokuvan uutiset: Beparwah-juliste, Kottayam Belt ja Kingin ennakkomyynti</title>
 <description>Uusia julisteita, tuotantotietoja ja Kingin kasvava ennakkomyynti.</description>
 <content:encoded>&lt;h2&gt;Beparwah sai Ahaan Pandayn ensimmäisen hahmojulisteen&lt;/h2&gt;&lt;p&gt;Yash Raj Films julkaisi 23. joulukuuta Ahaan Pandayn syntymäpäivänä ensimmäisen yksin hänet esittävän hahmojulisteen romanttisesta toimintaelokuvasta Beparwah. Ali Abbas Zafarin ohjaaman elokuvan toisena pääosanesittäjänä on Sharvari. Maailmanlaajuiseksi teatteripäiväksi ilmoitetaan edelleen 26.3.2027. Juliste on uusi markkinointivaihe, ei uusi julkaisupäivä.&lt;/p&gt;&lt;p&gt;Lähteet: &lt;a href="https://www.yashrajfilms.com/news/detail"&gt;Yash Raj Films: uutiset&lt;/a&gt;; &lt;a href="https://timesofindia.indiatimes.com/entertainment/hindi/bollywood/news/beparwah-poster-ahaan-pandays-intense-first-character-look-gets-revealed-on-his-birthday-film-yo-hit-screens-on-march-26-2027/articleshow/136971641.cms"&gt;The Times of India&lt;/a&gt;.&lt;/p&gt;&lt;h2&gt;Kottayam Belt esittelee neljän veljeksen perhejännärin&lt;/h2&gt;&lt;p&gt;Malayalam-elokuvasta Kottayam Belt on julkaistu ensijuliste. Asif Alin ja ohjaaja Jis Joyn kuudes yhteistyö poikkeaa heidän aiemmista hyvän mielen elokuvistaan: tarinan keskiössä ovat neljän veljeksen ristiriidat ja valtakamppailut. Mukana on muun muassa Shine Tom Chacko. Käsikirjoittaja on Suresh Gopalan ja säveltäjä Govind Vasantha. Julkaisupäivää ei lähteessä vahvisteta.&lt;/p&gt;&lt;p&gt;Lähteet: &lt;a href="https://timesofindia.indiatimes.com/entertainment/malayalam/movies/news/kottayam-belt-first-look-poster-out-asif-ali-shine-tom-chacko-and-jis-joy-film-explores-realistic-story-of-four-brothers-govind-vasantha-composes-music/articleshow/136936376.cms"&gt;The Times of India: Kottayam Belt&lt;/a&gt;.&lt;/p&gt;&lt;h2&gt;A. R. Rahman kertoo Moonwalkin äänimaailmasta&lt;/h2&gt;&lt;p&gt;A. R. Rahman kertoi hankkineensa vanhan Harrison-miksauspöydän Moonwalk-elokuvan musiikkia varten. Hän liitti valinnan Michael Jacksonin levytyksissä käytetyn laitesarjan ominaissointiin. Manoj Nirmala Sreedharanin tamilinkielisessä musiikkikomediassa Rahman myös näyttelee elokuvaohjaajaa. Prabhu Devan tähdittämän elokuvan teatterijulkaisuksi ilmoitetaan 24. joulukuuta.&lt;/p&gt;&lt;p&gt;Lähteet: &lt;a href="https://timesofindia.indiatimes.com/entertainment/tamil/movies/news/a-r-rahman-acquires-michael-jackson-era-harrison-mixing-console-for-moonwalk-the-eqs-and-the-distinct-quality-of-sound-that-console-delivers-are-special/articleshow/136973963.cms"&gt;The Times of India: Rahman ja Moonwalk&lt;/a&gt;.&lt;/p&gt;&lt;h2&gt;Kingin ennakkomyynti kasvoi ennen ensi-iltaa&lt;/h2&gt;&lt;p&gt;Shah Rukh Khanin Kingin ennakkomyynti oli Financial Expressin välittämän seuranta-arvion mukaan noin 70 crore rupiaa Intian ja Yhdysvaltain markkinoilla yhteensä. Intian bruttomyynti oli 56,08 crore ja Yhdysvaltain avauspäivän ennakkomyynti 683 400 dollaria. Luvut ovat päivittyviä arvioita eivätkä toteutuneita lipputuloja; vertailu aiempaan raporttiin kertoo ennakkomyynnin kasvusta. Elokuvan teatterijulkaisu on 24. joulukuuta.&lt;/p&gt;&lt;p&gt;Lähteet: &lt;a href="https://www.financialexpress.com/life/entertainment-king-jumps-past-rs-70-cr-in-pre-sales-srk-sets-new-us-milestone-amid-dunesday-competition-4417316/"&gt;Financial Express: Kingin ennakkomyynti&lt;/a&gt;.&lt;/p&gt;</content:encoded><guid isPermaLink="false">7a263c6a-497f-4ebb-bbe6-12b9381e4f75</guid><pubDate>Thu, 24 Dec 2026 01:13:07 +0200</pubDate></item>
 
-<item><title>Intialaisen elokuvan uutiset 24.12.2026: Dadan ensireaktiot jakautuvat</title>
+<item><category domain="monitor">intialaiset-elokuvat_news-report_intialaiset-elokuvantekijat</category><title>Intialaisen elokuvan uutiset 24.12.2026: Dadan ensireaktiot jakautuvat</title>
 <description>Balakrishnan tähdittämä teluguelokuva Dada tuli teattereihin 24. joulukuuta. Ensimmäiset yleisöreaktiot ja arvostelut ovat ristiriitaisia: näyttelijän karismaa ja toimintakohtauksia kiitetään, mutta käsikirjoitusta ja etenkin jälkipuoliskon rytmiä arvostellaan.</description>
 <content:encoded>
 &lt;h2&gt;Dadan ensi-illan ensireaktiot ovat ristiriitaisia&lt;/h2&gt;
@@ -677,7 +677,7 @@
 &lt;p&gt;&lt;em&gt;Huomio:&lt;/em&gt; Kyse on ensi-iltapäivän varhaisista arvioista ja katsojien sosiaalisen median kommenteista. Vastaanotto voi muuttua, kun laajempi yleisö ehtii nähdä elokuvan.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">38f1e406-9ca5-43e4-bc74-870df3d4eee5</guid><pubDate>Thu, 24 Dec 2026 07:51:34 +0200</pubDate></item>
 
-<item><title>Intialaisen elokuvan uutiset 24.12.2026: Kingin avaus, Thedalin kuvaukset ja suoratoistojulkaisut</title>
+<item><category domain="monitor">intialaiset-elokuvat_news-report_intialaiset-elokuvantekijat</category><title>Intialaisen elokuvan uutiset 24.12.2026: Kingin avaus, Thedalin kuvaukset ja suoratoistojulkaisut</title>
 <description>Kingin ensi-iltapäivän alustavat lipputulot kasvoivat päivän mittaan, tamilielokuva Thedal aloitti kuvaukset ja useita intialaisia elokuvia tuli suoratoistopalveluihin.</description>
 <content:encoded>
 &lt;p&gt;Raportointijaksolla intialaisen elokuvan selkeimmät uudet kehitykset olivat Shah Rukh Khanin &lt;em&gt;King&lt;/em&gt;-elokuvan ensi-iltapäivän lipputulot, uuden tamilielokuvan &lt;em&gt;Thedal&lt;/em&gt; kuvausten käynnistyminen sekä useiden intialaisten elokuvien siirtyminen suoratoistopalveluihin. Alueellisia kielialueita tarkasteltiin erikseen; aiemmin raportoidut &lt;em&gt;Dada&lt;/em&gt;-elokuvan ensi-iltapäivän ensireaktiot jätettiin pois päällekkäisyytenä.&lt;/p&gt;
@@ -710,7 +710,7 @@
 &lt;p&gt;Raportointijakso: 24.12.2026 klo 07.49.58–16.00.23 Suomen aikaa. Hakukierroksissa tarkistettiin yleinen uutisvirta, keskeiset henkilöhaut, hindi-, telugu-, tamil-, malajalam-, kannada- ja bengalilähteet, suoratoistojulkaisut sekä löydösten alkuperä ja aiempi RSS-raportointi. Lipputulotiedot ovat keskeneräisiä seurantapalveluiden arvioita, eikä lopullisia avauspäivän lukuja ollut vielä saatavilla raportin päättyessä.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">178caac7-8ef8-41cc-b947-c36f250ecc51</guid><pubDate>Thu, 24 Dec 2026 16:01:33 +0200</pubDate></item>
 
-<item><title>Intialaisen elokuvan uutiset 25.12.2026: Kingin joulupäivän ennakkomyynti ja vahvat avaukset</title>
+<item><category domain="monitor">intialaiset-elokuvat_news-report_intialaiset-elokuvantekijat</category><title>Intialaisen elokuvan uutiset 25.12.2026: Kingin joulupäivän ennakkomyynti ja vahvat avaukset</title>
 <description>Kingin avaus nousi arviolta lähes 100 crore rupiaan maailmanlaajuisesti, Athimanoharam sai vahvan Malayalam-avauksen ja Mammoottyn Mela-teaser julkaistiin.</description>
 <content:encoded>&lt;p&gt;Joulupäivän uutisvirrassa korostuvat jouluaaton suurten ensi-iltojen ensimmäiset lipputulot sekä uusien julkaisujen jatkokehitys. Shah Rukh Khanin &lt;em&gt;King&lt;/em&gt; nousi arviolta lähes 100 crore rupian maailmanlaajuiseen avauskertymään ja sen joulupäivän ennakkolipunmyynti ylitti 22 crore rupiaa. Mohanlalin &lt;em&gt;Athimanoharam&lt;/em&gt; sai vahvan malajalamilaisen avauksen. Lisäksi Mammoottyn &lt;em&gt;Mela&lt;/em&gt;-elokuvan teaser julkaistiin joulupäivän alkaessa.&lt;/p&gt;
 &lt;h2&gt;Kingin avaus lähestyi 100 crore rupiaa maailmanlaajuisesti&lt;/h2&gt;
@@ -731,7 +731,7 @@
 &lt;h2&gt;Raportointijakso ja tiedonhaun rajaus&lt;/h2&gt;
 &lt;p&gt;Raportointijakso: 24.12.2026 klo 16.00.23 – 25.12.2026 klo 07.01.10 Suomen aikaa. Haku kattoi yleisen uutisvirran, Bollywoodin ja alueellisten kielialueiden julkaisut, joulun teatteri- ja suoratoistouutiset sekä erityisseurattujen henkilöiden nimihakujen tarkistuksen. Lipputulot ja näytösasteet ovat alan seurantapalveluiden arvioita, eivät virallisia tilinpäätöksiä; keskeneräiset toisen päivän luvut on merkitty sellaisiksi.&lt;/p&gt;</content:encoded><category domain="profile">intialaiset-elokuvantekijat</category><guid isPermaLink="false">6c40d4d3-4e31-49a4-a878-52ef38a04917</guid><pubDate>Fri, 25 Dec 2026 07:02:07 +0200</pubDate></item>
 
-<item><title>Intialaisen elokuvan uutiset 25.12.2026: joulupäivän suoratoistojulkaisut ja Dadan päivitetyt lipputulot</title>
+<item><category domain="monitor">intialaiset-elokuvat_news-report_intialaiset-elokuvantekijat</category><title>Intialaisen elokuvan uutiset 25.12.2026: joulupäivän suoratoistojulkaisut ja Dadan päivitetyt lipputulot</title>
 <description>Kajal Aggarwalin Vishakha saapuu JioHotstariin, useita Malayalam-elokuvia julkaistaan suoratoistossa ja Dadan avauspäivän maailmanlaajuinen lipputuloarvio nousi aiemmin raportoitua korkeammaksi. Lisäksi Dadan joulupäivän toisen päivän seuranta näyttää toistaiseksi selvästi hitaampaa kertymää.</description>
 <content:encoded>&lt;h2&gt;Kajal Aggarwalin Vishakha aloittaa JioHotstarissa joulupäivänä&lt;/h2&gt;
 &lt;p&gt;Kajal Aggarwalin tähdittämä telugunkielinen rikosdraamasarja &lt;em&gt;Vishakha&lt;/em&gt; on ajoitettu JioHotstarin joulupäivän julkaisuksi 25. joulukuuta. JioHotstar Telugu vahvisti virallisella kanavallaan 24. joulukuuta, että sarjan suoratoisto alkaa seuraavana päivänä. Tarkkaa kellonaikaa palvelu ei ilmoittanut, joten julkaisuajankohdan toteutunutta minuuttia ei voi vahvistaa tämän raportin perusteella.&lt;/p&gt;

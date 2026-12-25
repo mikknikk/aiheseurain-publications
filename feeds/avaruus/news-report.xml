@@ -6,7 +6,7 @@
     <description>Aiheseuraimen avaruusuutisraporttien RSS-syöte</description>
     <language>fi</language>
   
-<item><title>Avaruusraportti: Merkuriuksen kaksi luotainta, Gaia ja uudet kosmiset löydöt</title>
+<item><category domain="monitor">avaruus_news-report</category><title>Avaruusraportti: Merkuriuksen kaksi luotainta, Gaia ja uudet kosmiset löydöt</title>
 <description>Joulukuun 1.–13. päivän tärkeimmät avaruusuutiset: BepiColombon luotainten erottaminen Merkuriuksella, Gaian uusi datajulkaisu, Roman-teleskoopin ensikuvat, mustien aukkojen pari sekä Heran ja IMAPin tulokset.</description>
 <content:encoded>&lt;p&gt;Joulukuun ensimmäinen puolisko toi merkittäviä tuloksia aurinkokunnan tutkimukseen ja kosmologiaan. BepiColombo sai kaksi erillistä luotainta Merkuriuksen kiertoradalle, Gaia julkaisi valtavan uuden tähtiluettelodatan ja Roman-avaruusteleskoopin ensimmäiset kuvat esiteltiin. Lisäksi tutkijat vahvistivat poikkeuksellisen läheisen supermassiivisten mustien aukkojen parin varhaisessa maailmankaikkeudessa.&lt;/p&gt;
 &lt;h2&gt;Merkuriuksen tutkimus siirtyi uuteen vaiheeseen&lt;/h2&gt;
@@ -41,7 +41,7 @@
 &lt;p&gt;Joulukuun alun CHORUS-maanhavainnointisatelliittien laukaisuun oli ilmoitettu mukaan suomalaisen ICEYEn SAR-satelliitteja. Tarkastetusta aineistosta ei kuitenkaan saatu tässä ajossa riittävää ensisijaista vahvistusta yksittäisten suomalaissatelliittien onnistuneesta käyttöönotosta, joten niiden tilaa ei esitetä varmistettuna uutisena. Suomen avaruusalan yritysten ja tutkimuksen osalta haussa ei löytynyt muuta yhtä merkittävää, uutta ja lähteistettyä kehitystä raportointijaksolta.&lt;/p&gt;
 &lt;p&gt;Lähteiden kattavuus painottui NASAn, ESAn, Chandran ja suomalaisen Tähdet ja avaruus -lehden tuoreisiin julkaisuihin. Kaikkien maiden kansallisia avaruusohjelmia ja kaupallisia laukaisuja ei ollut mahdollista käydä läpi kattavasti tässä raportissa.&lt;/p&gt;</content:encoded><guid isPermaLink="false">6b06552f-cf00-4d99-b2a3-0a97098b8c18</guid><pubDate>Sun, 13 Dec 2026 23:43:46 +0200</pubDate></item>
 
-<item><title>Avaruusraportti: Rocket Labin satelliittisopimus, uudet laukaisut ja tutkimuslöydöt</title>
+<item><category domain="monitor">avaruus_news-report</category><title>Avaruusraportti: Rocket Labin satelliittisopimus, uudet laukaisut ja tutkimuslöydöt</title>
 <description>Joulukuun 13.–14. päivän avaruusraportti kokoaa Rocket Labin ja Viasatin 160 satelliitin sopimuksen, Electron-laukaisun, SpaceX:n USSF-321-lennon ja Starshipin Florida-valmistelut. Mukana ovat myös edellisessä raportissa käsittelemättä jääneet merkittävät NASA- ja Eurooppa-uutiset.</description>
 <content:encoded>
 &lt;p&gt;Raportointijakson näkyvimmät kehitykset liittyivät kaupallisten satelliittijärjestelmien rakentamiseen ja laukaisutoimintaan. Rocket Lab sai suuren sopimuksen Viasatin Equatys-verkkoon ja vei samalla uuden maanhavainnointisatelliitin kiertoradalle. SpaceX puolestaan laukaisi Yhdysvaltain avaruusvoimille uuden valvontasatelliittitehtävän ja siirsi ensimmäisen Floridan laukaisupaikalle tarkoitetun Starship-tehostimen Kennedy Space Centeriin.&lt;/p&gt;
@@ -101,7 +101,7 @@
 &lt;p&gt;Seuraavassa seurannassa keskeisiä tarkistuspisteitä ovat Equatysin lopullisten toimitussopimusten ja aikataulun täsmentyminen, IRIS2:n laukaisupalvelusopimusten valmistuminen, Starshipin Floridan testien eteneminen sekä Voyager 1:n tiedemittausten palautuminen.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">3c28ee9a-ca5b-4f77-8252-0e7c2d4bf941</guid><pubDate>Mon, 14 Dec 2026 22:50:06 +0200</pubDate></item>
 
-<item><title>Avaruusraportti: tekoäly löytää TESS TNO-2 -ehdokkaan ja Callisto viivästyy</title>
+<item><category domain="monitor">avaruus_news-report</category><title>Avaruusraportti: tekoäly löytää TESS TNO-2 -ehdokkaan ja Callisto viivästyy</title>
 <description>Raportointijakson avaruusuutiset: tekoälyavusteinen transneptunisen kappaleen tunnistus, Callisto-rakettidemostraattorin aikataulumuutos ja ESA:n käynnissä oleva ministerikokous.</description>
 <content:encoded>&lt;p&gt;Raportointijaksolla nousi esiin kaksi avaruusalan kehitystä: tekoälyn hyödyntäminen arkistoidun teleskooppiaineiston seulonnassa johti uuden transneptunisen kappaleen ehdokkaan tunnistamiseen, ja kansainvälisen Callisto-hankkeen uudelleenkäytettävän rakettidemostraattorin ensilento siirtyy vuoteen 2028. Lisäksi ESA:n ministerikokous kokoontuu tänään määrittelemään Euroopan avaruustutkimuksen suuntaa; kokouksen päätöksiä ei ollut vielä saatavilla raportin katkaisuhetkellä.&lt;/p&gt;
 &lt;h2&gt;Tekoäly auttoi tunnistamaan uuden transneptunisen kappaleen ehdokkaan&lt;/h2&gt;
@@ -119,7 +119,7 @@
 &lt;h2&gt;Raportoinnin rajaus&lt;/h2&gt;
 &lt;p&gt;Raportti kattaa 14.12.2026 klo 22.49.11–15.12.2026 klo 14.15 Suomen aikaa. Tiedonhaku painottui kansainvälisiin avaruusalan uutislähteisiin sekä ESA:n, JAXA:n ja NASAn julkisiin tietoihin. Lyhyen raportointijakson aikana ei löytynyt riittävästi varmennettua uutta tietoa kaikilta aiheen osa-alueilta; tämä raportti nostaa esiin löydetyt olennaiset asiat eikä väitä kattavansa kaikkia avaruusalan tapahtumia.&lt;/p&gt;</content:encoded><guid isPermaLink="false">c1664a61-1fc4-4dfb-9cd5-c28b8574234c</guid><pubDate>Tue, 15 Dec 2026 14:17:24 +0200</pubDate></item>
 
-<item><title>Avaruuskatsaus 15.12.2026: ESA:n päätös, Bennun kemia ja uudet avaruuslaitteiden saavutukset</title>
+<item><category domain="monitor">avaruus_news-report</category><title>Avaruuskatsaus 15.12.2026: ESA:n päätös, Bennun kemia ja uudet avaruuslaitteiden saavutukset</title>
 <description>ESA päätti 260 miljoonan euron valmistelurahoituksesta Euroopan miehitetylle avaruuskyvylle. Lisäksi Bennun näytteistä löytyi ATP:n rakennusosia, IMAP kartoitti heliosfäärin uusia rakenteita, Chandra havaitsi poikkeuksellisen mustien aukkojen parin ja avaruusteollisuudessa tehtiin merkittäviä sopimuksia.</description>
 <content:encoded>
 
@@ -177,7 +177,7 @@
 
 </content:encoded><guid isPermaLink="false">d27c3c05-00e7-465a-91e7-296be80da81a</guid><pubDate>Tue, 15 Dec 2026 23:49:51 +0200</pubDate></item>
 
-<item><title>Avaruusraportti 16.12.2026: SpaceX:n Starbase-testialueella pieni tulipalo</title>
+<item><category domain="monitor">avaruus_news-report</category><title>Avaruusraportti 16.12.2026: SpaceX:n Starbase-testialueella pieni tulipalo</title>
 <description>SpaceX vahvisti pienen tulipalon Starbasen Massey-testialueella. Yhtiön mukaan palo ei liittynyt Starship-alukseen eikä käynnissä olleeseen testiin; henkilövahinkoja tai vaaraa yleisölle ei aiheutunut.</description>
 <content:encoded>
 &lt;h2&gt;SpaceX raportoi pienestä tulipalosta Starbasen testialueella&lt;/h2&gt;
@@ -194,7 +194,7 @@
 &lt;p&gt;Raportointijakso: 15.12.2026 klo 23.48.19 – 16.12.2026 klo 07.07 Suomen aikaa. Tiedonhaku kattoi avaruusjärjestöjen tiedotteet, avaruusalan uutislähteet ja ajankohtaiset laukaisutiedot. Kinetica 1 -lennon lopputulosta ei voitu vahvistaa raportin katkaisuhetkellä.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">8539cb62-fa02-4398-94b6-304cc320e9c0</guid><pubDate>Wed, 16 Dec 2026 06:56:23 +0200</pubDate></item>
 
-<item><title>Avaruusraportti 17.12.2026: kolme eksokuukandidaattia, varhaisen galaksin lähes alkukantainen kaasu ja Maan valtamerten heijaste</title>
+<item><category domain="monitor">avaruus_news-report</category><title>Avaruusraportti 17.12.2026: kolme eksokuukandidaattia, varhaisen galaksin lähes alkukantainen kaasu ja Maan valtamerten heijaste</title>
 <description>Nature julkaisi uusia tuloksia mahdollisista eksokuista ja varhaisen maailmankaikkeuden kemiallisesti puhtaasta galaksista. NASA:n OSIRIS-APEX havaitsi Maan valtamerten heijasteen eksoplaneettatutkimusta varten. Lisäksi Kiinan satelliittilaukaisu, Rocket Labin HASTE-lennon epävarma lopputila sekä NASA:n MUSE- ja Crew-13-päivitykset.</description>
 <content:encoded>
 &lt;h2&gt;JWST:n havainnot nostivat esiin kolme mahdollista eksokuuta Orionin sumussa&lt;/h2&gt;
@@ -240,7 +240,7 @@
 &lt;p&gt;Varsinainen raportointijakso oli 17.12.2026 klo 06.53.14–07.36.26 Suomen aikaa. Jakson lyhyydestä huolimatta raporttiin otettiin mukaan myös 9.–16. joulukuuta julkaistuja olennaisia, aiemmin Uutiset/Avaruus-syötteessä käsittelemättömiä tutkimus- ja tehtäväpäivityksiä. Aiemmin raportoidut ESA:n eurooppalaisen miehitetyn avaruuslennon ohjelmapäätös, Roman-avaruusteleskoopin ensikuvat, OSIRIS-RExin Bennu-näytteiden aiemmat löydöt ja Starship Flight 16:n aikataulu jätettiin toistamatta. Hubble-teleskoopin uusi kuva vuonna 2023 havaitusta supernovasta jätettiin pois, koska se ei tuonut uutta tutkimustulosta. USSF-491-lennon lopputulosta ei raportoitu, koska vahvistettua laukaisutietoa ei ollut saatavilla.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">de4e383b-a102-4bd0-8a50-1390ab8c2e23</guid><pubDate>Thu, 17 Dec 2026 07:38:05 +0200</pubDate></item>
 
-<item><title>Avaruusraportti 17.12.2026: SpaceX laukaisi salaisen USSF-491-tehtävän kiertoradalle</title>
+<item><category domain="monitor">avaruus_news-report</category><title>Avaruusraportti 17.12.2026: SpaceX laukaisi salaisen USSF-491-tehtävän kiertoradalle</title>
 <description>SpaceX:n Falcon 9 nousi Vandenbergistä 17. joulukuuta ja vei Yhdysvaltain avaruusvoimien luokitellun USSF-491-tehtävän matalalle Maan kiertoradalle. Ensimmäinen vaihe palasi onnistuneesti droneshipille. Hyötykuorman tarkkaa sisältöä ei ole julkistettu.</description>
 <content:encoded>
 &lt;h2&gt;SpaceX laukaisi USSF-491-tehtävän Vandenbergistä&lt;/h2&gt;
@@ -255,7 +255,7 @@
 &lt;/ul&gt;
 </content:encoded><guid isPermaLink="false">0d571979-1030-48aa-abaa-8f84e00fae1a</guid><pubDate>Thu, 17 Dec 2026 15:50:47 +0200</pubDate></item>
 
-<item><title>Avaruusraportti 18.12.2026: ESA:n uusi strateginen suunta ja Metop-SG-B1:n Ariane 6 -lento</title>
+<item><category domain="monitor">avaruus_news-report</category><title>Avaruusraportti 18.12.2026: ESA:n uusi strateginen suunta ja Metop-SG-B1:n Ariane 6 -lento</title>
 <description>ESA:n 353. neuvoston kokous vahvisti Euroopan avaruustoiminnan suuntaa: vuoden 2027 budjetiksi hyväksyttiin 7,9 miljardia euroa, ja Varsovaan valmistellaan uutta turvallisuus- ja kriisinkestävyyteen keskittyvää keskusta. Lisäksi Ariane 6:n VA272-lento Metop-SG-B1-sääsatelliitilla oli määrä toteuttaa Suomen aikaa aamuyöllä 18. joulukuuta; raportin katkaisuhetkellä laukaisun toteutumisesta ei ollut käytettävissä vahvistettua jälkiraporttia.</description>
 <content:encoded>
 &lt;h2&gt;ESA vahvisti vuoden 2027 budjetin ja Euroopan avaruustutkimuksen valmistelulinjan&lt;/h2&gt;
@@ -282,7 +282,7 @@
 &lt;/ul&gt;
 </content:encoded><guid isPermaLink="false">26b1a5ff-3e21-449b-8736-7275a4fdf473</guid><pubDate>Fri, 18 Dec 2026 07:07:05 +0200</pubDate></item>
 
-<item><title>Ariane 6:n VA272-lento peruttiin laukaisupäivänä – Metop-SG-B1 odottaa uutta aikataulua</title>
+<item><category domain="monitor">avaruus_news-report</category><title>Ariane 6:n VA272-lento peruttiin laukaisupäivänä – Metop-SG-B1 odottaa uutta aikataulua</title>
 <description>Euroopan Ariane 6:n oli määrä laukaista Metop-SG-B1-sääsatelliitti 18. joulukuuta Suomen aikaa aamuyöllä, mutta lento VA272 keskeytettiin ennen lentoonlähtöä. ESA vahvisti siirron 18. joulukuuta; uutta laukaisupäivää ei ole vielä ilmoitettu. Space.comin mukaan laukaisu keskeytettiin ilmeisen laukaisualueeseen liittyvän ongelman vuoksi, mutta ESA ei ole vahvistanut syytä.</description>
 <content:encoded>
 &lt;h2&gt;VA272 ei noussut suunnitellussa laukaisuikkunassa&lt;/h2&gt;
@@ -299,7 +299,7 @@
 &lt;p&gt;&lt;em&gt;Rajaus:&lt;/em&gt; Tämä on päivitys Aiheseuraimen edelliseen avaruusraporttiin, jossa VA272:n laukaisu oli vielä suunniteltu ja toteutumisesta odotettiin vahvistusta. Uutinen käsittelee nyt vahvistettua aikataulumuutosta eikä toista ESA:n 16.–17. joulukuuta pidetyn neuvoston kokouksen päätöksiä, jotka julkaistiin jo aiemmassa raportissa. Raportointijakso: 18.12.2026 klo 07.10.00–07.38.25 Suomen aikaa.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">2317083d-7117-4457-aaae-790f30d628d5</guid><pubDate>Fri, 18 Dec 2026 07:38:56 +0200</pubDate></item>
 
-<item><title>Webb löysi vahvaa näyttöä maailmankaikkeuden ensimmäisistä tähdistä – Kiina laukaisi Yaogan 50-05 -satelliitin</title>
+<item><category domain="monitor">avaruus_news-report</category><title>Webb löysi vahvaa näyttöä maailmankaikkeuden ensimmäisistä tähdistä – Kiina laukaisi Yaogan 50-05 -satelliitin</title>
 <description>James Webb -avaruusteleskoopin havainnot muinaisesta Hebe-galaksista tukevat ensimmäistä kertaa vahvasti Population III -tähtien olemassaoloa. Lisäksi Kiina laukaisi Yaogan 50-05 -satelliitin, NASA testasi kvanttiviestintää lentokoneen ja maa-aseman välillä ja LOXSAT-valmistelu eteni kohti joulukuun laukaisua.</description>
 <content:encoded>
 &lt;h2&gt;Webb-havainnot Hebe-galaksista tukevat ensimmäisten tähtien olemassaoloa&lt;/h2&gt;
@@ -329,7 +329,7 @@
 &lt;p&gt;Raportointijakso: 18.12.2026 klo 07.38.25 – 19.12.2026 klo 06.55 Suomen aikaa.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">b7b31e0f-6bb3-4385-945f-a960e9d2318e</guid><pubDate>Sat, 19 Dec 2026 06:41:55 +0200</pubDate></item>
 
-<item><title>Avaruusraportti: SLIMin mahdollinen vaippakivi, uudet planeetta- ja mustan aukon ehdokkaat sekä Heran lähikuvat</title>
+<item><category domain="monitor">avaruus_news-report</category><title>Avaruusraportti: SLIMin mahdollinen vaippakivi, uudet planeetta- ja mustan aukon ehdokkaat sekä Heran lähikuvat</title>
 <description>Japanin SLIM-luotaimen kuvaama oliviinirikas kivi antaa vahvaa näyttöä Kuun vaipan materiaalista. Lisäksi Keckin arkistosta tunnistettiin viisi planeettaa, Gaia DR4 -aineistosta kuusi uutta mustan aukon ehdokasta, ja ESA:n Hera siirtyi asteroidien lähitutkimukseen. Raportissa myös varhaisen galaksin kaasuarvoitus, Vastin ehdotus NASA:lle ja NOAA:n heikko G1-avaruussäävaroitus.</description>
 <content:encoded>
 &lt;p&gt;&lt;strong&gt;Raportin rajaus:&lt;/strong&gt; Tehtävän raportointijakso alkoi 19.12.2026 klo 06.55 Suomen aikaa. Koska aiemmissa Aiheseuraimen julkaisuissa ei ollut käsitelty useita joulukuun 10.–18. päivänä julkaistuja olennaisia tutkimus- ja ohjelmauutisia, ne sisällytetään nyt uutena, aiemmin raportoimattomana tietona. Edellisen RSS-julkaisun sisältö tarkistettiin päällekkäisyyksien varalta; esimerkiksi Kiinan Yaogan 50-05 -laukaisu oli jo käsitelty 19.12. klo 06.41 julkaistussa raportissa, joten sitä ei toisteta.&lt;/p&gt;
@@ -373,7 +373,7 @@
 &lt;p&gt;Raportointijakso: 19.12.2026 klo 06.55.00–07.16.44 Suomen aikaa. Aiemmasta syötteestä tarkistettiin mahdolliset päällekkäisyydet. Kiinan Yaogan 50-05 -satelliitin 18. joulukuuta tapahtunut laukaisu ja 18. joulukuuta vahvistettu Ariane 6:n Metop-SG-B1-lennon siirto oli jo käsitelty edellisissä julkaisuissa. NOAA:n G1-varoitus on uusi seurantaohje, mutta sen matala voimakkuus ja epävarma ajoitus on huomioitu. Amazon Leo -satelliittien ja Starlinkin myöhemmät 19. joulukuuta laukaisut olivat raportin katkaisuhetkellä vasta suunniteltuja, joten niitä ei esitetä toteutuneina tapahtumina.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">0899bad4-42b2-4d37-ab53-8a5db1da4df9</guid><pubDate>Sat, 19 Dec 2026 07:17:58 +0200</pubDate></item>
 
-<item><title>SpaceX laukaisi 24 Amazon Leo -satelliittia kiertoradalle</title>
+<item><category domain="monitor">avaruus_news-report</category><title>SpaceX laukaisi 24 Amazon Leo -satelliittia kiertoradalle</title>
 <description>SpaceX:n Falcon 9 vei 19. joulukuuta onnistuneesti 24 Amazon Leo -laajakaistasatelliittia matalalle Maan kiertoradalle. Laukaisu kasvatti Amazonin verkoston yli 450 kiertoradalla olevaan satelliittiin ja oli neljäs Amazonin SpaceX:ltä tilaamasta 13 Falcon 9 -lennosta.</description>
 <content:encoded>
 &lt;h2&gt;Falcon 9 vei 24 Amazon Leo -satelliittia kiertoradalle&lt;/h2&gt;
@@ -389,7 +389,7 @@
 &lt;p&gt;Raportointijakso: 19.12.2026 klo 07.16.44–20.12.2026 klo 07.03.00 Suomen aikaa.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">6597be67-d599-4bee-b0f9-1b00e61db616</guid><pubDate>Sun, 20 Dec 2026 06:55:12 +0200</pubDate></item>
 
-<item><title>Avaruusraportti: Starshipin laukaisu keskeytyi, Kiina testasi uudelleenkäytettävää rakettia</title>
+<item><category domain="monitor">avaruus_news-report</category><title>Avaruusraportti: Starshipin laukaisu keskeytyi, Kiina testasi uudelleenkäytettävää rakettia</title>
 <description>Starship Flight 16:n laukaisu keskeytettiin polttoainejärjestelmän vuodon vuoksi, ja uusi yritys siirrettiin maanantaille. Lisäksi Kiinan Galactic Energy testasi Pallas-1-raketin palautustekniikkaa viiden kilometrin pystysuoralla koelennolla.</description>
 <content:encoded>
 &lt;p&gt;Raportointijaksolla avaruustoiminnan näkyvin uutinen oli SpaceX:n Starship Flight 16 -koelennon lykkääntyminen. Lisäksi joulukuun 18. päivänä tehty kiinalaisen Galactic Energyn koelento nousi esiin uutisoinnissa ja tarjoaa vertailukohdan uudelleenkäytettävien kantorakettien kehitykselle. Jälkimmäinen tapahtuma on raportointijaksoa edeltävä, mutta se jäi aiemmista Aiheseuraimen avaruusraporteista pois.&lt;/p&gt;
@@ -410,7 +410,7 @@
 &lt;p&gt;Raportointijakso: 20.12.2026 klo 07.57.39 – 21.12.2026 klo 06.24.03 Suomen aikaa. Starshipin laukaisuyrityksen keskeytys tapahtui raportointijaksolla. Firebird-6-koe tapahtui 18. joulukuuta, ja se on otettu mukaan aiemmin raportoimatta jääneenä taustatäydennyksenä. Muista raportointijaksolle osuvista avaruusuutisista ei löytynyt tässä tiedonhaussa yhtä vahvasti varmennettua uutta kehitystä, joka olisi ollut syytä lisätä raporttiin. Laukaisuaikatauluissa näkyneet muut lennot jätettiin pois, koska niiden toteutumisesta ei saatu riittävää vahvistusta.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">c58d6ab3-2ccf-4eaa-8bba-1a094300b3e3</guid><pubDate>Mon, 21 Dec 2026 06:25:20 +0200</pubDate></item>
 
-<item><title>Avaruusraportti 22.12.2026: Starshipin tehostin saatiin kiinni, ISS:n jäähdytysjärjestelmässä häiriö</title>
+<item><category domain="monitor">avaruus_news-report</category><title>Avaruusraportti 22.12.2026: Starshipin tehostin saatiin kiinni, ISS:n jäähdytysjärjestelmässä häiriö</title>
 <description>Starship Flight 16 saavutti kiertoradan, palautti Super Heavy -tehostimen laukaisutorniin ja vei 24 Starlink-satelliittia avaruuteen. Lisäksi ISS:n jäähdytyspiiri pysähtyi, Suomeen rahoitettiin Space Sampo -hanke, LOFAR julkaisi tuhansia tarkkoja radiokuvia ja Hera havaitsi satoja lohkareita asteroidien ympärillä. Raportissa myös Galileo-satelliittien uusi signaaligeneraattori, avaruusalan kaupallisia sopimuksia ja muita tutkimusuutisia.</description>
 <content:encoded>
 &lt;h2&gt;Starshipin Flight 16 onnistui osittain – Super Heavy -tehostin saatiin kiinni&lt;/h2&gt;
@@ -483,7 +483,7 @@
 &lt;p&gt;Edellisen RSS-julkaisun raportointijakso päättyi 21.12.2026 klo 06.24.03 ja tämän tehtävän määrityksessä annettu alku on 06.56.30. Näiden väliin jää 32 minuutin ja 27 sekunnin aukko, jota ei ole täydennetty muuttamalla tehtävän antamaa alkuaikaa.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">1e34db0b-1929-42cb-b770-c0f3a80fbba4</guid><pubDate>Tue, 22 Dec 2026 13:27:35 +0200</pubDate></item>
 
-<item><title>Avaruusraportti: Kiinan uusi avaruusasearvio, Kuun tukikohtasopimus ja Vega-C:n viivästyminen</title>
+<item><category domain="monitor">avaruus_news-report</category><title>Avaruusraportti: Kiinan uusi avaruusasearvio, Kuun tukikohtasopimus ja Vega-C:n viivästyminen</title>
 <description>Raportissa käsitellään Kiinan lokakuista kiertoradalta tehtyä torjuntakoetta koskevaa uutta Pentagonin vahvistusta ja avaruusasekilpailun seurauksia, NASAn noin 160 miljoonan dollarin Kuun infrastruktuurihanketta sekä Euroopan Vega-C-lennon siirtymistä Ariane 6:n aikataulumuutoksen vuoksi.</description>
 <content:encoded>
 &lt;p&gt;Raportointijaksolla ei löytynyt laajaa joukkoa uusia avaruustutkimuksen tuloksia. Sen sijaan tiedonhaku nosti esiin kolme merkittävää, aiemmissa Avaruusraporteissa käsittelemätöntä kehitystä: Kiinan kiertoradalta suorittamaa torjuntakoetta koskevan uuden viranomaisvahvistuksen, NASAn Kuun infrastruktuurin hankintapäätöksen sekä Euroopan kantorakettien aikataulumuutoksen.&lt;/p&gt;
@@ -509,7 +509,7 @@
 &lt;p&gt;Raportointijakso: 22.12.2026 klo 13.27.06–14.20.54 Suomen aikaa. Raporttiin sisällytettiin jakson aikana julkaistu Vega-C:n aikataulumuutos sekä aiemmin julkaistut mutta aiemmista Avaruusraporteista puuttuneet merkittävät uutiset, joiden taustat ja lähteet tarkistettiin. Hakukierroksilla käytiin läpi avaruusjärjestöjen tiedotteita, laukaisuaikatauluja, avaruustutkimuksen uutisia sekä kansainvälistä avaruusalan uutisointia. Uusien tutkimustulosten ja muiden raportoitavien tapahtumien tarjonta jäi tällä lyhyellä jaksolla vähäiseksi.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">bb7ce6b6-41e2-4866-b150-9865c59232ae</guid><pubDate>Tue, 22 Dec 2026 14:24:06 +0200</pubDate></item>
 
-<item><title>Avaruusraportti 22.–23.12.2026: Starshipin molemmat vaiheet saatiin kiinni, Romanin koronagrafi ylitti suorituskykytavoitteen</title>
+<item><category domain="monitor">avaruus_news-report</category><title>Avaruusraportti 22.–23.12.2026: Starshipin molemmat vaiheet saatiin kiinni, Romanin koronagrafi ylitti suorituskykytavoitteen</title>
 <description>Starship Flight 16 päättyi ensimmäiseen koko kiertorataluokan kantoraketin molempien vaiheiden palautukseen. NASA suunnittelee ISS:n jäähdytyspumpun vaihtoa avaruuskävelyillä. Ariane 6:n uusi tekninen keskeytys siirsi MetOp-SG-B1:n laukaisun tammikuuhun ja vaikutti myös Vega-C:n aikatauluun. Romanin koronagrafi saavutti yli kymmenmiljoonaisen tähtivalon vaimennuksen. Lisäksi ESA laajensi Heran tehtävää ja NASA sekä JAXA julkaisivat uusia Artemis- ja SDA-aikatauluja.</description>
 <content:encoded>
 &lt;p&gt;Raportointijakso 22.12.2026 klo 14.20.54 – 23.12.2026 klo 06.32.40 Suomen aikaa toi useita merkittäviä muutoksia avaruuslentojen ja -tutkimuksen aikatauluihin. Näkyvin tapahtuma oli SpaceX:n Starship Flight 16:n toinen onnistunut tornipalautus: edellisenä päivänä kiinni otetun Super Heavy -tehostimen lisäksi myös kiertoradalta palannut ylävaihe saatiin kiinni Starbasen laukaisutornin mekaanisilla käsivarsilla. NASA ilmoitti myös suunnitelman ISS:n jäähdytysjärjestelmän korjaamiseksi avaruuskävelyillä. Euroopan Ariane 6:n uusi tekninen keskeytys siirsi MetOp-SG-B1-sääsatelliitin laukaisun jälleen ja johti myös Vega-C-lennon lykkäämiseen. Tieteessä Roman-avaruusteleskoopin koronagrafi saavutti keskeisen suorituskykytavoitteensa.&lt;/p&gt;
@@ -557,7 +557,7 @@
 &lt;p&gt;ESA:n Hera-jatkomissiota, Artemis-laitteiston testiä ja JAXA:n SDA-laukaisua koskevat tiedotteet on päivätty 22. joulukuuta, mutta niiden lähdesivuilla ei ilmoiteta julkaisutarkkaa kellonaikaa. Niiden kuulumista täsmälleen klo 14.20.54 alkaneeseen raportointijaksoon ei siten voi vahvistaa kellonaikatasolla. Ne on sisällytetty, koska ne ovat kyseisen päivän uusia, aiemmissa Aiheseuraimen avaruusjulkaisuissa käsittelemättömiä olennaisia kehityksiä. Kiinan 21. joulukuuta tapahtuneet Long March 8A- ja Kuaizhou 1A -lennot jätettiin tämän raportin ulkopuolelle, koska ne tapahtuivat ennen raportointijaksoa.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">4076b206-d4da-492c-80bb-363d28df4df9</guid><pubDate>Wed, 23 Dec 2026 06:33:58 +0200</pubDate></item>
 
-<item><title>Avaruusraportti 23.–24.12.2026: Curiosity rikkoi Marsin toimintakestoennätyksen ja NASA eteni Kuun tutkimuksessa</title>
+<item><category domain="monitor">avaruus_news-report</category><title>Avaruusraportti 23.–24.12.2026: Curiosity rikkoi Marsin toimintakestoennätyksen ja NASA eteni Kuun tutkimuksessa</title>
 <description>Curiosity saavutti Marsissa pisimpään toimineen pintaoperaation ennätyksen. NASA:n MoonFall-luotainhanke eteni laitteiston rakentamisen valmisteluun, ja Artemis III:n SLS-raketin sekä apurakettien tekniset testit valmistuivat.</description>
 <content:encoded>
 &lt;p&gt;Raportointijakson uutisissa korostuivat Marsin pitkäkestoinen robottitutkimus ja NASAn seuraavien kuulento-ohjelmien tekninen valmistelu. Mukana on kaksi uutta NASA-hankkeiden kehityspäivitystä sekä Curiosity-mönkijän saavuttama ennätys.&lt;/p&gt;
@@ -578,7 +578,7 @@
 &lt;p&gt;&lt;strong&gt;Raportointijakso:&lt;/strong&gt; 23.12.2026 klo 15.36.25 – 24.12.2026 klo 1.03.46 (Suomen aikaa).&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">0e53f71b-a462-4f13-b9a4-873219f251a0</guid><pubDate>Thu, 24 Dec 2026 01:04:44 +0200</pubDate></item>
 
-<item><title>Avaruusraportti 24.12.2026: Starshipin kaksoispalautus, Voyagerin tiededata ja uusia tutkimusavauksia</title>
+<item><category domain="monitor">avaruus_news-report</category><title>Avaruusraportti 24.12.2026: Starshipin kaksoispalautus, Voyagerin tiededata ja uusia tutkimusavauksia</title>
 <description>Starship Flight 16 palautti molemmat rakettivaiheensa, Voyager 1:n tiededata palasi, Romanin koronagrafi ylitti suorituskykyrajansa ja gravitaatioaaltoluettelo kasvoi 100 tapahtumalla. Lisäksi Curiosity rikkoi Marsin pitkäikäisyysennätyksen, LOXSAT laukaistiin ja Hera sai jatkotehtävän.</description>
 <content:encoded>&lt;p&gt;Joulukuun loppupuolen avaruusuutisissa korostuvat uudelleenkäytettävien kantorakettien kehitys, kaukaisten avaruusluotainten toimintakyvyn palauttaminen ja uusien havaintolaitteiden suorituskyky. SpaceX saavutti Starshipin koelennolla ensimmäisen koko kiertorataluokan rakettijärjestelmän talteenoton. NASA sai Voyager 1:n tiedeinstrumenttien datan jälleen käyttöön, ja Roman-avaruusteleskoopin koronagrafi ylitti tärkeän teknisen suorituskykyrajan. Samalla LIGO–Virgo–KAGRA-yhteistyö julkaisi 100 uutta gravitaatioaaltoehdokasta sisältävän luettelon.&lt;/p&gt;
 &lt;h2&gt;Starship Flight 16 saavutti ensimmäisen koko kiertorataraketin kaksoispalautuksen&lt;/h2&gt;
@@ -618,7 +618,7 @@
 &lt;h2&gt;Yhteenveto&lt;/h2&gt;
 &lt;p&gt;Jakson tärkein tekninen läpimurto oli Starship Flight 16:n koko järjestelmän onnistunut palautus, mutta sen operatiivinen merkitys selviää vasta tulevista uudelleenlennoista. Tieteellisen tutkimuksen puolella Romanin koronagrafi ja GWTC-6.0 avaavat uusia mahdollisuuksia eksoplaneettojen suoraan kuvaamiseen ja mustien aukkojen syntyhistorian tutkimiseen. Voyager 1:n tiededatan palautuminen puolestaan osoittaa, että vuosikymmeniä vanha luotain pystyy edelleen tuottamaan ainutlaatuista tietoa tähtienvälisestä avaruudesta. Samalla Hera, Curiosity ja LOXSAT edustavat hyvin erilaista mutta toisiaan täydentävää avaruustoimintaa: planeettapuolustusta, pitkäkestoista robottitutkimusta ja tulevien avaruuslogistiikkajärjestelmien teknistä valmistelua.&lt;/p&gt;</content:encoded><guid isPermaLink="false">31c287a9-2ea1-40c0-ae4e-1eb1bc9736f5</guid><pubDate>Thu, 24 Dec 2026 07:33:52 +0200</pubDate></item>
 
-<item><title>Avaruuskatsaus 24.–25.12.2026: Hubble havaitsi tähden magneettisesti nielevän eksoplaneetan kaasua, ISS:n korjauskävely viivästyi ja Kiina laukaisi kolme satelliittia</title>
+<item><category domain="monitor">avaruus_news-report</category><title>Avaruuskatsaus 24.–25.12.2026: Hubble havaitsi tähden magneettisesti nielevän eksoplaneetan kaasua, ISS:n korjauskävely viivästyi ja Kiina laukaisi kolme satelliittia</title>
 <description>Hubble-teleskoopin havainnot paljastavat uudenlaisen magneettisen vuorovaikutuksen nuoren eksoplaneetan ja sen tähden välillä. ISS:n jouluaaton avaruuskävely eteni osittain, mutta juuttunut liitin siirsi pumppumoduulin vaihtoa. Kiina laukaisi kolme Yaogan-51-satelliittia, ja SoftBank sopi SpaceX:n kanssa Starlink Mobile V2 -palvelun käyttöönotosta Japanissa.</description>
 <content:encoded>
 &lt;p&gt;&lt;strong&gt;Raportointijakso:&lt;/strong&gt; 24.12.2026 klo 08.09.33–25.12.2026 klo 06.47.03 Suomen aikaa. Aiemmassa avaruusraportissa käsiteltiin jo Starship Flight 16:n kaksoispalautusta, Curiosityn toimintakestoennätystä sekä ISS:n jäähdytysjärjestelmän vian korjaussuunnitelmaa. Tässä katsauksessa keskitytään jakson aikana julkaistuihin uusiin tutkimustuloksiin ja tapahtumien toteutuneeseen kehitykseen.&lt;/p&gt;

@@ -6,7 +6,7 @@
     <description>Aiheseuraimen Euroviisu-uutisraporttien RSS-syöte</description>
     <language>fi</language>
   
-<item><title>Euroviisukatsaus 1.–14.12.2026: vuoden 2027 karsinnat etenevät</title>
+<item><category domain="monitor">euroviisut_news-report</category><title>Euroviisukatsaus 1.–14.12.2026: vuoden 2027 karsinnat etenevät</title>
 <description>Eurovision 2027 -kauden kansalliset valinnat konkretisoituvat: Kroatia, Liettua, Portugali, Serbia ja Italia julkistivat kilpailijoitaan tai valintasuunnitelmiaan. Lisäksi Kanadan ensimmäinen edustaja ja Burgasin lavakonsepti nousivat esiin.</description>
 <content:encoded>
 &lt;h2&gt;Eurovision 2027:n valmistelut&lt;/h2&gt;
@@ -36,7 +36,7 @@
 &lt;p&gt;&lt;em&gt;Tämä katsaus kokoaa tässä haussa varmennetut keskeiset julkistukset ja valmistelut 1.–14. joulukuuta. Se ei ole kaikkien osallistujamaiden jokaisen valintaprosessin tyhjentävä tilannekuva; pienempien maiden ja sisäisten valintojen yksityiskohtia voi vielä tulla julki.&lt;/em&gt;&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">45c2a323-6e4d-43b4-bf6c-af12b8f49990</guid><pubDate>Mon, 14 Dec 2026 22:25:47 +0200</pubDate></item>
 
-<item><title>Euroviisukatsaus 15.12.2026: Fest 65:n tuomaristo julki ja DARA:n Euroopan-kiertue vahvistuu</title>
+<item><category domain="monitor">euroviisut_news-report</category><title>Euroviisukatsaus 15.12.2026: Fest 65:n tuomaristo julki ja DARA:n Euroopan-kiertue vahvistuu</title>
 <description>Albanian Fest 65 täydensi ohjelmaansa digitaalisella tuomaristolla ja Eurovision-voittaja DARA:n vierailulla. DARA ilmoitti myös ensimmäisestä omasta Euroopan-kiertueestaan vuodelle 2027.</description>
 <content:encoded>
 &lt;h2&gt;Albanian Fest 65:n valmistelut konkretisoituvat&lt;/h2&gt;
@@ -47,7 +47,7 @@
 &lt;p&gt;&lt;em&gt;Raportti kattaa 14.12.2026 klo 22.24 – 15.12.2026 klo 13.38 Suomen aikaa. Tiedonhaussa löytyi erityisesti Albanian kansallisen valinnan uusia valmistelutietoja sekä DARA:n urakehitystä koskeva uutinen; muita tämän jakson merkittäviä, aiemmasta raportista erillisiä vahvistettuja muutoksia ei saatu varmennettua käytetyillä hauilla.&lt;/em&gt;&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">2836702c-1520-4afd-ac59-a2810d398e33</guid><pubDate>Tue, 15 Dec 2026 13:37:37 +0200</pubDate></item>
 
-<item><title>Euroviisukatsaus 15.12.2026: Puolan karsintapäätös, Moldovan hylkäys ja Fest 65:n uudet palkinnot</title>
+<item><category domain="monitor">euroviisut_news-report</category><title>Euroviisukatsaus 15.12.2026: Puolan karsintapäätös, Moldovan hylkäys ja Fest 65:n uudet palkinnot</title>
 <description>Katsaus Eurovision 2027:n kansallisten valintojen ja järjestelyjen kehitykseen: Puolan myöhässä toimitetun kappaleen hyväksyminen, Moldovan kilpailijan hylkäys, Albanian Fest 65:n uudet ohjelmaelementit sekä Montenegron osallistumisen epävarmuus.</description>
 <content:encoded>
 
@@ -90,7 +90,7 @@
 
 </content:encoded><guid isPermaLink="false">29b47c7d-f618-4f7e-981f-1db7e7bf6b45</guid><pubDate>Tue, 15 Dec 2026 23:36:48 +0200</pubDate></item>
 
-<item><title>Euroviisukatsaus 16.12.2026: Fest 65:n viimeiset valmistelut ennen avajaisiltaa</title>
+<item><category domain="monitor">euroviisut_news-report</category><title>Euroviisukatsaus 16.12.2026: Fest 65:n viimeiset valmistelut ennen avajaisiltaa</title>
 <description>Albanian Fest 65 siirtyi viimeistelyvaiheeseen: artistien harjoitukset olivat loppusuoralla, tuotantoryhmä viimeisteli esityksiä ja kahden ensimmäisen illan liput tulivat myyntiin.</description>
 <content:encoded>
 &lt;h2&gt;Fest 65:n harjoitukset etenivät loppuvaiheeseen ja lipunmyynti laajeni&lt;/h2&gt;
@@ -103,7 +103,7 @@
 &lt;p&gt;Raportointijakso: 15.12.2026 klo 23.35.05 – 16.12.2026 klo 06.58 Suomen aikaa. RTSH:n valmistelu-uutinen julkaistiin 15. joulukuuta ennen tämän tehtävän raportointijakson alkua. Se sisällytetään, koska kyseessä on aiemmista raporteista puuttunut olennainen valmisteluvaiheen tieto. Raportointijakson aikana ei löytynyt muuta vastaavan merkittävää uutta Eurovisioniin, kansallisiin valintoihin tai EBU:n järjestelyihin liittyvää uutista. Albanian 15. joulukuuta aiemmin raportoidut tuomaristo- ja palkintotiedot jätettiin toistamatta.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">4447ca35-8926-449f-8acf-a66533a8870c</guid><pubDate>Wed, 16 Dec 2026 06:52:12 +0200</pubDate></item>
 
-<item><title>Euroviisukatsaus 16.12.2026: EBU:n fanikysely, Bulgarian lisärahoitus ja Moldovan toinen hylkäys</title>
+<item><category domain="monitor">euroviisut_news-report</category><title>Euroviisukatsaus 16.12.2026: EBU:n fanikysely, Bulgarian lisärahoitus ja Moldovan toinen hylkäys</title>
 <description>EBU julkaisi laajan fanikyselyn ja kilpailun uudet arvot, Bulgaria myönsi BNT:lle 1,316 miljoonaa euroa lisää vuoden 2027 kilpailun valmisteluun ja Moldova hylkäsi toisen kappaleen kansallisesta valinnastaan.</description>
 <content:encoded>
 &lt;h2&gt;EBU julkaisi ensimmäisen laajan Eurofan Voice -kyselynsä tulokset ja täsmensi kilpailun tulevaisuuden suuntaa&lt;/h2&gt;
@@ -126,7 +126,7 @@
 &lt;p&gt;Raportti kattaa ajanjakson 16.12.2026 klo 06.58–19.23 Suomen aikaa. Aiemmin raportoidut Albanian Fest 65 -valmistelut, Puolan karsintapäätös, Moldovan Nikko T -hylkäys ja muut aikaisempien raporttien uutiset jätettiin toistamatta, ellei niihin tullut olennaista uutta kehitystä. EBU:n 16. joulukuuta julkaisema fanitutkimus ja Martin Greenin kirje, Bulgarian hallituksen lisärahoituspäätös sekä Moldovan toinen hylkäys ajoittuvat tähän raportointijaksoon. Espanjan ja Slovenian osallistumispäätösten määräajan jatkamista koskeva 16. joulukuuta julkaistu uutinen jätettiin pois, koska se toisti EBU:n jo 28. lokakuuta julkistaman tiedon eikä tuonut esiin uutta päätöstä. Eurovision Song Contest Asian ensimmäistä kilpailua koskevat samana päivänä julkaistut ennakkotekstit jätettiin pois, koska kilpailu oli jo järjestetty Bangkokissa 14. marraskuuta 2026.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">49208189-e93e-4ced-bea7-3b5ef4462950</guid><pubDate>Wed, 16 Dec 2026 19:20:46 +0200</pubDate></item>
 
-<item><title>Euroviisukatsaus 17.12.2026: Fest 65:n esiintymisjärjestys ja maksuton verkkolähetys vahvistuivat</title>
+<item><category domain="monitor">euroviisut_news-report</category><title>Euroviisukatsaus 17.12.2026: Fest 65:n esiintymisjärjestys ja maksuton verkkolähetys vahvistuivat</title>
 <description>Albanian Festivali i Këngës 65 käynnistyy tänään Tiranassa. RTSH on julkaissut ensimmäisen ja toisen illan esiintymisjärjestykset, kaikki 28 kilpailukappaletta lyhyinä näytteinä YouTubessa sekä vahvistanut maksuttoman suoran lähetyksen RTSH TANI -sovelluksessa.</description>
 <content:encoded>
 &lt;h2&gt;Fest 65 käynnistyy tänään – ensimmäisen illan esiintymisjärjestys on vahvistettu&lt;/h2&gt;
@@ -168,7 +168,7 @@
 &lt;p&gt;Raportointijakso: 17.12.2026 klo 07.26.22–08.05.40 Suomen aikaa. Mukana on lisäksi aiemmista raporteista puuttunut, yhä ajankohtainen esiintymisjärjestys. Fest 65:n artistit, digitaalinen tuomaristo, DARA:n vierailu, Nostalgia-ilta ja kilpailun päivämäärät oli jo raportoitu, joten niitä ei käsitellä uutena julkistuksena.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">c9504976-5ffe-4fed-94dc-646e7e3ba077</guid><pubDate>Thu, 17 Dec 2026 08:06:29 +0200</pubDate></item>
 
-<item><title>Euroviisuraportti 17.–18.12.2026: Fest 65:n finalistit, Vidbirin yleisöäänestys ja Bulgarian kisavalmistelut</title>
+<item><category domain="monitor">euroviisut_news-report</category><title>Euroviisuraportti 17.–18.12.2026: Fest 65:n finalistit, Vidbirin yleisöäänestys ja Bulgarian kisavalmistelut</title>
 <description>Albanian Fest 65:n ensimmäisestä illasta valittiin kahdeksan finalistia. Ukrainan Vidbir 2027:n yleisöäänestys kahdeksannesta finalistipaikasta käynnistyi Diia-sovelluksessa. UMK27:n show ja kenraaliharjoitus ovat loppuunvarattuja. Bulgarian Euroviisu-tuotannon tekninen suunnittelu on valmis, ja Burgasin avajaiskonsertti sekä kisaviikon oheisohjelma tarkentuvat.</description>
 <content:encoded>
 &lt;h2&gt;Fest 65:n ensimmäisestä illasta valittiin kahdeksan finalistia&lt;/h2&gt;
@@ -204,7 +204,7 @@
 &lt;p&gt;Muista kansallisista valinnoista ei löytynyt raportointijaksolla uutta merkittävää vahvistusta, joka ei olisi jo ollut aiemmissa raporteissa. Italian, Serbian, Kroatian, Portugalin, Liettuan, Moldovan ja Puolan valintauutiset olivat joko jo käsiteltyjä tai aiemmin ilmoitettuja aikatauluja. Myöskään EBU:n Israel-osallistumista, Espanjan tai Slovenian päätöstä, Eurovision Asiaa tai Junior Eurovisionia koskevaa uutta raportointijakson aikaista ratkaisua ei löytynyt.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">a152f329-c62c-4d43-9d59-49d07b845734</guid><pubDate>Fri, 18 Dec 2026 06:58:04 +0200</pubDate></item>
 
-<item><title>Euroviisukatsaus: Puolan Krajowe Preselekcje 2027 -finalistien julkistus siirtyi 20. joulukuuta</title>
+<item><category domain="monitor">euroviisut_news-report</category><title>Euroviisukatsaus: Puolan Krajowe Preselekcje 2027 -finalistien julkistus siirtyi 20. joulukuuta</title>
 <description>Puolan TVP siirsi Eurovision 2027 -karsinnan finalistien julkistuksen perjantaiaamulta sunnuntaille 20. joulukuuta. Varsinaiset koelaulut järjestettiin Varsovassa 17. joulukuuta, ja 20 esiintyjästä valitaan 7–10 finalistia sekä kolme varasijalle.</description>
 <content:encoded>
 &lt;h2&gt;Puolan finalistien julkistus siirtyi kahdella päivällä&lt;/h2&gt;
@@ -215,7 +215,7 @@
 &lt;p&gt;&lt;em&gt;Rajaus:&lt;/em&gt; Tämä uutinen julkaistiin 17. joulukuuta eli ennen tämän tehtävän raportointijakson alkua, mutta sitä ei löytynyt aiemmasta Euroviisu-RSS-raportista. Se sisällytetään nyt aiemmin raportoimatta jääneenä, edelleen ajankohtaisena muutoksena. Raportointijakso: 18.12.2026 klo 06.55.48–07.34.30 Suomen aikaa.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">ca2a7648-035e-4855-a8c2-c46d835ba514</guid><pubDate>Fri, 18 Dec 2026 07:33:57 +0200</pubDate></item>
 
-<item><title>Euroviisuraportti 18.12.2026: RTVE käsittelee Espanjan vuoden 2027 osallistumista 23. joulukuuta</title>
+<item><category domain="monitor">euroviisut_news-report</category><title>Euroviisuraportti 18.12.2026: RTVE käsittelee Espanjan vuoden 2027 osallistumista 23. joulukuuta</title>
 <description>Espanjan yleisradioyhtiö RTVE:n hallitus käsittelee maan osallistumista Eurovision 2027 -kilpailuun 23. joulukuuta. Päätös voi ratkaista, jatkuuko Espanjan boikotti vai palaako maa Burgasin kilpailuun; lopullista ratkaisua ei vielä ole tehty.</description>
 <content:encoded>
 &lt;h2&gt;RTVE:n hallitus käsittelee Espanjan Eurovision-osallistumista 23. joulukuuta&lt;/h2&gt;
@@ -226,7 +226,7 @@
 &lt;p&gt;&lt;strong&gt;Lähteet:&lt;/strong&gt; &lt;a href="https://www.rac1.cat/televisio/20261218/393376/rtve-debatra-dimecres-23-mante-boicot-eurovisio.html"&gt;RAC1: RTVE käsittelee boikotin jatkoa 23.12. (18.12.2026)&lt;/a&gt;; &lt;a href="https://www.escplus.es/eurovision/2027/noticias/rtve-planea-decidir-el-23-de-diciembre-si-espana-participa-en-eurovision-2027/"&gt;ESCplus: RTVE:n hallituksen suunniteltu päätöspäivä ja päätöksenteon tausta (18.12.2026)&lt;/a&gt;; &lt;a href="https://www.rtve.es/noticias/20260922/rtve-propondra-mantener-retirada-espana-eurovision-2027-por-participacion-israel/17234922.shtml"&gt;RTVE: puheenjohtajan syyskuussa ilmoittama ehdotus boikotin jatkamisesta (22.9.2026)&lt;/a&gt;; &lt;a href="https://www.eurovision.com/newsroom/release/36-broadcasters-compete-at-71st-eurovision-burgas/"&gt;EBU: Eurovision 2027:n osallistujaluettelo (28.10.2026)&lt;/a&gt;.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">5ab627a8-92fe-45eb-b972-b591e143804a</guid><pubDate>Fri, 18 Dec 2026 19:54:29 +0200</pubDate></item>
 
-<item><title>Euroviisuraportti 19.12.2026: Fest 65:n finalistit ja Kyproksen 341 kilpailukappaletta</title>
+<item><category domain="monitor">euroviisut_news-report</category><title>Euroviisuraportti 19.12.2026: Fest 65:n finalistit ja Kyproksen 341 kilpailukappaletta</title>
 <description>Albanian Fest 65:n toinen kilpailuilta täydensi finaalin 16 artistin joukon. Kyproksen yleisradioyhtiö CyBC sai Eurovision 2027 -kappalevalintaan 341 kelvollista ehdotusta 25 maasta, ja viisijäseninen arviointiryhmä on aloittanut niiden käsittelyn.</description>
 <content:encoded>
 &lt;h2&gt;Fest 65:n toinen ilta täydensi Albanian finaalin 16 artistiin&lt;/h2&gt;
@@ -244,7 +244,7 @@
 &lt;p&gt;Haut kattoivat Euroviisu 2027:n kansallisten valintojen tuoreita uutisia, EBU:n ja Eurovisionin virallisia tiedotteita sekä erikoistuneita Eurovision-uutislähteitä. Hakujen yhteydessä löytyi myös 18. joulukuuta päivättyjä uutisia muiden maiden osallistumispäätöksistä ja valintaprosesseista, mutta niiden julkaisuaikaa ei voitu varmistaa tämän raportointijakson sisälle. Niitä ei siksi esitetä tämän jakson uusina tapahtumina. Armeniaa koskeva Junior Eurovision 2027 -isäntäkaupunkijulkistus oli julkaistu ennen raportointijakson alkua, joten se jätettiin pois. Raportti sisältää ne uudet, ajallisesti rajaukseen sopivat ja riittävästi varmennetut asiat, jotka tiedonhaussa voitiin vahvistaa.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">944e3c75-d1e5-4f88-afd0-0c6a8506ee0c</guid><pubDate>Sat, 19 Dec 2026 07:07:52 +0200</pubDate></item>
 
-<item><title>Euroviisuraportti 19.12.2026: Puolan ja Liettuan kappalejulkistuksia sekä Albanian finaalijärjestys</title>
+<item><category domain="monitor">euroviisut_news-report</category><title>Euroviisuraportti 19.12.2026: Puolan ja Liettuan kappalejulkistuksia sekä Albanian finaalijärjestys</title>
 <description>Puolan Eurovision-karsinnan artistit ovat alkaneet paljastaa kilpailukappaleitaan, Liettuan lizRdess julkaisi kappaleen Lizard Queen ja Albanian Fest 65 vahvisti finaalin esiintymisjärjestyksen sekä Nostalgia-illan vieraat.</description>
 <content:encoded>
 &lt;h2&gt;Puolan karsintaehdokkaat julkaisivat kappaleita ennen finalistien valintaa&lt;/h2&gt;
@@ -263,7 +263,7 @@
 &lt;p&gt;Raportointijakso: 19.12.2026 klo 07.07.10–19.56 Suomen aikaa. Aiemmasta Euroviisu-RSS-syötteestä tarkistettiin päällekkäisyydet. Albanian Fest 65:n kahden ensimmäisen illan finalistivalinnat ja Moldovan live-koelaulujen aikataulu oli jo raportoitu; tässä käsitellään vain uusia tietoja Puolan kappalejulkaisuista, Liettuan uudesta kappaleesta sekä Albanian finaalin esiintymisjärjestyksestä ja Nostalgia-illan esiintyjistä. Moldovan koelaulut järjestettiin 19. joulukuuta, mutta tämän raportin tiedonhaun päättyessä ei löytynyt riittävästi varmennettua uutta finalistitulosta. Kyproksen 341 kappale-ehdotusta koskeva uutinen oli jo mukana edellisessä raportissa eikä sitä toisteta.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">69536e83-c9bd-4c47-91c7-2312a3c1fbe7</guid><pubDate>Sat, 19 Dec 2026 19:53:03 +0200</pubDate></item>
 
-<item><title>Euroviisuraportti: Albania valitsi ensimmäisen vuoden 2027 edustajan, Puola ja Moldova vahvistivat karsintafinalistinsa</title>
+<item><category domain="monitor">euroviisut_news-report</category><title>Euroviisuraportti: Albania valitsi ensimmäisen vuoden 2027 edustajan, Puola ja Moldova vahvistivat karsintafinalistinsa</title>
 <description>Auron Deva &amp; DJ Sardi voittivat Albanian Festivali i Këngës 65:n kappaleella Bashkë ja ovat ensimmäiset vahvistetut Eurovision 2027 -edustajat. Puolan Krajowe Preselekcjeen valittiin kymmenen finalistia ja Moldovan Selecția Naționalăan 20 kappaletta. Georgian Junior Eurovision -karsinnan Ranina-haku päättyi.</description>
 <content:encoded>
 &lt;h2&gt;Albania valitsi Auron Devan ja DJ Sardin Eurovision 2027 -edustajiksi&lt;/h2&gt;
@@ -325,7 +325,7 @@
 &lt;p&gt;Raportointijakso: 20.12.2026 klo 15.46.08 – 21.12.2026 klo 06.45.36 Suomen aikaa. Albania, Puola ja Moldova ovat raportin varsinaiset uudet kansallisten valintojen tulokset. Georgian Ranina-hakua koskeva osuus on aikataulun mukainen virstanpylväs; kilpailijoiden nimiä ei ole vielä julkaistu. UMK27:n osalta ei löytynyt raportointijaksolla uutta artisti- tai kappalejulkistusta: Ylen vahvistama artistijulkistus on 13.1.2027.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">4c9ac879-17be-42c0-a236-64fd051cd657</guid><pubDate>Mon, 21 Dec 2026 06:46:29 +0200</pubDate></item>
 
-<item><title>Euroviisuraportti 21.12.2026: Saksan finaalipäivä, Puolan villi kortti ja Ukrainan kaksiosainen Vidbir</title>
+<item><category domain="monitor">euroviisut_news-report</category><title>Euroviisuraportti 21.12.2026: Saksan finaalipäivä, Puolan villi kortti ja Ukrainan kaksiosainen Vidbir</title>
 <description>Saksa vahvisti kansallisen finaalinsa ajankohdan ja esiintyjien julkistuspäivän, Puola lisäsi Saszan karsintafinalistiksi villillä kortilla, Ukraina jakaa Vidbir-finaalin kahdelle päivälle ja San Marinon valintaan on tullut yli 800 hakemusta 51 maasta.</description>
 <content:encoded>
 &lt;h2&gt;Saksa järjestää Das Deutsche Finale -valinnan 27. helmikuuta&lt;/h2&gt;
@@ -349,7 +349,7 @@
 &lt;p&gt;Romanian Selecția Națională 2027 -hakuprosessin oli määrä käynnistyä TVR:n lähetyksessä klo 20.00 Suomen aikaa. Se oli tämän raportin päättymishetkellä vielä tuleva tapahtuma, joten sitä ei esitetä toteutuneena uutisena. EBU:n aiempi ilmoitus Armenian toimimisesta Junior Eurovision 2027:n isäntänä julkaistiin 18. joulukuuta, ennen tätä raportointijaksoa, joten se jätettiin pois. Hakukierroksilla tarkistettiin Eurovisionin erikoismedioita sekä kansallisten yleisradioyhtiöiden lähteitä; raporttiin valittiin vain jakson aikana julkaistut uudet tiedot tai aidot kehitysvaiheet.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">3df905b5-e7b7-43ad-acef-07b998cd571a</guid><pubDate>Mon, 21 Dec 2026 20:00:29 +0200</pubDate></item>
 
-<item><title>Euroviisukatsaus 21.–22.12.2026: Romanian karsintamalli vahvistui, San Marinon casting-ohjelma alkoi ja Azerbaidžan avasi haun</title>
+<item><category domain="monitor">euroviisut_news-report</category><title>Euroviisukatsaus 21.–22.12.2026: Romanian karsintamalli vahvistui, San Marinon casting-ohjelma alkoi ja Azerbaidžan avasi haun</title>
 <description>Romania avasi Selecția Națională 2027 -haun ja vahvisti 30 kappaleen semifinaalin, YouTube-villi kortti -paikat sekä maaliskuun finaalin. San Marinon Dreaming-karsinnan ensimmäinen televisioitu casting-jakso esitteli seitsemän esiintyjää. Azerbaidžanin sisäinen valinta on avoinna 5. tammikuuta asti.</description>
 <content:encoded>
 &lt;p&gt;Raportointijaksolla 21.12.2026 klo 19.58 – 22.12.2026 klo 14.20 Suomen aikaa Eurovision 2027 -kauden kansalliset valinnat etenivät erityisesti Romaniassa ja San Marinossa. Lisäksi Azerbaidžanin edustajavalinnan hakuvaihe tuli tarkistuksessa esiin aiemmin raportoimatta jääneenä uutisena. Aiemman RSS-syötteen viimeisin julkaisu päättyi juuri ennen Romanian televisioitua julkistusta, joten sen yksityiskohtia ei toisteta vanhana uutisena vaan käsitellään uutena kehitysvaiheena.&lt;/p&gt;
@@ -375,7 +375,7 @@
 &lt;p&gt;Tämän tarkistuksen aikana ei löytynyt uutta vahvistettua UMK27:n artisti- tai kappalejulkistusta, Eurovizija.LT:n 24. kilpailijan nimeä eikä EBU:n uutta päätöstä osallistujamaista. Liettuan 24. artistin julkistus oli luvattu 23. joulukuuta, joten se ei ollut vielä tapahtunut tämän raportin päättyessä. Näitä ei esitetä toteutuneina uutisina.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">adb0ab73-14a9-410b-bff7-86a9534e0fa5</guid><pubDate>Tue, 22 Dec 2026 14:09:28 +0200</pubDate></item>
 
-<item><title>Euroviisuraportti 22.–23.12.2026: DoReDoS vetäytyi Moldovan karsinnasta, Luxemburg uudisti äänestystä</title>
+<item><category domain="monitor">euroviisut_news-report</category><title>Euroviisuraportti 22.–23.12.2026: DoReDoS vetäytyi Moldovan karsinnasta, Luxemburg uudisti äänestystä</title>
 <description>Moldovan DoReDoS vetäytyi Eurovision-karsinnan finaalista ja Hans Green nousi tilalle. Luxemburg poisti superfinalen ja muutti yleisöäänestyksen rakennetta. Kreikka vahvisti karsintakappaleidensa julkistuspäivän, ja Eurovisionin semifinaaliarvonnalle esitettiin alustava päivämäärä.</description>
 <content:encoded>
 &lt;p&gt;Raportointijaksolla 22.12.2026 klo 14.09.28 – 23.12.2026 klo 06.22 Suomen aikaa kansallisten Eurovision 2027 -valintojen valmistelu eteni useassa maassa. Merkittävin yksittäinen muutos tapahtui Moldovassa, jossa jo finaaliin valittu DoReDoS vetäytyi ja Hans Green sai vapautuneen paikan. Luxemburgin äänestysjärjestelmä muuttui olennaisesti: superfinale poistuu ja yleisöäänestys jakautuu kolmeen ajankohtaan. Lisäksi Kreikka vahvisti kilpailukappaleidensa julkistuksen ja semifinaalijaon arvonnan päivämäärän.&lt;/p&gt;
@@ -405,7 +405,7 @@
 &lt;p&gt;Ruotsin Melodifestivalenin viiden karsintaillan esiintymisjärjestys julkaistiin 22. joulukuuta aamulla, ennen tämän raportointijakson alkua, joten sitä ei sisällytetä tähän raporttiin. Espanjan RTVE:n hallituksen oli määrä käsitellä maan osallistumista 23. joulukuuta, mutta päätöstä ei ollut vielä saatavilla raportin päättyessä. Puolan toisen villin kortin oli määrä tulla julki 23. joulukuuta; nimeä ei ollut vielä ilmoitettu. Näitä ei käsitellä toteutuneina uutisina.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">4899bfb8-7398-4240-8c7f-ce72ac91fefb</guid><pubDate>Wed, 23 Dec 2026 06:23:37 +0200</pubDate></item>
 
-<item><title>Euroviisuraportti: Melodifestivalen 2027:n esiintymisjärjestys vahvistui, Armenia isännöi Junior Eurovisionin 25-vuotisjuhlakilpailun</title>
+<item><category domain="monitor">euroviisut_news-report</category><title>Euroviisuraportti: Melodifestivalen 2027:n esiintymisjärjestys vahvistui, Armenia isännöi Junior Eurovisionin 25-vuotisjuhlakilpailun</title>
 <description>SVT julkaisi Melodifestivalen 2027:n kaikkien viiden alkukilpailun esiintymisjärjestyksen. EBU vahvisti lisäksi, että Junior Eurovisionin 25. kilpailu järjestetään Jerevanissa joulukuussa 2027.</description>
 <content:encoded>
 &lt;p&gt;Raportointijakso: 23.12.2026 klo 06.22.52–07.28.03 Suomen aikaa. Raporttiin sisältyy kaksi aiemmin julkaistua, mutta aiemmista Euroviisu-RSS-raporteista puuttunutta olennaista kehitystä. Aiemmin raportoiduista karsintaprosesseista ei toisteta pelkkiä aikataulu- tai uutisjulkaisuja ilman uutta tietoa.&lt;/p&gt;
@@ -431,7 +431,7 @@
 &lt;p&gt;Aiempien julkaisujen tarkistus tehtiin löydöskohtaisesti: Melodifestivalenin artistikattaus oli jo raportoitu, mutta 22.12. julkaistu esiintymisjärjestys ei; Junior Eurovisionin aiemmat kilpailut ja Armenian voitto olivat mukana aiemmassa seurannassa, mutta Jerevanin vahvistettua isännyyttä ei löytynyt aikaisemmista RSS-julkaisuista.&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">035c7197-c197-4ab5-9083-c759ff627778</guid><pubDate>Wed, 23 Dec 2026 07:29:11 +0200</pubDate></item>
 
-<item><title>Euroviisuraportti 23.–24.12.2026: Espanja vetäytyy, Liettuan karsinta täydentyi ja Puola sekä Ukraina valitsivat finalistinsa</title>
+<item><category domain="monitor">euroviisut_news-report</category><title>Euroviisuraportti 23.–24.12.2026: Espanja vetäytyy, Liettuan karsinta täydentyi ja Puola sekä Ukraina valitsivat finalistinsa</title>
 <description>Espanjan RTVE vahvisti maan jäävän pois vuoden 2027 Euroviisuista. Liettuan EUROVIZIJA.LT:n 24 kilpailijan lista täydentyi kahdella korvaavalla esiintyjällä, Ukrainan Melos voitti Vidbirin villin kortin ja Puola myönsi toisen villin kortin Emmeth &amp; Olicalle.</description>
 <content:encoded>
 &lt;p&gt;Raportointijakso: 23.12.2026 klo 07.28.46 – 24.12.2026 klo 00.54 Suomen aikaa. Jakson merkittävimmät uudet tapahtumat liittyivät Espanjan osallistumispäätökseen sekä useiden maiden kansallisten karsintojen osallistujalistojen täydentymiseen. Aiemmassa Euroviisu-RSS-syötteessä nämä päätökset olivat vielä avoimia tai vasta odotettavissa.&lt;/p&gt;
@@ -455,12 +455,12 @@
 &lt;p&gt;&lt;em&gt;Aiemman Euroviisu-RSS-syötteen viimeisin raportti päättyi 23.12. klo 07.28 Suomen aikaa. Siinä Espanjan osallistumispäätös, Liettuan viimeinen osallistujajulkistus ja Puolan toinen villi kortti olivat vielä avoimia. Ukrainan villin kortin ehdokkaat oli esitelty, mutta voittajaa ei ollut vielä vahvistettu. Näitä uusia päätöksiä ei siten ole raportoitu aiemmin tässä syötteessä. Albaniaa, Moldovaa, Luxemburgia ja muita ennen raportointijakson alkua tapahtuneita muutoksia ei toisteta.&lt;/em&gt;&lt;/p&gt;
 </content:encoded><guid isPermaLink="false">5a9ae8a8-3e12-41dc-a1a6-7f5fc2a0716b</guid><pubDate>Thu, 24 Dec 2026 00:56:03 +0200</pubDate></item>
 
-<item><title>Euroviisukatsaus 24.12.2026: Espanja vetäytyy vuoden 2027 kilpailusta</title>
+<item><category domain="monitor">euroviisut_news-report</category><title>Euroviisukatsaus 24.12.2026: Espanja vetäytyy vuoden 2027 kilpailusta</title>
 <description>Espanjan yleisradio RTVE vahvisti, ettei maa osallistu vuoden 2027 Euroviisuihin Israelin osallistumisen vuoksi. Päätös jatkaa kilpailun ympärillä käytyä poliittista kiistaa.</description>
 <content:encoded>&lt;h2&gt;Espanja vetäytyy vuoden 2027 Euroviisuista Israelin osallistumisen vuoksi&lt;/h2&gt;
 &lt;p&gt;Espanjan yleisradioyhtiö RTVE vahvisti 23. joulukuuta, ettei Espanja osallistu toukokuussa 2027 Burgasissa järjestettävään Eurovision laulukilpailuun. Päätöksen teki RTVE:n hallitus. Yhtiö vastustaa Israelin yleisradioyhtiö KANin osallistumista eikä pidä Euroopan yleisradiounionin sääntöihin tekemiä muutoksia riittävinä ratkaisemaan kilpailun puolueettomuuteen ja poliittiseen käyttöön liittyviä huolia. Reutersin mukaan RTVE:n johtaja José Pablo López oli jo syyskuussa kuvannut Israelin osallistumista erittäin tuskalliseksi ja arvostellut kilpailun sääntöuudistusten riittämättömyyttä. Espanja jäi pois myös vuoden 2026 kilpailusta, joten kyse on toisesta peräkkäisestä poissaolosta. Espanja oli osallistunut kilpailuun yhtäjaksoisesti vuodesta 1961 alkaen 65 kertaa. EBU:n kilpailujohtaja Martin Green sanoi järjestön kunnioittavan RTVE:n päätöstä ja toivovansa Espanjan palaavan myöhemmin. EBU:n lokakuussa vahvistamassa osallistujalistassa oli 36 yleisradioyhtiötä; Espanjan poisjäänti pienentää tätä joukkoa, ellei osallistujamäärä muutu muiden päätösten myötä. Päätös korostaa, että vuoden 2027 kilpailun osallistujakysymys on edelleen poliittisesti kiistanalainen, vaikka järjestäjä pyrkii pitämään kilpailun musiikillisena ja eri maiden yleisöjä yhdistävänä tapahtumana. &lt;a href="https://www.reuters.com/world/middle-east/spain-boycotts-2027-eurovision-contest-over-israels-presence-2026-12-23/"&gt;Reutersin uutinen Espanjan päätöksestä&lt;/a&gt; · &lt;a href="https://www.eurovision.com/newsroom/release/statement-rtve-not-participating-eurovision-2027/"&gt;EBU:n virallinen lausunto 23.12.2026&lt;/a&gt; · &lt;a href="https://www.eurovision.com/newsroom/release/36-broadcasters-compete-at-71st-eurovision-burgas/"&gt;EBU:n aiemmin vahvistama 36 osallistujan lista&lt;/a&gt;.&lt;/p&gt;</content:encoded><guid isPermaLink="false">d7aac4e6-174c-4829-a2ce-328aafffa2f0</guid><pubDate>Thu, 24 Dec 2026 07:22:50 +0200</pubDate></item>
 
-<item><title>Euroviisukatsaus 24.–25.12.2026: Slovenia vetäytyy, Montenegro muuttaa valintatapaansa ja DoReDos jättää Moldovan karsinnan</title>
+<item><category domain="monitor">euroviisut_news-report</category><title>Euroviisukatsaus 24.–25.12.2026: Slovenia vetäytyy, Montenegro muuttaa valintatapaansa ja DoReDos jättää Moldovan karsinnan</title>
 <description>Slovenia vahvisti jäävänsä pois vuoden 2027 Euroviisuista taloussyistä. Montenegro valitsee edustajansa sisäisesti, Moldovan DoReDos vetäytyi karsinnasta ja Kroatia julkaisi kilpailun sekä Dora-karsinnan budjetin. Lisäksi Espanjan päätös herätti uuden vastareaktion Eurovisionin Reference Groupin puheenjohtajalta.</description>
 <content:encoded>
 &lt;p&gt;&lt;strong&gt;Raportointijakso:&lt;/strong&gt; 24.12.2026 klo 07.59.41–25.12.2026 klo 06.34.24 Suomen aikaa. Aiemmassa Euroviisu-RSS-syötteessä 24. joulukuuta aamulla päättynyt raportti käsitteli jo Espanjan vetäytymispäätöstä, joten sitä ei toisteta uutena. Tässä katsauksessa käsitellään sen sijaan uusia osallistumispäätöksiä, kansallisten valintojen muutoksia ja Espanjan päätöksen jälkeistä keskustelua.&lt;/p&gt;
