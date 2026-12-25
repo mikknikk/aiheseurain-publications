@@ -29,65 +29,17 @@ jobs:
         with:
           ref: main
 
-      - name: Generate feeds index
+      - name: Generate monitor feeds and index
+        run: python3 .github/scripts/generate_feeds.py
+
+      - name: Commit generated feeds
         run: |
           set -euo pipefail
-
-          python3 - <<'PY'
-          import json
-          from datetime import datetime
-          from pathlib import Path
-          from zoneinfo import ZoneInfo
-
-          feeds_dir = Path("feeds")
-          index_path = feeds_dir / "index.json"
-
-          feeds = []
-
-          if feeds_dir.is_dir():
-              for feed_path in sorted(feeds_dir.rglob("*.xml")):
-                  relative_path = feed_path.relative_to(feeds_dir)
-
-                  if len(relative_path.parts) != 2:
-                      continue
-
-                  feeds.append({
-                      "topic_id": relative_path.parent.name,
-                      "task_type_id": feed_path.stem,
-                      "path": relative_path.as_posix()
-                  })
-
-          index = {
-              "version": 1,
-              "generated_at": datetime.now(
-                  ZoneInfo("Europe/Helsinki")
-              ).isoformat(timespec="seconds"),
-              "feeds": feeds
-          }
-
-          feeds_dir.mkdir(parents=True, exist_ok=True)
-
-          index_path.write_text(
-              json.dumps(index, ensure_ascii=False, indent=2) + "\n",
-              encoding="utf-8"
-          )
-
-          print(f"Generated {index_path} with {len(feeds)} feeds.")
-          PY
-
-      - name: Commit updated feeds index
-        run: |
-          set -euo pipefail
-
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-
-          git add feeds/index.json
-
-          if git diff --cached --quiet; then
-            echo "Feeds index has not changed."
-          else
-            git commit -m "Update feeds index"
+          git add -A -- feeds
+          if ! git diff --cached --quiet; then
+            git commit -m "Update monitor feeds and index"
             git push origin HEAD:main
           fi
 
