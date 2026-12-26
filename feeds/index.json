@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "generated_at": "2026-12-27T00:28:21+02:00",
+  "generated_at": "2026-12-27T00:35:27+02:00",
   "feeds": [
     {
       "topic_id": "avaruus",
@@ -150,6 +150,12 @@
       "path": "monitors/muumit_news-report/feed.xml"
     },
     {
+      "topic_id": "muumit",
+      "task_type_id": "tv-monitor",
+      "monitor_id": "muumit_tv-monitor",
+      "path": "monitors/muumit_tv-monitor/feed.xml"
+    },
+    {
       "topic_id": "ohjelmoitava-elektroniikka",
       "task_type_id": "practical-guide",
       "monitor_id": "ohjelmoitava-elektroniikka_practical-guide",
@@ -220,12 +226,6 @@
       "task_type_id": "news-report",
       "monitor_id": "wakaliwood_news-report",
       "path": "monitors/wakaliwood_news-report/feed.xml"
-    },
-    {
-      "topic_id": "muumit",
-      "task_type_id": "tv-monitor",
-      "monitor_id": "muumit_tv-monitor",
-      "path": "monitors/muumit_tv-monitor/feed.xml"
     },
     {
       "topic_id": "intialaiset-elokuvat",
