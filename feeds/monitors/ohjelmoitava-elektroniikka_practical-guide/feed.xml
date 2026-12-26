@@ -3565,5 +3565,181 @@ Pin 29 / GP22  ----[ 1 kΩ ]----+---- Pin 31 / GP26 (ADC0)
 &lt;li&gt;&lt;a href="https://github.com/fhdm-dev/scoppy/discussions/63"&gt;Scoppy-kehittäjän analogisen etuasteen suunnittelukeskustelu&lt;/a&gt; – kaksikanavaisen MCP6002-etuasteen rakenne ja kehittäjän huomautukset suojaamisesta.&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;&lt;strong&gt;Yhteenveto:&lt;/strong&gt; Raspberry Pi Pico ja Scoppy tarjoavat edullisen tavan nähdä, miltä pienjännitteinen analoginen signaali todella näyttää. Sisäisellä testisignaalilla voit tarkistaa mittarin toiminnan ennen ulkoisten piirien kytkemistä. Kun pysyt 0–3,3 voltin signaaleissa ja muistat mittarin rajallisen kaistanleveyden, laite soveltuu hyvin elektroniikan opiskeluun, anturien testaamiseen ja hitaiden signaalien vianetsintään.&lt;/p&gt;</content:encoded><category domain="monitor">ohjelmoitava-elektroniikka_practical-guide</category><guid isPermaLink="false">66cdd6f4-1ae6-40f6-834b-ff6cc1928f33</guid><pubDate>Sat, 26 Dec 2026 06:56:39 +0200</pubDate></item>
+
+<item><title>Rakenna Raspberry Pi Zero 2 W:llä liiketunnistimella laukeava luontokamera</title>
+<description>Raspberry Pi Zero 2 W, Camera Module 3 ja HC-SR501-PIR muodostavat kameran, joka tallentaa kuvan microSD-kortille vain liikkeen havaittuaan. Oppaassa kytketään laitteet, asennetaan Picamera2 ja gpiozero, tehdään toimiva Python-ohjelma ja koteloidaan laite ulkokäyttöä varten.</description>
+<content:encoded>
+&lt;p&gt;Tässä projektissa rakennetaan pieni luontokamera, joka ottaa valokuvan, kun passiivinen infrapunatunnistin havaitsee liikettä. Kamera sopii esimerkiksi lintulaudan, pihapolun tai oman puutarhan eläinten havainnointiin. Raspberry Pi Zero 2 W käsittelee kameran kuvaa ja tallentaa sen microSD-kortille; erillinen HC-SR501-anturi toimii laukaisimena. Kamera ei tarvitse jatkuvaa videokuvausta eikä ulkoista pilvipalvelua.&lt;/p&gt;
+
+&lt;p&gt;&lt;strong&gt;Projektin luonne:&lt;/strong&gt; sovellettava rakennusidea, ei väite valmiiksi testatusta kenttälaitteesta. Ohjelma käyttää Raspberry Pi:n virallista Picamera2-kirjastoa ja gpiozeron MotionSensor-luokkaa. Käyttöliittymäksi riittää SSH-yhteys tai näytön ja näppäimistön kytkeminen ensimmäistä käyttöönottoa varten.&lt;/p&gt;
+
+&lt;h2&gt;1. Mitä rakennetaan?&lt;/h2&gt;
+&lt;p&gt;HC-SR501 tunnistaa lämpösäteilyn muutoksia näkökentässään ja antaa digitaalisen signaalin, kun se havaitsee liikettä. Raspberry Pi lukee signaalin GPIO-pinnistä, käynnistää kameran ottamaan JPEG-kuvan ja tallentaa kuvan aikaleimalla nimettyyn kansioon. Kun anturin lähtö palautuu lepotilaan, ohjelma jää odottamaan seuraavaa liikettä.&lt;/p&gt;
+&lt;p&gt;Ratkaisu on tarkoituksella yksinkertainen: se ei tunnista eläinlajia eikä erota ihmistä eläimestä. PIR-anturi reagoi lämpösäteilyn muutokseen, joten myös esimerkiksi auringon lämmittämä kasvillisuus, liikkuva varjo tai lämmin ilmavirta voi aiheuttaa virhehälytyksiä. Kameran suuntaus, anturin herkkyys ja sijoitus ratkaisevat paljon.&lt;/p&gt;
+
+&lt;h2&gt;2. Tarvikkeet ja vaikeustaso&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;Raspberry Pi Zero 2 W, mieluiten valmiiksi juotetulla GPIO-rivillä varustettu Zero 2 WH tai erikseen juotettu 40-nastainen liitin.&lt;/li&gt;
+&lt;li&gt;Raspberry Pi Camera Module 3. Tavallinen versio soveltuu päivänvaloon; NoIR-versio on vaihtoehto, jos aiot käyttää erillistä infrapunavalaisinta pimeässä.&lt;/li&gt;
+&lt;li&gt;Zero-mallille sopiva 15–22-nastainen kamerakaapeli. Camera Module 3:n mukana toimitetaan Zero-malleille sopiva Standard–Mini-kaapeli.&lt;/li&gt;
+&lt;li&gt;HC-SR501 PIR -liiketunnistin ja kolme naaras–uros- tai naaras–naaras-hyppyjohtoa käytettävien liittimien mukaan.&lt;/li&gt;
+&lt;li&gt;Vähintään 32 Gt:n microSD-kortti Raspberry Pi OS:lle ja kuville.&lt;/li&gt;
+&lt;li&gt;Laadukas 5 V / 2,5 A micro-USB-virtalähde ja ulkokäyttöön soveltuva, tiivis mutta kameran linssille ikkunan tarjoava kotelo.&lt;/li&gt;
+&lt;li&gt;Valinnainen: erillinen 850 nm:n infrapunavalaisin NoIR-kameralle, jos haluat kuvata pimeässä.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;Vaikeustaso:&lt;/strong&gt; keskitaso. Arvioitu rakentamis- ja käyttöönottoaika on noin 2–4 tuntia, jos Raspberry Pi OS:n asennus ja Pythonin perusteet ovat tuttuja. Kustannus riippuu siitä, löytyykö Raspberry Pi ja kamera jo valmiiksi; kotelointi ja mahdollinen infrapunavalaisin voivat muodostaa merkittävän lisäkulun.&lt;/p&gt;
+
+&lt;h2&gt;3. Kytke kamera ja PIR-anturi&lt;/h2&gt;
+&lt;h3&gt;Kamera&lt;/h3&gt;
+&lt;ol&gt;
+&lt;li&gt;Sammuta Raspberry Pi ja irrota virtajohto.&lt;/li&gt;
+&lt;li&gt;Avaa Zero 2 W:n 22-nastaisen CSI-liittimen lukituskieleke varovasti.&lt;/li&gt;
+&lt;li&gt;Liitä Camera Module 3:n Standard–Mini-kaapeli kameran 15-nastaiseen liittimeen ja toinen pää Raspberry Pi:n 22-nastaiseen liittimeen. Tarkista kaapelin kontaktien suunta kyseisen liittimen ohjeesta; älä työnnä kaapelia vinossa tai voimalla.&lt;/li&gt;
+&lt;li&gt;Sulje lukituskielekkeet ja tarkista, että kaapeli on suorassa ja kunnolla paikallaan.&lt;/li&gt;
+&lt;/ol&gt;
+
+&lt;h3&gt;HC-SR501-anturi&lt;/h3&gt;
+&lt;p&gt;Kytke anturi seuraavasti. Raspberry Pi:n fyysiset pinninumerot eivät ole sama asia kuin GPIO-numerot: ohjelmassa käytetään GPIO17:ää, joka on fyysinen pinni 11.&lt;/p&gt;
+&lt;table&gt;
+&lt;tr&gt;&lt;th&gt;HC-SR501&lt;/th&gt;&lt;th&gt;Raspberry Pi Zero 2 W&lt;/th&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;VCC&lt;/td&gt;&lt;td&gt;5 V, fyysinen pinni 2&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;OUT&lt;/td&gt;&lt;td&gt;GPIO17, fyysinen pinni 11&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;GND&lt;/td&gt;&lt;td&gt;GND, fyysinen pinni 6&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;
+&lt;p&gt;HC-SR501:n tavallinen lähtötaso on HIGH-tilassa noin 3,3 V, joten se sopii Raspberry Pi:n 3,3 voltin GPIO-tulolle. Varmista kuitenkin oman anturiversiosi tekniset tiedot ennen kytkemistä: GPIO-pinniä ei saa koskaan altistaa 5 voltin signaalille. Jos käytät muuta PIR-mallia, jonka OUT-lähtö on 5 V, tarvitset sopivan tasonmuuntimen tai jännitteenjakajan.&lt;/p&gt;
+&lt;p&gt;Kytke kaikki johdot virrattomana. Tarkista vielä VCC-, OUT- ja GND-merkinnät anturin piirilevystä; eri valmistajien moduuleissa pinnien järjestys voi vaihdella.&lt;/p&gt;
+
+&lt;h2&gt;4. Asenna ohjelmistot ja testaa kamera&lt;/h2&gt;
+&lt;p&gt;Asenna Raspberry Pi OS microSD-kortille Raspberry Pi Imagerilla. Raspberry Pi OS Lite riittää, koska projekti ei tarvitse työpöytäympäristöä. Ota käyttöönotossa käyttöön Wi-Fi ja SSH, jotta laitetta voi hallita lähiverkosta.&lt;/p&gt;
+&lt;p&gt;Käynnistyksen jälkeen päivitä paketit ja asenna tarvittavat kirjastot:&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;sudo apt update
+sudo apt full-upgrade -y
+sudo apt install -y python3-picamera2 python3-gpiozero&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Picamera2 kuuluu nykyiseen Raspberry Pi -kamerapinoon ja käyttää libcameraa. Vanhaa Picamera-kirjastoa tai kameran vanhaa Legacy-tilaa ei tarvita.&lt;/p&gt;
+&lt;p&gt;Tarkista, että kamera tunnistuu:&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;rpicam-hello --list-cameras&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Ota testikuva:&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;rpicam-still -o test.jpg&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Jos kamera ei näy, sammuta laite, tarkista kaapelin suunta ja liittimien lukitukset sekä kokeile uudelleen. Älä kytke tai irrota CSI-kaapelia laitteen ollessa virrallinen.&lt;/p&gt;
+
+&lt;h2&gt;5. Kirjoita liiketunnistimella laukeava kuvausohjelma&lt;/h2&gt;
+&lt;p&gt;Luo kotihakemistoosi tiedosto &lt;code&gt;wildlife_camera.py&lt;/code&gt; ja lisää seuraava ohjelma. Se tallentaa jokaisen liikkeen jälkeen yhden JPEG-kuvan kansioon &lt;code&gt;~/wildlife-camera&lt;/code&gt;.&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;from datetime import datetime
+from pathlib import Path
+import time
+
+from gpiozero import MotionSensor
+from picamera2 import Picamera2
+
+SAVE_DIR = Path.home() / "wildlife-camera"
+SAVE_DIR.mkdir(parents=True, exist_ok=True)
+
+PIR_GPIO = 17
+WARMUP_SECONDS = 60
+QUIET_SECONDS = 1.5
+
+pir = MotionSensor(PIR_GPIO)
+camera = Picamera2()
+
+camera_config = camera.create_still_configuration()
+camera.configure(camera_config)
+camera.start()
+
+try:
+    print("Kamera käynnissä. PIR-anturi lämpenee...")
+    time.sleep(WARMUP_SECONDS)
+
+    # Odota, että anturi palautuu lepotilaan ennen kuvaussilmukkaa.
+    pir.wait_for_no_motion()
+    print("Valmis. Odotetaan liikettä.")
+
+    while True:
+        pir.wait_for_motion()
+        time.sleep(0.3)  # pieni tasaantumisaika ennen kuvaa
+
+        stamp = datetime.now().strftime("%Y%m%d-%H%M%S-%f")
+        filename = SAVE_DIR / f"capture-{stamp}.jpg"
+
+        camera.capture_file(str(filename))
+        print(f"Tallennettu: {filename}")
+
+        # Älä ota uutta kuvaa saman yhtäjaksoisen liikkeen aikana.
+        pir.wait_for_no_motion()
+        time.sleep(QUIET_SECONDS)
+
+except KeyboardInterrupt:
+    print("Pysäytetään kuvaus.")
+
+finally:
+    camera.stop()
+    pir.close()&lt;/code&gt;&lt;/pre&gt;
+
+&lt;p&gt;Käynnistä ohjelma:&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;python3 ~/wildlife_camera.py&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Anturi tarvitsee käynnistymisen jälkeen hetken asettuakseen. Ohjelma odottaa minuutin ennen kuvaussilmukkaa, jotta alkuvaiheen virhehälytykset eivät täytä muistikorttia. Ensimmäisellä käynnistyskerralla testaa toimintaa sisällä ja varmista, että kuvat ilmestyvät kansioon.&lt;/p&gt;
+
+&lt;h2&gt;6. Säädä tunnistus ja kuvausympäristö&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Herkkyys:&lt;/strong&gt; HC-SR501:n herkkyyspotentiometri säätää tunnistusaluetta. Aloita pienellä herkkyydellä ja kasvata sitä vähitellen, kunnes kamera reagoi haluttuun kohteeseen.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Viive:&lt;/strong&gt; säädä anturin aikaviive lyhyeksi. Liian pitkä HIGH-aika estää uuden kuvan ottamisen pitkään edellisen havainnon jälkeen.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Trigger-tila:&lt;/strong&gt; toistuvan laukaisun tila (H) pitää lähtöä aktiivisena liikkeen jatkuessa. Ohjelma odottaa LOW-tilaa ennen seuraavaa kuvaa, joten yksi kuva syntyy yleensä yhtäjaksoista liikettä kohti.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Suuntaus:&lt;/strong&gt; PIR-anturi reagoi lämpötilaeroihin ja liikkeeseen, ei kohteen tunnistettavaan muotoon. Suuntaa se reitille, jolla eläimet liikkuvat sivusuunnassa anturin näkökentän poikki.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Kameran viive:&lt;/strong&gt; PIR laukeaa ennen kuvan ottamista, joten nopea eläin voi ehtiä poistua kuvasta. Sijoita kamera lähelle ruokintapaikkaa tai muuta ennakoitavaa kulkureittiä ja kokeile tarvittaessa useita kuvausviiveitä.&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h2&gt;7. Kotelointi, yökuvaus ja virransyöttö&lt;/h2&gt;
+&lt;p&gt;Asenna Raspberry Pi kuivaan, roiskeilta suojattuun koteloon. Kameran linssin eteen tarvitaan kirkas, naarmuuntumaton ikkuna, joka ei peitä näkökenttää. Älä jätä elektroniikkaa suoraan sateeseen tai kondensoivaan suljettuun tilaan. Käytä kaapeliläpivienneissä tiivisteitä ja jätä koteloon tarvittaessa kosteuden hallintaan soveltuva ratkaisu.&lt;/p&gt;
+&lt;p&gt;Tavallinen Camera Module 3 sisältää infrapunasuodattimen, joten se ei ole paras vaihtoehto infrapunavalaisimella kuvaamiseen. Pimeäkuvaukseen valitse NoIR-versio ja erillinen 850 nm:n infrapunavalaisin. Valaisin tarvitsee oman virtalähteen ja sille sopivan ohjauspiirin; älä syötä tehokasta IR-valaisinta suoraan Raspberry Pi:n GPIO-pinnistä. Testaa ensin päiväkuvaus ja lisää yövalaistus vasta sen jälkeen.&lt;/p&gt;
+&lt;p&gt;Zero 2 W:n tekninen suositus on 5 V / 2,5 A. Käytä laadukasta virtalähdettä ja lyhyttä, kunnollista micro-USB-kaapelia, sillä jännitehäviö voi aiheuttaa satunnaisia uudelleenkäynnistyksiä etenkin kameran ja Wi-Fi-yhteyden käytön aikana. Tämä perusratkaisu ei ole erityisen vähävirtainen akkulaitteeksi: Linux-tietokone ja Wi-Fi pysyvät käynnissä. Pitkäaikainen paristokäyttö vaatii erillisen virransyötön suunnittelun ja kulutuksen mittauksen.&lt;/p&gt;
+
+&lt;h2&gt;8. Automaattinen käynnistys&lt;/h2&gt;
+&lt;p&gt;Kun ohjelma toimii käsin käynnistettynä, sen voi asettaa käynnistymään automaattisesti. Luo systemd-palvelu:&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;sudo nano /etc/systemd/system/wildlife-camera.service&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Lisää seuraava sisältö. Korvaa &lt;code&gt;KAYTTAJA&lt;/code&gt; omalla Linux-käyttäjätunnuksellasi ja tarkista, että tiedostopolku vastaa kotihakemistoasi:&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;[Unit]
+Description=Wildlife motion camera
+After=multi-user.target
+
+[Service]
+Type=simple
+User=KAYTTAJA
+WorkingDirectory=/home/KAYTTAJA
+ExecStart=/usr/bin/python3 /home/KAYTTAJA/wildlife_camera.py
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Ota palvelu käyttöön:&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;sudo systemctl daemon-reload
+sudo systemctl enable --now wildlife-camera.service
+systemctl status wildlife-camera.service&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Lokeja voi tarkastella komennolla &lt;code&gt;journalctl -u wildlife-camera.service -f&lt;/code&gt;. Jos palvelu ei käynnisty, tarkista käyttäjätunnus, tiedostopolku, kameran tunnistuminen ja käyttöoikeudet ennen kuin muutat GPIO-kytkentöjä.&lt;/p&gt;
+
+&lt;h2&gt;9. Vianetsintä ja jatkokehitys&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Kuvia ei synny:&lt;/strong&gt; testaa PIR-anturin OUT-signaali erillisellä pienellä gpiozero-ohjelmalla ja varmista, että ohjelma käyttää samaa GPIO-numeroa kuin johdotus.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Kuvia syntyy jatkuvasti:&lt;/strong&gt; anna anturin lämmetä, pienennä herkkyyttä ja tarkista, ettei se osoita lämpöä vaihteleviin pintoihin tai liikkuviin oksiin.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Kuva on tyhjä tai epätarkka:&lt;/strong&gt; tarkista linssin suojakalvo, kamerakaapeli, linssin puhtaus ja kuvausetäisyys. Testaa kamera ensin ilman PIR-ohjelmaa komennolla &lt;code&gt;rpicam-still&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Pi käynnistyy uudelleen:&lt;/strong&gt; tarkista virtalähde ja kaapeli. Kamera ja Wi-Fi voivat paljastaa liian heikon syötön.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Muistikortti täyttyy:&lt;/strong&gt; seuraa kuvatiedostojen määrää ja rakenna automaattinen vanhojen kuvien poisto tai siirto vasta, kun olet varmistanut varmuuskopioinnin.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Seuraava kehitysaskel voi olla kuvien siirto paikallisverkossa NAS-palvelimelle, yökuvaus NoIR-kameralla tai kuvien lajittelu paikallisella eläintunnistusmallilla. Aloita kuitenkin luotettavasta laukaisusta ja kuvien tallennuksesta; automaattinen tunnistus lisää laskentakuormaa ja voi tuottaa virheellisiä lajitulkintoja.&lt;/p&gt;
+
+&lt;h2&gt;10. Tietosuoja ja turvallinen käyttö&lt;/h2&gt;
+&lt;p&gt;Suuntaa kamera vain omalle pihalle tai alueelle, jonka kuvaamiseen sinulla on oikeus. Älä kuvaa naapurin pihaa, ikkunoita tai yleisiä kulkuväyliä tarpeettomasti. Jos kameran näkökenttään voi tulla ihmisiä, arvioi yksityisyyden suoja ja sovellettavat kuvaamista koskevat säännöt ennen käyttöönottoa. Suojaa tallennetut kuvat ja Wi-Fi-tunnukset; älä julkaise sijaintitietoja tai kuvia ihmisistä ilman asianmukaista perustetta.&lt;/p&gt;
+
+&lt;h2&gt;Hyödylliset lähteet&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href="https://www.raspberrypi.com/quickstart/raspberry-pi-camera-module-3/"&gt;Raspberry Pi: Camera Module 3 quick start&lt;/a&gt; – oikea Zero-mallin kaapeli, kytkentä ja kameran testaus.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://www.raspberrypi.com/documentation/accessories/camera-software.html"&gt;Raspberry Pi: Camera software&lt;/a&gt; – Picamera2, libcamera ja ohjelmiston asennus.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://gpiozero.readthedocs.io/en/stable/api_input.html"&gt;gpiozero: MotionSensor&lt;/a&gt; – PIR-anturin käyttö Pythonissa ja esimerkkikoodi.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://www.taydaelectronics.com/datasheets/files/A-4432.pdf"&gt;HC-SR501 PIR -moduulin tekninen dokumentaatio&lt;/a&gt; – käyttöjännite, lähtötaso, säätimet ja tunnistusominaisuudet. Tarkista aina oman moduulisi versio.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://pip-assets.raspberrypi.com/categories/584-raspberry-pi-zero-2-w/documents/RP-008359-DS-1-raspberry-pi-zero-2-w-product-brief.pdf"&gt;Raspberry Pi Zero 2 W: tuotetiedot&lt;/a&gt; – liitännät, kamera ja virransyöttö.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://pip-assets.raspberrypi.com/categories/659-raspberry-pi-high-quality-camera/documents/RP-008156-DS-7-picamera2-manual.pdf"&gt;Picamera2-kirjaston käyttöohje&lt;/a&gt; – kameran hallinta Pythonista ja tiedostoon tallentaminen.&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;p&gt;&lt;strong&gt;Yhteenveto:&lt;/strong&gt; Zero 2 W:n, Camera Module 3:n ja PIR-anturin yhdistelmästä saa helposti muokattavan luontokameran, joka tallentaa kuvan vasta liikkeen havaittuaan. Projektin vaikein osa ei ole Python-koodi vaan anturin sijoittelu, virransyötön luotettavuus ja säänkestävä kotelointi. Kun peruskuvaus toimii, samaa runkoa voi laajentaa yökuvaukseen, verkkosiirtoon tai paikalliseen kuvien analysointiin.&lt;/p&gt;
+</content:encoded><category domain="monitor">ohjelmoitava-elektroniikka_practical-guide</category><guid isPermaLink="false">c515c503-cca5-4308-b4ec-8c2931c4b090</guid><pubDate>Sat, 26 Dec 2026 07:33:59 +0200</pubDate></item>
 </channel>
 </rss>
