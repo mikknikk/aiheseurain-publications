@@ -291,5 +291,46 @@
 &lt;li&gt;&lt;a href="https://www.finnkino.fi/en/films/king/HO00000745/"&gt;Finnkino: KING&lt;/a&gt; – elokuvan virallinen Suomen ohjelmistosivu.&lt;/li&gt;
 &lt;/ul&gt;
 </content:encoded><guid isPermaLink="false">fe4d0160-9913-4641-bb10-96849ebea97a</guid><pubDate>Thu, 24 Dec 2026 19:10:42 +0200</pubDate></item>
+
+<item><title>Intialaisten elokuvien näytökset Suomessa – KINGille löytyi uusi 31.12. näytös</title>
+<description>KINGin 31.12. klo 18.00 näytös Helsingissä löytyi uutena. 26.–27.12. sali tarkentui Sali 9:ksi, tulevat KING-näytökset 7.1. asti vahvistuivat ja Athimanoharamin Vantaan näytös säilyy.</description>
+<content:encoded>&lt;p&gt;&lt;strong&gt;Tarkistusajankohta:&lt;/strong&gt; 26.12.2026 klo 07.05 Suomen aikaa.&lt;/p&gt;
+&lt;h2&gt;KING (2026)&lt;/h2&gt;
+&lt;p&gt;Finnkino Kinopalatsin Helsingissä on edelleen ohjelmistossa &lt;em&gt;KING&lt;/em&gt; (hindi, englanninkielinen tekstitys). Aiemmin raportoidun 25.12. klo 19.30 näytöksen ajankohta on nyt ohitettu; se on merkitty JSON-tiedostossa tilaan &lt;code&gt;completed&lt;/code&gt;. Sen saliksi vahvistuu Sali 10.&lt;/p&gt;
+&lt;h3&gt;Pääkaupunkiseutu&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;26.12.2026 klo 19.45&lt;/strong&gt; – Finnkino Kinopalatsi, Sali 9, Helsinki. Hindi, tekstitys englanti. &lt;a href="https://fi.kinoafisha.info/helsinki/movies/8387754/"&gt;Kinoafishan näytöstiedot&lt;/a&gt; · &lt;a href="https://www.finnkino.fi/liput/valitse-paikat/?showtimeId=1100-18747"&gt;Finnkinon lipunmyynti&lt;/a&gt;.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;27.12.2026 klo 19.45&lt;/strong&gt; – Finnkino Kinopalatsi, Sali 9, Helsinki. Hindi, tekstitys englanti. &lt;a href="https://fi.kinoafisha.info/helsinki/movies/8387754/"&gt;Kinoafishan näytöstiedot&lt;/a&gt;.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;28.12.2026 klo 19.45&lt;/strong&gt; – Finnkino Kinopalatsi, Helsinki. Hindi, tekstitys englanti.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;29.12.2026 klo 19.45&lt;/strong&gt; – Finnkino Kinopalatsi, Helsinki. Hindi, tekstitys englanti.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;30.12.2026 klo 19.45&lt;/strong&gt; – Finnkino Kinopalatsi, Helsinki. Hindi, tekstitys englanti.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;31.12.2026 klo 18.00&lt;/strong&gt; – Finnkino Kinopalatsi, Helsinki. Hindi, tekstitys englanti. &lt;em&gt;Uusi havainto Kinoafishan ohjelmistossa; sali- ja lipunmyyntitunnistetta ei saatu varmennettua.&lt;/em&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;1.1.2027 klo 19.30&lt;/strong&gt; – Finnkino Kinopalatsi, Helsinki. Hindi, tekstitys englanti.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;2.1.2027 klo 19.30&lt;/strong&gt; – Finnkino Kinopalatsi, Helsinki. Hindi, tekstitys englanti.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;3.1.2027 klo 20.00&lt;/strong&gt; – Finnkino Kinopalatsi, Helsinki. Hindi, tekstitys englanti.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;4.1.2027 klo 20.00&lt;/strong&gt; – Finnkino Kinopalatsi, Helsinki. Hindi, tekstitys englanti.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;5.1.2027 klo 20.00&lt;/strong&gt; – Finnkino Kinopalatsi, Helsinki. Hindi, tekstitys englanti.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;6.1.2027 klo 20.00&lt;/strong&gt; – Finnkino Kinopalatsi, Helsinki. Hindi, tekstitys englanti.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;7.1.2027 klo 20.00&lt;/strong&gt; – Finnkino Kinopalatsi, Helsinki. Hindi, tekstitys englanti.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;26. ja 27. joulukuuta näytösten saliksi tarkentuu Sali 9 Leffavuoron ja Kinoafishan mukaan. Leffa-ajat-palvelu näyttää näille näytöksille tunnin aikaisemman kellonajan (18.45), mutta Kinoafisha ja Leffavuoro ilmoittavat molemmat 19.45; siksi raportissa käytetään kahden ajantasaisen listauksen yhteistä aikaa. 31.12. klo 18.00 näytös ei ollut mukana aiemmassa rekisterissä, joten se lisätään uutena havaintona ilman keksittyä pysyvää tunnistetta.&lt;/p&gt;
+&lt;h2&gt;Athimanoharam (2026)&lt;/h2&gt;
+&lt;h3&gt;Pääkaupunkiseutu&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;27.12.2026 klo 19.30&lt;/strong&gt; – Kino Myyri, Vantaa. Puhekieli malajalam, tekstitys englanti. &lt;a href="https://kinomyyri.fi/film/athimanoharam/"&gt;Kino Myyrin näytöstiedot ja liput&lt;/a&gt;.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Aiemmin raportoitu näytös on edelleen vahvistettu teatterin omalla sivulla sekä Valkokankaan ja Leffavuoron ohjelmistoissa. Näytöksen aikaa tai kielitietoja ei muutettu.&lt;/p&gt;
+&lt;h2&gt;Rekisterin tulevien näytösten tarkistus&lt;/h2&gt;
+&lt;p&gt;Kaikki aiemmin rekisterissä olleet tulevat &lt;em&gt;KING&lt;/em&gt;-näytökset 26.12.2026–7.1.2027 löytyivät edelleen Kinoafishan ajantasaisesta Helsinki-listauksesta. 26.–27.12. näytösten salitieto tarkentui Sali 9:ksi; 31.12. löytyi lisäksi uusi klo 18.00 näytös. &lt;em&gt;Athimanoharam&lt;/em&gt;-näytös 27.12. klo 19.30 löytyi edelleen kolmesta lähteestä. Yhtään tulevaa rekisterinäytöstä ei jäänyt löytymättä, joten JSONiin ei lisätty &lt;code&gt;missing_screenings&lt;/code&gt;-taulukkoa.&lt;/p&gt;
+&lt;h3&gt;Lähteet&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href="https://fi.kinoafisha.info/helsinki/movies/8387754/"&gt;Kinoafisha: KING – Helsingin näytösajat 25.12.2026–7.1.2027&lt;/a&gt; – kaikki päivät, kellonajat ja kielet; myös uusi 31.12. näytös.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://www.finnkino.fi/en/films/king/HO00000745/"&gt;Finnkino: KING&lt;/a&gt; – elokuvan virallinen sivu ja 25.12. näytös.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://leffavuoro.fi/en/theatre/finnkino-kinopalatsi-helsinki/"&gt;Leffavuoro: Finnkino Kinopalatsi&lt;/a&gt; – 26.–27.12. näytökset, Sali 9 ja kielitiedot.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://leffajat.fi/elokuva/king/"&gt;Leffa-ajat: KING&lt;/a&gt; – vertailulähde, jonka kellonaika poikkesi 26.–27.12. näytöksissä tunnilla.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://kinomyyri.fi/film/athimanoharam/"&gt;Kino Myyri: Athimanoharam&lt;/a&gt; – teatterin oma ohjelmisto ja lipunmyynti.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://valkokangas.app/elokuvat/athimanoharam/"&gt;Valkokangas: Athimanoharam&lt;/a&gt; – riippumaton vahvistus.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://leffavuoro.fi/teatteri/kino-myyri-vantaa/"&gt;Leffavuoro: Kino Myyri&lt;/a&gt; – ohjelmiston lisävahvistus.&lt;/li&gt;
+&lt;/ul&gt;</content:encoded><category domain="monitor">intialaiset-elokuvat_screening-monitor</category><guid isPermaLink="false">bdd1b73a-afc3-4597-b7bb-62b9c278c58f</guid><pubDate>Sat, 26 Dec 2026 07:08:12 +0200</pubDate></item>
 </channel>
 </rss>
