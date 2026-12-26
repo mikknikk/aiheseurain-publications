@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "generated_at": "2026-12-26T22:55:02+02:00",
+  "generated_at": "2026-12-27T00:28:21+02:00",
   "feeds": [
     {
       "topic_id": "avaruus",
@@ -204,6 +204,12 @@
       "path": "monitors/tolkien_screening-monitor/feed.xml"
     },
     {
+      "topic_id": "tolkien",
+      "task_type_id": "tv-monitor",
+      "monitor_id": "tolkien_tv-monitor",
+      "path": "monitors/tolkien_tv-monitor/feed.xml"
+    },
+    {
       "topic_id": "uutiset",
       "task_type_id": "news-report",
       "monitor_id": "uutiset_news-report",
@@ -220,12 +226,6 @@
       "task_type_id": "tv-monitor",
       "monitor_id": "muumit_tv-monitor",
       "path": "monitors/muumit_tv-monitor/feed.xml"
-    },
-    {
-      "topic_id": "tolkien",
-      "task_type_id": "tv-monitor",
-      "monitor_id": "tolkien_tv-monitor",
-      "path": "monitors/tolkien_tv-monitor/feed.xml"
     },
     {
       "topic_id": "intialaiset-elokuvat",
