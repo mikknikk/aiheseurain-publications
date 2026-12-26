@@ -3474,5 +3474,96 @@ Success. It should appear in HA → Settings → Devices &amp; services → Thre
 &lt;/ul&gt;
 
 &lt;p&gt;&lt;strong&gt;Yhteenveto:&lt;/strong&gt; XIAO ESP32-C6 on edullinen tapa kokeilla, miten useampi Border Router voi laajentaa samaa Thread-mesh-verkkoa. Projektin tärkein etu on se, että lisäreititin voi olla lähellä katvealueen antureita ja yhdistyä Home Assistantin verkkoon tavallisen Wi-Fi-lähiverkon kautta. Onnistuminen riippuu kuitenkin IPv6:n, mDNS:n ja oikean Thread-verkon tietueen toimivuudesta. Aloita yhdellä laitteella, varmista että se liittyy samaan verkkoon, ja arvioi vasta sen jälkeen, paraneeko ongelmalaitteiden yhteys käytännössä.&lt;/p&gt;</content:encoded><guid isPermaLink="false">2fd4fb8f-039a-42fa-be99-b64a9b7e24b3</guid><pubDate>Fri, 25 Dec 2026 07:41:40 +0200</pubDate></item>
+
+<item><title>Tee Raspberry Pi Picosta edullinen analoginen oskilloskooppi Android-puhelimella</title>
+<description>Scoppy-firmware muuttaa Raspberry Pi Picon yhden kanavan matalajännitteiseksi oskilloskoopiksi. Opas käy läpi firmware-asennuksen, sisäisen testisignaalin, 0–3,3 V mittauksen, rajat ja jatkokehityksen.</description>
+<content:encoded>&lt;p&gt;Raspberry Pi Pico ei ole vain digitaalisten väylien tutkimiseen sopiva mikrokontrolleri. Scoppy-ohjelmistolla siitä saa myös yksinkertaisen analogisen oskilloskoopin: Pico mittaa signaalin, ja Android-puhelin tai -tabletti näyttää aaltomuodon. Näin voit tutkia esimerkiksi PWM-ohjausta, anturien analogisia lähtöjä, RC-piirien latautumista ja pienten vahvistinpiirien signaaleja ilman erillistä laboratoriomittalaitetta.&lt;/p&gt;
+&lt;p&gt;Tämä opas keskittyy nimenomaan analogiseen oskilloskooppikäyttöön. Se täydentää aiemmin käsiteltyä Pico-logiikka-analysaattoria: logiikka-analysaattori näyttää digitaalisten signaalien tilanvaihdot, kun taas oskilloskooppi näyttää jännitteen muuttumisen ajan funktiona.&lt;/p&gt;
+&lt;h2&gt;1. Mitä rakennetaan?&lt;/h2&gt;
+&lt;p&gt;Rakennetaan yhden kanavan, matalajännitteisille signaaleille tarkoitettu oskilloskooppi, joka koostuu tavallisesta Raspberry Pi Picosta, Android-laitteesta ja Scoppy-sovelluksesta. Erillistä näyttöä, ohjelmointia tai Linux-tietokonetta ei tarvita mittauksen aikana. Pico lukee analogista tuloa ja välittää näytteet puhelimelle USB OTG -yhteydellä.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Vaikeustaso:&lt;/strong&gt; aloittelija.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Arvioitu rakennusaika:&lt;/strong&gt; noin 30–60 minuuttia, jos Android-laite ja tietokone ovat valmiina.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Lisäkustannus:&lt;/strong&gt; suuntaa-antavasti noin 10–20 euroa, jos Pico ja OTG-sovitin pitää hankkia. Puhelinta tai tablettia ei lasketa mukaan.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Tarvittavat taidot:&lt;/strong&gt; USB-laitteen firmware-päivitys ja yksinkertaisen koekytkennän tekeminen.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Lopputulos:&lt;/strong&gt; yhden analogisen kanavan aaltomuoto, liipaisu, aikaskaala ja perusmittaukset Scoppy-sovelluksessa.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2&gt;2. Tarvikkeet&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;Raspberry Pi Pico, jossa on RP2040-mikrokontrolleri. Tavallinen Pico ilman langatonta verkkoa on tähän ensimmäiseen toteutukseen yksinkertaisin valinta.&lt;/li&gt;
+&lt;li&gt;Android-puhelin tai -tabletti, jossa on Android 6.0 tai uudempi.&lt;/li&gt;
+&lt;li&gt;USB OTG -adapteri tai -kaapeli, jolla Android-laite toimii USB-isäntänä.&lt;/li&gt;
+&lt;li&gt;Micro-USB-datakaapeli Picon liittämiseen tietokoneeseen firmware-asennuksen ajaksi.&lt;/li&gt;
+&lt;li&gt;Koekytkentälevy, muutama hyppyjohto, 1 kΩ vastus ja 100 nF kondensaattori.&lt;/li&gt;
+&lt;li&gt;Tietokone, jolla lataat ja siirrät UF2-firmwaretiedoston Picoon.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Scoppy-sovellus on ladattavissa Google Playsta. Sen perusversiolla voi aloittaa yhdellä kanavalla. Sovelluksen lisätoiminnot, kuten toinen analoginen kanava, ovat sovelluksen sisäisiä maksullisia ominaisuuksia. Pico W:n langaton yhteys on myös premium-toiminto; tässä ohjeessa käytetään USB OTG -yhteyttä eikä langatonta versiota tarvita.&lt;/p&gt;
+&lt;h2&gt;3. Asenna Scoppy-firmware Picoon&lt;/h2&gt;
+&lt;ol&gt;
+&lt;li&gt;Lataa Scoppy-sovellus Android-laitteeseen Google Playsta.&lt;/li&gt;
+&lt;li&gt;Avaa Scoppyn virallinen &lt;a href="https://oscilloscope.fhdm.xyz/wiki/firmware-versions.html"&gt;firmware-lataussivu&lt;/a&gt; ja valitse tavalliselle Raspberry Pi Pico -levylle tarkoitettu &lt;code&gt;scoppy-pico-v18.uf2&lt;/code&gt;. Älä valitse Pico W:n tai Pico 2:n firmwarea, jos käytössäsi on tavallinen RP2040-Pico.&lt;/li&gt;
+&lt;li&gt;Irrota Pico virtalähteestä. Paina levyn BOOTSEL-painiketta ja pidä sitä painettuna, kun liität Picon tietokoneeseen USB-kaapelilla.&lt;/li&gt;
+&lt;li&gt;Tietokoneelle ilmestyy USB-massamuistina &lt;code&gt;RPI-RP2&lt;/code&gt;. Kopioi lataamasi UF2-tiedosto kyseiselle asemalle.&lt;/li&gt;
+&lt;li&gt;Pico käynnistyy automaattisesti uudelleen Scoppy-firmwarella. Irrota se tietokoneesta vasta, kun kopiointi on päättynyt.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;Scoppy-projektin GitHub-ohje ja firmware-lataussivu ovat ensisijaiset lähteet oikean firmware-version valintaan. Projektissa on erilliset tiedostot Pico-, Pico W-, Pico 2- ja Pico 2 W -malleille. Varmista levyn malli ennen kopiointia.&lt;/p&gt;
+&lt;h2&gt;4. Kytke puhelin ja tee ensimmäinen mittaus&lt;/h2&gt;
+&lt;p&gt;Liitä Pico Android-laitteeseen OTG-sovittimella. Käynnistä Scoppy ja hyväksy Androidin pyyntö antaa sovellukselle oikeus käyttää USB-laitetta. Kun yhteys on muodostunut, näytön yhteystilan pitäisi ilmoittaa, että Pico on kytketty USB:n kautta.&lt;/p&gt;
+&lt;p&gt;Testaa laite ensin Picon omalla signaaligeneraattorilla. Käytä Picon fyysisiä pinnejä seuraavasti:&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;Raspberry Pi Pico (ylhäältä katsottuna)
+
+Pin 29 / GP22  ----[ 1 kΩ ]----+---- Pin 31 / GP26 (ADC0)
+                              |
+                           [ 100 nF ]
+                              |
+                             GND
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;GP22 tuottaa Picon sisäisen testisignaalin. 1 kΩ vastus on sarjassa signaalin ja ADC-tulon välissä. 100 nF kondensaattori kytketään GP26-solmusta maahan; se muodostaa vastuksen kanssa alipäästösuodattimen ja pyöristää testineliöaaltoa. Käytä tätä vain Picon omana koekytkentänä.&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;Varmista, että Scoppy näyttää yhteyden ja valitse kanava 1.&lt;/li&gt;
+&lt;li&gt;Paina RUN, jos mittaus ei käynnisty automaattisesti.&lt;/li&gt;
+&lt;li&gt;Aseta aikaskaala niin, että näytöllä näkyy useita testisignaalin jaksoja.&lt;/li&gt;
+&lt;li&gt;Säädä pystyskaalaa, kunnes aaltomuoto näkyy kokonaan.&lt;/li&gt;
+&lt;li&gt;Kokeile nousevan reunan liipaisua ja siirrä liipaisutasoa niin, että kuva pysyy vakaana.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;Jos näet tasaisen, toistuvan aaltomuodon, firmware, USB-yhteys ja ADC-tulo toimivat. Ilman kondensaattoria näet selkeämmin neliömäisen testiaallon; kondensaattorin kanssa reunat pyöristyvät. Tämä on hyvä tapa varmistaa toiminta ennen ulkoisen signaalin mittaamista.&lt;/p&gt;
+&lt;h2&gt;5. Mittaa ulkoista matalajännitesignaalia&lt;/h2&gt;
+&lt;p&gt;Kun sisäinen testi toimii, voit mitata muuta pienjännitteistä signaalia. Kytke mitattavan piirin maa Picon GND-pinniin ja signaalijohto GP26/ADC0-tuloon. Aloita esimerkiksi anturin analogisesta lähdöstä tai 0–3,3 voltin PWM-signaalista. Varmista ennen kytkemistä yleismittarilla, että signaali pysyy koko ajan sallitulla alueella.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Tärkeä raja:&lt;/strong&gt; Picon ADC-tuloon suoraan kytketyn signaalin on pysyttävä välillä 0–3,3 V. Tavallinen Pico ei ole suojattu negatiivisilta jännitteiltä, 5 voltin signaaleilta tai jännitepiikeiltä. Sarjavastus ei muuta tätä mittausrajaa eikä tee tulosta turvallista korkeammille jännitteille. Älä kytke suoraan moottorin, releen, auton sähköjärjestelmän, verkkolaitteen tai muun tuntemattoman lähteen signaalia.&lt;/p&gt;
+&lt;p&gt;Jos haluat myöhemmin mitata negatiivisia tai yli 3,3 voltin signaaleja, tarvitset tarkoitukseen suunnitellun analogisen etuasteen (AFE), joka vaimentaa, siirtää ja suojaa signaalin ADC:n sallimalle alueelle. Scoppyn dokumentaatiossa on useita etuaste-esimerkkejä. Ne ovat harrastajaprojekteja, eikä dokumentaatio suosittele niitä suurjännitemittauksiin. Älä käytä tämän oppaan yksinkertaista testikytkentää laajennetun jännitealueen mittaamiseen.&lt;/p&gt;
+&lt;h2&gt;6. Mitä mittauksia kannattaa kokeilla?&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;PWM-signaali:&lt;/strong&gt; tarkastele pulssin leveyttä ja taajuutta esimerkiksi LEDin kirkkaussäätimessä. Muuta PWM-suhdetta ja katso, miten pulssijonon käyttöaste muuttuu.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;RC-piirin latautuminen:&lt;/strong&gt; syötä kondensaattorille matalajännitteinen askelsignaali sopivan vastuksen kautta ja tarkastele jännitteen nousua ajan kuluessa. Käytä vain Picon ja muun pienjännitekoekytkennän yhteistä maata.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Anturin analoginen lähtö:&lt;/strong&gt; tarkastele esimerkiksi potentiometrin tai analogisen valoanturin jännitettä, kun muutat olosuhteita.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Äänitaajuinen signaali:&lt;/strong&gt; tutki matalajännitteistä, sopivasti tasajännitteestä erotettua signaalia. Varmista ensin, että signaalin huiput pysyvät ADC:n sallitulla alueella.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;FFT:&lt;/strong&gt; kokeile Scoppyn FFT-näkymää ja katso, miten yhden taajuuden testisignaali erottuu monimutkaisemmasta aaltomuodosta.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2&gt;7. Näytteenottotaajuus ja rajoitukset&lt;/h2&gt;
+&lt;p&gt;Scoppyn RP2040-versiossa oletusarvoinen enimmäisnäytteenottotaajuus on 500 kS/s. Kun molemmat analogiset kanavat ovat käytössä, näytteenottotaajuus jaetaan kanavien kesken. Scoppyn tekijä tarjoaa uudemmassa sovellus- ja firmware-versiossa myös 1,3 MS/s- ja 2,0 MS/s -asetuksia, mutta ne saavutetaan kellottamalla RP2040:n ADC:tä datasheetin suositellun alueen ulkopuolella. Valmistajan normaalit ADC-tarkkuusvaatimukset eivät silloin päde. Aloittelijan kannattaa käyttää oletusarvoa.&lt;/p&gt;
+&lt;p&gt;Scoppy on edullinen harrastelijamittari, ei kalibroitu laboratorioskooppi. Sen ilmoitettu analoginen kaistanleveys on enintään noin 150 kHz, ja mittauksen laatu riippuu myös anturin tai piirin lähtöimpedanssista, johdotuksesta, koekytkentälevyn häiriöistä sekä mahdollisesta analogisesta etuasteesta. Pidä mittausjohdot lyhyinä ja tee yhteinen maadoitus huolellisesti.&lt;/p&gt;
+&lt;h2&gt;8. Vianetsintä&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Android ei tunnista Picoa:&lt;/strong&gt; tarkista, että käytössä on OTG-yhteensopiva adapteri ja että USB-kaapeli välittää dataa. Kokeile liittää USB-muistitikku samaan adapteriin.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Scoppy näyttää tyhjää:&lt;/strong&gt; tarkista, että GP22 ja GP26 ovat oikeissa fyysisissä pinneissä, firmware vastaa Pico-mallia ja RUN on päällä.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Aaltomuoto on epävakaa:&lt;/strong&gt; tarkista yhteinen maa, lyhennä hyppyjohtoja ja varmista, ettei mitattava signaali ole liian heikko tai kohinainen.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Signaali leikkautuu näytön ylä- tai alareunasta:&lt;/strong&gt; pienennä signaalin amplitudia tai muuta pystyskaalaa. Älä ratkaise ongelmaa kytkemällä tuntematonta signaalia suoraan ADC:hen.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Sovellus pysäyttää mittauksen:&lt;/strong&gt; pidä Scoppy etualalla ja näyttö aktiivisena. Sovellus voi pysäyttää jatkuvan mittauksen, jos näyttö sammuu tai sovellus siirtyy taustalle.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2&gt;9. Jatkokehitys ja vaihtoehdot&lt;/h2&gt;
+&lt;p&gt;Kun yhden kanavan perusmittaus toimii, voit hankkia sovelluksen toisen kanavan avaavan lisäominaisuuden ja käyttää Picon toista ADC-tuloa GP27/ADC1. Kahden kanavan mittaus on hyödyllinen esimerkiksi kahden pisteen vaihe-eron tai tulon ja lähdön vertailuun. Tällöin näytteenottotaajuus jaetaan kanavien kesken.&lt;/p&gt;
+&lt;p&gt;Jos haluat käyttää puhelinta langattomasti, Raspberry Pi Pico W tukee Scoppyn Wi-Fi-yhteyttä. Se vaatii kuitenkin sovelluksen premium-ominaisuuden ja erillisen Wi-Fi-asetusten käyttöönoton. Tavallinen Pico ja USB OTG on helpoin tapa aloittaa.&lt;/p&gt;
+&lt;p&gt;Laajempaan mittausalueeseen tutustu Scoppyn &lt;a href="https://oscilloscope.fhdm.xyz/wiki/Analog-Front-End"&gt;Analog Front-End -dokumentaatiossa&lt;/a&gt; ja &lt;a href="https://oscilloscope.fhdm.xyz/wiki/Analog-Front-End-Examples"&gt;etuaste-esimerkeissä&lt;/a&gt;. Suositeltu kaksikanavainen etuaste käyttää MCP6002-operaatiovahvistinta sekä ylijännite- ja alijännitesuojausta. Sen rakentaminen vaatii tarkkaa komponenttien ja jännitealueiden valintaa; älä kopioi yksittäisiä vastusarvoja toiseen mittausalueeseen laskematta piiriä uudelleen.&lt;/p&gt;
+&lt;h2&gt;Hyödylliset lähteet&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href="https://github.com/fhdm-dev/scoppy"&gt;Scoppy GitHub -projekti&lt;/a&gt; – ohjelmiston kuvaus, ominaisuudet ja käyttöohjeiden lähtöpiste.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://oscilloscope.fhdm.xyz/wiki/firmware-versions.html"&gt;Scoppy firmware -lataukset&lt;/a&gt; – oikeat UF2-tiedostot Pico-, Pico W-, Pico 2- ja Pico 2 W -malleille.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://play.google.com/store/apps/details?id=xyz.fhdm.scoppy"&gt;Scoppy Google Playssa&lt;/a&gt; – Android-sovellus ja sen ominaisuudet.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://www.raspberrypi.com/documentation/microcontrollers/pico-series.html"&gt;Raspberry Pi: Pico-sarjan dokumentaatio&lt;/a&gt; – kortin mallit, pinnit ja tekniset tiedot.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://hackaday.io/project/202576/instructions"&gt;Hackaday: Oscilloscope From Pi Pico and Android Phone&lt;/a&gt; – kuvallinen vaiheittainen koekytkentä ja sisäisen testisignaalin käyttöönotto.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://oscilloscope.fhdm.xyz/app-help/rp2040-max-sample-rate-setting"&gt;Scoppy: RP2040 Maximum Sample Rate&lt;/a&gt; – näytteenottotaajuuden asetukset ja niiden tekniset rajoitukset.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/fhdm-dev/scoppy/discussions/63"&gt;Scoppy-kehittäjän analogisen etuasteen suunnittelukeskustelu&lt;/a&gt; – kaksikanavaisen MCP6002-etuasteen rakenne ja kehittäjän huomautukset suojaamisesta.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;Yhteenveto:&lt;/strong&gt; Raspberry Pi Pico ja Scoppy tarjoavat edullisen tavan nähdä, miltä pienjännitteinen analoginen signaali todella näyttää. Sisäisellä testisignaalilla voit tarkistaa mittarin toiminnan ennen ulkoisten piirien kytkemistä. Kun pysyt 0–3,3 voltin signaaleissa ja muistat mittarin rajallisen kaistanleveyden, laite soveltuu hyvin elektroniikan opiskeluun, anturien testaamiseen ja hitaiden signaalien vianetsintään.&lt;/p&gt;</content:encoded><category domain="monitor">ohjelmoitava-elektroniikka_practical-guide</category><guid isPermaLink="false">66cdd6f4-1ae6-40f6-834b-ff6cc1928f33</guid><pubDate>Sat, 26 Dec 2026 06:56:39 +0200</pubDate></item>
 </channel>
 </rss>
