@@ -6,5 +6,18 @@
     <description>Aiheseuraimen tolkien-aiheen tv-monitor-julkaisut.</description>
     <language>fi</language>
     <category domain="task_type">tv-monitor</category>
-  </channel>
+  
+<item><title>Tolkien-TV-vahti: Hobitti Nelosella ja Jimillä, Mahtisormukset Areenassa</title>
+<description>
+&lt;h2&gt;Hobitti - Odottamaton matka&lt;/h2&gt;
+&lt;h3&gt;Nelonen&lt;/h3&gt;
+&lt;p&gt;&lt;strong&gt;Su 27.12.2026 klo 12.20–15.30&lt;/strong&gt; (uusinta). &lt;a href="https://www.telsu.fi/hobitti-odottamaton-matka"&gt;Ohjelmatiedot&lt;/a&gt;.&lt;/p&gt;
+&lt;h3&gt;Jim&lt;/h3&gt;
+&lt;p&gt;&lt;strong&gt;Pe 1.1.2027 klo 20.00–23.00&lt;/strong&gt; (uusinta). &lt;a href="https://www.telsu.fi/hobitti-odottamaton-matka"&gt;Ohjelmatiedot&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;Peter Jacksonin vuonna 2012 ohjaama elokuva perustuu J. R. R. Tolkienin Hobitti-romaaniin.&lt;/p&gt;
+&lt;h2&gt;Taru Sormusten herrasta: Mahtisormukset&lt;/h2&gt;
+&lt;h3&gt;Yle Areena&lt;/h3&gt;
+&lt;p&gt;Mahtisormukset-sarjan molemmat Areenassa julkaistut tuotantokaudet (kaudet 1–2, yhteensä 16 jaksoa) ovat katsottavissa. Yle ilmoittaa jaksojen julkaisupäiväksi 11.9.2026 ja poistumispäiväksi 10.3.2027. Yksittäisten jaksojen sivut: &lt;a href="https://areena.yle.fi/1-78043407"&gt;K1 J1&lt;/a&gt;, &lt;a href="https://areena.yle.fi/1-78043408"&gt;K1 J2&lt;/a&gt;, &lt;a href="https://areena.yle.fi/1-78043403"&gt;K1 J3&lt;/a&gt;, &lt;a href="https://areena.yle.fi/1-78043406"&gt;K1 J4&lt;/a&gt;, &lt;a href="https://areena.yle.fi/1-78043494"&gt;K2 J1&lt;/a&gt;, &lt;a href="https://areena.yle.fi/1-78043488"&gt;K2 J5&lt;/a&gt;, &lt;a href="https://areena.yle.fi/1-78043489"&gt;K2 J6&lt;/a&gt;, &lt;a href="https://areena.yle.fi/1-78043495"&gt;K2 J7&lt;/a&gt; ja &lt;a href="https://areena.yle.fi/1-78043491"&gt;K2 J8&lt;/a&gt;. &lt;a href="https://areena.yle.fi/1-78030651"&gt;Sarjan Areena-sivu&lt;/a&gt;.&lt;/p&gt;
+</description><category domain="monitor">tolkien_tv-monitor</category><guid isPermaLink="false">af70c8ec-c94f-4a1b-8a83-ddd5a7809412</guid><pubDate>Sun, 27 Dec 2026 00:28:07 +0200</pubDate></item>
+</channel>
 </rss>
