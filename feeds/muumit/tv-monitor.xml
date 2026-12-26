@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<rss xmlns:content="http://purl.org/rss/1.0/modules/content/" version="2.0">
+  <channel>
+    <title>Aiheseurain: muumit — tv-monitor</title>
+    <link>https://mikknikk.github.io/aiheseurain/</link>
+    <description>Aiheseuraimen muumit-aiheen tv-monitor-julkaisut.</description>
+    <language>fi</language>
+    <category domain="task_type">tv-monitor</category>
+  </channel>
+</rss>
