@@ -3741,5 +3741,154 @@ systemctl status wildlife-camera.service&lt;/code&gt;&lt;/pre&gt;
 
 &lt;p&gt;&lt;strong&gt;Yhteenveto:&lt;/strong&gt; Zero 2 W:n, Camera Module 3:n ja PIR-anturin yhdistelmästä saa helposti muokattavan luontokameran, joka tallentaa kuvan vasta liikkeen havaittuaan. Projektin vaikein osa ei ole Python-koodi vaan anturin sijoittelu, virransyötön luotettavuus ja säänkestävä kotelointi. Kun peruskuvaus toimii, samaa runkoa voi laajentaa yökuvaukseen, verkkosiirtoon tai paikalliseen kuvien analysointiin.&lt;/p&gt;
 </content:encoded><category domain="monitor">ohjelmoitava-elektroniikka_practical-guide</category><guid isPermaLink="false">c515c503-cca5-4308-b4ec-8c2931c4b090</guid><pubDate>Sat, 26 Dec 2026 07:33:59 +0200</pubDate></item>
+
+<item><title>Rakenna langaton tietovisapainikejärjestelmä kolmella micro:bitillä</title>
+<description>Kolmesta BBC micro:bitistä syntyy radiolla toimiva tietovisapeli: kaksi kilpailijaa painaa omaa nappiaan, ja kolmas laite lukitsee ensimmäisen vastauksen. Opas sisältää kytkennättömän laitteiston, MicroPython-koodit, käyttöönoton, testauksen ja jatkokehitysideoita.</description>
+<content:encoded>
+&lt;p&gt;Kolmella BBC micro:bitillä voi rakentaa langattoman tietovisajärjestelmän ilman erillisiä painikkeita, johtoja tai radiomoduuleja. Kaksi micro:bittiä toimii kilpailijoiden painikkeina ja kolmas juontajan vastaanottimena. Kun kilpailija painaa A-painiketta, hänen laitteensa lähettää radioviestin. Juontajan micro:bit hyväksyy ensimmäisen saapuneen vastauksen, näyttää voittajan numeron ja ilmoittaa molemmille kilpailijoille, kumpi ehti ensin.&lt;/p&gt;
+&lt;p&gt;Tämä on itse toteutettavaksi ehdotettu projekti, ei väite valmiiksi testatusta kaupallisesta tuotteesta. Koodi perustuu BBC:n dokumentoituun micro:bit MicroPython -rajapintaan, mutta sitä ei ole tässä yhteydessä ajettu fyysisillä laitteilla. Toteutus sopii hyvin ensimmäiseksi usean mikrokontrollerin radioprojektiksi.&lt;/p&gt;
+
+&lt;h2&gt;Projektin tiedot&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Vaikeustaso:&lt;/strong&gt; aloittelija–keskitaso.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Arvioitu toteutusaika:&lt;/strong&gt; noin 30–60 minuuttia ohjelmointiin ja testaukseen.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Laitteet:&lt;/strong&gt; kolme BBC micro:bit -korttia (v1 tai v2), kolme USB-kaapelia ja tietokone ohjelmien siirtämiseen.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Lisäkomponentit:&lt;/strong&gt; ei tarvita. Jokaisessa micro:bitissä on omat A- ja B-painikkeet, LED-näyttö ja radiotoiminto.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Ohjelmointi:&lt;/strong&gt; MicroPython. Sama ohjelma toimii kaikissa kolmessa laitteessa pienin roolikohtaisin muutoksin.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Kustannukset:&lt;/strong&gt; jos kolme micro:bittiä ja USB-kaapelit ovat jo käytettävissä, lisäkustannuksia ei synny. Muussa tapauksessa suurin kustannus on kolmen kehityskortin hankinta; tarkka hinta riippuu jälleenmyyjästä ja paketista.&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h2&gt;Miten järjestelmä toimii?&lt;/h2&gt;
+&lt;p&gt;Micro:bitin radio lähettää lyhyitä viestejä 2,4 GHz:n taajuusalueella. Kaikki kolme laitetta asetetaan samaan radioryhmään. Kilpailijoiden laitteet lähettävät viestin &lt;code&gt;P1&lt;/code&gt; tai &lt;code&gt;P2&lt;/code&gt;. Juontajan laite hyväksyy vain ensimmäisen näistä viesteistä, lukitsee kierroksen ja lähettää voittajatiedon takaisin. Seuraava kierros alkaa, kun juontaja painaa A-painiketta.&lt;/p&gt;
+&lt;p&gt;Radio on tässä yksinkertainen lähetys- ja vastaanottojärjestelmä, ei salattu tietoliikenneyhteys. Ryhmänumero suodattaa muiden ryhmien viestejä, mutta ei suojaa väärentämiseltä. Käytä järjestelmää leikkimielisessä ympäristössä, älä turvallisuuskriittiseen ohjaukseen tai henkilötietojen siirtämiseen. &lt;a href="https://microbit-micropython.readthedocs.io/en/v2-docs/radio.html"&gt;BBC micro:bit MicroPython: Radio&lt;/a&gt; kuvaa viestien lähetyksen, vastaanoton, ryhmät ja tehon asetukset.&lt;/p&gt;
+
+&lt;h2&gt;1. Valmistele laitteet&lt;/h2&gt;
+&lt;ol&gt;
+&lt;li&gt;Kytke jokainen micro:bit tietokoneeseen USB-kaapelilla.&lt;/li&gt;
+&lt;li&gt;Avaa BBC micro:bitin MicroPython-editori ja valitse laitteelle sopiva MicroPython-versio.&lt;/li&gt;
+&lt;li&gt;Nimeä laitteet käytön helpottamiseksi: yksi on HOST, toinen P1 ja kolmas P2. Nimet ovat omaa kirjanpitoa; laitteiden tunnistus tehdään ohjelman muuttujilla.&lt;/li&gt;
+&lt;li&gt;Valitse kaikille sama radioryhmä. Tässä esimerkissä käytetään ryhmää 42. Jos lähistöllä on muita micro:bit-projekteja, valitse jokin toinen ryhmänumero ja muuta se kaikkiin kolmeen ohjelmaan.&lt;/li&gt;
+&lt;/ol&gt;
+
+&lt;h2&gt;2. Ohjelmoi juontajan vastaanotin&lt;/h2&gt;
+&lt;p&gt;Siirrä seuraava ohjelma kolmanteen micro:bittiin. Aluksi laite näyttää H-kirjaimen. Juontaja aloittaa uuden kierroksen painamalla A-painiketta. Laite lähettää tällöin RESET-viestin useamman kerran, jotta kilpailijalaitteet ehtivät vastaanottaa aloituksen. Kun ensimmäinen vastaus saapuu, kierros lukittuu.&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;from microbit import *
+import radio
+
+radio.config(group=42, power=7)
+radio.on()
+
+locked = True
+display.show("H")
+
+while True:
+    # Juontajan A aloittaa uuden kierroksen.
+    if button_a.was_pressed():
+        # Tyhjennä vanhat vastaukset vastaanottojonosta.
+        while radio.receive() is not None:
+            pass
+
+        locked = False
+        display.show("R")
+
+        # Toista aloitusviesti, jotta molemmat pelaajat
+        # ehtivät varmasti vastaanottaa sen.
+        radio.send("RESET")
+        sleep(100)
+        radio.send("RESET")
+        sleep(100)
+        radio.send("RESET")
+        sleep(100)
+
+    message = radio.receive()
+
+    # Hyväksy vain ensimmäinen kelvollinen vastaus.
+    if not locked and message in ("P1", "P2"):
+        locked = True
+        winner = message
+        display.show(winner[-1])
+        radio.send("WIN:" + winner)
+
+    sleep(20)&lt;/code&gt;&lt;/pre&gt;
+
+&lt;h2&gt;3. Ohjelmoi kilpailijoiden painikkeet&lt;/h2&gt;
+&lt;p&gt;Lataa tämä ohjelma molempiin kilpailijalaitteisiin. Muuta vain &lt;code&gt;PLAYER&lt;/code&gt;-arvo: ensimmäiseen laitteeseen &lt;code&gt;P1&lt;/code&gt; ja toiseen &lt;code&gt;P2&lt;/code&gt;. Pelaajan laite on lukittu, kunnes se vastaanottaa juontajan RESET-viestin. A-painikkeen painaminen lähettää pelaajatunnuksen ja lukitsee oman laitteen, jotta sama pelaaja ei lähetä useita vastauksia samalla kierroksella.&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;from microbit import *
+import radio
+
+# Vaihda tähän "P1" tai "P2".
+PLAYER = "P1"
+
+radio.config(group=42, power=7)
+radio.on()
+
+locked = True
+display.show("P")
+
+while True:
+    message = radio.receive()
+
+    if message == "RESET":
+        locked = False
+        display.show("R")
+
+    elif message in ("WIN:P1", "WIN:P2"):
+        locked = True
+        if message == "WIN:" + PLAYER:
+            display.show("Y")
+        else:
+            display.show("N")
+
+    if button_a.was_pressed() and not locked:
+        radio.send(PLAYER)
+        locked = True
+        display.show("!")
+
+    sleep(20)&lt;/code&gt;&lt;/pre&gt;
+
+&lt;p&gt;Lataa sama ohjelma kahteen laitteeseen eri &lt;code&gt;PLAYER&lt;/code&gt;-arvolla. Juontajan ohjelmaa ei ladata kilpailijoille. Kaikissa laitteissa on oltava sama radioryhmä ja yhteensopivat radioasetukset.&lt;/p&gt;
+
+&lt;h2&gt;4. Pelaa ensimmäinen kierros&lt;/h2&gt;
+&lt;ol&gt;
+&lt;li&gt;Käynnistä kaikki kolme laitetta. Juontajan näytössä näkyy H, kilpailijoilla P.&lt;/li&gt;
+&lt;li&gt;Juontaja painaa A-painiketta. Kilpailijoiden näytöissä pitäisi näkyä R, joka tarkoittaa valmiutta.&lt;/li&gt;
+&lt;li&gt;Juontaja esittää kysymyksen. Kilpailijat painavat omien laitteidensa A-painiketta heti, kun haluavat vastata.&lt;/li&gt;
+&lt;li&gt;Juontajan näytössä näkyy 1 tai 2 sen mukaan, kumman viesti saapui ensin. Voittajan laitteessa näkyy Y ja toisen pelaajan laitteessa N.&lt;/li&gt;
+&lt;li&gt;Aloita seuraava kierros painamalla juontajan A-painiketta uudelleen.&lt;/li&gt;
+&lt;/ol&gt;
+
+&lt;p&gt;Ohjelma mittaa viestien saapumisjärjestystä juontajan laitteessa, ei painallusten tarkkaa fyysistä ajankohtaa. Radioviive, häiriöt ja laitteiden välinen etäisyys voivat vaikuttaa lähes samanaikaisten painallusten järjestykseen. Tämä on leikkimieliseen tietovisaan sopiva ratkaisu, ei kilpailun viralliseen ajanottoon tarkoitettu mittalaite.&lt;/p&gt;
+
+&lt;h2&gt;5. Testaa ja etsi viat&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Pelaajat eivät siirry valmiustilaan:&lt;/strong&gt; tarkista, että juontajan A-painiketta painetaan ja kaikissa laitteissa on sama &lt;code&gt;group=42&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Juontaja ei näytä voittajaa:&lt;/strong&gt; varmista, että kilpailijalaitteissa radio on päällä ja niiden ohjelmissa on oikeat tunnukset P1 ja P2.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Viestit katoavat tai tulevat viiveellä:&lt;/strong&gt; kokeile laitteita ensin lähekkäin, poista muut samaa radioryhmää käyttävät laitteet testialueelta ja vähennä radioliikennettä. Micro:bitin vastaanottojono on rajallinen, joten jatkuvaa viestitulvaa kannattaa välttää.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Kierros ei nollaudu:&lt;/strong&gt; paina juontajan A-painiketta vasta tuloksen näyttämisen jälkeen. Ohjelma tyhjentää juontajan vastaanottojonon ennen uuden kierroksen avaamista.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Laitteet eivät toimi samalla tavalla:&lt;/strong&gt; tarkista, että kaikissa on MicroPython-firmware ja sama radioryhmä. Testaa ensin kahdella laitteella ja lisää kolmas vasta, kun viestit kulkevat.&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h2&gt;Jatkokehitysideoita&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;Lisää juontajalle pisteiden laskenta: jokainen P1- tai P2-voitto kasvattaa vastaavaa pistemäärää.&lt;/li&gt;
+&lt;li&gt;Käytä B-painiketta väärän vastauksen ilmoittamiseen tai pisteen vähentämiseen.&lt;/li&gt;
+&lt;li&gt;Lisää äänimerkki micro:bit v2:n sisäisellä kaiuttimella, kun ensimmäinen vastaus saapuu.&lt;/li&gt;
+&lt;li&gt;Liitä ulkoiset suuret painikkeet micro:bitin GPIO-pinneihin, jos kilpailijoiden on helpompi käyttää pöydälle sijoitettua painiketta. Tarkista tällöin pinnien sähköiset rajat ja toteuta tarvittaessa sopiva kytkentä.&lt;/li&gt;
+&lt;li&gt;Tee useamman joukkueen versio lisäämällä tunnuksia P3, P4 ja niin edelleen. Juontajan ohjelmaan on lisättävä vastaavat tunnukset ja näytön tuloslogiikka.&lt;/li&gt;
+&lt;li&gt;Rakenna kotelo tai pöytäteline, jossa kilpailijan micro:bit ja painike ovat helposti saavutettavissa.&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h2&gt;Miksi projekti on hyödyllinen?&lt;/h2&gt;
+&lt;p&gt;Pieni peli opettaa useita ohjelmoitavan elektroniikan keskeisiä käsitteitä: tapahtumasilmukan, painikkeen reunatapahtuman, langattoman viestinnän, viestijonon käsittelyn ja hajautetun tilakoneen. Kolme laitetta muodostaa yksinkertaisen järjestelmän, jossa jokaisella laitteella on oma roolinsa. Samalla projekti havainnollistaa, miksi viestien vastaanottojärjestys, lukitus ja kierroksen nollaus pitää suunnitella erikseen.&lt;/p&gt;
+
+&lt;h2&gt;Aiheesta muualla&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href="https://microbit-micropython.readthedocs.io/en/v2-docs/radio.html"&gt;BBC micro:bit MicroPython: Radio&lt;/a&gt; – ryhmän, tehon, viestijonon ja send/receive-toimintojen virallinen dokumentaatio.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://microbit-micropython.readthedocs.io/en/v2-docs/button.html"&gt;BBC micro:bit MicroPython: Buttons&lt;/a&gt; – A- ja B-painikkeiden &lt;code&gt;was_pressed()&lt;/code&gt;- ja &lt;code&gt;is_pressed()&lt;/code&gt;-toiminnot.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://microbit-micropython.readthedocs.io/en/v2-docs/microbit_micropython_api.html"&gt;BBC micro:bit MicroPython API&lt;/a&gt; – näytön, painikkeiden, ajan ja muiden sisäänrakennettujen toimintojen dokumentaatio.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://microbit.org/get-started/user-guide/python/"&gt;micro:bit: Python-editorin ja MicroPythonin aloitusohje&lt;/a&gt; – ohjelmien kirjoittaminen ja siirtäminen laitteelle.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://microbit-micropython.readthedocs.io/en/v2-docs/tutorials/radio.html"&gt;BBC micro:bit: Radio-tutoriaali&lt;/a&gt; – esimerkki usean micro:bitin viestinnästä ja tapahtumasilmukasta.&lt;/li&gt;
+&lt;/ul&gt;
+</content:encoded><category domain="monitor">ohjelmoitava-elektroniikka_practical-guide</category><guid isPermaLink="false">b448e182-7167-459e-840d-3fa7825fcd4f</guid><pubDate>Sun, 27 Dec 2026 06:40:18 +0200</pubDate></item>
 </channel>
 </rss>
