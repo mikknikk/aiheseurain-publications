@@ -1,0 +1,13 @@
+name: Audit report headings
+on:
+  push:
+    paths:
+      - '.github/scripts/audit_report_headings.py'
+      - '.github/workflows/audit-headings.yml'
+  workflow_dispatch:
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 .github/scripts/audit_report_headings.py
