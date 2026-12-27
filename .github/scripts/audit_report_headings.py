@@ -9,7 +9,12 @@ class Headings(HTMLParser):
 files=items=bad=0
 for p in sorted(pathlib.Path('.').rglob('*.xml')):
     if '.git' in p.parts: continue
-    try: root=ET.parse(p).getroot()
+    try:
+        raw=p.read_text(encoding='utf-8')
+        if p.name=='item.xml':
+            raw=re.sub(r'^\s*<\?xml[^?]*\?>', '', raw)
+            raw='<root xmlns:content="http://purl.org/rss/1.0/modules/content/">'+raw+'</root>'
+        root=ET.fromstring(raw)
     except ET.ParseError as e:
         print('XML ERROR',p,e); bad+=1; continue
     for item in root.iter('item'):
