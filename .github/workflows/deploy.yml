@@ -29,6 +29,9 @@ jobs:
         with:
           ref: main
 
+      - name: Normalize published report headings
+        run: python3 .github/scripts/normalize_report_headings.py
+
       - name: Generate monitor feeds and index
         run: python3 .github/scripts/generate_feeds.py
 
