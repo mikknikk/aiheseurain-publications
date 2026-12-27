@@ -1427,11 +1427,11 @@ while True:
 <content:encoded>
 &lt;p&gt;Tässä projektissa rakennetaan pieni huoneilman mittari, jota voi seurata puhelimen tai tietokoneen selaimella. ESP32 lukee BME280-anturilta lämpötilan, suhteellisen kosteuden ja ilmanpaineen I²C-väylän kautta ja tarjoaa mittaustulokset yksinkertaisella verkkosivulla paikallisessa Wi-Fi-verkossa. Erillistä näyttöä ei tarvita, ja samalla projektissa harjoitellaan mikrokontrollerin anturiliitäntää, MicroPython-ohjelmointia ja kevyen HTTP-palvelimen toteuttamista.&lt;/p&gt;
 
-&lt;h4&gt;Mitä rakennetaan?&lt;/h4&gt;
+&lt;h3&gt;Mitä rakennetaan?&lt;/h3&gt;
 &lt;p&gt;ESP32 toimii Wi-Fi-verkkoon liittyvänä mittauspalvelimena. BME280 mittaa lämpötilan, ilmanpaineen ja suhteellisen kosteuden. Kun käyttäjä avaa laitteen IP-osoitteen selaimessa, ESP32 lukee anturin arvot ja muodostaa niistä verkkosivun. Sivu päivittyy automaattisesti kymmenen sekunnin välein.&lt;/p&gt;
 &lt;p&gt;BME280 sopii tähän, koska se sisältää kolme ympäristömittausta samassa pienessä komponentissa ja tukee I²C-liitäntää. Huomaa, että BMP280-mallista puuttuu kosteusmittaus: hanki nimenomaan BME280, jos haluat kaikki kolme arvoa.&lt;/p&gt;
 
-&lt;h4&gt;Tarvikkeet ja vaikeustaso&lt;/h4&gt;
+&lt;h3&gt;Tarvikkeet ja vaikeustaso&lt;/h3&gt;
 &lt;ul&gt;
 &lt;li&gt;ESP32-kehitysalusta, esimerkiksi ESP32-DevKitC tai vastaava ESP32-WROOM-32-pohjainen kortti.&lt;/li&gt;
 &lt;li&gt;BME280-anturilevy, jossa on I²C-liitännät.&lt;/li&gt;
@@ -1441,7 +1441,7 @@ while True:
 &lt;/ul&gt;
 &lt;p&gt;&lt;strong&gt;Vaikeustaso:&lt;/strong&gt; aloittelija–keskitaso, jos Pythonin perusteet ovat tuttuja. &lt;strong&gt;Arvioitu toteutusaika:&lt;/strong&gt; 45–90 minuuttia. &lt;strong&gt;Kustannukset:&lt;/strong&gt; noin 10–25 euroa, jos ESP32- ja BME280-moduulit pitää hankkia; hinta vaihtelee kortin, anturilevyn ja toimittajan mukaan. Arviot eivät sisällä jo olemassa olevaa tietokonetta tai USB-kaapelia.&lt;/p&gt;
 
-&lt;h4&gt;1. Kytke BME280 ESP32:een&lt;/h4&gt;
+&lt;h3&gt;1. Kytke BME280 ESP32:een&lt;/h3&gt;
 &lt;p&gt;Käytä tässä esimerkissä tavallista ESP32-DevKitC-tyyppistä korttia, jossa GPIO21 ja GPIO22 ovat käytettävissä. MicroPythonin I²C-väylälle määritetään SDA-pinniksi GPIO21 ja SCL-pinniksi GPIO22. ESP32-korttien liitännät voivat vaihdella, joten tarkista oman korttisi pinout ennen johtojen kytkemistä.&lt;/p&gt;
 &lt;table&gt;
 &lt;tr&gt;&lt;th&gt;BME280&lt;/th&gt;&lt;th&gt;ESP32&lt;/th&gt;&lt;/tr&gt;
@@ -1452,7 +1452,7 @@ while True:
 &lt;/table&gt;
 &lt;p&gt;Kytke anturi 3,3 voltin syöttöön ja varmista, että anturilevyn logiikkatasot ovat 3,3 volttia. Boschin BME280-piirin käyttöjännite on 1,71–3,6 V ja I/O-jännite 1,2–3,6 V. Älä syötä paljasta BME280-piiriä 5 voltilla. Valmiiden breakout-levyjen jännitteensieto voi vaihdella, joten tarkista myös juuri oman moduulisi dokumentaatio.&lt;/p&gt;
 
-&lt;h4&gt;2. Asenna MicroPython ESP32:een&lt;/h4&gt;
+&lt;h3&gt;2. Asenna MicroPython ESP32:een&lt;/h3&gt;
 &lt;ol&gt;
 &lt;li&gt;Avaa &lt;a href="https://micropython.org/download/ESP32_GENERIC/"&gt;MicroPythonin ESP32_GENERIC-lataussivu&lt;/a&gt; ja valitse omalle kortille sopiva vakaa firmware. ESP32-WROOM-32-pohjaiselle DevKitC-kortille tämä on tavallisesti ESP32_GENERIC.&lt;/li&gt;
 &lt;li&gt;Asenna firmware MicroPythonin ohjeiden mukaisesti. Tarvitset USB-sarjaportin ja asennustyökalun, esimerkiksi esptoolin. Jos kortti ei siirry lataustilaan automaattisesti, käytä BOOT-painiketta kortin ohjeiden mukaisesti.&lt;/li&gt;
@@ -1461,10 +1461,10 @@ while True:
 &lt;/ol&gt;
 &lt;p&gt;ESP32:n MicroPython-portti sisältää tarvittavat &lt;code&gt;machine&lt;/code&gt;-, &lt;code&gt;network&lt;/code&gt;- ja &lt;code&gt;socket&lt;/code&gt;-moduulit. Erillistä verkkopalvelinkirjastoa ei tässä projektissa tarvita.&lt;/p&gt;
 
-&lt;h4&gt;3. Asenna BME280-ajuri&lt;/h4&gt;
+&lt;h3&gt;3. Asenna BME280-ajuri&lt;/h3&gt;
 &lt;p&gt;MicroPython ei sisällä BME280-ajuria automaattisesti. Lataa &lt;a href="https://raw.githubusercontent.com/neliogodoi/MicroPython-BME280/master/bme280.py"&gt;bme280.py-ajuritiedosto&lt;/a&gt; projektin alkuperäisestä GitHub-repositoriosta ja siirrä se ESP32:n tiedostojärjestelmän juureen. Ajurin README sisältää ESP32-esimerkin, jossa käytetään GPIO21- ja GPIO22-pinneihin kytkettyä I²C-väylää. Ajuri on julkaistu MIT-lisenssillä.&lt;/p&gt;
 
-&lt;h4&gt;4. Tarkista anturin yhteys&lt;/h4&gt;
+&lt;h3&gt;4. Tarkista anturin yhteys&lt;/h3&gt;
 &lt;p&gt;Aja Thonnyn REPL-konsolissa seuraava lyhyt testi:&lt;/p&gt;
 &lt;pre&gt;&lt;code&gt;from machine import Pin, I2C
 import bme280
@@ -1476,7 +1476,7 @@ sensor = bme280.BME280(i2c=i2c)
 print(sensor.formated_values)&lt;/code&gt;&lt;/pre&gt;
 &lt;p&gt;BME280:n tavallinen I²C-osoite on 0x76 tai 0x77. Jos skannaus näyttää osoitteen 0x77 eikä ajurin oletusosoite löydä anturia, luo olio näin: &lt;code&gt;sensor = bme280.BME280(address=0x77, i2c=i2c)&lt;/code&gt;. Jos lista on tyhjä, tarkista 3V3- ja GND-johdot, SDA/SCL-pinnit sekä anturilevyn I²C-tila. BME280:n CSB-pinni pitää olla I²C-käyttöä varten oikeassa tilassa; useimmilla valmiilla moduuleilla tämä on hoidettu levyllä.&lt;/p&gt;
 
-&lt;h4&gt;5. Tallenna verkkopalvelinohjelma&lt;/h4&gt;
+&lt;h3&gt;5. Tallenna verkkopalvelinohjelma&lt;/h3&gt;
 &lt;p&gt;Luo ESP32:n tiedostojärjestelmään &lt;code&gt;main.py&lt;/code&gt;. Vaihda ohjelman alussa Wi-Fi-verkon nimi ja salasana omiksesi. Koodi yhdistää verkkoon, käynnistää HTTP-palvelimen porttiin 80 ja näyttää anturin arvot selaimessa.&lt;/p&gt;
 &lt;pre&gt;&lt;code&gt;import network
 import socket
@@ -1560,7 +1560,7 @@ while True:
         connection.close()&lt;/code&gt;&lt;/pre&gt;
 &lt;p&gt;Kun &lt;code&gt;main.py&lt;/code&gt; tallennetaan ESP32:lle ja laite käynnistyy uudelleen, ohjelma käynnistyy automaattisesti. Konsoliin tulostuu laitteen IP-osoite. Avaa sama osoite puhelimen tai tietokoneen selaimessa, kun laite on samassa lähiverkossa.&lt;/p&gt;
 
-&lt;h4&gt;6. Testaa ja etsi mahdolliset viat&lt;/h4&gt;
+&lt;h3&gt;6. Testaa ja etsi mahdolliset viat&lt;/h3&gt;
 &lt;ul&gt;
 &lt;li&gt;&lt;strong&gt;Selaimeen ei saa yhteyttä:&lt;/strong&gt; varmista, että ESP32 liittyi Wi-Fi-verkkoon ja että selainlaite on samassa lähiverkossa. Tarkista konsolista tulostettu IP-osoite. Vierasverkko tai reitittimen asiakaseristys voi estää laitteiden välisen yhteyden.&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;Anturia ei löydy:&lt;/strong&gt; suorita &lt;code&gt;i2c.scan()&lt;/code&gt; uudelleen ja tarkista johdotus sekä anturin I²C-osoite. Jos osoite on 0x77, varmista että ohjelma valitsee sen.&lt;/li&gt;
@@ -1569,7 +1569,7 @@ while True:
 &lt;/ul&gt;
 &lt;p&gt;BME280 on ympäristöanturi, ei kalibroitu sääasema tai lääketieteellinen mittalaite. Ilmanpaineeseen vaikuttavat myös korkeus merenpinnasta ja säätilanne. Tarkkoihin vertailumittauksiin anturi pitää kalibroida ja sijoittaa tarkoituksenmukaisesti.&lt;/p&gt;
 
-&lt;h4&gt;7. Jatkokehitysideoita&lt;/h4&gt;
+&lt;h3&gt;7. Jatkokehitysideoita&lt;/h3&gt;
 &lt;ul&gt;
 &lt;li&gt;&lt;strong&gt;Mittausmuisti:&lt;/strong&gt; tallenna mittaustulokset aikaleimoineen ESP32:n tiedostojärjestelmään tai erilliseen tietokantaan. Voit lisätä verkkosivulle vuorokauden lämpötila- ja kosteushistorian.&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;MQTT ja kotiautomaatio:&lt;/strong&gt; lähetä mittaustulokset MQTT-välittäjälle ja tuo ne esimerkiksi Home Assistantiin. Käytä tunnistautumista ja salattua yhteyttä, jos verkko ja välittäjä tukevat niitä.&lt;/li&gt;
@@ -1578,10 +1578,10 @@ while True:
 &lt;li&gt;&lt;strong&gt;Hälytykset:&lt;/strong&gt; lisää raja-arvot, joiden ylittyessä laite lähettää ilmoituksen. Valitse rajat käyttötarkoituksen mukaan äläkä käsittele yksittäistä anturilukemaa varmana terveys- tai rakennusteknisenä arviona.&lt;/li&gt;
 &lt;/ul&gt;
 
-&lt;h4&gt;Turvallisuus ja tietosuoja&lt;/h4&gt;
+&lt;h3&gt;Turvallisuus ja tietosuoja&lt;/h3&gt;
 &lt;p&gt;Esimerkin verkkopalvelimessa ei ole käyttäjätunnistusta eikä salausta. Käytä sitä vain luotetussa paikallisverkossa, äläkä avaa porttia 80 suoraan internetiin reitittimen porttiohjauksella. Älä sijoita Wi-Fi-salasanaa julkiseen GitHub-repositorioon tai jaa sitä sisältävää &lt;code&gt;main.py&lt;/code&gt;-tiedostoa. Jos projektia laajennetaan etäkäyttöön, lisää asianmukainen tunnistautuminen ja salattu yhteys.&lt;/p&gt;
 
-&lt;h4&gt;Lähteet ja lisäohjeet&lt;/h4&gt;
+&lt;h3&gt;Lähteet ja lisäohjeet&lt;/h3&gt;
 &lt;ul&gt;
 &lt;li&gt;&lt;a href="https://docs.micropython.org/en/latest/esp32/tutorial/"&gt;MicroPython: ESP32 tutorial&lt;/a&gt; – firmware, GPIO, I²C, Wi-Fi ja ESP32:n peruskäyttö.&lt;/li&gt;
 &lt;li&gt;&lt;a href="https://docs.micropython.org/en/latest/library/network.WLAN.html"&gt;MicroPython: network.WLAN&lt;/a&gt; – WLAN-verkkoliitännän käyttö.&lt;/li&gt;
@@ -1750,7 +1750,7 @@ while True:
 <content:encoded>
 &lt;p&gt;Raspberry Pi Pico W:stä ja DS18B20-lämpötila-anturista voi rakentaa pienen verkkolämpömittarin, jonka lukemaa tarkastellaan puhelimen tai tietokoneen selaimella. Pico W liittyy kodin Wi-Fi-verkkoon ja tarjoaa lähiverkossa yksinkertaisen verkkosivun. Erillistä Raspberry Pi -palvelinta, pilvipalvelua tai ulkoista ohjelmistokirjastoa ei tarvita.&lt;/p&gt;
 
-&lt;h4&gt;Mitä rakennetaan?&lt;/h4&gt;
+&lt;h3&gt;Mitä rakennetaan?&lt;/h3&gt;
 &lt;p&gt;Lopputuloksena on USB-virtalähteellä toimiva mittauslaite, joka lukee DS18B20-anturia ja näyttää lämpötilan selaimessa. Sivu päivittyy automaattisesti kymmenen sekunnin välein. Ratkaisu sopii esimerkiksi huoneen, varaston, kasvihuoneen tai akvaarion lämpötilan seurantaan, kun anturi ja sen kaapeli on valittu käyttöympäristöön sopiviksi. Tässä oppaassa ei rakenneta automaattista lämmityksen tai jäähdytyksen ohjausta, vaan pelkkä mittaus- ja näyttöjärjestelmä.&lt;/p&gt;
 
 &lt;ul&gt;
@@ -1760,7 +1760,7 @@ while True:
 &lt;li&gt;&lt;strong&gt;Kustannukset:&lt;/strong&gt; Pico W, anturi, vastus ja johdot. Tarkka hinta riippuu hankintapaikasta ja anturin koteloinnista.&lt;/li&gt;
 &lt;/ul&gt;
 
-&lt;h4&gt;Tarvikkeet&lt;/h4&gt;
+&lt;h3&gt;Tarvikkeet&lt;/h3&gt;
 &lt;ul&gt;
 &lt;li&gt;Raspberry Pi Pico W (tai Pico 2 W) juotetuilla pinneillä.&lt;/li&gt;
 &lt;li&gt;DS18B20-digitaalinen lämpötila-anturi. Vesitiiviiksi koteloitu anturipää on käytännöllinen kosteissa tai märissä mittauskohteissa.&lt;/li&gt;
@@ -1772,7 +1772,7 @@ while True:
 
 &lt;p&gt;DS18B20 mittaa lämpötilaa −55…+125 °C:n alueella. Valmistajan ilmoittama tarkkuus on ±0,5 °C välillä −10…+85 °C. 12 bitin mittaustarkkuudella muunnos kestää enintään 750 millisekuntia. Mittaustarkkuus ei ole sama asia kuin näytettävien desimaalien määrä: esimerkiksi kahden desimaalin näyttäminen ei tee anturista 0,01 asteen tarkkuista.&lt;/p&gt;
 
-&lt;h4&gt;1. Kytke anturi Pico W:hen&lt;/h4&gt;
+&lt;h3&gt;1. Kytke anturi Pico W:hen&lt;/h3&gt;
 &lt;p&gt;Kytkentä käyttää Pico W:n GP16-pinniä 1-Wire-datalinjana. Anturi kytketään ulkoisella 3,3 voltin syötöllä, ei loistevirtatilassa. Käytä anturin valmistajan pinout-kuvaa: vesitiiviiden anturikaapeleiden johdinvärit eivät ole yleispäteviä.&lt;/p&gt;
 &lt;table&gt;
 &lt;tr&gt;&lt;th&gt;DS18B20&lt;/th&gt;&lt;th&gt;Pico W&lt;/th&gt;&lt;/tr&gt;
@@ -1782,7 +1782,7 @@ while True:
 &lt;/table&gt;
 &lt;p&gt;Kytke lisäksi 4,7 kΩ vastus GP16-datalinjan ja 3V3(OUT)-pinnin väliin. Vastus pitää datalinjan normaalisti ylhäällä. Älä kytke datalinjaa 5 volttiin: Pico W:n GPIO-tulot on tarkoitettu 3,3 voltin logiikalle. Tarkista kytkennät ennen USB-virran kytkemistä.&lt;/p&gt;
 
-&lt;h4&gt;2. Asenna MicroPython Pico W:hen&lt;/h4&gt;
+&lt;h3&gt;2. Asenna MicroPython Pico W:hen&lt;/h3&gt;
 &lt;ol&gt;
 &lt;li&gt;Avaa &lt;a href="https://www.raspberrypi.com/documentation/microcontrollers/micropython.html"&gt;Raspberry Pi:n MicroPython-ohje&lt;/a&gt; ja lataa nimenomaan Pico W:lle tarkoitettu UF2-laiteohjelmisto.&lt;/li&gt;
 &lt;li&gt;Irrota Pico W USB:stä. Pidä BOOTSEL-painiketta pohjassa ja kytke USB-kaapeli tietokoneeseen. Vapauta painike, kun tietokoneelle ilmestyy RPI-RP2-asema.&lt;/li&gt;
@@ -1791,13 +1791,13 @@ while True:
 &lt;/ol&gt;
 &lt;p&gt;Tässä projektissa käytetään MicroPythonin mukana tulevia &lt;code&gt;network&lt;/code&gt;-, &lt;code&gt;socket&lt;/code&gt;- ja &lt;code&gt;time&lt;/code&gt;-moduuleja sekä Pico-portin &lt;code&gt;onewire&lt;/code&gt;- ja &lt;code&gt;ds18x20&lt;/code&gt;-ajureita. Erillisiä Python-kirjastoja ei tarvitse asentaa.&lt;/p&gt;
 
-&lt;h4&gt;3. Lisää Wi-Fi-tunnukset&lt;/h4&gt;
+&lt;h3&gt;3. Lisää Wi-Fi-tunnukset&lt;/h3&gt;
 &lt;p&gt;Luo Pico W:n tiedostojärjestelmän juureen tiedosto &lt;code&gt;secrets.py&lt;/code&gt; ja kirjoita siihen oman lähiverkkosi tunnukset:&lt;/p&gt;
 &lt;pre&gt;&lt;code&gt;WIFI_SSID = "OMA_WIFI_VERKKO"
 WIFI_PASSWORD = "OMA_WIFI_SALASANA"&lt;/code&gt;&lt;/pre&gt;
 &lt;p&gt;Tallenna tiedosto Pico W:hen. Älä julkaise sitä GitHubissa tai muussa julkisessa paikassa, koska se sisältää verkon salasanan. Laite liittyy tavalliseen 2,4 GHz:n Wi-Fi-verkkoon; Pico W ei tue 5 GHz:n Wi-Fi-yhteyttä.&lt;/p&gt;
 
-&lt;h4&gt;4. Tallenna verkkopalvelimen ohjelma&lt;/h4&gt;
+&lt;h3&gt;4. Tallenna verkkopalvelimen ohjelma&lt;/h3&gt;
 &lt;p&gt;Luo Pico W:n juureen tiedosto &lt;code&gt;main.py&lt;/code&gt;. MicroPython käynnistää sen automaattisesti laitteen käynnistyessä. Ohjelma muodostaa Wi-Fi-yhteyden, etsii 1-Wire-väylältä anturin ja käynnistää HTTP-palvelimen porttiin 80.&lt;/p&gt;
 &lt;pre&gt;&lt;code&gt;import network
 import socket
@@ -1920,7 +1920,7 @@ while True:
 
 &lt;p&gt;Tallenna tiedosto ja käynnistä Pico W uudelleen. Thonnyn konsoliin pitäisi ilmestyä IP-osoite, esimerkiksi &lt;code&gt;192.168.1.42&lt;/code&gt;. Kirjoita osoite saman lähiverkon puhelimen tai tietokoneen selaimen osoiteriville muodossa &lt;code&gt;http://192.168.1.42/&lt;/code&gt;. Käytä omaa konsolissa näkyvää osoitetta, älä esimerkkiosoitetta.&lt;/p&gt;
 
-&lt;h4&gt;5. Testaa ja varmista mittaus&lt;/h4&gt;
+&lt;h3&gt;5. Testaa ja varmista mittaus&lt;/h3&gt;
 &lt;ol&gt;
 &lt;li&gt;Avaa selaimessa Pico W:n IP-osoite. Sivulla pitäisi näkyä lämpötila celsiusasteina.&lt;/li&gt;
 &lt;li&gt;Odota vähintään kymmenen sekuntia ja tarkista, että lukema päivittyy.&lt;/li&gt;
@@ -1929,7 +1929,7 @@ while True:
 &lt;/ol&gt;
 &lt;p&gt;Jos haluat, että osoite pysyy samana, tee reitittimessä DHCP-varaus Pico W:n MAC-osoitteelle. Vaihtoehtoisesti voit tarkistaa uuden osoitteen Thonnyn konsolista aina laitteen käynnistyksen jälkeen.&lt;/p&gt;
 
-&lt;h4&gt;Vianetsintä&lt;/h4&gt;
+&lt;h3&gt;Vianetsintä&lt;/h3&gt;
 &lt;ul&gt;
 &lt;li&gt;&lt;strong&gt;Anturia ei löydy:&lt;/strong&gt; tarkista GP16, 3V3(OUT), GND ja 4,7 kΩ ylösvetovastus. Varmista myös anturin oikea pinout. Johtimien värit eivät ole kaikissa anturiprobesissa samoja.&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;Lukema on jatkuvasti 85 °C:&lt;/strong&gt; DS18B20:n lämpötilarekisterin käynnistysarvo on 85 °C. Ohjelman pitää aloittaa uusi muunnos ja odottaa sen valmistumista ennen lukemista. Tässä koodissa tehdään molemmat; jos 85 °C pysyy, tarkista väylän kytkentä ja anturin laatu.&lt;/li&gt;
@@ -1938,7 +1938,7 @@ while True:
 &lt;li&gt;&lt;strong&gt;Lukema hyppii tai näyttää epäuskottavalta:&lt;/strong&gt; tarkista pitkän anturikaapelin liitokset ja vedonpoisto. Kokeile lyhyempää kaapelia ja varmista, että käytössä on aito DS18B20-yhteensopiva anturi.&lt;/li&gt;
 &lt;/ul&gt;
 
-&lt;h4&gt;Laajennusideoita&lt;/h4&gt;
+&lt;h3&gt;Laajennusideoita&lt;/h3&gt;
 &lt;ul&gt;
 &lt;li&gt;&lt;strong&gt;Useita antureita:&lt;/strong&gt; DS18B20-antureilla on yksilölliset 64-bittiset tunnisteet, joten useita antureita voi liittää samaan 1-Wire-väylään. Ohjelmassa voidaan käydä läpi &lt;code&gt;sensor_ids&lt;/code&gt;-lista ja näyttää jokainen mittaus erikseen.&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;Mittausväli ja historia:&lt;/strong&gt; lisää rengaspuskuri, johon tallennetaan viimeisimmät lukemat, ja piirrä niistä yksinkertainen lämpötilakäyrä verkkosivulle. Pico W:n rajallinen muisti kannattaa huomioida, joten pitkäaikainen historiatietokanta on parempi tallentaa erilliselle palvelimelle.&lt;/li&gt;
@@ -1947,11 +1947,11 @@ while True:
 &lt;li&gt;&lt;strong&gt;OLED-näyttö:&lt;/strong&gt; lisää I²C-väylään pieni näyttö, jolloin lämpötilan voi lukea myös ilman puhelinta.&lt;/li&gt;
 &lt;/ul&gt;
 
-&lt;h4&gt;Rajoitukset ja turvallisuus&lt;/h4&gt;
+&lt;h3&gt;Rajoitukset ja turvallisuus&lt;/h3&gt;
 &lt;p&gt;Tämä on lähiverkon HTTP-palvelin, ei internetiin tarkoitettu suojattu palvelu. Älä avaa porttia 80 suoraan internetiin äläkä käytä tätä ratkaisua salassa pidettävien tietojen näyttämiseen. Kaikki lähiverkon laitteet, joilla on pääsy Pico W:n IP-osoitteeseen, voivat lukea sivun. Jos mittaat akvaariota tai muuta vettä, varmista, että anturipää, kaapelin liitos ja läpiviennit ovat tarkoitukseen sopivia ja että vain anturipää joutuu kosketuksiin veden kanssa. Älä sijoita Pico W -levyä tai leipälautaa kosteaan tilaan ilman asianmukaista kotelointia.&lt;/p&gt;
 &lt;p&gt;Koodi on kirjoitettu MicroPythonin Pico W -rajapinnoille ja DS18B20:n 1-Wire-ajureille. Sitä ei ole tässä raportissa ajettu fyysisellä Pico W -laitteella, joten varmista kytkentä ja toiminta omalla laitteistolla ennen jatkuvaa käyttöä. Anturin ilmoitettu ±0,5 °C:n tarkkuus koskee valmistajan määrittelemää −10…+85 °C:n lämpötila-aluetta.&lt;/p&gt;
 
-&lt;h4&gt;Lähteet ja jatkolukeminen&lt;/h4&gt;
+&lt;h3&gt;Lähteet ja jatkolukeminen&lt;/h3&gt;
 &lt;ul&gt;
 &lt;li&gt;&lt;a href="https://www.raspberrypi.com/documentation/microcontrollers/micropython.html"&gt;Raspberry Pi: MicroPython&lt;/a&gt; – Pico W:n laiteohjelmiston asennus ja kehitysympäristö.&lt;/li&gt;
 &lt;li&gt;&lt;a href="https://projects.raspberrypi.org/en/projects/get-started-pico-w"&gt;Raspberry Pi: Getting started with your Raspberry Pi Pico W&lt;/a&gt; – Wi-Fi-yhteyden ja Pico W:n verkkopalvelimen perusteet.&lt;/li&gt;
