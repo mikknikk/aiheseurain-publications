@@ -4,6 +4,7 @@ on:
     paths:
       - '.github/scripts/audit_report_headings.py'
       - '.github/workflows/audit-headings.yml'
+      - '**/*.xml'
   workflow_dispatch:
 jobs:
   audit:
