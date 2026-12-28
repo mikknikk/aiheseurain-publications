@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "generated_at": "2026-12-28T13:02:06+02:00",
+  "generated_at": "2026-12-28T13:05:04+02:00",
   "feeds": [
     {
       "topic_id": "avaruus",
@@ -138,6 +138,12 @@
       "path": "monitors/intialaiset-elokuvat_screening-monitor/feed.xml"
     },
     {
+      "topic_id": "intialaiset-elokuvat",
+      "task_type_id": "tv-monitor",
+      "monitor_id": "intialaiset-elokuvat_tv-monitor",
+      "path": "monitors/intialaiset-elokuvat_tv-monitor/feed.xml"
+    },
+    {
       "topic_id": "muumit",
       "task_type_id": "event-monitor",
       "monitor_id": "muumit_event-monitor",
@@ -226,12 +232,6 @@
       "task_type_id": "news-report",
       "monitor_id": "wakaliwood_news-report",
       "path": "monitors/wakaliwood_news-report/feed.xml"
-    },
-    {
-      "topic_id": "intialaiset-elokuvat",
-      "task_type_id": "tv-monitor",
-      "monitor_id": "intialaiset-elokuvat_tv-monitor",
-      "path": "monitors/intialaiset-elokuvat_tv-monitor/feed.xml"
     }
   ]
 }
