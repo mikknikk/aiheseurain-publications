@@ -4032,5 +4032,188 @@ sensor:
 &lt;li&gt;&lt;a href="https://github.com/RobTillaart/A02YYUW"&gt;Rob Tillaart: A02YYUW Arduino -kirjasto&lt;/a&gt; – vaihtoehtoinen toteutus, jos haluat käyttää Arduino-kehitysympäristöä ESPHomen sijaan.&lt;/li&gt;
 &lt;/ul&gt;
 </content:encoded><category domain="monitor">ohjelmoitava-elektroniikka_practical-guide</category><guid isPermaLink="false">129f78b1-bc54-4775-8cd4-e9e049abdaad</guid><pubDate>Sun, 27 Dec 2026 07:40:57 +0200</pubDate></item>
+
+<item><title>Rakenna Raspberry Pi Picolla oma shakkikello – kaksi painiketta, näyttö ja Fischer-lisäaika</title>
+<description>Raspberry Pi Pico, nelinumeroinen TM1637-näyttö ja kolme painiketta riittävät yksinkertaiseen kahden pelaajan shakkikelloon. Oppaassa rakennetaan 5+3-kello MicroPythonilla, käsitellään painikkeiden häiriönpoisto, ajastuksen tarkkuus ja turvallinen kytkentä sekä esitellään laajennus kahdelle näytölle.</description>
+<content:encoded>&lt;h3&gt;Projektin idea&lt;/h3&gt;
+&lt;p&gt;Shakkikello on hyvä esimerkki laitteesta, jossa mikrokontrolleri ratkaisee pienen mutta aidon käyttöongelman: kahden pelaajan vuorot ja jäljellä oleva aika pitää hallita täsmällisesti. Tässä rakennelmassa Raspberry Pi Pico tai Pico 2 laskee aikaa, nelinumeroinen TM1637-LED-näyttö esittää aktiivisen pelaajan ajan ja kaksi painiketta vaihtaa vuoroa. Kolmas painike nollaa pelin. Kaksi merkkivaloa kertoo, kumman pelaajan kello käy.&lt;/p&gt;
+&lt;p&gt;Esimerkkiaika on 5 minuuttia ja Fischer-lisäaika 3 sekuntia joka siirron jälkeen. Aika-asetukset voi muuttaa koodin kahdesta vakiosta. Laite ei tarvitse Wi-Fiä, käyttöjärjestelmää eikä erillistä reaaliaikakelloa: Pico mittaa kuluneen ajan omalla millisekuntikellollaan.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Vaikeustaso:&lt;/strong&gt; aloittelija–keskitaso. &lt;strong&gt;Arvioitu toteutusaika:&lt;/strong&gt; noin 1–2 tuntia koekytkentälevyllä, kotelointi erikseen. &lt;strong&gt;Osien suuntaa-antava budjetti:&lt;/strong&gt; noin 10–25 euroa ilman toimituskuluja ja koteloa. Hinta riippuu Pico-mallista ja näyttömoduulista.&lt;/p&gt;
+
+&lt;h3&gt;Tarvikkeet&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;Raspberry Pi Pico tai Pico 2, tavallinen malli riittää; langatonta yhteyttä ei tarvita.&lt;/li&gt;
+&lt;li&gt;4-numeroinen TM1637-näyttö, jossa on kaksoispiste.&lt;/li&gt;
+&lt;li&gt;Kolme normaalisti auki olevaa painiketta: valkoinen, musta ja Reset.&lt;/li&gt;
+&lt;li&gt;Kaksi LEDiä ja kummallekin 220–330 ohmin sarjavastus.&lt;/li&gt;
+&lt;li&gt;Koekytkentälevy, hyppylankoja ja USB-kaapeli.&lt;/li&gt;
+&lt;li&gt;Valinnainen kotelo sekä painikkeille ja näytölle sopiva etulevy.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;TM1637-moduulin ohjaukseen käytetään Mike Causerin MIT-lisensoitua MicroPython-kirjastoa. Se tarjoaa suoraan &lt;code&gt;numbers(minuutit, sekunnit)&lt;/code&gt; -toiminnon, joka näyttää ajan muodossa 05:00. &lt;a href="https://github.com/mcauser/micropython-tm1637"&gt;Kirjaston lähdekoodi, asennusohje ja esimerkit&lt;/a&gt;.&lt;/p&gt;
+
+&lt;h3&gt;Kytkentä&lt;/h3&gt;
+&lt;table&gt;
+&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Pico GPIO&lt;/th&gt;&lt;th&gt;Kytkentä&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;&lt;td&gt;GP5&lt;/td&gt;&lt;td&gt;TM1637 CLK&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;GP6&lt;/td&gt;&lt;td&gt;TM1637 DIO&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;3V3 OUT&lt;/td&gt;&lt;td&gt;TM1637 VCC&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;GND&lt;/td&gt;&lt;td&gt;TM1637 GND ja painikkeiden yhteinen maa&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;GP2&lt;/td&gt;&lt;td&gt;Valkoinen painike, toinen napa GND:hen&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;GP3&lt;/td&gt;&lt;td&gt;Musta painike, toinen napa GND:hen&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;GP4&lt;/td&gt;&lt;td&gt;Reset-painike, toinen napa GND:hen&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;GP14&lt;/td&gt;&lt;td&gt;Valkoinen LED sarjavastuksen kautta GND:hen&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;GP15&lt;/td&gt;&lt;td&gt;Musta LED sarjavastuksen kautta GND:hen&lt;/td&gt;&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;Painikkeet käyttävät Picon sisäisiä ylösvetovastuksia (&lt;code&gt;Pin.PULL_UP&lt;/code&gt;), joten erillisiä vastuksia ei tarvita: painallus yhdistää GPIO-pinnin maahan. LEDien sarjavastukset ovat välttämättömiä virran rajoittamiseksi.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Jännitevaroitus:&lt;/strong&gt; Picon GPIO-pinnit eivät ole 5 voltin sietäviä. Syötä näyttömoduuli ensisijaisesti 3,3 voltilla, jos kyseinen moduuli toimii sillä. Jos näyttö vaatii 5 voltin syötön tai sen CLK/DIO-linjat nousevat viiteen volttiin, käytä asianmukaista logiikkatasonmuunninta. Älä kytke 5 V signaalia suoraan Picoon. Kaikkien osien maadoituksen on oltava yhteinen.&lt;/p&gt;
+
+&lt;h3&gt;Ohjelmiston asennus&lt;/h3&gt;
+&lt;ol&gt;
+&lt;li&gt;Asenna Picoon Raspberry Pi:n virallinen MicroPython-firmware ja avaa sarjayhteys esimerkiksi Thonnylla tai mpremotella. Picon ohjelmointi onnistuu MicroPythonilla ilman Linuxia. &lt;a href="https://www.raspberrypi.com/documentation/microcontrollers/pico-series.html"&gt;Raspberry Pi Pico -dokumentaatio&lt;/a&gt;.&lt;/li&gt;
+&lt;li&gt;Asenna TM1637-kirjasto tietokoneen kautta komennolla &lt;code&gt;mpremote mip install github:mcauser/micropython-tm1637&lt;/code&gt; tai kopioi kirjaston &lt;code&gt;tm1637.py&lt;/code&gt;-tiedosto Picon tiedostojärjestelmän juureen.&lt;/li&gt;
+&lt;li&gt;Tallenna seuraava ohjelma Picoon nimellä &lt;code&gt;main.py&lt;/code&gt;. Se käynnistyy automaattisesti, kun laite käynnistetään.&lt;/li&gt;
+&lt;/ol&gt;
+
+&lt;h3&gt;MicroPython-ohjelma&lt;/h3&gt;
+&lt;pre&gt;&lt;code&gt;from machine import Pin
+import time
+import tm1637
+
+INITIAL_MINUTES = 5
+INCREMENT_SECONDS = 3
+DEBOUNCE_MS = 30
+
+display = tm1637.TM1637(clk=Pin(5), dio=Pin(6), brightness=3)
+
+class Button:
+    def __init__(self, gpio):
+        self.pin = Pin(gpio, Pin.IN, Pin.PULL_UP)
+        self.raw = self.pin.value()
+        self.stable = self.raw
+        self.changed_at = time.ticks_ms()
+
+    def pressed(self, now):
+        raw = self.pin.value()
+        if raw != self.raw:
+            self.raw = raw
+            self.changed_at = now
+        if raw != self.stable and time.ticks_diff(now, self.changed_at) &amp;gt;= DEBOUNCE_MS:
+            self.stable = raw
+            return self.stable == 0
+        return False
+
+buttons = [Button(2), Button(3)]
+reset_button = Button(4)
+leds = [Pin(14, Pin.OUT), Pin(15, Pin.OUT)]
+
+remaining = [INITIAL_MINUTES * 60 * 1000] * 2
+active = None
+flagged = None
+last_tick = time.ticks_ms()
+last_display = last_tick
+
+def update_display():
+    if flagged is not None:
+        display.numbers(0, 0)
+        leds[0].value(1 if flagged == 0 else 0)
+        leds[1].value(1 if flagged == 1 else 0)
+        return
+
+    player = 0 if active is None else active
+    seconds = max(0, (remaining[player] + 999) // 1000)
+    minutes = min(99, seconds // 60)
+    seconds = seconds % 60
+    display.numbers(minutes, seconds)
+
+    if active is None:
+        leds[0].value(1)  # White starts
+        leds[1].value(0)
+    else:
+        leds[0].value(1 if active == 0 else 0)
+        leds[1].value(1 if active == 1 else 0)
+
+def reset_game():
+    global remaining, active, flagged, last_tick, last_display
+    remaining = [INITIAL_MINUTES * 60 * 1000] * 2
+    active = None
+    flagged = None
+    last_tick = time.ticks_ms()
+    last_display = last_tick
+    update_display()
+
+update_display()
+
+while True:
+    now = time.ticks_ms()
+
+    if reset_button.pressed(now):
+        reset_game()
+        time.sleep_ms(5)
+        continue
+
+    if flagged is None:
+        if active is not None:
+            elapsed = time.ticks_diff(now, last_tick)
+            remaining[active] = max(0, remaining[active] - elapsed)
+            last_tick = now
+            if remaining[active] == 0:
+                flagged = active
+                active = None
+
+        pressed_player = None
+        for player, button in enumerate(buttons):
+            if button.pressed(now) and pressed_player is None:
+                pressed_player = player
+
+        if pressed_player is not None and flagged is None:
+            if active is None:
+                remaining[pressed_player] += INCREMENT_SECONDS * 1000
+                active = 1 - pressed_player
+                last_tick = now
+            elif pressed_player == active:
+                remaining[pressed_player] += INCREMENT_SECONDS * 1000
+                active = 1 - active
+                last_tick = now
+
+    if time.ticks_diff(now, last_display) &amp;gt;= 100:
+        update_display()
+        last_display = now
+
+    time.sleep_ms(5)
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Ohjelmassa &lt;code&gt;buttons[0]&lt;/code&gt; on valkoisen ja &lt;code&gt;buttons[1]&lt;/code&gt; mustan painike. Alussa valkoinen LED palaa ja valkoisen aika näkyy. Kun valkoinen on tehnyt ensimmäisen siirtonsa ja painaa omaa painikettaan, mustan kello käynnistyy. Aktiivinen pelaaja lisää painalluksella omaan aikaansa kolme sekuntia ja siirtää vuoron vastustajalle. Väärän pelaajan painallus ohitetaan. Kun aktiivisen pelaajan aika saavuttaa nollan, kello pysähtyy ja hävinneen pelaajan LED jää palamaan. Reset-painike palauttaa molemmat ajat alkuarvoon.&lt;/p&gt;
+&lt;p&gt;Ohjelma käyttää &lt;code&gt;time.ticks_ms()&lt;/code&gt;- ja &lt;code&gt;time.ticks_diff()&lt;/code&gt;-funktioita. Jälkimmäinen käsittelee oikein myös millisekuntikellon lukeman kiertymisen, joten ajastusta ei lasketa suoraan kahden lukeman tavallisella vähennyslaskulla. Painikkeille tehdään 30 millisekunnin ohjelmallinen häiriönpoisto, jotta yksi painallus ei aiheuta useita vuoronvaihtoja.&lt;/p&gt;
+&lt;p&gt;Koodi on syntaksiltaan tarkistettu, mutta sitä ei ole testattu fyysisellä Pico-laitteella tässä oppaassa. Tarkista erityisesti oman näyttömoduulisi jännitevaatimukset ja testaa vuoronvaihto sekä nollaus ensin ilman varsinaista peliä.&lt;/p&gt;
+
+&lt;h3&gt;Käyttöönoton testaus ja tavalliset ongelmat&lt;/h3&gt;
+&lt;ol&gt;
+&lt;li&gt;Käynnistä Pico. Näytössä pitäisi näkyä 05:00 ja valkoinen LED palaa.&lt;/li&gt;
+&lt;li&gt;Paina valkoista painiketta. Mustan LEDin pitäisi syttyä ja näytön ajan alkaa vähentyä.&lt;/li&gt;
+&lt;li&gt;Paina mustaa painiketta. Mustan pelaajan aikaan lisätään kolme sekuntia ja valkoisen kello käynnistyy.&lt;/li&gt;
+&lt;li&gt;Paina vuorossa olevan pelaajan painiketta nopeasti useita kertoja. Jokaisesta erillisestä painalluksesta tulee yksi vuoronvaihto; painikkeen pitäminen alhaalla ei saa aiheuttaa jatkuvaa vaihtelua.&lt;/li&gt;
+&lt;li&gt;Paina Reset. Näytön pitäisi palata 05:00-tilaan ja valkoisen LEDin syttyä.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;Jos näyttö pysyy pimeänä, tarkista VCC, GND, CLK ja DIO sekä kirjaston tiedostonimi. Jos numerot näkyvät mutta kaksoispiste ei, tarkista että käytössä on TM1637-moduuli, jossa on kaksoispiste, ja että kirjaston &lt;code&gt;numbers()&lt;/code&gt;-metodia käytetään. Jos painallus rekisteröityy kahdesti, tarkista kytkennät ja kasvata &lt;code&gt;DEBOUNCE_MS&lt;/code&gt;-arvoa esimerkiksi 40 millisekuntiin. Jos Pico käynnistyy uudelleen, tarkista ettei näyttö tai LED-kuorma ylikuormita 3,3 voltin syöttöä.&lt;/p&gt;
+
+&lt;h3&gt;Rajoitukset ja jatkokehitys&lt;/h3&gt;
+&lt;p&gt;Tämä versio näyttää kerrallaan vain aktiivisen pelaajan ajan. Se pitää molempien ajat muistissa, mutta nelinumeroinen näyttö ei riitä kahden kellon samanaikaiseen esittämiseen. Jos haluat perinteisen shakkikellon kaltaisen näkymän, lisää toinen TM1637-moduuli omilla CLK- ja DIO-pinnejään tai vaihda 128×64 OLED-näyttöön. OLEDillä molemmat ajat, pelaajien nimet ja pelitila voidaan näyttää yhtä aikaa.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Aikavalinnat:&lt;/strong&gt; lisää kiertokytkin tai pyörivä enkooderi, jolla valitaan esimerkiksi 3+2, 5+3, 10+0 tai 15+10.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Äänimerkki:&lt;/strong&gt; lisää aktiivinen summeri ja anna lyhyt merkki vuoronvaihdosta sekä pidempi merkki ajan loppumisesta.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Lisäaikamuodot:&lt;/strong&gt; toteuta Bronstein-viive tai US delay erillisenä asetuksena; ne eivät ole sama asia kuin Fischer-lisäaika.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Akku ja kotelo:&lt;/strong&gt; lisää suojattu LiPo-virtaratkaisu ja kotelo, jossa painikkeet ovat selvästi erotettavissa. Huomioi akun lataus- ja suojapiiri.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Muut pelit:&lt;/strong&gt; sama laite sopii myös gohon, lautapeleihin, väittelyihin tai muihin vuoropohjaisiin peleihin, joissa jokaisella osallistujalla on oma aikansa.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Jos molempien aikojen näyttäminen on tärkeintä, kahden näytön versio on luontevin jatko. Jos taas haluat pitää laitteen pienenä ja edullisena, yhden näytön ja kahden LEDin ratkaisu on yksinkertainen ja helppo koteloida.&lt;/p&gt;
+
+&lt;h3&gt;Aiheesta muualla&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href="https://github.com/mcauser/micropython-tm1637"&gt;mcauser/micropython-tm1637&lt;/a&gt; – TM1637-ajuri, esimerkit, asennus ja MIT-lisenssi.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/duckida/picodisplay-chesstimer"&gt;duckida/picodisplay-chesstimer&lt;/a&gt; – toteutunut Raspberry Pi Pico -shakkikello Pimoroni Pico Display -näytöllä; hyödyllinen vaihtoehtoinen laitteistoratkaisu.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://www.raspberrypi.com/documentation/microcontrollers/pico-series.html"&gt;Raspberry Pi Pico -dokumentaatio&lt;/a&gt; – kehitysalustan, GPIO-liitäntöjen ja MicroPython-ohjelmoinnin viralliset ohjeet.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://www.micropython.org/resources/docs/en/latest/library/time.html"&gt;MicroPythonin time-moduulin dokumentaatio&lt;/a&gt; – &lt;code&gt;ticks_ms()&lt;/code&gt;- ja &lt;code&gt;ticks_diff()&lt;/code&gt;-funktioiden käyttö ajastuksessa.&lt;/li&gt;
+&lt;/ul&gt;</content:encoded><category domain="monitor">ohjelmoitava-elektroniikka_practical-guide</category><guid isPermaLink="false">6ad3ea34-40c5-46e9-ba8a-f4af72b04e56</guid><pubDate>Mon, 28 Dec 2026 07:14:45 +0200</pubDate></item>
 </channel>
 </rss>
