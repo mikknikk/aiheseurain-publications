@@ -6,5 +6,16 @@
     <description>Aiheseuraimen intialaiset-elokuvat-aiheen tv-monitor-julkaisut.</description>
     <language>fi</language>
     <category domain="task_type">tv-monitor</category>
-  </channel>
+  
+<item><title>Intialainen elokuva The Lunchbox saatavilla Elisa Viihteen vuokraamossa</title>
+<description>Elisa Viihteen vuokraamosta löytyy intialainen hindinkielinen elokuva The Lunchbox (Dabba, 2013), vuokraushinta alkaen 4,10 euroa. Palvelu tarjoaa suomenkielisen tekstityksen.</description>
+<content:encoded>
+&lt;h3&gt;The Lunchbox (Dabba, 2013)&lt;/h3&gt;
+&lt;h4&gt;Elisa Viihde&lt;/h4&gt;
+&lt;p&gt;Intialainen draamaelokuva &lt;em&gt;The Lunchbox&lt;/em&gt; (alkuperäisnimi &lt;em&gt;Dabba&lt;/em&gt;, 2013) on vuokrattavissa Elisa Viihteen elokuvavuokraamosta. Palvelun ohjelmasivun mukaan hinta alkaa 4,10 eurosta. Ääniraita on hindiksi ja tekstitys suomeksi. Saatavuuden alku- tai päättymispäivää ei ilmoiteta, joten niitä ei ole merkitty rekisteriin.&lt;/p&gt;
+&lt;p&gt;Elokuvan on ohjannut Ritesh Batra, ja pääosissa ovat Irrfan Khan, Nimrat Kaur ja Nawazuddin Siddiqui. Elokuva kertoo Mumbain lounaslaatikoiden jakelujärjestelmässä tapahtuvasta virheestä, joka yhdistää kaksi toisilleen tuntematonta ihmistä kirjeenvaihtoon.&lt;/p&gt;
+&lt;p&gt;Tämä on suoratoistopalvelun maksullinen vuokraus, ei televisiolähetys eikä tilauspakettiin sisältyvä katseluoikeus. Tämän tarkistuksen yhteydessä ei löytynyt uusia raportoitavia intialaisia elokuvien tai TV-sarjojen lineaarisia lähetyksiä Yle Areenasta, MTV Katsomosta, Ruudusta tai suomalaisista ohjelmaoppaista.&lt;/p&gt;
+&lt;p&gt;Lähteet: &lt;a href="https://elisaviihde.fi/elokuvat/2475/the-lunchbox"&gt;Elisa Viihde: The Lunchbox – vuokraussivu&lt;/a&gt;; &lt;a href="https://www.imdb.com/title/tt2350496"&gt;IMDb: The Lunchbox (2013)&lt;/a&gt;.&lt;/p&gt;
+</content:encoded><category domain="monitor">intialaiset-elokuvat_tv-monitor</category><guid isPermaLink="false">e436cc40-6c0a-4ae7-8767-241b66cf5f2c</guid><pubDate>Mon, 28 Dec 2026 13:04:50 +0200</pubDate></item>
+</channel>
 </rss>
