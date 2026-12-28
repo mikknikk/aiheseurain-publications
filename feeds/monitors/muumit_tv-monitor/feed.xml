@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='utf-8'?>
-<rss version="2.0">
+<rss xmlns:content="http://purl.org/rss/1.0/modules/content/" version="2.0">
   <channel>
     <title>Aiheseurain: muumit — tv-monitor — muumit_tv-monitor</title>
     <link>https://mikknikk.github.io/aiheseurain/</link>
@@ -19,5 +19,16 @@
 
 <item><title>Muumien uudet televisiolähetykset Yle Teema &amp; Femillä 27.12.2026</title>
 <description>&lt;h2&gt;Muumipapan urotyöt – erään nuoren muumin seikkailut&lt;/h2&gt;&lt;ul&gt;&lt;li&gt;&lt;strong&gt;Yle Teema &amp;amp; Fem:&lt;/strong&gt; sunnuntaina 27.12.2026 klo 7.55.&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;&lt;a href="https://yle.fi/aihe/tekstitv?P=312"&gt;Ylen ohjelmatiedot (Teksti-TV, sivu 312)&lt;/a&gt;&lt;/p&gt;&lt;h2&gt;Muumilaakso&lt;/h2&gt;&lt;ul&gt;&lt;li&gt;&lt;strong&gt;Yle Teema &amp;amp; Fem:&lt;/strong&gt; sunnuntaina 27.12.2026 klo 10.07.&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;&lt;a href="https://yle.fi/aihe/tekstitv?P=312"&gt;Ylen ohjelmatiedot (Teksti-TV, sivu 312)&lt;/a&gt;&lt;/p&gt;</description><category domain="monitor">muumit_tv-monitor</category><guid isPermaLink="false">96208a2e-575e-4c64-b4df-b29b66a86919</guid><pubDate>Sun, 27 Dec 2026 07:23:45 +0200</pubDate></item>
+
+<item><title>Muumilaakson tarinoita – uusia TV-lähetyksiä</title>
+<description>Kuusi aiemmin rekisteröimätöntä Muumilaakson tarinoita -lähetystä MTV Subilla ja MTV Juniorilla joulukuun lopussa ja tammikuun alussa.</description>
+<pubDate>Mon, 28 Dec 2026 06:55:55 +0200</pubDate>
+<content:encoded>&lt;h3&gt;Muumilaakson tarinoita&lt;/h3&gt;
+&lt;p&gt;Ohjelmaoppaisiin on tullut seuraavat aiemmin julkaisemattomat lähetysajat:&lt;/p&gt;
+&lt;h4&gt;MTV Sub&lt;/h4&gt;
+&lt;ul&gt;&lt;li&gt;30.12.2026 klo 7.40&lt;/li&gt;&lt;li&gt;3.1.2027 klo 7.40&lt;/li&gt;&lt;li&gt;5.1.2027 klo 7.40&lt;/li&gt;&lt;/ul&gt;
+&lt;h4&gt;MTV Juniori&lt;/h4&gt;
+&lt;ul&gt;&lt;li&gt;31.12.2026 klo 13.25&lt;/li&gt;&lt;li&gt;5.1.2027 klo 12.10&lt;/li&gt;&lt;li&gt;5.1.2027 klo 13.25&lt;/li&gt;&lt;/ul&gt;
+&lt;p&gt;&lt;a href="https://tv.fi/ohjelma/muumilaakson-tarinoita"&gt;Ohjelmatiedot ja lähetysajat&lt;/a&gt;&lt;/p&gt;</content:encoded><category domain="monitor">muumit_tv-monitor</category><guid isPermaLink="false">7161a521-edb4-4364-8892-066e30ad333b</guid><pubDate>Mon, 28 Dec 2026 06:56:23 +0200</pubDate></item>
 </channel>
 </rss>
