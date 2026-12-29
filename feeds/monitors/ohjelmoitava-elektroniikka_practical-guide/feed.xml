@@ -4215,5 +4215,150 @@ while True:
 &lt;li&gt;&lt;a href="https://www.raspberrypi.com/documentation/microcontrollers/pico-series.html"&gt;Raspberry Pi Pico -dokumentaatio&lt;/a&gt; – kehitysalustan, GPIO-liitäntöjen ja MicroPython-ohjelmoinnin viralliset ohjeet.&lt;/li&gt;
 &lt;li&gt;&lt;a href="https://www.micropython.org/resources/docs/en/latest/library/time.html"&gt;MicroPythonin time-moduulin dokumentaatio&lt;/a&gt; – &lt;code&gt;ticks_ms()&lt;/code&gt;- ja &lt;code&gt;ticks_diff()&lt;/code&gt;-funktioiden käyttö ajastuksessa.&lt;/li&gt;
 &lt;/ul&gt;</content:encoded><category domain="monitor">ohjelmoitava-elektroniikka_practical-guide</category><guid isPermaLink="false">6ad3ea34-40c5-46e9-ba8a-f4af72b04e56</guid><pubDate>Mon, 28 Dec 2026 07:14:45 +0200</pubDate></item>
+
+<item><title>Tee vanhasta infrapunakaukosäätimestä ESP32-tilavalitsin</title>
+<description>Rakenna ESP32:lla ja MicroPythonilla kaukosäätimellä ohjattava kolmen LEDin tilavalitsin. Opas sisältää kytkennät, komentokoodien opettelun, ohjelmakoodin, testauksen ja turvallisuusrajat.</description>
+<content:encoded>
+&lt;h3&gt;Projektin idea: tee vanhasta kaukosäätimestä työpöydän tilavalitsin&lt;/h3&gt;
+&lt;p&gt;Monen kodin laatikossa on ylimääräinen infrapunakaukosäädin. Sen painikkeet voi ottaa hyötykäyttöön rakentamalla ESP32:lla pienen työpöydän tilavalitsimen: yksi painike sytyttää vihreän merkkivalon, toinen keltaisen ja kolmas punaisen. Neljäs sammuttaa kaikki. Sama perusratkaisu sopii esimerkiksi työtilan keskeytysilmaisimeksi, harrastehuoneen tilamerkiksi tai laitteen käyttötilan näyttämiseen.&lt;/p&gt;
+&lt;p&gt;Tämä ei ole valmis yleiskaukosäädin eikä se ohjaa verkkovirtalaitteita. Se vastaanottaa tavallisen 38 kHz:n infrapunavastaanottimen avulla kaukosäätimen komentoja ja muuttaa ne pienjännitteisten LED-merkkivalojen tilaksi. Projektin hyöty on myös oppiminen: samalla harjoittelet digitaalista tulosignaalia, infrapunaprotokollan dekoodausta, tapahtumapohjaista ohjelmointia ja vianetsintää.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Vaikeustaso:&lt;/strong&gt; aloittelija–keskitaso. &lt;strong&gt;Arvioitu aika:&lt;/strong&gt; 1–2 tuntia koekytkentälevyllä, jos MicroPythonin asennus on tuttu. &lt;strong&gt;Kustannus:&lt;/strong&gt; suuntaa-antavasti 8–20 euroa ilman kehityskorttia; osien hinnat vaihtelevat. &lt;strong&gt;Tarvittavat taidot:&lt;/strong&gt; peruskytkentöjen tekeminen ja tiedoston siirtäminen mikrokontrollerille.&lt;/p&gt;
+
+&lt;h3&gt;Tarvikkeet ja yhteensopivuus&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;ESP32-kehityskortti, esimerkiksi tavallinen ESP32 DevKitC. Tässä esimerkissä käytetään klassista ESP32-korttia, ei kaikkia ESP32-C3- tai S3-kortteja koskevaa yleistä pinnimääritystä.&lt;/li&gt;
+&lt;li&gt;38 kHz:n demoduloiva IR-vastaanotin, esimerkiksi Vishay TSOP4838 tai vastaava 3,3 voltilla toimiva vastaanotin.&lt;/li&gt;
+&lt;li&gt;Vanha infrapunakaukosäädin, jonka painikkeet haluat määrittää.&lt;/li&gt;
+&lt;li&gt;Kolme tavallista LEDiä (vihreä, keltainen ja punainen) sekä kolme 220–330 ohmin sarjavastusta.&lt;/li&gt;
+&lt;li&gt;Koekytkentälevy, hyppylankoja ja USB-datakaapeli.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Vastaanottimen mallilla on merkitystä: sen pitää demoduloida kaukosäätimen käyttämä kantoaalto. TSOP4838 on 38 kHz:n vastaanotin. Tarkista oman moduulisi pinnijärjestys sen datalehdestä; eri valmistajien moduuleissa järjestys ei ole aina sama. Käytä vastaanotinta 3,3 voltin syötöllä, jotta sen lähtö ei ylitä ESP32:n GPIO-tulon sallittua jännitettä.&lt;/p&gt;
+
+&lt;h3&gt;Kytkentä koekytkentälevylle&lt;/h3&gt;
+&lt;table&gt;
+&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Osa&lt;/th&gt;&lt;th&gt;Kytkentä&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;&lt;td&gt;IR-vastaanotin OUT&lt;/td&gt;&lt;td&gt;ESP32 GPIO 4&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;IR-vastaanotin VCC&lt;/td&gt;&lt;td&gt;ESP32 3V3&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;IR-vastaanotin GND&lt;/td&gt;&lt;td&gt;ESP32 GND&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Vihreä LED&lt;/td&gt;&lt;td&gt;GPIO 16 → 220–330 Ω vastus → LEDin anodi; katodi GND:hen&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Keltainen LED&lt;/td&gt;&lt;td&gt;GPIO 17 → 220–330 Ω vastus → LEDin anodi; katodi GND:hen&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Punainen LED&lt;/td&gt;&lt;td&gt;GPIO 18 → 220–330 Ω vastus → LEDin anodi; katodi GND:hen&lt;/td&gt;&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;LEDin pitkä jalka on yleensä anodi (+) ja lyhyt jalka katodi (−). Sarjavastus on välttämätön LED-virran rajoittamiseksi. Kaikkien osien maadoituksen pitää olla yhteinen. Älä kytke LEDiä suoraan GPIO-pinniin ilman vastusta äläkä syötä ESP32:n GPIO-pinneihin 5 voltin signaalia.&lt;/p&gt;
+
+&lt;h3&gt;MicroPythonin ja infrapunakirjaston asennus&lt;/h3&gt;
+&lt;ol&gt;
+&lt;li&gt;Asenna ESP32:lle MicroPythonin laiteohjelmisto virallisen &lt;a href="https://micropython.org/download/ESP32_GENERIC/"&gt;ESP32_GENERIC-lataussivun&lt;/a&gt; ohjeen mukaan.&lt;/li&gt;
+&lt;li&gt;Avaa kortin sarjayhteys Thonnylla tai mpremotella ja varmista, että REPL-vastake vastaa.&lt;/li&gt;
+&lt;li&gt;Asenna Peter Hinchin infrapunavastaanottimen kirjasto tietokoneen komentoriviltä: &lt;code&gt;mpremote mip install github:peterhinch/micropython_ir/ir_rx&lt;/code&gt;. Vaihtoehtoisesti kopioi kirjaston &lt;code&gt;ir_rx&lt;/code&gt;-hakemisto kortin tiedostojärjestelmään.&lt;/li&gt;
+&lt;li&gt;Kirjaston NEC-dekooderi tunnistaa NEC-protokollan mukaisia painalluksia. Kaikki kaukosäätimet eivät käytä NEC-protokollaa; jos koodeja ei saada, tarkista ensin kaukosäätimen protokolla ja vastaanottimen taajuus.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;Kirjaston alkuperäinen lähdekoodi ja asennusohje ovat &lt;a href="https://github.com/peterhinch/micropython_ir"&gt;micropython_ir-projektissa&lt;/a&gt;. Projektin dokumentaatio neuvoo käyttämään 38 kHz:n vastaanotinta 3,3 voltilla laitteissa, joiden GPIO ei siedä 5 voltin logiikkaa.&lt;/p&gt;
+
+&lt;h3&gt;Vaihe 1: opettele kaukosäätimen painikkeiden koodit&lt;/h3&gt;
+&lt;p&gt;Ennen kuin määrität LEDien toimintoja, selvitä oman kaukosäätimesi painikekoodit. Tallenna ESP32:lle seuraava ohjelma nimellä &lt;code&gt;learn_ir.py&lt;/code&gt; ja suorita se Thonnylla:&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;from machine import Pin
+from ir_rx.nec import NEC_8
+
+def received(data, address, control):
+    if data &amp;lt; 0:
+        print("Toistokehys")
+        return
+    print("Osoite:", hex(address),
+          "Komento:", hex(data),
+          "Ohjaus:", hex(control))
+
+receiver = NEC_8(Pin(4, Pin.IN), received)
+print("Osoita kaukosäätimellä vastaanotinta ja paina painikkeita.")
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Avaa Thonnyn Shell-näkymä, osoita kaukosäätimellä vastaanotinta ja paina muutamaa painiketta yksi kerrallaan. Kirjaa ylös komentoarvot. Jos painalluksen pitäminen pohjassa tuottaa toistokehyksiä, ohjelma ilmoittaa niistä erikseen eikä käsittele niitä uusina painalluksina. Jos mitään ei tulostu, tarkista vastaanottimen VCC-, GND- ja OUT-pinnit, valittu GPIO sekä kirjaston asennus.&lt;/p&gt;
+
+&lt;h3&gt;Vaihe 2: määritä painikkeet LED-merkkivaloille&lt;/h3&gt;
+&lt;p&gt;Korvaa alla olevan ohjelman &lt;code&gt;None&lt;/code&gt;-arvot omasta kaukosäätimestäsi oppimillasi heksadesimaalisilla komentokoodeilla. Älä kopioi esimerkkikoodeja toisesta kaukosäätimestä: valmistajat ja kaukosäätimen mallit käyttävät eri arvoja.&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;from machine import Pin
+from ir_rx.nec import NEC_8
+
+# Korvaa None-arvot learn_ir.py-ohjelmalla mitatuilla koodeilla.
+GREEN_CODE = None
+YELLOW_CODE = None
+RED_CODE = None
+OFF_CODE = None
+
+leds = {
+    "green": Pin(16, Pin.OUT, value=0),
+    "yellow": Pin(17, Pin.OUT, value=0),
+    "red": Pin(18, Pin.OUT, value=0),
+}
+
+def all_off():
+    for led in leds.values():
+        led.off()
+
+def received(data, address, control):
+    # Negatiivinen data tarkoittaa kirjaston ilmoittamaa
+    # toistokehystä, jota ei käsitellä uutena painalluksena.
+    if data &amp;lt; 0:
+        return
+
+    if GREEN_CODE is not None and data == GREEN_CODE:
+        all_off()
+        leds["green"].on()
+        print("Tila: vihreä")
+    elif YELLOW_CODE is not None and data == YELLOW_CODE:
+        all_off()
+        leds["yellow"].on()
+        print("Tila: keltainen")
+    elif RED_CODE is not None and data == RED_CODE:
+        all_off()
+        leds["red"].on()
+        print("Tila: punainen")
+    elif OFF_CODE is not None and data == OFF_CODE:
+        all_off()
+        print("Tila: pois")
+    else:
+        print("Tuntematon komento:", hex(data))
+
+all_off()
+receiver = NEC_8(Pin(4, Pin.IN), received)
+print("Tilavalitsin valmis.")
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Ohjelma sammuttaa ensin kaikki LEDit ja sytyttää sitten vain valitun värin. Näin tilat eivät jää epäselviksi. Jos haluat käyttää laitetta esimerkiksi työtilan merkkivalona, voit sopia itse mitä värit tarkoittavat: vihreä voi merkitä keskeytykset sallittuja, keltainen keskittymistä ja punainen sitä, ettei työskentelyä pidä keskeyttää.&lt;/p&gt;
+
+&lt;h3&gt;Testaus ja vianetsintä&lt;/h3&gt;
+&lt;ol&gt;
+&lt;li&gt;Testaa ensin jokainen LED erikseen yksinkertaisella GPIO-ohjelmalla. Näin erotat kytkentävirheen infrapunavastaanottimen ongelmasta.&lt;/li&gt;
+&lt;li&gt;Aja &lt;code&gt;learn_ir.py&lt;/code&gt; ja varmista, että jokainen haluttu painike tuottaa oman komentoarvonsa.&lt;/li&gt;
+&lt;li&gt;Siirrä komentoarvot varsinaiseen ohjelmaan ja käynnistä se uudelleen.&lt;/li&gt;
+&lt;li&gt;Paina jokaista määritettyä painiketta kerran ja tarkista, että oikea LED syttyy.&lt;/li&gt;
+&lt;li&gt;Pidä painiketta pohjassa: saman komennon toistokehysten ei pidä aiheuttaa ylimääräisiä tilanvaihtoja.&lt;/li&gt;
+&lt;li&gt;Testaa eri etäisyyksiltä ja kulmista sekä tavallisessa huonevalaistuksessa. Kirkas auringonvalo tai voimakkaat valonlähteet voivat heikentää infrapunavastaanottoa.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;&lt;strong&gt;Ei koodeja:&lt;/strong&gt; tarkista vastaanottimen pinnijärjestys, 3,3 voltin syöttö, GND ja GPIO-numero. &lt;strong&gt;Vain osa painikkeista toimii:&lt;/strong&gt; varmista, että kaukosäädin käyttää tuettua NEC-muotoa; eri protokollaa käyttävä laite tarvitsee toisen dekooderin. &lt;strong&gt;Yksi painallus vaihtaa tilaa monta kertaa:&lt;/strong&gt; varmista, että ohjelma ohittaa negatiivisena ilmoitetut toistokehykset. &lt;strong&gt;LED ei syty:&lt;/strong&gt; tarkista LEDin napaisuus ja sarjavastus.&lt;/p&gt;
+
+&lt;h3&gt;Laajennusideoita&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;Lisää pieni OLED-näyttö, joka näyttää valitun tilan tekstinä.&lt;/li&gt;
+&lt;li&gt;Tallenna viimeisin valittu tila ESP32:n pysyvään asetustiedostoon, jos haluat tilan säilyvän uudelleenkäynnistyksen yli.&lt;/li&gt;
+&lt;li&gt;Lisää summeri, joka antaa lyhyen kuittausäänen painalluksesta.&lt;/li&gt;
+&lt;li&gt;Korvaa LEDit pienjännitteisellä osoitteellisella LED-nauhalla, mutta käytä sille erillistä riittävän tehokasta virtalähdettä ja yhteistä maata. Älä syötä LED-nauhaa kehityskortin GPIO-pinnistä.&lt;/li&gt;
+&lt;li&gt;Rakenna kotelo, jossa vastaanottimella on esteetön näkymä kaukosäätimeen ja LEDit näkyvät huoneen toiselle puolelle.&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h3&gt;Turvallisuus ja rajat&lt;/h3&gt;
+&lt;p&gt;Pidä prototyyppi USB- tai muulla pienjännitteisellä virtalähteellä toimivana. Älä kytke verkkosähköä koekytkentälevyyn tai mikrokontrolleriin. Jos haluat myöhemmin ohjata verkkovirtalaitetta, käytä käyttötarkoitukseen hyväksyttyä, asianmukaisesti koteloitua ja erotettua ohjauslaitetta; verkkosähköasennukset kuuluvat pätevälle tekijälle. Älä myöskään käytä tilavalitsinta ainoana turvallisuuteen liittyvänä varoitus- tai lukitusjärjestelmänä.&lt;/p&gt;
+
+&lt;h3&gt;Aiheesta muualla&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href="https://github.com/peterhinch/micropython_ir"&gt;Peter Hinch: micropython_ir&lt;/a&gt; – MicroPython-kirjasto infrapunavastaanottimille, protokolladekooderit ja asennusohjeet.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/peterhinch/micropython_ir/blob/master/RECEIVER.md"&gt;micropython_ir: vastaanottimen dokumentaatio&lt;/a&gt; – laitteistovaatimukset, 38 kHz:n vastaanottimet ja testiohjelmat tuntemattomien kaukosäätimien tutkimiseen.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://docs.sunfounder.com/projects/esp32-starter-kit/en/latest/micropython/basic_projects/py_irremote.html"&gt;SunFounder: IR Remote Control&lt;/a&gt; – toinen vaiheittainen MicroPython-esimerkki infrapunakaukosäätimen komentojen lukemiseen.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://micropython.org/download/ESP32_GENERIC/"&gt;MicroPython: ESP32_GENERIC&lt;/a&gt; – ESP32:n virallinen firmware-lataus ja käyttöönoton lähtökohta.&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h3&gt;Mitä projektissa opitaan?&lt;/h3&gt;
+&lt;p&gt;Tilavalitsin on pieni mutta helposti laajennettava laiteprojekti. Se opettaa, miten infrapunavastaanotin muuttaa näkymättömän valosignaalin mikrokontrollerin luettavaksi digitaaliseksi tapahtumaksi ja miten dekoodattu komento sidotaan fyysiseen toimintaan. Kun perusversio toimii, samaa rakennetta voi käyttää omien pienjännitteisten laitteiden, näyttöjen ja käyttöliittymien ohjaamiseen.&lt;/p&gt;
+</content:encoded><category domain="monitor">ohjelmoitava-elektroniikka_practical-guide</category><guid isPermaLink="false">884be54f-05c2-4927-b9fa-1f84af205ccb</guid><pubDate>Tue, 29 Dec 2026 15:11:22 +0200</pubDate></item>
 </channel>
 </rss>
