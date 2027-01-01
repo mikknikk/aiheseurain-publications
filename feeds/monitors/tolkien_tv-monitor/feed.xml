@@ -59,5 +59,33 @@
 &lt;p&gt;&lt;strong&gt;Perjantai 8.1.2027 klo 20.00–23.10&lt;/strong&gt; (uusinta). &lt;a href="https://www.telsu.fi/hobitti-smaugin-autioittama-maa"&gt;Ohjelmatiedot&lt;/a&gt;.&lt;/p&gt;
 &lt;p&gt;&lt;a href="https://www.imdb.com/title/tt1170358/"&gt;IMDb&lt;/a&gt; · &lt;a href="https://www.themoviedb.org/movie/57158"&gt;TMDB&lt;/a&gt;&lt;/p&gt;
 </content:encoded><category domain="monitor">tolkien_tv-monitor</category><guid isPermaLink="false">6960d988-221f-436d-9b1f-f0c84d15de54</guid><pubDate>Mon, 28 Dec 2026 13:12:29 +0200</pubDate></item>
+
+<item><title>Tolkien-elokuvia löytyi Elisa Viihteen Vuokraamosta</title>
+<description>Elisa Viihteen omasta Vuokraamosta löytyi yhdeksän varmasti Tolkien-aiheista elokuvaa sekä yleisestä Peter Jackson -hausta lisäksi Hobitti – Odottamaton matka. Mukana ovat Taru sormusten herrasta -trilogian teatteri- ja pidennetyt versiot, Rohirrimin sota sekä Hobitti-elokuvat.</description>
+<content:encoded>
+&lt;h3&gt;Elisa Viihde Vuokraamo: Tolkien-elokuvien saatavuus&lt;/h3&gt;
+&lt;p&gt;Elisa Viihteen Vuokraamon ajantasaisessa katalogissa on useita Tolkienin Keski-Maahan liittyviä elokuvia. Tämä on uusi havainto Tolkien-aiheen TV-rekisteriin: aiempi rekisteri sisälsi Yle Areenan Mahtisormukset-saatavuuden ja televisiolähetyksiä, mutta ei Elisa Viihteen Vuokraamon elokuvia.&lt;/p&gt;
+&lt;p&gt;Vuokraamosta löytyvät seuraavat sisällöt:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Taru sormusten herrasta: Sormuksen ritarit&lt;/strong&gt; (2001) sekä &lt;em&gt;Extended Edition&lt;/em&gt; -versio.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Taru sormusten herrasta: Kaksi tornia&lt;/strong&gt; (2002) sekä &lt;em&gt;Extended Edition&lt;/em&gt; -versio.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Taru sormusten herrasta: Kuninkaan paluu&lt;/strong&gt; (2003) sekä &lt;em&gt;Extended Version&lt;/em&gt; -versio.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Taru sormusten herrasta: Rohirrimin sota&lt;/strong&gt; (2024).&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Hobitti - Odottamaton matka&lt;/strong&gt; (2012), joka näkyy Elisan Peter Jackson -haun Vuokraamo-tuloksissa, vaikka se ei ole mukana erillisellä Tolkien–Hobitti-kategoriasivulla.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Hobitti - Smaugin autioittama maa&lt;/strong&gt; (2013).&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Hobitti - Viiden armeijan taistelu&lt;/strong&gt; (2014).&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Elisa Viihde Vuokraamo on Elisan oma TVOD-palvelu eli digitaalinen vuokraamo, ei tilauspohjainen suoratoistopalvelu. Se on kuitenkin suomalaisen televisiotoimijan oma on-demand-palvelu, joten se on otettu mukaan TV-seurantaan. Saatavuuden alku- tai päättymispäiviä ei ilmoiteta, joten JSONin vastaavat kentät ovat null-arvoja.&lt;/p&gt;
+&lt;h3&gt;Puhe- ja tekstityskielet&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Sormuksen ritarit (teatteriversio):&lt;/strong&gt; puhekieli englanti, tekstitykset suomi.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Kuninkaan paluu (teatteriversio):&lt;/strong&gt; puhekieli englanti, tekstitykset suomi.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Rohirrimin sota:&lt;/strong&gt; puhekieli englanti, tekstitykset ruotsi ja suomi.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Elisan sisältösivuilta ei löytynyt luotettavia kielitietoja Kaksi tornia -elokuvalle, Hobbit-elokuville eikä kolmelle pidennetylle versiolle. Niiden kielikenttiin on siksi jätetty null ja tyhjä tekstitystaulukko; muiden versioiden kieliä ei ole päätelty samoiksi.&lt;/p&gt;
+&lt;p&gt;Elisa Viihteen katalogi listaa myös HBO Maxin kautta tarjottavia Tolkien-elokuvia, mutta niitä ei ole sisällytetty tähän toimitukseen, koska HBO Max ei ole suomalaisen TV-toimijan oma palvelu. MTV Katsomosta, Ruudusta, Telia Playsta tai Yle Areenasta ei löytynyt uutta Tolkien-aiheista suoratoistosaatavuutta. Yle Areenan Mahtisormukset-kausien 1–2 aiemmin raportoitu saatavuus on ennallaan. Lineaaristen lähetysten osalta aiemmin rekisteröidyt Hobitti- ja Mahtisormukset-esitykset pysyvät samoina; uusia lähetyksiä ei löytynyt.&lt;/p&gt;
+&lt;p&gt;Lähteet: &lt;a href="https://elisaviihde.fi/vuokraamo/taru-sormusten-herrasta-ja-hobitti"&gt;Elisa Viihde: Taru sormusten herrasta ja Hobitti -vuokraamokokoelma&lt;/a&gt;; &lt;a href="https://elisaviihde.fi/haku?q=Peter+Jackson"&gt;Elisa Viihde: Peter Jackson -haku ja Vuokraamo-tulokset&lt;/a&gt;; &lt;a href="https://elisaviihde.fi/elokuvat/10019/taru-sormusten-herrasta-sormuksen-ritarit"&gt;Sormuksen ritarit – kielet ja tekstitykset&lt;/a&gt;; &lt;a href="https://elisaviihde.fi/elokuvat/4445/taru-sormusten-herrasta-kuninkaan-paluu"&gt;Kuninkaan paluu – kielet ja tekstitykset&lt;/a&gt;; &lt;a href="https://elisaviihde.fi/elokuvat/51333/taru-sormusten-herrasta-rohirrimin-sota"&gt;Rohirrimin sota – kielet ja tekstitykset&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;Raportointijakso: jatkuva saatavuusseuranta; havainnot tarkistettu 1.1.2027 klo 07.21.53 Suomen aikaa.&lt;/p&gt;
+</content:encoded><category domain="monitor">tolkien_tv-monitor</category><guid isPermaLink="false">f3994068-d479-4f7b-bc47-1bad103ad137</guid><pubDate>Fri, 01 Jan 2027 07:22:48 +0200</pubDate></item>
 </channel>
 </rss>
