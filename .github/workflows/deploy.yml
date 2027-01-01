@@ -79,23 +79,31 @@ jobs:
           $SSH_COMMAND "$REMOTE_USER@$REMOTE_HOST" \
             "mkdir -p '$REMOTE_PATH'"
 
+          APP_ROOT=/home/aiheseurain/aiheseurain
           echo "Deploying root directories..."
 
           for dir in */; do
             [ -d "$dir" ] || continue
-
             dir="${dir%/}"
-
             echo "Deploying: $dir"
 
-            $SSH_COMMAND "$REMOTE_USER@$REMOTE_HOST" \
-              "mkdir -p '$REMOTE_PATH/$dir'"
+            if [ "$dir" = "feeds" ]; then
+              $SSH_COMMAND "$REMOTE_USER@$REMOTE_HOST" "mkdir -p '$APP_ROOT/private/feeds'"
+              rsync -az --delete --itemize-changes -e "$SSH_COMMAND" \
+                "$dir/" "$REMOTE_USER@$REMOTE_HOST:$APP_ROOT/private/feeds/"
 
-            rsync -az \
-              --itemize-changes \
-              -e "$SSH_COMMAND" \
-              "$dir/" \
-              "$REMOTE_USER@$REMOTE_HOST:$REMOTE_PATH/$dir/"
+              # Keep the former public copy only until the protected UI is deployed.
+              if ! $SSH_COMMAND "$REMOTE_USER@$REMOTE_HOST" "test -f '$APP_ROOT/config/private-data-ready'"; then
+                $SSH_COMMAND "$REMOTE_USER@$REMOTE_HOST" "mkdir -p '$REMOTE_PATH/feeds'"
+                rsync -az --delete --itemize-changes -e "$SSH_COMMAND" \
+                  "$dir/" "$REMOTE_USER@$REMOTE_HOST:$REMOTE_PATH/feeds/"
+              fi
+              continue
+            fi
+
+            $SSH_COMMAND "$REMOTE_USER@$REMOTE_HOST" "mkdir -p '$REMOTE_PATH/$dir'"
+            rsync -az --itemize-changes -e "$SSH_COMMAND" \
+              "$dir/" "$REMOTE_USER@$REMOTE_HOST:$REMOTE_PATH/$dir/"
           done
 
           echo "Deployment completed successfully."
@@ -109,4 +117,4 @@ jobs:
           set -euo pipefail
           ROOT=/home/aiheseurain/aiheseurain
           ssh -p "${REMOTE_PORT:-22}" -i ~/.ssh/deploy_key "$REMOTE_USER@$REMOTE_HOST" \
-            "python3 '$ROOT/scripts/notification_events.py' --database '$ROOT/data/database.sqlite3' --feeds '$ROOT/public/feeds' --data '$ROOT/data-repository'"
+            "python3 '$ROOT/scripts/notification_events.py' --database '$ROOT/data/database.sqlite3' --feeds '$ROOT/private/feeds' --data '$ROOT/data-repository'"
