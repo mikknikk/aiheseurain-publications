@@ -4360,5 +4360,174 @@ print("Tilavalitsin valmis.")
 &lt;h3&gt;Mitä projektissa opitaan?&lt;/h3&gt;
 &lt;p&gt;Tilavalitsin on pieni mutta helposti laajennettava laiteprojekti. Se opettaa, miten infrapunavastaanotin muuttaa näkymättömän valosignaalin mikrokontrollerin luettavaksi digitaaliseksi tapahtumaksi ja miten dekoodattu komento sidotaan fyysiseen toimintaan. Kun perusversio toimii, samaa rakennetta voi käyttää omien pienjännitteisten laitteiden, näyttöjen ja käyttöliittymien ohjaamiseen.&lt;/p&gt;
 </content:encoded><category domain="monitor">ohjelmoitava-elektroniikka_practical-guide</category><guid isPermaLink="false">884be54f-05c2-4927-b9fa-1f84af205ccb</guid><pubDate>Tue, 29 Dec 2026 15:11:22 +0200</pubDate></item>
+
+<item><title>Rakenna Raspberry Pi Picolla oma GPS-reittitallennin – ja kokeile ESP32-S3:lla QR-koodien lukemista</title>
+<description>Raspberry Pi Pico, GNSS-vastaanotin ja microSD-kortti muodostavat itsenäisen reittitallentimen, jonka CSV-jäljen voi muuntaa Google Earthissa avattavaksi KML-reitiksi. Lisäksi esitellään Espressifin avoin ESP32-S3-kamerademo QR-koodien lukemiseen sekä sen soveltaminen työpajan tai varaston tunnisteisiin.</description>
+<content:encoded>
+&lt;h3&gt;1. GPS-reittitallennin Raspberry Pi Picolla&lt;/h3&gt;
+&lt;p&gt;GPS-tallennin on hyödyllinen pieni kenttälaite: se kirjaa sijainnin ja korkeuden microSD-kortille ilman puhelinta tai verkkoyhteyttä. Tallennettua jälkeä voi käyttää esimerkiksi retken, pyörälenkin, luontohavainnon tai ulkona tehdyn mittauskierroksen dokumentointiin. Raspberry Pi Pico hoitaa GNSS-vastaanottimen sarjaliikenteen ja kirjoittaa koordinaatit tiedostoon. Tietokoneella tiedoston voi muuntaa KML-muotoon ja avata kartalla.&lt;/p&gt;
+&lt;p&gt;Hyvä lähtökohta on Raspberry Pi Pico, u-blox NEO-M8N -GNSS-moduuli ja microSD-kortin SPI-liitäntäkortti. NEO-M8N tukee useita satelliittijärjestelmiä, kuten GPS:ää, Galileota, GLONASSia ja BeiDou'ta. Random Nerd Tutorials ilmoittaa moduulille tyypilliseksi vaakasuuntaiseksi tarkkuudeksi noin 2,5–4 metriä; todellinen tarkkuus vaihtelee antennin, taivaan näkyvyyden ja ympäristön mukaan. Rakennusten lähellä ja sisätiloissa sijainti voi olla epävakaa tai puuttua kokonaan.&lt;/p&gt;
+
+&lt;h4&gt;Tarvittavat osat&lt;/h4&gt;
+&lt;ul&gt;
+&lt;li&gt;Raspberry Pi Pico tai Pico W (Wi-Fiä ei tarvita itse tallennukseen).&lt;/li&gt;
+&lt;li&gt;NEO-M8N GNSS/GPS -moduuli antenneineen; myös NEO-6M voi toimia, mutta varmista moduulin oma pinout ja jännitevaatimukset.&lt;/li&gt;
+&lt;li&gt;3,3 voltin logiikalle sopiva microSD-kortin SPI-moduuli ja microSD-kortti.&lt;/li&gt;
+&lt;li&gt;Koekytkentälevy, hyppyjohtimet ja USB-kaapeli.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Vaikeustaso: keskitaso. Arvioitu toteutusaika: noin 2–4 tuntia, jos MicroPython ja Thonny ovat jo käytössä. Aika riippuu GNSS-moduulin hankinnasta, korttimoduulin yhteensopivuudesta ja ensimmäisen satelliittipaikannuksen odottamisesta.&lt;/p&gt;
+
+&lt;h4&gt;Kytkennät&lt;/h4&gt;
+&lt;p&gt;Esimerkkikytkentä käyttää Picoa, UART1:tä ja SPI0:aa. GNSS-moduulin TX kytketään Picon RX-pinniin GPIO 5 ja moduulin RX Picon TX-pinniin GPIO 4. Pelkkään sijaintitietojen lukemiseen moduulin RX-johtoa ei välttämättä tarvita, mutta se mahdollistaa asetusten muuttamisen. GNSS-moduulin ja microSD-moduulin maat yhdistetään Picon GND:hen.&lt;/p&gt;
+&lt;table&gt;
+&lt;tr&gt;&lt;th&gt;GNSS-moduuli&lt;/th&gt;&lt;th&gt;Raspberry Pi Pico&lt;/th&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;TX&lt;/td&gt;&lt;td&gt;GPIO 5 / UART1 RX&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;RX&lt;/td&gt;&lt;td&gt;GPIO 4 / UART1 TX (valinnainen)&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;GND&lt;/td&gt;&lt;td&gt;GND&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;VCC&lt;/td&gt;&lt;td&gt;Moduulin dokumentaation mukainen syöttöjännite&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;
+&lt;table&gt;
+&lt;tr&gt;&lt;th&gt;microSD-moduuli&lt;/th&gt;&lt;th&gt;Raspberry Pi Pico&lt;/th&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;CS&lt;/td&gt;&lt;td&gt;GPIO 17&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;MOSI&lt;/td&gt;&lt;td&gt;GPIO 19&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;SCK / CLK&lt;/td&gt;&lt;td&gt;GPIO 18&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;MISO&lt;/td&gt;&lt;td&gt;GPIO 16&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;GND&lt;/td&gt;&lt;td&gt;GND&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;VCC&lt;/td&gt;&lt;td&gt;3V3, jos moduuli on suunniteltu 3,3 V:n syötölle&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;
+&lt;p&gt;Huomaa, että GNSS-moduulien ja microSD-korttimoduulien piirilevyversiot poikkeavat toisistaan. Tarkista ennen kytkemistä, hyväksyykö moduulin VCC 3,3 V:n vai 5 V:n ja ovatko sen signaalitasot 3,3 V. Picon GPIO-pinnit eivät ole 5 V -sietoisia. Älä kytke 5 V:n logiikkasignaalia suoraan Picoon.&lt;/p&gt;
+
+&lt;h4&gt;Ohjelmiston valmistelu&lt;/h4&gt;
+&lt;ol&gt;
+&lt;li&gt;Asenna Raspberry Pi Picoon MicroPython-firmware ja käytä Thonnyä koodin siirtämiseen.&lt;/li&gt;
+&lt;li&gt;Lataa ja siirrä Picoon &lt;code&gt;micropyGPS.py&lt;/code&gt;-kirjasto. Se jäsentää GNSS-moduulin NMEA-lauseet ja tarkistaa niiden tarkistussummat.&lt;/li&gt;
+&lt;li&gt;Lataa ja siirrä Picoon &lt;code&gt;sdcard.py&lt;/code&gt;-ajuri, jolla microSD-kortti liitetään MicroPythonin tiedostojärjestelmään.&lt;/li&gt;
+&lt;li&gt;Testaa ensin GNSS-yhteys yksin ja sen jälkeen microSD-kortin liittäminen. Vasta kun molemmat toimivat erikseen, yhdistä ne samaan ohjelmaan.&lt;/li&gt;
+&lt;/ol&gt;
+
+&lt;h4&gt;Esimerkkiohjelma: tallenna viiden sekunnin välein&lt;/h4&gt;
+&lt;p&gt;Seuraava runko tallentaa UTC-päivämäärän ja -ajan, leveys- ja pituusasteen, korkeuden, käytössä olevien satelliittien määrän sekä HDOP-arvon CSV-tiedostoon. Koordinaatit muunnetaan asteiksi desimaalimuodossa. Koodi edellyttää edellä mainittuja &lt;code&gt;micropyGPS.py&lt;/code&gt;- ja &lt;code&gt;sdcard.py&lt;/code&gt;-tiedostoja Picoon. Se on lähdeohjeesta sovitettu esimerkki, ei tässä yhteydessä laitteella testattu valmis firmware.&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;from machine import UART, Pin, SPI
+from time import ticks_ms, ticks_diff
+import os
+import sdcard
+from micropyGPS import MicropyGPS
+
+# GNSS: UART1, TX=GP4, RX=GP5
+gps_uart = UART(1, baudrate=9600, tx=Pin(4), rx=Pin(5))
+gps = MicropyGPS()
+
+# microSD: SPI0
+spi = SPI(0, sck=Pin(18), mosi=Pin(19), miso=Pin(16))
+cs = Pin(17, Pin.OUT)
+sd = sdcard.SDCard(spi, cs)
+os.mount(sd, "/sd")
+
+log_file = "/sd/track.csv"
+try:
+    os.stat(log_file)
+except OSError:
+    with open(log_file, "w") as f:
+        f.write("date_utc,time_utc,latitude,longitude,altitude_m,satellites,hdop\n")
+
+last_log = ticks_ms()
+
+def decimal_degrees(coord):
+    degrees, minutes, hemisphere = coord
+    value = degrees + minutes / 60
+    if hemisphere in ("S", "W"):
+        value = -value
+    return value
+
+while True:
+    data = gps_uart.read()
+    if data:
+        for byte in data:
+            sentence = gps.update(chr(byte))
+
+            # RMC updates the receiver's valid-position flag.
+            if sentence in ("GPRMC", "GNRMC") and gps.valid:
+                now = ticks_ms()
+                if ticks_diff(now, last_log) &amp;gt;= 5000:
+                    lat = decimal_degrees(gps.latitude)
+                    lon = decimal_degrees(gps.longitude)
+                    date_utc = gps.date_string("s_dmy")
+                    hh, mm, ss = gps.timestamp
+                    time_utc = "{:02d}:{:02d}:{:02d}".format(
+                        hh, mm, int(ss)
+                    )
+
+                    row = "{},{},{:.6f},{:.6f},{:.1f},{},{}\n".format(
+                        date_utc, time_utc, lat, lon, gps.altitude,
+                        gps.satellites_in_use, gps.hdop
+                    )
+                    with open(log_file, "a") as f:
+                        f.write(row)
+
+                    print(row.strip())
+                    last_log = now
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Jos tiedosto ei synny, tarkista ensin microSD-kortin liittäminen ja tiedostojärjestelmän alustus. Jos koordinaatteja ei tule, tulosta UARTista raakaa NMEA-dataa: se paljastaa, lähettääkö moduuli lauseita ja onko baudinopeus oikein. &lt;code&gt;gps.valid&lt;/code&gt; muuttuu todeksi vasta kelvollisen sijaintilauseen jälkeen. Ensimmäinen paikannus voi kestää useita minuutteja; vie antenni ulos tai ikkunan lähelle ja anna sen nähdä mahdollisimman suuri osa taivaasta.&lt;/p&gt;
+
+&lt;h4&gt;Tee tallenteesta karttareitti&lt;/h4&gt;
+&lt;p&gt;CSV-tiedoston voi muuntaa KML-muotoon esimerkiksi tietokoneen Pythonilla. Alla oleva pieni apuohjelma lukee tallennetut koordinaatit ja kirjoittaa reitin Google Earthissa avattavaan tiedostoon:&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;import csv
+
+coordinates = []
+with open("track.csv", newline="", encoding="utf-8") as file:
+    for row in csv.DictReader(file):
+        coordinates.append(
+            "{},{},{}".format(
+                row["longitude"], row["latitude"], row["altitude_m"]
+            )
+        )
+
+kml = """&amp;lt;?xml version="1.0" encoding="UTF-8"?&amp;gt;
+&amp;lt;kml xmlns="http://www.opengis.net/kml/2.2"&amp;gt;
+  &amp;lt;Document&amp;gt;
+    &amp;lt;Placemark&amp;gt;
+      &amp;lt;name&amp;gt;GPS-reitti&amp;lt;/name&amp;gt;
+      &amp;lt;LineString&amp;gt;
+        &amp;lt;tessellate&amp;gt;1&amp;lt;/tessellate&amp;gt;
+        &amp;lt;coordinates&amp;gt;
+""" + "\n".join(coordinates) + """
+        &amp;lt;/coordinates&amp;gt;
+      &amp;lt;/LineString&amp;gt;
+    &amp;lt;/Placemark&amp;gt;
+  &amp;lt;/Document&amp;gt;
+&amp;lt;/kml&amp;gt;
+"""
+
+with open("track.kml", "w", encoding="utf-8") as file:
+    file.write(kml)
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Avaa &lt;code&gt;track.kml&lt;/code&gt; Google Earthissa. Jos reitti näyttää hyppivän tai sisältää epätodellisia pisteitä, tarkista tallenteen HDOP- ja satelliittimäärät ja poista heikkolaatuiset paikannukset ennen reitin piirtämistä. Pidä alkuperäinen CSV tallessa, jotta voit käsitellä pisteitä myöhemmin uudelleen.&lt;/p&gt;
+
+&lt;h4&gt;Jatkokehitys&lt;/h4&gt;
+&lt;ul&gt;
+&lt;li&gt;Lisää painike, jolla tallennus aloitetaan ja lopetetaan.&lt;/li&gt;
+&lt;li&gt;Lisää pieni OLED-näyttö, joka näyttää paikannuksen tilan, nopeuden ja tallennettujen pisteiden määrän.&lt;/li&gt;
+&lt;li&gt;Lisää kiihtyvyysanturi ja vertaa GPS:n nopeus- ja suuntatietoa liikkeen mittaukseen.&lt;/li&gt;
+&lt;li&gt;Lisää akun jännitteen seuranta ja syvälepotila, jos laite on tarkoitus ottaa mukaan pitkille retkille.&lt;/li&gt;
+&lt;li&gt;Tallenna piste vain, kun sijainti muuttuu riittävästi, tai säädä tallennusväli nopeuden mukaan.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;GPS-reitti on henkilön sijaintitietoa. Älä tallenna tai julkaise muiden ihmisten liikkeitä ilman lupaa, ja suojaa muistikortti, jos reitti paljastaa kodin, työpaikan tai muita yksityisiä paikkoja. Laite ei ole navigointi- tai hätäpaikannusjärjestelmä eikä sitä pidä käyttää ainoana turvallisuusvälineenä.&lt;/p&gt;
+
+&lt;h3&gt;2. QR-koodinlukija ESP32-S3:n kameralla&lt;/h3&gt;
+&lt;p&gt;Toinen erilainen projekti hyödyntää ESP32-S3:n kameraliitäntää ja kuvankäsittelyä. Espressifin avoin &lt;code&gt;qrcode-demo&lt;/code&gt;-esimerkki lukee kamerakuvasta QR-koodeja ja tulostaa niiden sisällön sarjaporttiin. Esimerkin laitteistoksi on määritelty ESP32-S3-EYE-kortti, jossa on kamera; lisäksi projekti käyttää microSD-korttia. Ohjelmisto perustuu ESP-IDF:ään sekä komponentteihin &lt;code&gt;esp32-camera&lt;/code&gt;, &lt;code&gt;quirc&lt;/code&gt; ja LVGL:ään.&lt;/p&gt;
+&lt;p&gt;Käyttötapauksia ovat esimerkiksi komponenttilaatikoiden tunnisteet, työpajan työkalujen inventointi, museoesineiden tai näytteiden tunnisteet ja tapahtuman laitepisteen kuittaus. QR-koodiin voi tallentaa lyhyen tunnisteen tai paikallisen tietokannan avaimen; koko tietuetta ei tarvitse kirjoittaa koodiin. Tällöin laite voi näyttää luetun tunnisteen ja hakea lisätiedot paikallisesta järjestelmästä. Tämä on sovellettava idea, ei Espressifin demon valmis varastonhallintasovellus.&lt;/p&gt;
+&lt;p&gt;Aloita virallisesta demosta ja varmista ensin, että kamera tuottaa kuvia ja koodinlukija tunnistaa testikoodin. Sen jälkeen voit lisätä näytön, painikkeen ja yksinkertaisen tilakoneen: odota koodia, näytä tulos, hyväksy kuittaus ja palaa odotustilaan. Jos haluat käyttää muuta ESP32-S3-korttia kuin ESP32-S3-EYE:tä, tarkista kameran pinout, PSRAM-vaatimus ja kameramoduulin yhteensopivuus. Esimerkin vaihtaminen toiseen korttiin ei ole pelkkä USB-liitännän vaihto.&lt;/p&gt;
+&lt;p&gt;Tietosuojan kannalta järkevä toteutus käsittelee kuvan vain laitteen muistissa ja tallentaa ainoastaan QR-koodin sisällön, jos se on tarpeen. Älä tee laitteesta huomaamatonta ihmisten kuvaajaa, äläkä avaa luettuja URL-osoitteita automaattisesti: näytä sisältö ensin käyttäjälle ja tarkista se.&lt;/p&gt;
+&lt;p&gt;Lähde: &lt;a href="https://github.com/espressif/qrcode-demo"&gt;Espressif: ESP32-S3 QR Code Recognition Demo&lt;/a&gt; – virallinen esimerkkiprojekti, laitteistovaatimukset ja rakennusohjeet. Vaihtoehtoinen Arduino-kirjasto vanhemmille ESP32-kamerakorteille: &lt;a href="https://github.com/alvarowolfx/ESP32QRCodeReader"&gt;ESP32QRCodeReader&lt;/a&gt;; tarkista korttimallin yhteensopivuus ennen käyttöönottoa.&lt;/p&gt;
+
+&lt;h3&gt;Aiheesta muualla&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href="https://randomnerdtutorials.com/raspberry-pi-pico-neo-m8n-gps-micropython/"&gt;Random Nerd Tutorials: Raspberry Pi Pico – NEO-M8N GPS Logger and Display on Google Earth&lt;/a&gt; – kattava alkuperäinen ohje GNSS-moduulin, microSD-kortin, MicroPythonin ja KML-reitin yhdistämiseen.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/inmcm/micropyGPS"&gt;micropyGPS GitHubissa&lt;/a&gt; – NMEA-lauseiden jäsentäjä MicroPythonille; tarkista kirjaston lisenssi ja yhteensopivuus käyttämäsi MicroPython-version kanssa.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://www.raspberrypi.com/documentation/microcontrollers/"&gt;Raspberry Pi: Microcontroller documentation&lt;/a&gt; – Picon pinnit, UART-, SPI- ja MicroPython-dokumentaatio.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/espressif/qrcode-demo"&gt;Espressif: qrcode-demo&lt;/a&gt; – virallinen ESP32-S3-kameran QR-koodinlukuesimerkki ESP-IDF:llä.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://circuitpython.org/"&gt;CircuitPython&lt;/a&gt; – vaihtoehtoinen aloittelijaystävällinen tapa ohjelmoida tuettuja mikrokontrollerikortteja; GPS-projektin esimerkkikoodi yllä käyttää kuitenkin MicroPythonia.&lt;/li&gt;
+&lt;/ul&gt;
+</content:encoded><category domain="monitor">ohjelmoitava-elektroniikka_practical-guide</category><guid isPermaLink="false">4d5cd14e-0365-4940-9f31-4efa26b01086</guid><pubDate>Fri, 01 Jan 2027 06:47:55 +0200</pubDate></item>
 </channel>
 </rss>
