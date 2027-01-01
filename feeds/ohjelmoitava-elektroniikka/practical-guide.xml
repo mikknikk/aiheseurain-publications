@@ -4529,5 +4529,203 @@ with open("track.kml", "w", encoding="utf-8") as file:
 &lt;li&gt;&lt;a href="https://circuitpython.org/"&gt;CircuitPython&lt;/a&gt; – vaihtoehtoinen aloittelijaystävällinen tapa ohjelmoida tuettuja mikrokontrollerikortteja; GPS-projektin esimerkkikoodi yllä käyttää kuitenkin MicroPythonia.&lt;/li&gt;
 &lt;/ul&gt;
 </content:encoded><category domain="monitor">ohjelmoitava-elektroniikka_practical-guide</category><guid isPermaLink="false">4d5cd14e-0365-4940-9f31-4efa26b01086</guid><pubDate>Fri, 01 Jan 2027 06:47:55 +0200</pubDate></item>
+
+<item><title>Rakenna Raspberry Pi Picolla oma USB-peliohjain – analoginen joystick ja neljä painiketta</title>
+<description>Raspberry Pi Pico voidaan muuttaa CircuitPythonilla tietokoneen tunnistamaksi USB-peliohjaimeksi. Tässä rakennetaan kahden akselin joystickin ja neljän painikkeen ohjain, jossa Pico lähettää USB HID -peliohjainviestejä. Mukana ovat kytkennät, boot.py:n HID-määritys, code.py, kalibrointi ja yhteensopivuuden testaus.</description>
+<content:encoded>
+&lt;p&gt;Raspberry Pi Picoa voi käyttää muuhunkin kuin näppäimistömakroihin. Kun RP2040:n USB-laitetoiminto määritellään CircuitPythonissa peliohjaimeksi, tietokone näkee laitteen tavallisena USB HID -gamepad-ohjaimena. Silloin pelit ja simulaattorit voivat lukea analogista ohjaussauvaa ja painikkeita ilman erillistä sarjaporttiohjelmaa tai pelikohtaista ajuria.&lt;/p&gt;
+&lt;p&gt;Tämä projekti täydentää aiemmin esiteltyä Pico-makronäppäimistöä eri käyttötarkoituksella: näppäimistö lähettää näppäinkomentoja, mutta tässä laite lähettää peliohjaimen X- ja Y-akselit sekä painikkeiden tilat. Ohjainta voi käyttää esimerkiksi retropeleissä, ajosimulaattorissa, pienessä robottisimulaattorissa tai yksinkertaisena saavutettavuuden apuvälineenä. Kyseessä on itse koottava esimerkkiprojekti; koodia ei ole testattu fyysisellä laitteella tässä raportissa.&lt;/p&gt;
+
+&lt;h3&gt;Projektin tiedot&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Vaikeustaso:&lt;/strong&gt; keskitaso. Koekytkentä on helppo, mutta USB HID -laitteen määrittäminen boot.py-tiedostossa vaatii tarkkuutta.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Arvioitu toteutusaika:&lt;/strong&gt; noin 1–3 tuntia, jos CircuitPythonin asennus on tuttu; kotelointi ja ohjaimen mekaaninen suunnittelu vievät lisää aikaa.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Osat:&lt;/strong&gt; Raspberry Pi Pico, kaksisuuntainen analoginen joystick-moduuli, neljä painiketta, koekytkentälevy ja hyppylankoja.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Kustannukset:&lt;/strong&gt; suuntaa-antavasti noin 10–30 euroa osien ja kotelon laadusta riippuen. Arvio ei sisällä työkaluja tai toimituskuluja.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Lopputulos:&lt;/strong&gt; tietokoneelle USB-peliohjaimena näkyvä laite, jossa on yksi analoginen X/Y-ohjaussauva ja neljä digitaalista painiketta.&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h3&gt;1. Tarvikkeet ja kytkennät&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;Raspberry Pi Pico tai Pico H (RP2040). Pico W käy myös, mutta tämän projektin ohjain ei tarvitse Wi-Fiä.&lt;/li&gt;
+&lt;li&gt;Kaksisuuntainen analoginen joystick-moduuli, jossa on VRx-, VRy-, VCC-, GND- ja mahdollisesti SW-nastat. Valitse 3,3 voltilla toimiva moduuli.&lt;/li&gt;
+&lt;li&gt;Neljä normaalisti avointa hetkellistä painiketta.&lt;/li&gt;
+&lt;li&gt;Koekytkentälevy, hyppylankoja ja USB-datakaapeli.&lt;/li&gt;
+&lt;li&gt;Valinnainen kotelo, ohjaussauvan kiinnike ja painikkeiden etulevy.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Kytke joystickin VCC Picon 3V3(OUT)-nastaan ja GND maahan. VRx kytketään GP26/ADC0-nastaan ja VRy GP27/ADC1-nastaan. Kytke painikkeiden toinen puoli maahan ja toiset puolet nastoihin GP14, GP15, GP16 ja GP17. Ohjelma käyttää Picon sisäisiä ylösvetovastuksia, joten painikkeille ei tarvita erillisiä vastuksia.&lt;/p&gt;
+&lt;table&gt;
+&lt;tr&gt;&lt;th&gt;Osa&lt;/th&gt;&lt;th&gt;Pico&lt;/th&gt;&lt;th&gt;Tehtävä&lt;/th&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Joystick VCC&lt;/td&gt;&lt;td&gt;3V3(OUT)&lt;/td&gt;&lt;td&gt;3,3 V syöttö&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Joystick GND&lt;/td&gt;&lt;td&gt;GND&lt;/td&gt;&lt;td&gt;Yhteinen maa&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Joystick VRx&lt;/td&gt;&lt;td&gt;GP26 / ADC0&lt;/td&gt;&lt;td&gt;X-akseli&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Joystick VRy&lt;/td&gt;&lt;td&gt;GP27 / ADC1&lt;/td&gt;&lt;td&gt;Y-akseli&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Painikkeet 1–4&lt;/td&gt;&lt;td&gt;GP14–GP17&lt;/td&gt;&lt;td&gt;Peliohjaimen painikkeet 1–4&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;
+&lt;p&gt;Älä syötä joystickin analogisiin lähtöihin 5 volttia. Picon ADC-nastat on tarkoitettu enintään 3,3 voltin signaaleille. Jos joystick-moduulin piirilevyllä on erillinen 5 V -merkintä, tarkista sen kytkentä ja lähtöjännite ennen liittämistä; tässä esimerkissä moduuli syötetään 3,3 voltilla. Älä kytke laitteeseen verkkovirtaa.&lt;/p&gt;
+
+&lt;h3&gt;2. Asenna CircuitPython ja määritä USB-peliohjain&lt;/h3&gt;
+&lt;p&gt;Lataa Raspberry Pi Pico -mallille sopiva CircuitPython UF2 -tiedosto CircuitPythonin lataussivulta. Irrota Pico USB:stä, pidä BOOTSEL-painiketta painettuna ja kytke USB-kaapeli. Tietokoneelle ilmestyy RPI-RP2-asema. Kopioi UF2-tiedosto asemalle; Pico käynnistyy uudelleen ja näkyviin tulee CIRCUITPY-asema. Käytä varmasti dataa siirtävää USB-kaapelia.&lt;/p&gt;
+&lt;p&gt;Peliohjain ei ole CircuitPythonin oletusarvoinen HID-laite, joten se lisätään erikseen tiedostossa &lt;code&gt;boot.py&lt;/code&gt;. Luo CIRCUITPY-aseman juureen seuraava tiedosto. Raportin esimerkkideskriptori perustuu Adafruitin dokumentoimaan 16 painikkeen ja neljän akselin gamepad-määritykseen; tässä projektissa käytetään vain neljää painiketta ja kahta akselia.&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;import usb_hid
+
+GAMEPAD_REPORT_DESCRIPTOR = bytes((
+    0x05, 0x01,        # Usage Page (Generic Desktop)
+    0x09, 0x05,        # Usage (Game Pad)
+    0xA1, 0x01,        # Collection (Application)
+    0x85, 0x04,        # Report ID 4
+    0x05, 0x09,        # Usage Page (Button)
+    0x19, 0x01,        # Button 1
+    0x29, 0x10,        # Button 16
+    0x15, 0x00,        # Logical minimum 0
+    0x25, 0x01,        # Logical maximum 1
+    0x75, 0x01,        # Report size 1 bit
+    0x95, 0x10,        # 16 buttons
+    0x81, 0x02,        # Input
+    0x05, 0x01,        # Usage Page (Generic Desktop)
+    0x15, 0x81,        # Logical minimum -127
+    0x25, 0x7F,        # Logical maximum 127
+    0x09, 0x30,        # X
+    0x09, 0x31,        # Y
+    0x09, 0x32,        # Z
+    0x09, 0x35,        # Rz
+    0x75, 0x08,        # Report size 8 bits
+    0x95, 0x04,        # Four axes
+    0x81, 0x02,        # Input
+    0xC0               # End Collection
+))
+
+gamepad = usb_hid.Device(
+    report_descriptor=GAMEPAD_REPORT_DESCRIPTOR,
+    usage_page=0x01,
+    usage=0x05,
+    report_ids=(4,),
+    in_report_lengths=(6,),
+    out_report_lengths=(0,),
+)
+
+# Keep the standard devices as well as the gamepad.
+usb_hid.enable((
+    usb_hid.Device.KEYBOARD,
+    usb_hid.Device.MOUSE,
+    usb_hid.Device.CONSUMER_CONTROL,
+    gamepad,
+))
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Tallenna tiedosto ja käynnistä Pico uudelleen. USB-laitteen kuvaus luetaan käynnistyksen yhteydessä, joten pelkkä code.py-tiedoston muokkaaminen ei riitä. Adafruit huomauttaa, että esimerkin HID-kuvaus ei välttämättä sovi kaikille käyttöjärjestelmille. Linuxissa pelkkä gamepad-laite voi joissakin kokoonpanoissa aiheuttaa USB busy -virheen; yllä oleva määritys pitää mukana myös näppäimistö-, hiiri- ja Consumer Control -laitteet.&lt;/p&gt;
+
+&lt;h3&gt;3. Lähetä joystickin ja painikkeiden tila&lt;/h3&gt;
+&lt;p&gt;Tallenna seuraava ohjelma CIRCUITPY-aseman juureen nimellä &lt;code&gt;code.py&lt;/code&gt;. Se etsii USB HID -laitteista gamepadin, lukee kahta ADC-kanavaa ja muodostaa kuuden tavun peliohjainraportin. Ensimmäiset kaksi tavua sisältävät 16 painikkeen bittikentän; seuraavat neljä ovat X-, Y-, Z- ja Rz-akselit. Tässä käytetään kahta ensimmäistä akselia.&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;import time
+import struct
+import board
+import analogio
+import digitalio
+import usb_hid
+
+gamepad = next(
+    (device for device in usb_hid.devices
+     if device.usage_page == 0x01 and device.usage == 0x05),
+    None
+)
+if gamepad is None:
+    raise RuntimeError("USB gamepad puuttuu: tarkista boot.py")
+
+x_axis = analogio.AnalogIn(board.GP26)
+y_axis = analogio.AnalogIn(board.GP27)
+
+button_pins = (board.GP14, board.GP15, board.GP16, board.GP17)
+buttons = []
+
+for pin in button_pins:
+    io = digitalio.DigitalInOut(pin)
+    io.direction = digitalio.Direction.INPUT
+    io.pull = digitalio.Pull.UP
+    initial = io.value
+    buttons.append({
+        "io": io,
+        "stable": initial,
+        "candidate": initial,
+        "since": time.monotonic(),
+    })
+
+button_mask = 0
+for index, button in enumerate(buttons):
+    if not button["stable"]:
+        button_mask |= (1 &lt;&lt; index)
+
+def map_axis(raw, center=32768, deadzone=2400):
+    delta = raw - center
+    if abs(delta) &lt;= deadzone:
+        return 0
+    if delta &lt; 0:
+        value = (delta + deadzone) * 127 // (center - deadzone)
+    else:
+        value = (delta - deadzone) * 127 // (65535 - center - deadzone)
+    return max(-127, min(127, value))
+
+last_report = None
+
+while True:
+    now = time.monotonic()
+
+    # Debounce each button and update its bit in the report.
+    for index, button in enumerate(buttons):
+        raw = button["io"].value
+        if raw != button["candidate"]:
+            button["candidate"] = raw
+            button["since"] = now
+        elif raw != button["stable"] and now - button["since"] &gt;= 0.025:
+            button["stable"] = raw
+            if raw:
+                button_mask &amp;= ~(1 &lt;&lt; index)
+            else:
+                button_mask |= (1 &lt;&lt; index)
+
+    x = map_axis(x_axis.value)
+    y = -map_axis(y_axis.value)  # invert if your joystick is reversed
+
+    report = struct.pack("&lt;Hbbbb", button_mask, x, y, 0, 0)
+    if report != last_report:
+        gamepad.send_report(report)
+        last_report = report
+
+    time.sleep(0.01)
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Ohjelma lähettää uuden USB-raportin vain, kun jokin akseli tai painike muuttuu. Painikkeiden 25 millisekunnin viive suodattaa tavallista mekaanista kosketinvärähtelyä. Akselin keskialueella käytetään kuollutta aluetta, jotta joystickin pieni lepovärinä ei liikuta pelihahmoa jatkuvasti. Koodi on lähteisiin perustuva esimerkkitoteutus, ei tässä yhteydessä fyysisellä Pico-kortilla testattu laiteohjelmisto.&lt;/p&gt;
+
+&lt;h3&gt;4. Kalibroi ja testaa ohjain&lt;/h3&gt;
+&lt;ol&gt;
+&lt;li&gt;Kytke Pico tietokoneeseen. Tarkista käyttöjärjestelmän peliohjainasetuksista, että uusi USB-peliohjain näkyy.&lt;/li&gt;
+&lt;li&gt;Avaa käyttöjärjestelmän peliohjaimen testinäkymä tai erillinen gamepad-testeri. Liikuta joystickiä ja tarkista, että X- ja Y-akselit muuttuvat oikeaan suuntaan.&lt;/li&gt;
+&lt;li&gt;Vapauta joystick ja tarkista, että akselit palaavat lähelle nollaa. Jos ne jäävät liikkumaan, mittaa ADC-arvot joystickin ollessa keskellä ja muuta &lt;code&gt;center&lt;/code&gt;-arvoa vastaavasti.&lt;/li&gt;
+&lt;li&gt;Jos ohjain värisee keskiasennossa, suurenna &lt;code&gt;deadzone&lt;/code&gt;-arvoa esimerkiksi 3000–4000:een. Jos liike alkaa liian myöhään, pienennä kuollutta aluetta.&lt;/li&gt;
+&lt;li&gt;Paina jokaista painiketta erikseen ja varmista, että oikea painikenumero aktivoituu. Jos painike toimii käänteisesti, tarkista että toinen puoli on maassa ja sisäinen Pull.UP on käytössä.&lt;/li&gt;
+&lt;li&gt;Määritä pelissä akselit ja painikkeet. Osa peleistä odottaa Y-akselin kasvavan alaspäin; muuta tällöin koodin Y-akselin etumerkkiä.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;Jos laite ei näy peliohjaimena, tarkista ensin boot.py:n syntaksi ja HID-kuvauksen pituudet. Jos muutit HID-kuvausta kehityksen aikana, Windows voi säilyttää aiemman laitekuvauksen välimuistissaan; poista vanha laite tarvittaessa Laitehallinnasta ja kytke Pico uudelleen. Jos CircuitPython käynnistyy mutta code.py antaa virheen, lue virheilmoitus CIRCUITPY-sarjakonsolista.&lt;/p&gt;
+
+&lt;h3&gt;5. Muokkaa ohjainta omiin tarpeisiin&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Lisää painikkeita:&lt;/strong&gt; HID-kuvaus tukee 16 painiketta. Lisää uusia GPIO-nastoja ja kasvata painikkeiden luetteloa. Muista, että painikkeiden määrä ja raportin bittikenttä on määritelty myös boot.py-tiedostossa.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Lisää toinen joystick:&lt;/strong&gt; neljän akselin kuvaus sisältää X-, Y-, Z- ja Rz-arvot. Toinen joystick voidaan kytkeä lisä-ADC-kanaviin, mutta Pico tarjoaa vain kolme ulkoista ADC-tuloa; kahden joystickin neljä analogista akselia vaativat siksi ulkoisen ADC:n tai toisen kehitysalustan.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Tee saavutettavuusohjain:&lt;/strong&gt; käytä suuria arcade-painikkeita, ulkoisia kytkimiä tai jalkapainikkeita. Painikkeiden GPIO-tuloihin voi liittää myös sopivan matalajännitteisen kytkimen, kun kytkentä ja yhteinen maa ovat oikein.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Tee ajosimulaattorin ohjain:&lt;/strong&gt; analoginen akseli voi toimia ohjauspyöränä. Kaasulle ja jarrulle tarvitaan kaksi erillistä analogista tuloa; koska Picon ADC-kanavia on rajallisesti, harkitse ulkoista I²C-ADC:tä, kuten ADS1115:tä, ja varmista sen ajurin sekä HID-koodin yhteensopivuus.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Suunnittele oma kotelo:&lt;/strong&gt; 3D-tulosta etulevy, johon joystick ja painikkeet kiinnittyvät. Tee kaapeloinnista irrotettava, jotta koekytkentälevyä ei tarvitse purkaa kotelon huoltoa varten.&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h3&gt;Rajoitukset ja yhteensopivuus&lt;/h3&gt;
+&lt;p&gt;USB HID on yleinen rajapinta, mutta pelit eivät välttämättä tulkitse kaikkia ohjaimia samalla tavalla. Joissakin peleissä tarvitaan akselien ja painikkeiden manuaalinen määritys, ja osa peleistä odottaa XInput-yhteensopivaa ohjainta. Tämä CircuitPython-esimerkki luo yleisen HID gamepad -laitteen, ei Microsoftin XInput-ohjainta. Siksi Windowsin laitehallinta voi tunnistaa sen, vaikka jokin yksittäinen peli ei tarjoaisi sille automaattista profiilia. Tarkista peli- ja käyttöjärjestelmäkohtainen tuki ennen kotelon viimeistelyä.&lt;/p&gt;
+&lt;p&gt;HID-kuvauksen akselit ovat signed 8-bit -arvoja välillä −127…127. Jos haluat tarkan keskiasennon, kalibroi joystickin keskikohta omasta laitteestasi. Joystick-moduulien vastukset ja mekaaninen keskitys vaihtelevat, joten yhtä kaikille sopivaa keskikohta-arvoa ei ole. Myös painikkeiden sijoittelu, tuntuma ja kotelon ergonomia vaikuttavat lopputuloksen käyttökelpoisuuteen.&lt;/p&gt;
+
+&lt;h3&gt;Hyödylliset lähteet ja esimerkit&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href="https://learn.adafruit.com/customizing-usb-devices-in-circuitpython/hid-devices"&gt;Adafruit: Customizing USB Devices in CircuitPython – HID Devices&lt;/a&gt; – virallinen esimerkki gamepad-HID-kuvauksen lisäämisestä boot.py-tiedostoon sekä huomioita käyttöjärjestelmien yhteensopivuudesta.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://docs.circuitpython.org/projects/hid/en/latest/examples.html"&gt;Adafruit CircuitPython HID -kirjaston gamepad-esimerkit&lt;/a&gt; – esimerkki painikkeiden ja analogisten joystick-akselien lukemisesta.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/adafruit/Adafruit_CircuitPython_HID/blob/main/examples/hid_simple_gamepad.py"&gt;Adafruitin hid_simple_gamepad.py&lt;/a&gt; – lähdekoodiesimerkki, jossa analoginen joystick ja neljä painiketta muodostavat peliohjaimen.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://www.raspberrypi.com/documentation/microcontrollers/pico-series.html"&gt;Raspberry Pi: Pico-sarjan dokumentaatio&lt;/a&gt; – kehitysalustan GPIO- ja ADC-ominaisuudet sekä tekniset tiedot.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://circuitpython.org/board/raspberry_pi_pico/"&gt;CircuitPython: Raspberry Pi Pico -lataussivu&lt;/a&gt; – oikea UF2-firmware ja asennuksen lähtökohta.&lt;/li&gt;
+&lt;/ul&gt;
+</content:encoded><category domain="monitor">ohjelmoitava-elektroniikka_practical-guide</category><guid isPermaLink="false">43c37666-dfbd-4091-aedf-02d4f36de849</guid><pubDate>Fri, 01 Jan 2027 07:46:35 +0200</pubDate></item>
 </channel>
 </rss>
