@@ -4881,5 +4881,104 @@ time:
 &lt;li&gt;&lt;a href="https://learn.adafruit.com/rgb-led-strips/usage"&gt;Adafruit: RGB LED Strips – Usage&lt;/a&gt; – LED-nauhojen PWM-ohjaus ja tehotransistorien mitoituksen perusteet.&lt;/li&gt;
 &lt;li&gt;&lt;a href="https://learn.sparkfun.com/tutorials/fading-with-the-mosfet-power-switch-and-buck-regulator/12v-rgb-led-strip"&gt;SparkFun: Fading with the MOSFET Power Switch and Buck Regulator&lt;/a&gt; – 12 voltin LED-nauhan himmennys MOSFETillä.&lt;/li&gt;
 &lt;/ul&gt;</content:encoded><category domain="monitor">ohjelmoitava-elektroniikka_practical-guide</category><guid isPermaLink="false">224abbd7-0a02-4363-9999-086b997b9d26</guid><pubDate>Sat, 02 Jan 2027 06:59:52 +0200</pubDate></item>
+
+<item><title>Rakenna Raspberry Pi Picosta digitaalinen logiikka-analysaattori</title>
+<description>Muuta Raspberry Pi Pico edulliseksi USB-logiikka-analysaattoriksi sigrok-pico-ohjelmistolla. Näet I²C-, SPI- ja UART-liikenteen ajoitukset, dekoodaat protokollia PulseViewssä ja opit löytämään laitteistoprojektien väyläongelmia.</description>
+<content:encoded>
+&lt;h3&gt;Kun laite ei vastaa, katso mitä johtimissa todella tapahtuu&lt;/h3&gt;
+&lt;p&gt;Mikrokontrolleriprojektin vika ei aina ole ohjelmakoodissa. Anturi voi olla väärässä I²C-osoitteessa, SPI-laitteen sirunvalinta voi vaihtua väärään aikaan tai UART-yhteyden nopeus voi poiketa odotetusta. Tavallinen sarjaporttiloki kertoo, mitä ohjelma aikoo tehdä; logiikka-analysaattori näyttää digitaalisten johtimien todelliset tila- ja ajoitusmuutokset.&lt;/p&gt;
+&lt;p&gt;Raspberry Pi Pico -kehityskortista voi tehdä USB:llä tietokoneeseen kytkettävän logiikka-analysaattorin. Tässä käytetään avointa &lt;a href="https://github.com/pico-coder/sigrok-pico"&gt;sigrok-pico-projektia&lt;/a&gt; ja sen kanssa PulseView-ohjelmaa. Projekti hyödyntää RP2040:n ohjelmoitavaa I/O:ta (PIO) ja DMA-siirtoa näytteiden keräämiseen. Pico ei siis vain lue pinnejä tavallisessa ohjelmasilmukassa, vaan erikoistunut laitteisto huolehtii nopeasta näytteenotosta.&lt;/p&gt;
+&lt;p&gt;Tämä on digitaalinen mittalaite, ei oskilloskoopin korvike. Se sopii erityisesti I²C-, SPI-, UART-, PWM- ja muiden digitaalisten signaalien tutkimiseen. Sigrok-pico tukee lisäksi kolmea hitaampaa analogiakanavaa, mutta niiden näytteenottotaajuus ja tarkkuus ovat selvästi digitaalikanavia rajallisemmat.&lt;/p&gt;
+
+&lt;h3&gt;Mitä tarvitset?&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;Raspberry Pi Pico, jossa on RP2040. Pico H käy yhtä hyvin; valmiiksi juotetut pinnit helpottavat koekytkentää.&lt;/li&gt;
+&lt;li&gt;Tietokone ja datasiirtoon soveltuva USB-kaapeli.&lt;/li&gt;
+&lt;li&gt;Vähintään kaksi hyppylankaa signaaleille sekä yksi yhteiselle maalle.&lt;/li&gt;
+&lt;li&gt;Noin 1 kΩ sarjavastuksia signaalijohtimille virran rajoittamiseen. Käytä vastusta jokaisessa mitattavassa linjassa.&lt;/li&gt;
+&lt;li&gt;Koekytkentälevy tai sopivat liittimet, jos haluat tehdä mittapäästä siistin ja toistettavan.&lt;/li&gt;
+&lt;li&gt;Tutkittava 3,3 voltin logiikkaa käyttävä laite, esimerkiksi toinen Pico, ESP32 tai I²C-anturi.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Erillistä näyttöä, akkua tai langatonta yhteyttä ei tarvita: Pico saa käyttövirtansa USB:stä ja mittaus näkyy tietokoneen näytöllä. Käytä alkuperäistä Raspberry Pi Pico -korttia ensimmäisessä kokeessa, jotta projektin dokumentoitu laite- ja pinniympäristö vastaa toteutusta.&lt;/p&gt;
+
+&lt;h3&gt;Asenna laiteohjelmisto ja mittausohjelma&lt;/h3&gt;
+&lt;ol&gt;
+&lt;li&gt;Avaa &lt;a href="https://github.com/pico-coder/sigrok-pico/releases"&gt;sigrok-pico-projektin Releases-sivu&lt;/a&gt; ja lataa Pico-kortille tarkoitettu UF2-laiteohjelmistotiedosto. Tarkista julkaisun ohjeista, että valitset oikean version kortillesi.&lt;/li&gt;
+&lt;li&gt;Irrota Pico USB:stä. Paina BOOTSEL-painiketta ja kytke kortti USB-kaapelilla tietokoneeseen pitäen painiketta painettuna. Kortti ilmestyy USB-massamuistina.&lt;/li&gt;
+&lt;li&gt;Kopioi ladattu UF2-tiedosto Picon näkyvään asemaan. Kortti käynnistyy uudelleen ja asentaa ohjelmiston.&lt;/li&gt;
+&lt;li&gt;Asenna tietokoneelle &lt;a href="https://sigrok.org/wiki/Downloads"&gt;sigrok-projektin PulseView&lt;/a&gt; tai komentorivityökalu sigrok-cli. Käytä versiota, jossa Raspberry Pi Pico -ajuri on mukana: sigrok-pico-projektin dokumentaatio varoittaa, etteivät vanhat PulseView 0.4.2- ja sigrok-cli 0.7.2 -julkaisut sisällä tarvittavaa tukea.&lt;/li&gt;
+&lt;li&gt;Irrota ja kytke Pico uudelleen. Käynnistä PulseView ja valitse laiteluettelosta ajuri &lt;code&gt;raspberrypi-pico&lt;/code&gt;. Valitse kortin luoma sarjaportti (Windowsissa esimerkiksi COM3, Linuxissa esimerkiksi /dev/ttyACM0) ja käynnistä laitteen tunnistus.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;Jos laite ei löydy, sulje muut sarjaporttia käyttävät ohjelmat, tarkista käyttöjärjestelmän porttiluettelo ja kokeile USB-kaapelia, jossa on varmasti datayhteys. Projektin käyttäjäopas sisältää myös sigrok-cli-komentoriviesimerkkejä ja Windowsin vianetsintävinkkejä.&lt;/p&gt;
+
+&lt;h3&gt;Kytke mittapäät turvallisesti&lt;/h3&gt;
+&lt;p&gt;Picon digitaaliset tulot on tarkoitettu 0–3,3 voltin signaaleille. RP2040:n GPIO ei ole 5 voltin tolerantti: älä kytke 5 V signaalia suoraan mittauspinniin. Jos tutkittava laite käyttää 5 voltin logiikkaa, lisää sopiva logiikkatasomuunnin ennen Picoa. Sarjavastus rajoittaa virtaa vahinkotilanteessa, mutta se ei yksin muuta 5 voltin signaalia turvalliseksi 3,3 voltin tulolle.&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;Yhdistä tutkittavan laitteen GND Picon GND-pinniin. Mittaus tarvitsee yhteisen vertailutason.&lt;/li&gt;
+&lt;li&gt;Kytke tutkittava signaali vähintään 1 kΩ sarjavastuksen kautta Picon vastaavaan GPIO-pinniin.&lt;/li&gt;
+&lt;li&gt;Aloita yhdellä tai kahdella kanavalla. Lisää kanavia vasta, kun ensimmäinen mittaus toimii.&lt;/li&gt;
+&lt;li&gt;Älä kytke mittapäitä verkkosähköön, moottorikäyttöihin tai muihin vaarallisiin jännitteisiin. Tämä on pienjännitteinen digitaalielektroniikan mittalaite, ei galvaanisesti erotettu mittapää.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;Sigrok-pico-projektin käyttäjäopas nimeää digitaaliset kanavat D2–D22 ja suosittelee vähintään 1 kΩ sarjavastuksia. Tarkista aina kyseisen UF2-version pinniopas ennen johtimien kytkemistä; älä päättele GPIO-numeroa kortin fyysisestä sijainnista.&lt;/p&gt;
+
+&lt;h3&gt;Ensimmäinen mittaus: I²C-väylä&lt;/h3&gt;
+&lt;p&gt;I²C on hyvä ensimmäinen harjoitus, koska väylässä on vain kaksi signaalilinjaa: SCL-kello ja SDA-data. Kytke mittapää esimerkiksi anturin ja mikrokontrollerin väliseen SCL- ja SDA-linjaan. Lisää molempiin linjoihin sarjavastus ja yhdistä laitteiden maat.&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;Käynnistä tutkittavan laitteen ohjelma, joka lukee I²C-anturia tai tekee väyläskannauksen.&lt;/li&gt;
+&lt;li&gt;Valitse PulseViewssä kanavat, joihin SCL ja SDA on kytketty. Anna niille kuvaavat nimet, jotta ne eivät sekoitu myöhemmissä mittauksissa.&lt;/li&gt;
+&lt;li&gt;Aseta näytteenottotaajuudeksi esimerkiksi 1–2 MHz, jos tutkit 100 kHz:n I²C-väylää. 400 kHz:n väylällä aloita noin 5 MHz:stä tai sitä suuremmasta nopeudesta.&lt;/li&gt;
+&lt;li&gt;Käynnistä tallennus juuri ennen anturilukua tai väyläskannausta. Pysäytä tallennus, kun haluttu tapahtuma on tallentunut.&lt;/li&gt;
+&lt;li&gt;Lisää I²C-protokolladekooderi ja määritä sen SCL- ja SDA-kanavat. PulseView näyttää tämän jälkeen osoitteet, luku- ja kirjoitussuunnat, datatavujen arvot sekä ACK- ja NACK-kuittaukset.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;Jos laite lähettää osoitteen mutta anturi vastaa NACK, tarkista ensin osoite, johdotus, käyttöjännite ja anturin käynnistymisaika. Jos SCL ei vaihdu lainkaan, ongelma voi olla ohjelman alustuksessa tai väärässä pinnissä. Jos SDA jää alas, tutki mahdollinen oikosulku tai laitteeseen juuttunut väylä. Mittaus auttaa erottamaan toisistaan ohjelman odotukset ja johtimissa tapahtuvan liikenteen.&lt;/p&gt;
+
+&lt;h3&gt;Tutki myös SPI- ja UART-liikennettä&lt;/h3&gt;
+&lt;h4&gt;SPI: näe kellotus ja sirunvalinta&lt;/h4&gt;
+&lt;p&gt;SPI-mittauksessa tarvitset tavallisesti kellon (SCLK), datan ohjaimelta laitteelle (MOSI), datan laitteelta ohjaimelle (MISO) ja sirunvalinnan (CS). Kytke nämä neljä linjaa omiin kanaviinsa. Dekooderille pitää määrittää myös SPI-tila (CPOL ja CPHA), bittijärjestys sekä sanan pituus. Väärä tila voi saada muuten oikean liikenteen näyttämään virheelliseltä.&lt;/p&gt;
+&lt;p&gt;SPI on usein I²C:tä nopeampi. Valitse näytteenottotaajuus vähintään useita kertoja kellotaajuutta suuremmaksi ja pienennä tutkittavaa jaksoa, jos muisti tai USB-siirto rajoittaa tallennusta. Esimerkiksi 1 MHz:n kellolle 10 MHz on järkevä aloitusarvo; 8 MHz:n kellolle tarvitaan selvästi nopeampi näytteenotto.&lt;/p&gt;
+&lt;h4&gt;UART: tarkista bittinopeus ja kehystys&lt;/h4&gt;
+&lt;p&gt;UART-mittaukseen riittää yleensä yksi datalinja ja yhteinen maa, jos kuuntelet vain yhteen suuntaan. Kytke tutkittavan laitteen TX-lähtö Pico-kanavaan sarjavastuksen kautta. Valitse dekooderista bittinopeus, databitit, pariteetti ja stop-bitit; esimerkiksi 115200 baud, 8 databittiä, ei pariteettia ja yksi stop-bitti (8N1) on yleinen asetelma. Jos tuloksena on satunnaisia merkkejä, tarkista ensin bittinopeus, signaalin jännitetaso ja oikea kanava.&lt;/p&gt;
+
+&lt;h3&gt;Näytteenottotaajuus, muisti ja rajoitukset&lt;/h3&gt;
+&lt;p&gt;Logiikka-analysaattori ottaa signaalista näytteitä tietyin aikavälein. Jos näytteenottotaajuus on liian matala, lyhyet pulssit voivat jäädä kokonaan havaitsematta ja bittien ajoitus näyttää väärältä. Käytännön nyrkkisääntönä aloita vähintään 5–10 näytteellä kellonjaksoa kohti, jos haluat dekoodata digitaalista protokollaa luotettavasti. Tämä on aloitusarvo, ei yleispätevä takuu: hyvin lyhyet pulssit ja tarkka reunojen ajoitus voivat vaatia suuremman taajuuden.&lt;/p&gt;
+&lt;p&gt;Sigrok-pico-projektin dokumentaatiossa digitaalinen näytteenotto yltää tietyissä lyhyissä tallennuksissa jopa 120 miljoonaan näytteeseen sekunnissa. Suurin nopeus riippuu aktiivisten kanavien määrästä ja tallennuksen pituudesta. Projektin tekninen dokumentaatio suosittelee rajaamaan vähintään kahdeksan digitaalikanavan mittaukset enintään noin 60 Msps:iin luotettavuuden parantamiseksi. Pitkissä tallennuksissa USB-siirtonopeus voi muodostua rajoitteeksi; lyhyt, oikeaan tapahtumaan laukaistu tallennus on usein parempi kuin pitkä jatkuva kaappaus.&lt;/p&gt;
+&lt;p&gt;Käyttäjäoppaan mukaan laitteessa on 21 digitaalikanavaa ja kolme analogiakanavaa. Analogikanavien näytteenotto on enintään 500 kS/s ja tallennettu arvo on 7-bittinen. Siksi analogiatila sopii hitaiden jännitemuutosten yleiskuvaan, mutta ei korvaa kunnollista oskilloskooppia, kun tarvitset tarkkaa amplitudia, nopeita reunoja tai mittausluokan tarkkuutta.&lt;/p&gt;
+
+&lt;h3&gt;Tee mittauksesta toistettava työväline&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;Tallenna onnistunut kaappaus sigrok-tiedostona, jotta voit palata siihen myöhemmin ja kokeilla eri dekooderiasetuksia ilman uutta mittausta.&lt;/li&gt;
+&lt;li&gt;Kirjaa mittauksen yhteyteen kortin malli, kanavien pinniyhteydet, näytteenottotaajuus ja dekooderin asetukset.&lt;/li&gt;
+&lt;li&gt;Käytä laukaisua (trigger), jotta tallennus alkaa esimerkiksi CS-linjan aktivoitumisesta tai UART-liikenteen reunasta.&lt;/li&gt;
+&lt;li&gt;Vertaa onnistunutta ja epäonnistunutta käynnistystä. Näin näet, missä vaiheessa signaalit alkavat poiketa toisistaan.&lt;/li&gt;
+&lt;li&gt;Kun mittapäätä käytetään usein, tee sille liittimellinen kaapeli ja merkitse jokainen kanava. Varmista, ettei johdotus vedä Picon pinnejä oikosulkuun.&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h3&gt;Vaikeustaso ja vaihtoehdot&lt;/h3&gt;
+&lt;p&gt;&lt;strong&gt;Perusmittaus:&lt;/strong&gt; aloittelija–keskitaso, noin 30–60 minuuttia, jos tietokoneohjelmien asennus ja koekytkentälevyn käyttö ovat tuttuja. Tarvitset vain Picon, USB-kaapelin, muutaman vastuksen ja mitattavan pienjännitelaitteen.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Protokollien vianetsintä:&lt;/strong&gt; keskitaso. I²C:n ACK/NACK- ja osoitevirheiden tulkinta on helppo oppia, mutta SPI:n ajoitusasetukset, suuret näytteenottotaajuudet ja laukaisut vaativat harjoittelua.&lt;/p&gt;
+&lt;p&gt;Jos haluat valmiin erillisen mittalaitteen, markkinoilla on myös USB-logiikka-analysaattoreita. Jos taas haluat rakentaa oman firmware-version, Raspberry Pi:n SDK sisältää PIO-logiikka-analysaattorin esimerkin. Sigrok-pico on näistä käytännöllinen valmisreitti, koska sen laiteohjelmisto ja tietokoneen sigrok-ajuri on suunniteltu toimimaan yhdessä.&lt;/p&gt;
+
+&lt;h3&gt;Turvallisuus ennen nopeutta&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;Pico toimii 3,3 voltin logiikalla. Älä koskaan kytke 5 voltin signaalia suoraan GPIO-tuloon.&lt;/li&gt;
+&lt;li&gt;Yhdistä mitattavan laitteen ja Picon maat, mutta älä yhdistä kahta eri virtalähdettä toisiinsa sattumanvaraisesti. Tarkista kytkentä ennen virran kytkemistä.&lt;/li&gt;
+&lt;li&gt;Käytä sarjavastuksia ja pidä mittajohdot lyhyinä. Pitkät johdot lisäävät häiriöitä ja voivat vääristää nopeiden signaalien reunoja.&lt;/li&gt;
+&lt;li&gt;Älä mittaa verkkovirtaa, virtalähteen ensiöpuolta tai tuntemattomia jännitteitä tällä kytkennällä. Tarvitset niihin tarkoitukseen hyväksytyn, asianmukaisesti eristetyn mittalaitteen.&lt;/li&gt;
+&lt;li&gt;Älä käytä logiikka-analysaattoria todisteena analogisen signaalin laadusta. Se näyttää vain digitaalisen kynnyksen ylitykset.&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h3&gt;Projektit ja dokumentaatio&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href="https://github.com/pico-coder/sigrok-pico"&gt;sigrok-pico GitHubissa&lt;/a&gt; – laiteohjelmisto, käyttäjäopas, tekninen dokumentaatio ja julkaistavat UF2-tiedostot.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://sigrok.org/wiki/Downloads"&gt;sigrok: Downloads&lt;/a&gt; – PulseView- ja sigrok-cli-asennuspaketit.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://www.raspberrypi.com/documentation/pico-sdk/hardware.html"&gt;Raspberry Pi Pico SDK: Hardware APIs&lt;/a&gt; – RP2040:n PIO- ja DMA-rajapintojen kuvaus, joiden avulla nopea näytteenotto voidaan toteuttaa laitteistossa.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://www.raspberrypi.com/documentation/microcontrollers/pico-series.html"&gt;Raspberry Pi Pico -korttien dokumentaatio&lt;/a&gt; – korttien erot, liitännät ja ohjelmointitavat.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://www.sigrok.org/wiki/Protocol_decoder_HOWTO"&gt;sigrok: Protocol decoder HOWTO&lt;/a&gt; – selittää, miten protokolladekooderit jäsentävät signaaleja ja miten omia dekoodereita voi kehittää.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://hackaday.com/2022/03/02/need-a-logic-analyzer-use-your-pico/"&gt;Hackaday: Need A Logic Analyzer? Use Your Pico!&lt;/a&gt; – taustaa Pico-pohjaisesta logiikka-analysaattorista ja sen käytöstä PulseView-ohjelmassa.&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h3&gt;Mistä aloittaa?&lt;/h3&gt;
+&lt;p&gt;Tee ensin kahden kanavan I²C-mittaus ja varmista, että näet osoitteen sekä ACK/NACK-kuittauksen. Kun se onnistuu, siirry SPI:n neljään signaalilinjaan ja lopuksi UARTin bittinopeuden ja kehystyksen tarkistamiseen. Näin saat Picolle uuden käyttötarkoituksen, josta on hyötyä myös muiden elektroniikkaprojektien rakentamisessa ja vianetsinnässä.&lt;/p&gt;
+</content:encoded><category domain="monitor">ohjelmoitava-elektroniikka_practical-guide</category><guid isPermaLink="false">daa0951f-48a4-4b18-97e6-e2328c5549ce</guid><pubDate>Sat, 02 Jan 2027 13:08:01 +0200</pubDate></item>
 </channel>
 </rss>
