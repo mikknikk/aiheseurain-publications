@@ -4727,5 +4727,159 @@ while True:
 &lt;li&gt;&lt;a href="https://circuitpython.org/board/raspberry_pi_pico/"&gt;CircuitPython: Raspberry Pi Pico -lataussivu&lt;/a&gt; – oikea UF2-firmware ja asennuksen lähtökohta.&lt;/li&gt;
 &lt;/ul&gt;
 </content:encoded><category domain="monitor">ohjelmoitava-elektroniikka_practical-guide</category><guid isPermaLink="false">43c37666-dfbd-4091-aedf-02d4f36de849</guid><pubDate>Fri, 01 Jan 2027 07:46:35 +0200</pubDate></item>
+
+<item><title>Rakenna ESP32:lla ajastettu kasvivalo 12 voltin LED-nauhalle</title>
+<description>ESP32, PWM ja logiikkatasoinen MOSFET muodostavat Home Assistantiin liitettävän kasvivalon ohjaimen. Oppaassa on kytkentä, ESPHome-esimerkkikonfiguraatio, käyttöönotto, laajennukset ja turvallisuusohjeet.</description>
+<content:encoded>&lt;h3&gt;Rakenna ESP32:lla ajastettu kasvivalo – 12 voltin LED-nauhan PWM-ohjaus&lt;/h3&gt;
+&lt;p&gt;Kasvivalon ajastaminen on hyvä seuraava askel, jos olet jo rakentanut ruukkukasvin kosteuden mittauksen. Tässä projektissa ESP32 ohjaa 12 voltin yksiväristä LED-nauhaa MOSFETin kautta. Valo syttyy ja sammuu paikallisen kellon mukaan, kirkkautta voi säätää Home Assistantista ja ohjaus jatkaa toimintaansa myös silloin, kun Home Assistant ei ole käytettävissä.&lt;/p&gt;
+&lt;p&gt;Toteutus on tarkoitettu pienelle kasvi- tai taimihyllylle. Se ei ole valmis ammattimainen viljelyvalaisin: kasveille sopiva valon spektri, valomäärä ja vuorokausirytmi riippuvat lajista ja kasvuvaiheesta. Valitse siksi tarkoitukseen sopiva 12 V kasvivalonauha ja käytä esimerkin 14 tunnin valaistusaikaa lähtökohtana, jota säädetään kasvin tarpeen mukaan.&lt;/p&gt;
+
+&lt;h4&gt;Mitä rakennetaan?&lt;/h4&gt;
+&lt;p&gt;ESP32 tuottaa PWM-signaalin, joka ohjaa N-kanavaista MOSFETiä. MOSFET kytkee LED-nauhan miinusjohtoa nopeasti päälle ja pois. PWM:n käyttöaste määrää valon keskimääräisen kirkkauden. ESPHome synkronoi kellon NTP-palvelimelta ja suorittaa ajastukset itse mikrokontrollerissa. Home Assistant näkee valon tavallisena himmennettävänä valaisimena.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Esimerkkiaikataulu: päälle klo 7.00, 70 prosentin kirkkaus; pois klo 21.00.&lt;/li&gt;
+&lt;li&gt;Paikallinen ajastus toimii Home Assistantin ollessa poissa käytöstä, kun ESP32 on saanut kellonajan ja jatkaa toimintaansa.&lt;/li&gt;
+&lt;li&gt;Home Assistantista voi muuttaa kirkkautta tai kytkeä valon käsin. Seuraava ajastettu tapahtuma palauttaa aikataulun mukaisen tilan.&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h4&gt;Tarvikkeet&lt;/h4&gt;
+&lt;ul&gt;
+&lt;li&gt;ESP32 DevKit -kehityskortti. Esimerkkikokoonpano käyttää alkuperäistä ESP32:tä; muilla ESP32-malleilla tarkista GPIO-nastojen saatavuus.&lt;/li&gt;
+&lt;li&gt;12 V yksivärinen, ei-osoitteellinen LED-nauha, joka soveltuu kasvivaloksi.&lt;/li&gt;
+&lt;li&gt;12 V tasajännitelähde, jonka virranantokyky riittää nauhan täydelle kirkkaudelle.&lt;/li&gt;
+&lt;li&gt;Logiikkatasoinen N-kanavainen MOSFET tai MOSFET-ohjainmoduuli, jonka portti toimii luotettavasti 3,3 voltilla. Tarkista datalehdestä RDS(on) 2,5 tai 3,3 voltin porttijännitteellä; pelkkä kynnysjännite ei riitä valintaperusteeksi.&lt;/li&gt;
+&lt;li&gt;Jos käytät erillistä MOSFETiä: noin 100–220 ohmin porttivastus ja noin 100 kilo-ohmin Gate–Source-alasvetovastus.&lt;/li&gt;
+&lt;li&gt;ESP32:n virransyöttö USB:stä tai erillisestä 12 V → 5 V hakkurista, johdot, liittimet, kotelo ja kuormaan mitoitettu sulake.&lt;/li&gt;
+&lt;li&gt;Valinnainen BH1750-valaistusanturi ympäristön valotason seurantaan.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Arvioitu vaikeustaso on aloittelijan ja keskitason väliltä, jos juottaminen ja matalajännitteisten tasavirtapiirien perusteet ovat tuttuja. Kokoamiseen ja käyttöönottoon kannattaa varata noin 2–3 tuntia. Hinta riippuu LED-nauhan pituudesta, tehosta ja siitä, löytyykö virtalähde jo valmiiksi; ohjauselektroniikka on yleensä selvästi valaisinta edullisempi osa kokonaisuutta.&lt;/p&gt;
+
+&lt;h4&gt;Kytkentä&lt;/h4&gt;
+&lt;pre&gt;&lt;code&gt;12 V virtalähde (+) ── sulake ── LED-nauhan (+)
+LED-nauhan (−) ─────────────── MOSFETin Drain
+MOSFETin Source ────────────── 12 V virtalähteen (−)
+ESP32 GND ──────────────────── 12 V virtalähteen (−)
+
+ESP32 GPIO25 ── 100–220 Ω ─── MOSFETin Gate
+MOSFETin Gate ── 100 kΩ ───── GND&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;LED-nauhan virta kulkee suoraan 12 voltin virtalähteestä MOSFETin kautta. Sitä ei saa johtaa ESP32-kortin, GPIO-nastan tai koekytkentälevyn kautta. ESP32:n ja 12 voltin virtalähteen miinusnavat yhdistetään, jotta ohjaussignaalilla on yhteinen vertailutaso. Jos ESP32 saa virtansa erillisestä USB-lähteestä, yhdistä silti maat yhteiseen pisteeseen.&lt;/p&gt;
+&lt;p&gt;Mitoita virtalähde nauhan ilmoitetun enimmäistehon perusteella: virta saadaan kaavasta I = P / U. Esimerkiksi 24 watin 12 voltin nauha kuluttaa täydellä teholla noin 2 ampeeria. Valitse virtalähde, johdot, liittimet, sulake ja MOSFET todellisen kuorman sekä käynnistysvirran mukaan. MOSFETin lämpeneminen riippuu virrasta ja sen johtamistilassa syntyvästä häviöstä; suuremmalla kuormalla tarvitaan mahdollisesti jäähdytys.&lt;/p&gt;
+
+&lt;h4&gt;ESPHome-konfiguraatio&lt;/h4&gt;
+&lt;p&gt;Seuraava esimerkki on tarkoitettu ESP32 DevKit -kortille ja ESPHomeen. Se käyttää GPIO25:tä PWM-lähtönä, 1 220 hertsin LEDC-taajuutta ja Suomen aikavyöhykettä. Vaihda Wi-Fi-tunnukset secrets.yaml-tiedostoon ja varmista oman korttisi pinout ennen käyttöönottoa.&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;esphome:
+  name: kasvivalo
+  friendly_name: Kasvivalo
+  on_boot:
+    - priority: -100
+      then:
+        # Odota, että NTP on asettanut kellon.
+        - wait_until:
+            condition:
+              time.has_time:
+            timeout: 60s
+        # Palauta oikea tila myös uudelleenkäynnistyksen jälkeen.
+        - if:
+            condition:
+              lambda: |-
+                auto now = id(local_clock).now();
+                return now.is_valid() &amp;amp;&amp;amp;
+                       now.hour &amp;gt;= 7 &amp;amp;&amp;amp; now.hour &amp;lt; 21;
+            then:
+              - light.turn_on:
+                  id: plant_light
+                  brightness: 70%
+            else:
+              - light.turn_off: plant_light
+
+esp32:
+  board: esp32dev
+
+logger:
+
+api:
+
+ota:
+  - platform: esphome
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+
+output:
+  - platform: ledc
+    pin: GPIO25
+    id: plant_pwm
+    frequency: 1220Hz
+
+light:
+  - platform: monochromatic
+    name: "Kasvivalo"
+    id: plant_light
+    output: plant_pwm
+    gamma_correct: 1.0
+    default_transition_length: 2s
+
+time:
+  - platform: sntp
+    id: local_clock
+    timezone: Europe/Helsinki
+    on_time:
+      - seconds: 0
+        minutes: 0
+        hours: 7
+        then:
+          - light.turn_on:
+              id: plant_light
+              brightness: 70%
+      - seconds: 0
+        minutes: 0
+        hours: 21
+        then:
+          - light.turn_off: plant_light&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Konfiguraation ajastus suoritetaan ESP32:ssa. SNTP tarvitsee verkkoyhteyden kellon synkronointiin; jos laite käynnistyy ilman verkkoyhteyttä eikä saa aikaa 60 sekunnissa, se jättää valon sammutetuksi ja odottaa seuraavaa onnistunutta käyttöönottoa tai ajastettua käynnistymistä. Jos ajastuksen on toimittava myös pitkän verkkokatkon tai käynnistyksen jälkeen ilman NTP-yhteyttä, lisää erillinen paristovarmennettu RTC-kello, kuten DS3231, ja käytä sitä ajan lähteenä.&lt;/p&gt;
+&lt;p&gt;ESPHome-konfiguraatio on esimerkkipohja, ei fyysisellä laitteella testattu valmis laiteohjelmisto. Tarkista se ESPHome Dashboardin Validate-toiminnolla ennen flashausta ja varmista ensin, että PWM-lähtö ohjaa MOSFETiä oikein ilman LED-nauhan täyttä kuormaa.&lt;/p&gt;
+
+&lt;h4&gt;Käyttöönotto vaihe vaiheelta&lt;/h4&gt;
+&lt;ol&gt;
+&lt;li&gt;&lt;strong&gt;Tarkista LED-nauha.&lt;/strong&gt; Varmista, että se on 12 voltin yksivärinen nauha ja että virtalähde vastaa sen jännite- ja virtavaatimuksia. Osoitteellinen WS2812-tyyppinen nauha tarvitsee erilaisen ohjauksen.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Rakenna MOSFET-kytkentä ilman kuormaa.&lt;/strong&gt; Tarkista komponentin Gate-, Drain- ja Source-nastat sen datalehdestä; koteloiden nastajärjestys ei ole yleispätevä.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Tarkista yhteinen maa.&lt;/strong&gt; ESP32:n GND, virtalähteen miinus ja MOSFETin Source kuuluvat samaan maahan. Älä kytke 12 volttia GPIO-nastaan.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Testaa PWM pienellä kuormalla.&lt;/strong&gt; Varmista, että kirkkauden muuttaminen Home Assistantissa muuttaa nauhan valotehoa eikä MOSFET tai johdot kuumene poikkeavasti.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Asenna ESPHome-konfiguraatio.&lt;/strong&gt; Validoi YAML, flashaa laite ja varmista, että kellonaika näkyy oikein Suomen aikavyöhykkeellä.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Testaa aikataulu.&lt;/strong&gt; Muuta testin ajaksi päälle- ja poiskytkentäajat muutaman minuutin päähän. Varmista myös, että laitteen uudelleenkäynnistys keskellä valaistusaikaa palauttaa valon oikeaan tilaan.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Asenna lopullisesti.&lt;/strong&gt; Kiinnitä elektroniikka koteloon, vedonpoista johdot ja sijoita virtalähde sekä ohjain pois kasteluvedestä ja kosteasta kasvualustasta.&lt;/li&gt;
+&lt;/ol&gt;
+
+&lt;h4&gt;Laajennukset ja vaihtoehdot&lt;/h4&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Valotason seuranta:&lt;/strong&gt; lisää BH1750 I²C-väylään. Se mittaa ympäristön valaistusvoimakkuutta lukseina ja voi auttaa seuraamaan luonnonvalon vaihtelua. Lux ei kuitenkaan ole sama asia kuin kasvien kannalta olennainen PPFD, joten BH1750 ei yksin kerro kasville saapuvan fotosynteettisen valon määrää.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Kaksi valokanavaa:&lt;/strong&gt; lisää toinen PWM-lähtö ja MOSFET, jos valaisimessa on erilliset valkoisen ja punaisen valon kanavat. Tarkista, että valaisimen rakenne ja virtalähde tukevat erillistä ohjausta.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Kasvikohtaiset aikataulut:&lt;/strong&gt; tee Home Assistantiin eri valaistusprofiilit taimille, viherkasveille ja lepokaudelle. Muuta sekä valoaikaa että enimmäiskirkkautta kasvilajin mukaan.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Paikallinen ajastus ilman internetiä:&lt;/strong&gt; lisää DS3231-RTC-moduuli. Se säilyttää ajan paristolla myös silloin, kun Wi-Fi ja NTP eivät ole käytettävissä.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Energiankulutuksen seuranta:&lt;/strong&gt; mittaa valaisimen virta ja jännite erillisellä DC-mittausmoduulilla. Tämä on hyödyllistä erityisesti silloin, kun valaisimen tehoa tai käyttöaikaa muutetaan.&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h4&gt;Turvallisuus ja tyypilliset virheet&lt;/h4&gt;
+&lt;ul&gt;
+&lt;li&gt;Käytä tässä projektissa vain eristettyä, valmista 12 voltin tasajännitelähdettä. Älä rakenna verkkovirtakytkentää koekytkentälevylle tai paljailla komponenteilla.&lt;/li&gt;
+&lt;li&gt;Älä valitse MOSFETiä pelkän VGS(th)-kynnysjännitteen perusteella. Sen pitää johtaa pienellä, 3,3 voltin porttijännitteellä riittävän pienellä häviöllä.&lt;/li&gt;
+&lt;li&gt;Älä syötä LED-nauhan kuormavirtaa ESP32-kortin kautta. Käytä MOSFETiä ja kuormalle mitoitettuja johtimia sekä liittimiä.&lt;/li&gt;
+&lt;li&gt;Lisää portin alasvetovastus, jotta MOSFET pysyy sammutettuna ESP32:n käynnistyessä tai GPIO:n ollessa kelluva.&lt;/li&gt;
+&lt;li&gt;Varmista sulakkeen mitoitus ja sijoita se lähelle virtalähteen plusnapaa. Tarkista myös MOSFETin ja johtojen lämpötila täydellä teholla.&lt;/li&gt;
+&lt;li&gt;Pidä valaisin ja elektroniikka erillään kasteluvedestä. Käytä koteloa ja vedonpoistoa; kasvien lähellä kondensaatio ja roiskeet ovat todellinen riski.&lt;/li&gt;
+&lt;li&gt;Älä jätä kasvivaloa palamaan ympäri vuorokauden. Kasvit tarvitsevat myös pimeäjakson, ja sopiva valojakso riippuu lajista.&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h4&gt;Aiheesta muualla&lt;/h4&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href="https://esphome.io/components/output/ledc/"&gt;ESPHome: ESP32 LEDC Output&lt;/a&gt; – PWM-lähdön taajuus, kanavat ja resoluutio.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://esphome.io/components/light/monochromatic/"&gt;ESPHome: Monochromatic Light&lt;/a&gt; – yksivärisen valon kirkkauden ohjaus PWM-lähdöllä.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://esphome.io/components/time/sntp/"&gt;ESPHome: SNTP Time Source&lt;/a&gt; ja &lt;a href="https://esphome.io/components/time/"&gt;Time Component&lt;/a&gt; – kellon synkronointi ja paikalliset ajastustriggerit.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://esphome.io/components/sensor/bh1750/"&gt;ESPHome: BH1750 Ambient Light Sensor&lt;/a&gt; – valotason mittaus I²C-väylällä.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://learn.adafruit.com/adafruit-mosfet-driver/pinouts"&gt;Adafruit: MOSFET Driver&lt;/a&gt; – MOSFET-ohjainmoduulin liitännät ja yhteinen maa.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://learn.adafruit.com/rgb-led-strips/usage"&gt;Adafruit: RGB LED Strips – Usage&lt;/a&gt; – LED-nauhojen PWM-ohjaus ja tehotransistorien mitoituksen perusteet.&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://learn.sparkfun.com/tutorials/fading-with-the-mosfet-power-switch-and-buck-regulator/12v-rgb-led-strip"&gt;SparkFun: Fading with the MOSFET Power Switch and Buck Regulator&lt;/a&gt; – 12 voltin LED-nauhan himmennys MOSFETillä.&lt;/li&gt;
+&lt;/ul&gt;</content:encoded><category domain="monitor">ohjelmoitava-elektroniikka_practical-guide</category><guid isPermaLink="false">224abbd7-0a02-4363-9999-086b997b9d26</guid><pubDate>Sat, 02 Jan 2027 06:59:52 +0200</pubDate></item>
 </channel>
 </rss>
