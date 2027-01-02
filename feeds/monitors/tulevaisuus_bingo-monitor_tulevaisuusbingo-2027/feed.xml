@@ -1,10 +1,20 @@
 <?xml version='1.0' encoding='utf-8'?>
 <rss xmlns:content="http://purl.org/rss/1.0/modules/content/" version="2.0">
   <channel>
-    <title>Aiheseurain: Tulevaisuusbingo 2027</title>
+    <title>Aiheseurain: tulevaisuus — bingo-monitor — tulevaisuus_bingo-monitor_tulevaisuusbingo-2027</title>
     <link>https://mikknikk.github.io/aiheseurain/</link>
-    <description>Tulevaisuusbingo 2027</description>
+    <description>Aiheseuraimen tulevaisuus-aiheen bingo-monitor-julkaisut.</description>
     <language>fi</language>
-    <category domain="monitor">tulevaisuus_bingo-monitor_tulevaisuusbingo-2027</category>
-  </channel>
+    <category domain="task_type">bingo-monitor</category>
+  
+<item><title>Diplomaattinen lausunto mahdollisena osumana vuoden 2027 sanamuotoennusteeseen</title>
+<description>Iranin ulkoministeriön 2. tammikuuta julkaisemassa lausunnossa yhdistyvät Yhdysvaltain ja Israelin toimien jyrkkä tuomitseminen sekä viittaus alueen maiden huoleen sodan jatkumisesta. Huolestuneisuus kuitenkin attribuoidaan muille valtioille, joten havainto jää ehdokkaaksi eikä sitä merkitä toteutuneeksi.</description>
+<content:encoded>
+&lt;h3&gt;Tapahtuma 2027_13: ”Seuraamme tilannetta huolestuneena ja tuomitsemme teon jyrkästi.”&lt;/h3&gt;
+&lt;p&gt;Iranin ulkoministeriön 2. tammikuuta 2027 julkaisemassa lausunnossa tuomittiin Yhdysvaltain ja Israelin toimet jyrkästi. Samassa lausunnossa viitattiin alueen maihin, jotka ovat huolissaan sodan ja epävakauden jatkumisesta.&lt;/p&gt;
+&lt;p&gt;Havainto on sanamuodoltaan lähellä profiilin ennustetta: siinä esiintyvät sekä huolestuneisuuden että jyrkän tuomitsemisen merkityssisällöt. Olennainen ero on kuitenkin se, että lausunnossa huoli esitetään alueen maiden tunteena, kun taas jyrkkä tuomitseminen on Iranin ulkoministeriön omaa kannanottoa. Ei ole riittävän selvää, että sama edustaja ilmaisee molemmat asiat ennusteen edellyttämällä tavalla.&lt;/p&gt;
+&lt;p&gt;Tapahtuma merkitään siksi tilaan &lt;strong&gt;candidate&lt;/strong&gt; eli ehdokkaaksi, ei toteutuneeksi. Vahvistaminen edellyttäisi selvempää lausuntoa, jossa valtion tai kansainvälisen järjestön edustaja itse ilmaisee sekä huolensa että teon jyrkän tuomitsemisen.&lt;/p&gt;
+&lt;p&gt;Lähde: &lt;a href="https://www.tasnimnews.ir/en/news/2027/01/02/3786740/foreign-ministry-condemns-us-israeli-aggression-as-flagrant-violation-of-un-charter"&gt;Iranin ulkoministeriön lausunto 2.1.2027, Tasnim News Agency&lt;/a&gt;.&lt;/p&gt;
+</content:encoded><category domain="monitor">tulevaisuus_bingo-monitor_tulevaisuusbingo-2027</category><category domain="profile">tulevaisuusbingo-2027</category><guid isPermaLink="false">77a78dac-f751-416c-9b07-725ff47f9dbe</guid><pubDate>Sat, 02 Jan 2027 11:19:27 +0200</pubDate></item>
+</channel>
 </rss>
